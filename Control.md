@@ -177,6 +177,8 @@ However, some processors require additional packages to be installed
 ## Future
 
 - Pose editor
+- Add IP adapter to ControlNet,Reference,XS pipelines
+- Process multiple images in batch in parallel
 - Support for `konhya-ss lllite` controlnets
 - Metrabs model as openpose preprocessor
 - Use DPT for depth and segmentation: <https://huggingface.co/Intel/dpt-hybrid-midas> <https://huggingface.co/docs/transformers/main/en/model_doc/dpt>
