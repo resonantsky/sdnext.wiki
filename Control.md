@@ -71,8 +71,21 @@ Additional ControlNet models in safetensors can be downloaded manually and place
 
 ### T2I-Adapter
 
+    'Segment': 'TencentARC/t2iadapter_seg_sd14v1',
+    'Zoe Depth': 'TencentARC/t2iadapter_zoedepth_sd15v1',
+    'OpenPose': 'TencentARC/t2iadapter_openpose_sd14v1',
+    'KeyPose': 'TencentARC/t2iadapter_keypose_sd14v1',
+    'Color': 'TencentARC/t2iadapter_color_sd14v1',
+    'Depth v1': 'TencentARC/t2iadapter_depth_sd14v1',
+    'Depth v2': 'TencentARC/t2iadapter_depth_sd15v2',
+    'Canny v1': 'TencentARC/t2iadapter_canny_sd14v1',
+    'Canny v2': 'TencentARC/t2iadapter_canny_sd15v2',
+    'Sketch v1': 'TencentARC/t2iadapter_sketch_sd14v1',
+    'Sketch v2': 'TencentARC/t2iadapter_sketch_sd15v2',
+
+
 - **SD15**:  
-  Canny, Depth, Depth Zoe, OpenPose, Sketch  
+  Segment, Zoe Depth, OpenPose, KeyPose, Color, Depth v1, Depth v2, Canny v1, Canny v2, Sketch v1, Sketch v2  
 - **SDXL**:  
   Canny XL, Depth Zoe XL, Depth Midas XL, LineArt XL, OpenPose XL, Sketch XL  
 
@@ -184,3 +197,8 @@ However, some processors require additional packages to be installed
 - Use DPT for depth and segmentation: <https://huggingface.co/Intel/dpt-hybrid-midas> <https://huggingface.co/docs/transformers/main/en/model_doc/dpt>
 - Multi-frame rendering <https://xanthius.itch.io/multi-frame-rendering-for-stablediffusion>
 - Deflickering and deghosting
+
+### Known issues
+
+- T2IAdapters Canny and Depth are not working: <https://github.com/huggingface/diffusers/issues/6275>
+- T2IAdapters MultiAdapter configuration is not working: <https://github.com/huggingface/diffusers/issues/6274>
