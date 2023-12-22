@@ -163,6 +163,8 @@ set environment variables before running **SD.Next**
   > set SD_PROCESS_DEBUG=true  
   > webui.bat --debug  
 
+*Note*: Starting with debug info enabled also enables **Test** mode in Control module
+
 ## Requirements
 
 **Control** itself does not have any additional requirements and any used models are downloaded automatically  
@@ -180,12 +182,9 @@ However, some processors require additional packages to be installed
 
 ### Todo
 
-- Validate all models: ControlNet, T2I-Adapter, Reference  
 - Bind restore button and override controls  
 - API is missing  
 - Some metadata is not included in output images (key metadata is included)  
-- Model load can take some time and there is no progress indicator in UI, only in logs  
-  Especially on first access since model needs to be downloaded  
 
 ## Future
 
@@ -202,3 +201,4 @@ However, some processors require additional packages to be installed
 
 - T2IAdapters Canny and Depth are not working: <https://github.com/huggingface/diffusers/issues/6275>
 - T2IAdapters MultiAdapter configuration is not working: <https://github.com/huggingface/diffusers/issues/6274>
+- ControlNet img2img denoising strength not working
