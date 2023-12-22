@@ -63,9 +63,10 @@ You can select OpenVINOExecutionProvider by installing `openvino` and `onnxrunti
 - [x] ONNX Stable Diffusion XL Olive optimization
 - [x] ONNX Stable Diffusion XL Img2Img
 - [ ] ONNX Stable Diffusion XL with Refiner
-- [ ] ONNX Stable Diffusion XL Turbo
-- [ ] ONNX Stable Diffusion XL Turbo Olive Optimization
+- [x] ONNX Stable Diffusion XL Turbo
+- [x] ONNX Stable Diffusion XL Turbo Olive Optimization
 - [ ] ONNX Stable Diffusion XL Turbo Img2Img
+- [ ] Use `torch.onnx.export` instead of `olive-ai` for ONNX conversion.
 - [ ] Test execution providers.
 - [ ] Test samplers.
 - [ ] Others (LCM?, optimization on GPU?)
