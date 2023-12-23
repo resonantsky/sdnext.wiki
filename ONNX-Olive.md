@@ -91,17 +91,11 @@ $ git switch olive
 $ git pull
 ```
 
-Go to `System` tab → `Diffusers Settings` and enable `Optimize ONNX pipeline using Olive before every generation`.
+1. Go to `System` tab → `Compute Settings`.
+2. Enable `Compile UNet`.
+3. Set `Model compile backend` to `olive-ai`.
 
-Guide on YouTube:
-<div>
-  <a href="https://www.youtube.com/watch?v=FReigc88fss" target="_blank">
-    <img 
-      src="https://img.youtube.com/vi/FReigc88fss/0.jpg" 
-      alt="Guide" 
-      style="width:100%;">
-  </a>
-</div>
+Olive-specific settings are under `DirectML and Olive` in `Compute Settings`.
 
 ### From checkpoint
 
@@ -116,18 +110,6 @@ The optimized models are automatically cached and used later to create images of
 If your system memory is not enough to optimize model or you don't want to waste your time to optimize the model yourself, you can download optimized model from Huggingface.
 
 Go to `Models` → `Huggingface` tab and download optimized model.
-
-There's [an optimized version](https://huggingface.co/lshqqytiger/stable-diffusion-v1-5-olive) of `runwayml/stable-diffusion-v1-5`.
-
-Guide on YouTube:
-<div>
-  <a href="https://www.youtube.com/watch?v=D5ST2o10ROA" target="_blank">
-    <img 
-      src="https://img.youtube.com/vi/D5ST2o10ROA/0.jpg" 
-      alt="Guide" 
-      style="width:100%;">
-  </a>
-</div>
 
 ## Performance
 
