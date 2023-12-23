@@ -101,7 +101,7 @@ Olive-specific settings are under `DirectML and Olive` in `Compute Settings`.
 
 Model optimization occurs automatically before generation.
 
-Target models can be .safetensors, .ckpt, Diffusers and the optimization takes time depending on your system and execution provider.
+Target models can be .safetensors, .ckpt, Diffusers pretrained model and the optimization progress takes time depending on your system and execution provider.
 
 The optimized models are automatically cached and used later to create images of the same size (height and width).
 
