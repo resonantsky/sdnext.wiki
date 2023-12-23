@@ -23,6 +23,7 @@ Some debug information would be too much for regular use, so it can be enabled b
 - `SD_CONTROL_DEBUG`: report all debug information related to control module
 - `SD_STEPS_DEBUG`: report calculations done to scheduler steps
 - `SD_DIFFUSER_DEBUG`: increase verbosity of diffusers processing
+- `SD_VAE_DEBUG`: report details on all VAE operations
 
 Example *Windows*:
   > set SD_PROCESS_DEBUG=true  
