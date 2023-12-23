@@ -43,11 +43,15 @@ For final release no extra steps will be required
 - [lllyasviel ControlNet](https://github.com/lllyasviel/ControlNet) for **SD 1.5** and **SD-XL** models  
   Includes ControlNets as well as Reference-only mode and any compatible 3rd party models  
   Original ControlNets for SD15 are 1.4GB each and for SDXL its at massive 4.9GB  
-- [VisLearn ControlNet XS](https://vislearn.github.io/ControlNet-XS/) for **SD 1.5** and **SD-XL** models  
+- [VisLearn ControlNet XS](https://vislearn.github.io/ControlNet-XS/) for **SD-XL** models  
   Lightweight ControlNet models for SDXL at 165MB only with near-identical results  
 - [TencentARC T2I-Adapter](https://github.com/TencentARC/T2I-Adapter) for **SD 1.5** and **SD-XL** models  
-  Adapters provide similar functionality at much lower resource cost at only 300MB each  
+  T2I-Adapters provide similar functionality at much lower resource cost at only 300MB each  
+- [TenecentAILab IP-Adapter](https://github.com/tencent-ailab/IP-Adapter) for **SD 1.5** and **SD-XL** models  
+  IP-Adapters provides great style transfer functionality at much lower resource cost at below 100MB for SD15 and 700MB for SDXL  
+  IP-Adapters can be combined with ControlNet for more stable results, especially when doing batch/video processing  
 - [CiaraRowles TemporalNet](https://huggingface.co/CiaraRowles/TemporalNet) for **SD 1.5** models  
+  ControlNet model designed to enhance temporal consistency and reduce flickering for batch/video processing  
 
 All built-in models are downloaded upon first use and stored stored in `/models/controlnets`, `/models/adapters`, `/models/processors`
 
@@ -148,6 +152,15 @@ Reference mode is its own pipeline, so it cannot have multiple units or processo
   Video output is standard list of images (gallery) and can be optionally encoded into a video file  
   Video file can be interpolated using **RIFE** for smoother playback  
 
+### Overrides
+
+- Control can be based on main input or each individual unit can have its own override input
+- By default, control runs in default control+txt2img mode
+- If init image is provided, it runs in control+img2img mode  
+  Init image can be same as control image or separate
+- IP adapter can be applied to any workflow
+- IP adapter can use same input as control input or separate
+
 ## Logging  
 
 To enable extra logging for troubleshooting purposes,  
@@ -201,4 +214,4 @@ However, some processors require additional packages to be installed
 
 - T2IAdapters Canny and Depth are not working: <https://github.com/huggingface/diffusers/issues/6275>
 - T2IAdapters MultiAdapter configuration is not working: <https://github.com/huggingface/diffusers/issues/6274>
-- ControlNet img2img denoising strength not working
+- IPAdapter model is not cached between runs
