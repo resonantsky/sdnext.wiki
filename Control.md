@@ -213,5 +213,4 @@ However, some processors require additional packages to be installed
 ### Known issues
 
 - T2IAdapters Canny and Depth are not working: <https://github.com/huggingface/diffusers/issues/6275>
-- T2IAdapters MultiAdapter configuration is not working: <https://github.com/huggingface/diffusers/issues/6274>
 - IPAdapter model is not cached between runs
