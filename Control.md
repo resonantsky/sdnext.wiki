@@ -47,13 +47,15 @@ For final release no extra steps will be required
   Lightweight ControlNet models for SDXL at 165MB only with near-identical results  
 - [TencentARC T2I-Adapter](https://github.com/TencentARC/T2I-Adapter) for **SD 1.5** and **SD-XL** models  
   T2I-Adapters provide similar functionality at much lower resource cost at only 300MB each  
+- [Kohya Control LLite](https://huggingface.co/kohya-ss/controlnet-lllite) for **SD-XL** models  
+  LLLite models for SDXL at 46MB only provide lightweight image control  
 - [TenecentAILab IP-Adapter](https://github.com/tencent-ailab/IP-Adapter) for **SD 1.5** and **SD-XL** models  
   IP-Adapters provides great style transfer functionality at much lower resource cost at below 100MB for SD15 and 700MB for SDXL  
   IP-Adapters can be combined with ControlNet for more stable results, especially when doing batch/video processing  
 - [CiaraRowles TemporalNet](https://huggingface.co/CiaraRowles/TemporalNet) for **SD 1.5** models  
   ControlNet model designed to enhance temporal consistency and reduce flickering for batch/video processing  
 
-All built-in models are downloaded upon first use and stored stored in `/models/controlnets`, `/models/adapters`, `/models/processors`
+All built-in models are downloaded upon first use and stored stored in `/models/controlnet`, `/models/adapter`, `/models/xs`, `/models/lite`, `/models/processor`
 
 Listed below are all models that are supported out-of-the-box:
 
@@ -66,12 +68,20 @@ Listed below are all models that are supported out-of-the-box:
   Canny Small XL, Canny Mid XL, Canny XL, Depth Zoe XL, Depth Mid XL
 
 Note: only models compatible with currently loaded base model are listed  
-Additional ControlNet models in safetensors can be downloaded manually and placed into `/models/controlnets`  
+Additional ControlNet models in safetensors can be downloaded manually and placed into corresponding folder: `/models/controlnet`  
 
 ## ControlNet XS
 
 - **SDXL**:  
   Canny, Depth  
+
+## ControlNet LLLite
+
+- **SDXL**:  
+  Canny, Canny anime, Depth anime, Blur anime, Pose anime, Replicate anime
+
+Note: control-lllite is implemented using unofficial implementation and its considered experimental  
+Additional ControlNet models in safetensors can be downloaded manually and placed into corresponding folder: `/models/lite`  
 
 ### T2I-Adapter
 
@@ -86,7 +96,6 @@ Additional ControlNet models in safetensors can be downloaded manually and place
     'Canny v2': 'TencentARC/t2iadapter_canny_sd15v2',
     'Sketch v1': 'TencentARC/t2iadapter_sketch_sd14v1',
     'Sketch v2': 'TencentARC/t2iadapter_sketch_sd15v2',
-
 
 - **SD15**:  
   Segment, Zoe Depth, OpenPose, KeyPose, Color, Depth v1, Depth v2, Canny v1, Canny v2, Sketch v1, Sketch v2  
@@ -202,15 +211,8 @@ However, some processors require additional packages to be installed
 ## Future
 
 - Pose editor
-- Add IP adapter to ControlNet,Reference,XS pipelines
 - Process multiple images in batch in parallel
-- Support for `konhya-ss lllite` controlnets
 - Metrabs model as openpose preprocessor
 - Use DPT for depth and segmentation: <https://huggingface.co/Intel/dpt-hybrid-midas> <https://huggingface.co/docs/transformers/main/en/model_doc/dpt>
 - Multi-frame rendering <https://xanthius.itch.io/multi-frame-rendering-for-stablediffusion>
 - Deflickering and deghosting
-
-### Known issues
-
-- T2IAdapters Canny and Depth are not working: <https://github.com/huggingface/diffusers/issues/6275>
-- IPAdapter model is not cached between runs
