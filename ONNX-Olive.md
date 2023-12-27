@@ -32,25 +32,27 @@ Enabled by default.
 
 Mostly recommended if you want Olive.
 
-You can select DmlExecutionProvider by installing `onnxruntime-directml`.
+You can select `DmlExecutionProvider` by installing `onnxruntime-directml`.
+
+Only available on Windows or WSL.
 
 ### CUDAExecutionProvider
 
-Not tested with Olive.
+Not tested with Olive, but supported.
 
-You can select CUDAExecutionProvider by installing `onnxruntime-gpu`.
+You can select `CUDAExecutionProvider` by installing `onnxruntime-gpu`.
 
 ### ROCMExecutionProvider
 
-Olive for ROCM ep is working in progress.
+Olive for ROCm is working in progress.
 
-You can select ROCMExecutionProvider by installing `onnxruntime-training` built with ROCm from [here](https://download.onnxruntime.ai/).
+You can select `ROCMExecutionProvider` by installing `onnxruntime-training` built with ROCm from [here](https://download.onnxruntime.ai/).
 
 ### OpenVINOExecutionProvider
 
 Not tested.
 
-You can select OpenVINOExecutionProvider by installing `openvino` and `onnxruntime-openvino`.
+You can select `OpenVINOExecutionProvider` by installing `openvino` and `onnxruntime-openvino`.
 
 ## TODO
 
@@ -67,9 +69,9 @@ You can select OpenVINOExecutionProvider by installing `openvino` and `onnxrunti
 - [x] ONNX Stable Diffusion XL Turbo Olive Optimization
 - [ ] ONNX Stable Diffusion XL Turbo Img2Img
 - [ ] Use `torch.onnx.export` instead of `olive-ai` for ONNX conversion.
+- [ ] Make Olive optional.
+- [ ] Customizable Olive workflows.
 - [ ] Test execution providers.
-- [ ] Test samplers.
-- [ ] Others (LCM?, optimization on GPU?)
 - [ ] Merge into `dev`.
 
 ## FAQ
