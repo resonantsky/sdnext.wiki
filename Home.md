@@ -9,7 +9,7 @@ If you run into issues, our [troubleshooting page](Troubleshooting) is here to h
 
 ## Step 2: Experiment
 ### SD.Next improvements over original fork
-In addition to integrating normal Stable Diffusion backend, SD.Next supports the [diffusers](Diffusers) backend, this means you can try a HUGE amount of different types of [models](../README.md#model-support).
+In addition to integrating normal Stable Diffusion backend, SD.Next supports the [diffusers](Diffusers) backend, this means you can try a HUGE amount of different types of [models](../#model-support).
 
 Benefit from built-in implementation of all kinds of [control](Control) adapters.
 
@@ -18,7 +18,7 @@ Check out out [prompting guide](Prompt-Tips) and [glossary](Glossary) of most us
 
 Also check those quick guides:
 - [SDXL](SD-XL)
-- [LCM](LCM)
+- [LCM](Using-LCM)
 
 ## Step 3: Learn more
 If you want to understand more how Stable Diffusion works:
@@ -37,6 +37,6 @@ If you want to understand more how Stable Diffusion works:
 Also check platform comparison [benchmarks](Benchmark).
 
 # Read also
-- [ReadMe](../README.md)
+- [ReadMe](../)
 - [Original A1111 Wiki](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki) for more insights.
 
