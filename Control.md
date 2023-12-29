@@ -3,34 +3,14 @@
 Native control module for SD.Next for Diffusers backend  
 Can be used for generation Control as well as Image and Text workflows  
 
-## Install
+## Install  
 
-### Final release
+## Requirements  
 
-For final release no extra steps will be required
+**Control** itself does not have any additional requirements and any used models are downloaded automatically  
+However, some processors require additional packages to be installed  
 
-### Pre-release
-
-- Make sure you're using latest **SD.Next** from **DEV** branch  
-  > webui --upgrade
-  > git checkout dev  
-- Make sure you enable extra logging as described below  
-- Yes, you need to be in `backend=diffusers`
-- Any issues should be reported on **SD.Next Discord** server in a dedicated channel  
-  <https://discord.com/channels/1101998836328697867/1186383781066719322>  
-  Do not create **GitHub** issues for pre-release versions  
-
-### Additional steps
-
-- **ControlNet-XS** support requires `diffusers` **0.25.dev** from latest main branch  
-  > venv\Scripts\activate *(on Windows)*  
-  > source venv/bin/activate *(on Linux)*  
-  > pip uninstall diffusers  
-  > pip install git+https://github.com/huggingface/diffusers  
-  > exit  
-  
-  After changing `diffusers` version, you need to start SD.Next using `webui --experimental` flag  
-  or it would automatically install latest known supported version  
+*Note*: Its recommended to activate `venv` before installing requirements
 
 - **DWPose**: Requires [OpenMMLab](https://github.com/open-mmlab) framework  
   `pip install openmim`  
@@ -38,7 +18,7 @@ For final release no extra steps will be required
 - **MediaPipe**: Requires [MediaPipe](https://github.com/google/mediapipe) framework  
   `pip install mediapipe`  
 
-## Supported Control Models
+## Supported Control Models  
 
 - [lllyasviel ControlNet](https://github.com/lllyasviel/ControlNet) for **SD 1.5** and **SD-XL** models  
   Includes ControlNets as well as Reference-only mode and any compatible 3rd party models  
@@ -55,11 +35,12 @@ For final release no extra steps will be required
 - [CiaraRowles TemporalNet](https://huggingface.co/CiaraRowles/TemporalNet) for **SD 1.5** models  
   ControlNet model designed to enhance temporal consistency and reduce flickering for batch/video processing  
 
-All built-in models are downloaded upon first use and stored stored in `/models/controlnet`, `/models/adapter`, `/models/xs`, `/models/lite`, `/models/processor`
+All built-in models are downloaded upon first use and stored stored in:  
+  `/models/controlnet`, `/models/adapter`, `/models/xs`, `/models/lite`, `/models/processor`
 
 Listed below are all models that are supported out-of-the-box:
 
-### ControlNet
+### ControlNet  
 
 - **SD15**:  
   Canny, Depth, IP2P, LineArt, LineArt Anime, MLDS, NormalBae, OpenPose,  
@@ -187,20 +168,15 @@ set environment variables before running **SD.Next**
 
 *Note*: Starting with debug info enabled also enables **Test** mode in Control module
 
-## Requirements
-
-**Control** itself does not have any additional requirements and any used models are downloaded automatically  
-However, some processors require additional packages to be installed  
-
-*Note*: Its recommended to activate `venv` before installing requirements
-
-- **DWPose**: Requires [OpenMMLab](https://github.com/open-mmlab) framework  
-  `pip install openmim`  
-  `mim install mmengine mmcv mmpose mmdet`  
-- **MediaPipe**: Requires [MediaPipe](https://github.com/google/mediapipe) framework  
-  `pip install mediapipe`  
-
 ## Limitations / TODO
+
+### Known issues
+
+- Using model offload can cause Control models to be on the wrong device at the time of the execution  
+  Example error message:
+  > Input type (torch.FloatTensor) and weight type (torch.cuda.FloatTensor) should be the same  
+
+  Workaround: Disable **model offload** in settings -> diffusers and use **move model** option instead  
 
 ### Todo
 
