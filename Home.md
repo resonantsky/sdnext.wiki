@@ -5,7 +5,7 @@ Get started with SD.Next by following the [installation instructions](Installati
 
 For more control, check the [advanced installation](Advanced-Install) guide. 
 
-If you run into issues, our [troubleshooting page](Troubleshooting) is here to help. Also, check the platform specific wikis below.
+If you run into issues, our [troubleshooting page](Troubleshooting) is here to help. Also, check the platform specific wikis [below](#platform-specific-wikis).
 
 ## Step 2: Experiment
 ### SD.Next improvements over original fork
@@ -37,6 +37,6 @@ If you want to understand more how Stable Diffusion works:
 Also check platform comparison [benchmarks](Benchmark).
 
 # Read also
-- [ReadMe](../)
+- [ReadMe](../#sdnext)
 - [Original A1111 Wiki](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki) for more insights.
 
