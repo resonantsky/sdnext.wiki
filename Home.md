@@ -38,5 +38,5 @@ Also check platform comparison [benchmarks](Benchmark).
 
 # Read also
 - [ReadMe](../#sdnext)
-- [Original A1111 Wiki](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki) for more insights.
+- [Original A1111 Wiki](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki)
 
