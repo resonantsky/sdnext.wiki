@@ -23,6 +23,7 @@
 
 ### Notes
 
+- All numbers are in **it/s** and higher is better  
 - Test matrix is not full as some options can be combined together *(e.g. cuDNN + HyperTile)*  
   while others cannot *(e.g. HyperTile + ToMe)*
 - Results may differ on different GPU/CPU combinations  
@@ -59,7 +60,8 @@
 
 ### Notes
 
-- Overhead is time in seconds needed to optimize a model with specific params  
+- Performance numbers is in **it/s** and higher is better  
+- Overhead is time in seconds needed to optimize a model with specific params and lower is better  
   Model needs compile on initial generate, but it may also need a recompile if params such as resolution of batch size change
 - Model compile may not be compatible with any method that modifies underlying model,  
   including loading Lora weights on top of a model  
