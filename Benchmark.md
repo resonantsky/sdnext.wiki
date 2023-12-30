@@ -21,7 +21,7 @@
 ||VAE no-slicing, no-tiling|73.8|
 ||Sequential offload (lowvram)|27.0|
 
-### Notes
+### Notes: Options
 
 - All numbers are in **it/s** and higher is better  
 - Test matrix is not full as some options can be combined together *(e.g. cuDNN + HyperTile)*  
@@ -58,7 +58,7 @@
 |stable-fast/xformers|96.0|101|
 |stable-fast/full-graph|94.0|96|
 
-### Notes
+### Notes: Compile
 
 - Performance numbers is in **it/s** and higher is better  
 - Overhead is time in seconds needed to optimize a model with specific params and lower is better  
