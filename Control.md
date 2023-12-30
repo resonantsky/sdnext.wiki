@@ -49,7 +49,7 @@ Listed below are all models that are supported out-of-the-box:
   Canny Small XL, Canny Mid XL, Canny XL, Depth Zoe XL, Depth Mid XL
 
 Note: only models compatible with currently loaded base model are listed  
-Additional ControlNet models in safetensors can be downloaded manually and placed into corresponding folder: `/models/controlnet`  
+Additional ControlNet models in safetensors can be downloaded manually and placed into corresponding folder: `/models/control/controlnet`  
 
 ## ControlNet XS
 
@@ -62,7 +62,7 @@ Additional ControlNet models in safetensors can be downloaded manually and place
   Canny, Canny anime, Depth anime, Blur anime, Pose anime, Replicate anime
 
 Note: control-lllite is implemented using unofficial implementation and its considered experimental  
-Additional ControlNet models in safetensors can be downloaded manually and placed into corresponding folder: `/models/lite`  
+Additional ControlNet models in safetensors can be downloaded manually and placed into corresponding folder: `/models/control/lite`  
 
 ### T2I-Adapter
 
@@ -180,6 +180,7 @@ set environment variables before running **SD.Next**
 
 ### Todo
 
+- ControlNet inpaint
 - Bind restore button and override controls  
 - API is missing  
 - Some metadata is not included in output images (key metadata is included)  
