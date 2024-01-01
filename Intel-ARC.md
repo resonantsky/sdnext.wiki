@@ -19,9 +19,9 @@ Export `DISABLE_IPEXRUN=1` to disable ipexrun.
 
 # Windows Installation
 ## Preparations
-- Install `Intel GPU Driver` properly (4952 or newer).
+- Install `Intel GPU Driver`.
 - Install `git`.
-- **Install `python 3.10`** (Current IPEX wheels are built for python 3.10.)
+- Install `Python` 3.10 or 3.11.
 - Open CMD in a folder you want to install SD.Next.
 
 
