@@ -17,7 +17,7 @@ Disable your iGPU (if any, e.g. UHD or Iris Xe) in the device manager.
 ## Errors with ipexrun on Linux
 If you get random errors at the startup, it's probably from ipexrun.
 
-Start the WebUI without `--use-ipex` to disable ipexrun.
+Export `DISABLE_IPEXRUN=1` to disable ipexrun.
 
 
 # Windows Installation
