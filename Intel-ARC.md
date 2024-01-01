@@ -1,7 +1,7 @@
 # Notes
 
 ## Data Types
-BF16 is faster overall.
+BF16 is faster than FP16 in general.
 
 8 bit for storing model weights is supported.  
 Enable `Compress Model weights to 8 bit with NNCF` in Compute Settings to use 8 bit.  
