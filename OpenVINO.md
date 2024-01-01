@@ -10,8 +10,8 @@ OpenVINO is an open-source toolkit for optimizing and deploying deep learning mo
 
 It is basically a TensorRT / Olive competitor that works with any hardware.  
 
-## INT8
-Currently, it is CPU only. Enable `Compress Model weights to 8 bit with NNCF` in Compute Settings to use it.
+## INT8 / 8 Bit
+Currently, INT8 is CPU only. Enable `Compress Model weights to 8 bit with NNCF` in Compute Settings to use it.
 
 ## Custom Devices
 Setting `OPENVINO_TORCH_BACKEND_DEVICE` environment value will override the device used for OpenVINO.    
