@@ -20,7 +20,7 @@ Export `DISABLE_IPEXRUN=1` to disable ipexrun.
 # Windows Installation
 ## Preparations
 - Install `Intel GPU Driver`.
-- Install `git`.
+- Install `Git`.
 - Install `Python` 3.10 or 3.11.
 - Open CMD in a folder you want to install SD.Next.
 
