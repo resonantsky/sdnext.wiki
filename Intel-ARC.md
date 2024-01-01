@@ -1,15 +1,10 @@
 # Notes
 
 ## Data Types
-BF16 is faster on the Original backend.
-
-FP16 and BF16 has really similar performance on the Diffusers backend.
+BF16 is faster overall.
 
 8 bit for storing model weights is supported.  
 Enable `Compress Model weights to 8 bit with NNCF` in Compute Settings to use 8 bit.  
-
-## Extreme Resolutions
-Use Diffusers Backend (and enable Attention Slicing with SDXL) from Diffusers Settings if you want to go beyond 2048x2048.
 
 ## Backend:
 Diffusers backend is 10%-25% faster than the original backend.
@@ -18,8 +13,7 @@ Diffusers backend is 10%-25% faster than the original backend.
 Disable your iGPU (if any, e.g. UHD or Iris Xe) in the device manager.
 
 ## Errors with ipexrun on Linux
-If you get random errors at the startup, it's probably from ipexrun.
-
+If you get random errors at the startup, it's probably from ipexrun.  
 Export `DISABLE_IPEXRUN=1` to disable ipexrun.
 
 
