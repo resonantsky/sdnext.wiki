@@ -52,7 +52,7 @@ Note: It will install the necessary libraries at the first run so it will take a
 # Linux and WSL Installation
 
 
-## Install Intel OneAPI and Compute Runtime
+## Install Intel Compute Runtime
 ### Ubuntu
 Use Ubuntu 23.04 or newer because we will need Linux 6.2 kernel or newer.
 
