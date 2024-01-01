@@ -5,6 +5,9 @@ BF16 is faster on the Original backend.
 
 FP16 and BF16 has really similar performance on the Diffusers backend.
 
+8 bit for storing model weights is supported.
+Enable `Compress Model weights to 8 bit with NNCF` in Compute Settings to use 8 bit.
+
 ## Extreme Resolutions
 Use Diffusers Backend (and enable Attention Slicing with SDXL) from Diffusers Settings if you want to go beyond 2048x2048.
 
