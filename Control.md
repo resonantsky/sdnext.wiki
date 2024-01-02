@@ -151,6 +151,20 @@ Reference mode is its own pipeline, so it cannot have multiple units or processo
 - IP adapter can be applied to any workflow
 - IP adapter can use same input as control input or separate
 
+### Inpaint
+
+- Inpaint workflow is triggered when input image is provided in **inpaint** mode
+- Inpaint mode can be used with image-to-image or controlnet workflows
+- Other unit types such as T2I, XS or Lite do not support inpaint mode
+
+### Outpaint
+
+- Outpaint workflow is triggered when input image is provided in **outpaint** mode
+- Outpaint mode can be used with image-to-image or controlnet workflows
+- Other unit types such as T2I, XS or Lite do not support outpaint mode
+- Recommendation is to increase denoising strength to at least 0.8 since outpained area is blank and needs to be filled with noise
+- Outpaint folloing input image can be controled by overlap setting - higher overlap and more of original image will be part of the outpaint process
+
 ## Logging  
 
 To enable extra logging for troubleshooting purposes,  
