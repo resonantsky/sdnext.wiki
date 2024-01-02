@@ -13,7 +13,7 @@ List of all fields saved to metadata:
   Prompt, Negative prompt, Steps, Seed, Sampler, CFG Scale, Size, Batch, Parser, Model, Model hash,  
   Refiner, VAE, Variation seed, Variation strength, Seed resize from, Init image hash,  
   Conditional mask weight, Clip skip, ENSD, Face restoration, Tiling,  
-  Prompt2, Negative2, Latent sampler, Denoising strength,  
+  Prompt2, Negative2, Hires sampler, Denoising strength,  
   Backend, Version, Comment, Operations  
 - **diffusers**: `extra_generation_params`  
   Pipeline, Sampler options, CFG rescale, Eta DDIM, Lora method  
