@@ -9,4 +9,4 @@ sudo usermod -a -G render,video $LOGNAME
 
 ## Install Guide for Ubuntu 20.04
 
-Simply change change the wget line from "jammy" to "focal" if using Ubuntu 20.04.
+Simply change the wget line from "jammy" to "focal" if using Ubuntu 20.04.
