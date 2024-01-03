@@ -7,3 +7,5 @@ sudo apt install ./amdgpu-install_5.7.50700-1_all.deb
 sudo amdgpu-install --usecase=rocm
 sudo usermod -a -G render,video $LOGNAME
 ```
+
+Note: change "jammy" to "focal" if using Ubuntu 20.04.
