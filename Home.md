@@ -1,4 +1,4 @@
-# Welcome to SD.Next!
+# Welcome to SD.Next
 
 ## Step 1: Installation
 
