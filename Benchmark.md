@@ -118,4 +118,4 @@
 |INT4_SYM|Default|4.00|
 |INT4_ASYM|Default|4.30|
 |NF4|Default|5.25|
-|FP32|No OpenVINO|4.20|
+|FP32|Diffusers & No OpenVINO|4.20|
