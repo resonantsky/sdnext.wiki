@@ -66,3 +66,27 @@
 - Model compile may not be compatible with any method that modifies underlying model,  
   including loading Lora weights on top of a model  
 - [stable-fast](https://github.com/chengzeyi/stable-fast) compile backend requires that package is manually installed on the system
+
+
+# Intel ARC
+
+## Environment
+
+- Hardware: Intel ARC 770 LE 16GB with R7 5800X3D & MSI B350M Mortar
+- Packages: 2.1.0a0+cxx11.abi with IPEX 2.1.10+xpu and MKL / DPCPP 2024.0.0
+- Params: model=SD15 | batch-size=1 | batch-count=1 | steps=40 | resolution=512px | sampler=Euler a | CFG 6
+
+## Results
+
+|||Diffusers|Original||
+|---|---|---|---|---|
+|Precision|Params|it/s|it/s|
+|BF16|Default|8.54|7.75|
+|FP16|Default|6.92|7.23|
+|FP32|Default|3.73|3.74|
+|BF16|HyperTile (256)|10.03|9.32|
+|BF16|ToMe (0.5)|9.24|8.61|
+|BF16|No IPEX Optimize|8.23|7.82|
+|BF16|Model no-move (medvram)|9.04|
+|BF16|VAE no-slicing, no-tiling|8.67|
+|BF16|Sequential offload (lowvram)|1.60|0.67|
