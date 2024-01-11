@@ -73,7 +73,7 @@
 ## Environment
 
 - Hardware: Intel ARC 770 LE 16GB with R7 5800X3D & MSI B350M Mortar
-- Packages: 2.1.0a0+cxx11.abi with IPEX 2.1.10+xpu and MKL / DPCPP 2024.0.0
+- Packages: Torch 2.1.0a0+cxx11.abi with IPEX 2.1.10+xpu and MKL / DPCPP 2024.0.0
 - Params: model=SD15 | batch-size=1 | batch-count=1 | steps=40 | resolution=512px | sampler=Euler a | CFG 6
 
 ## Results
@@ -90,3 +90,32 @@
 |BF16|Model no-move (medvram)|9.04|
 |BF16|VAE no-slicing, no-tiling|8.67|
 |BF16|Sequential offload (lowvram)|1.60|0.67|
+
+
+# OpenVINO
+
+## Environment
+
+- Hardware: Intel ARC 770 LE 16GB with R7 5800X3D & MSI B350M Mortar
+- Packages: Torch 2.1.2+cpu and OpenVINO 2023.2.0
+- Params: model=SD15 | batch-size=1 | batch-count=1 | steps=20 | resolution=512px | sampler=Euler a | CFG 6
+
+## GPU Results
+
+|||Diffusers||
+|---|---|---|---|
+|Precision|Params|it/s|
+|Default|Default|9.21|
+
+## CPU Results
+
+|||Diffusers||
+|---|---|---|---|
+|Precision|Params|s/it|
+|Default|Default|3.00|
+|Default|LCM & CFG 0|1.60|
+|INT8|Default|3.30|
+|INT4_SYM|Default|4.00|
+|INT4_ASYM|Default|4.30|
+|NF4|Default|5.25|
+|FP32|No OpenVINO|4.20|
