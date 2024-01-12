@@ -17,17 +17,10 @@ Select a 4 bit mode from `OpenVINO compress mode for NNCF` to use INT4.
 
 ## Custom Devices
 Use the `OpenVINO devices to use` option in `Compute Settings` if you want to specify a device.  
-Selecting multiple devices will use `HETERO` device.  
+Selecting multiple devices will use multiple devices as a `HETERO` device.  
 
 Using `--device-id` cli argument with the WebUI will use a **GPU** with the specified **Device ID**.    
-Using `--use-cpu openvino` cli argument with the WebUI will use the **CPU**.    
-
-## Hetero Device
-`OpenVINO use Hetero Device for single inference with multiple devices` in **Compute Settings**    
- This Option will parse every device available for OpenVINO and use `HETERO:Device0,Device1,Device2,(...),CPU` as a single device.    
-
-`OpenVINO remove CPU from Hetero Device` option in **Compute Settings** will remove `CPU` from the available devices for OpenVINO.    
-`OpenVINO remove iGPU from Hetero Device` option in **Compute Settings** will remove `GPU.0` from the available devices for OpenVINO.
+Using `--use-cpu openvino` cli argument with the WebUI will use the **CPU**.     
 
 ## Model Caching
 OpenVINO will save compiled models to cache folder so you won't have to compile them again.    
