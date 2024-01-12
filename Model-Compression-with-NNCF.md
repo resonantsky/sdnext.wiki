@@ -4,7 +4,7 @@
 3. Restart the WebUI if it's your first time using NNCF. Otherwise, just reload the model.   
 
 ### Features
-* Halves model size  
+* Uses INT8, halves the model size  
 * Saves 3 GB of VRAM with SDXL  
 * Works in Diffusers backend  
 ### Disadvantages
