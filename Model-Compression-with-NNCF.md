@@ -13,3 +13,6 @@
 1. Go into `Compute Settings`  
 2. Find the `NNCF` section and enable `Compress weights with NNCF` options  
 3. Restart the WebUI if it's your first time using NNCF. Otherwise, just reload the model.     
+
+### Notes:
+`Compress Model weights with NNCF` is the main trigger for NNCF. Rest of the NNCF options will require this option to be enabled.  
