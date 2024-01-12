@@ -59,19 +59,6 @@
 
 - `DISABLE_IPEX_1024_WA`: Disable overriding 1024x1024 to 1080x1080 for Intel ARC. Setting this environment variable to `True` disables the override.
 
-### OpenVINO Environment Variables
-
-- `OPENVINO_TORCH_BACKEND_DEVICE`: Override the device used for OpenVINO in Torch. You can specify the device using this environment variable. For example, to use GPU device 1, you can set `OPENVINO_TORCH_BACKEND_DEVICE=GPU.1`. You can also use the `HETERO` prefix to specify multiple devices.
-
-  Example:
-  `
-  OPENVINO_TORCH_BACKEND_DEVICE=GPU.1
-  `
-
-  Example with multiple devices:
-  `
-  OPENVINO_TORCH_BACKEND_DEVICE=HETERO:GPU.0,GPU.1
-  `
 
 ## Pathing
 
