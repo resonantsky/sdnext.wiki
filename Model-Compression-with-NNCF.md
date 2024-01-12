@@ -5,7 +5,7 @@
 
 ### Features
 * Uses INT8, halves the model size  
-* Saves 3 GB of VRAM with SDXL  
+Saves 3 GB of VRAM with SDXL  
 * Works in Diffusers backend  
 ### Disadvantages
 * It is Autocast, GPU will still use 16 Bit to run the model and will be slower  
