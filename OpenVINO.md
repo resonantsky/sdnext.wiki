@@ -11,9 +11,9 @@ OpenVINO is an open-source toolkit for optimizing and deploying deep learning mo
 
 It is basically a TensorRT / Olive competitor that works with any hardware.  
 
-## INT8 / INT4
-Currently, INT8 and INT4 is CPU only. Enable `Compress X weights with NNCF` options in Compute Settings to use it.
-Select a 4 bit mode from `OpenVINO compress mode for NNCF` to use INT4.
+## INT8 / INT4  
+Currently, INT8 and INT4 is CPU only. Enable `Compress X weights with NNCF` options in Compute Settings to use it.  
+Select a 4 bit mode from `OpenVINO compress mode for NNCF` to use INT4.  
 
 ## Custom Devices
 Setting `OPENVINO_TORCH_BACKEND_DEVICE` environment value will override the device used for OpenVINO.    
