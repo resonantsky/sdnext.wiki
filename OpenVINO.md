@@ -3,15 +3,16 @@ OpenVINO is an open-source toolkit for optimizing and deploying deep learning mo
 * Compiles models for your hardware.
 * Supports CPU/GPU/GNA/NPU.   
 * Supports **INTEL** GPUs on both **Linux and Windows**.    
-* Supports **AMD** GPUs on **Windows** with **FP16** support. (Double performance over DirectML.)    
+* Supports **AMD** GPUs on both **Linux and Windows** with **FP16** support. (Double performance over DirectML.)    
 * Supports **NVIDIA** GPUs on both **Linux and Windows**.    
-* Supports **CPUs** with **INT8 and FP16** support. (More than double performance over PyTorch.)    
+* Supports **CPUs** on both **Linux and Windows** with **FP16, INT8 and INT4** support. (Double performance over PyTorch.)    
 * Supports multiple devices at the same time using **Hetero Device**.    
 
 It is basically a TensorRT / Olive competitor that works with any hardware.  
 
-## INT8 / 8 Bit
-Currently, INT8 is CPU only. Enable `Compress Model weights to 8 bit with NNCF` in Compute Settings to use it.
+## INT8 / INT4
+Currently, INT8 and INT4 is CPU only. Enable `Compress X weights with NNCF` options in Compute Settings to use it.
+Select a 4 bit mode from `OpenVINO compress mode for NNCF` to use INT4.
 
 ## Custom Devices
 Setting `OPENVINO_TORCH_BACKEND_DEVICE` environment value will override the device used for OpenVINO.    
