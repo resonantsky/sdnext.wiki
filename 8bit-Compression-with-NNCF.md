@@ -12,4 +12,4 @@
 ## Usage
 1. Go into `Compute Settings`  
 2. Find the `NNCF` section and enable `Compress weights with NNCF` options  
-3. Reload the model  
+3. Restart the WebUI if it's your first time using NNCF. Otherwise, just reload the model.     
