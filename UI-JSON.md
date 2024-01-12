@@ -32,7 +32,9 @@
   {"id":"","label":"🔎︎","localized":"","hint":"Scan CivitAI for missing metadata and previews"},
   {"id":"","label":"☲","localized":"","hint":"Change view type"},
   {"id":"","label":"📐","localized":"","hint":"Measure"},
-  {"id":"","label":"🔍","localized":"","hint":"Search"}
+  {"id":"","label":"🔍","localized":"","hint":"Search"},
+  {"id":"","label":"✎","localized":"","hint":"Interrogate image using BLIP model"},
+  {"id":"","label":"✐","localized":"","hint":"Interrogate image using DeepBooru model"}
 ],
 "prompts": [
   {"id":"","label":"Prompt","localized":"","hint":"Describe image you want to generate"},
