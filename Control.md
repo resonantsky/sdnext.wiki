@@ -203,7 +203,6 @@ set environment variables before running **SD.Next**
 
 - Pose editor
 - Process multiple images in batch in parallel
-- Metrabs model as openpose preprocessor
 - Use DPT for depth and segmentation: <https://huggingface.co/Intel/dpt-hybrid-midas> <https://huggingface.co/docs/transformers/main/en/model_doc/dpt>
 - Multi-frame rendering <https://xanthius.itch.io/multi-frame-rendering-for-stablediffusion>
 - Deflickering and deghosting
