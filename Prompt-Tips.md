@@ -14,27 +14,21 @@ TL;DR: Tweak **steps**, **cfg scale** and **sampler** as results will vary depen
   Use same seed to have repeatable results, otherwise use random (-1)  
 - **CFG Scale** (Classifer-Free-Guidance)  
   How close should diffusers follow prompt, 0 means none and 30 means exact  
-  Best results are between 7 (creative) to 13 (realistic)  
-  Higher CFG scale also removes details due to lower noise impact  
+  Best results are between 7 (creative) to 13 (realistic), but optimal value depends on your model, prompt, and parameters  
 - **Width & Height**  
-  SD 1.x is trained on 512x512 and SD 2.x is trained on 768x768  
-  So typically don't change those and instead use upscalers if high resolution is needed  
+  SD 1.x was trained on 512x512, SD 2.x on 768x768, SDXL on 1024x1024, derivative fine-tunes may have different resolutions  
+  So typically don't stray too far from those and instead use upscalers if high resolution is needed  
   However, changing aspect ratio can change composition of image (e.g. portrait vs landscape results in close-up vs more wide angle results)  
 - **Steps**  
   Directly impacts performance  
   How many iterative denoising steps to run, low number can lead to non-converged results (denoising is not complete)  
-  Sweet-spot depends on chosen sampler, can be as low as 10 and as low as 100  
-  Higher number of steps increases definition/precision/complexity of most important objects, but can completely remove secondary objects  
-  At extreme steps values, all samplers converge since all noise is eventually removed  
-- **Samplers**  
-  Which algorithm or lightweight ML model to use to add noise in each step before diffusion  
-  Different samplers are better at specific steps ranges and styles.  
-  Different implementations of SD can prepackage different samplers  
-  - Using different samplers may require different number of steps before noise is removed  
-  - Eventually all samplers converge at high number of steps  
-  - Some samplers may fit different styles better  
+  Sweet-spot depends on chosen sampler and settings, can be as low as 10 and as high as 100  
+  Higher number of steps tends to increase output quality, except for non-converging (ancestral) samplers like "Euler a" which just keep modifying the picture to no end  
+  At high step counts, many samplers converge to the same image as other samplers  
 
 ## Prompt Engineering
+
+Know your model: different models were trained on different datasets, some may understand terms other models don't  
 
 **Main groups**
 
@@ -52,7 +46,7 @@ TL;DR: Tweak **steps**, **cfg scale** and **sampler** as results will vary depen
 - **Feel**: best near the end  
   Examples: *beautiful, sharp focus, 4k, hdr, high detailed, canon 5d*
 - **Composition**: best at front, but only use if results don't fit  
-  Examples: *1men, 1woman*
+  Examples: *1man, 1woman*
 
 **Negative Prompt**
 
@@ -62,21 +56,24 @@ TL;DR: Tweak **steps**, **cfg scale** and **sampler** as results will vary depen
 **Advanced Prompt Modifiers**  
 
 - Availability depends on implementation  
-- Specify importance of specific words: E.g. using *"(word)"* means higher value while using *"[word]"* means lower value  
-- Alternate between words: *"[word1|word2]"* if batch is 2, it will generate one image using *word1* and one image using *word2*  
+- Specify importance of specific words: E.g. using `(word:1.2)` makes the influence of `word` stronger, `(word:0.8)` makes it weaker  
+  Note: the implementation of emphasis, especially under 1 and negative emphasis differs between the diffusers and original backends, and may be different in other interfaces
+- Alternate between words: `[word1|word2]` will alternate between `word1` and `word2` in every denoising step, blending the two concepts  
+- Switch words during denoising: `[word1:word2:0.3]` will use `word1` for the first 30% of steps, then change it to `word2`  
+  Note: The two above features [may be not implemented in the diffusers backend yet](https://github.com/vladmandic/automatic/issues/2712).  
 - Force include multiple objects "AND"  
 
 **Hints**
 
 - Use either artists or movements  
-  Do not use both as it will confuse model  
+  Using both may result in one overpowering the other, or in unexpected outcome  
 - Select medium that fits artist  
   It helps model a lot to know which medium to use when styling  
 - Add action after subject  
   Examples: portrait, standing, sitting
-- Moving things to the front of prompt may force styling, but limits choices  
+- Moving things to the front of prompt may increase its emphasis  
   Example: *cartoon drawing of a woman as pixar* vs *pixar drawing of a woman*
-- Use both subject and scene keywords:
+- Use both subject and scene keywords
   Example: *woman on a beach*
 
 **Example**
