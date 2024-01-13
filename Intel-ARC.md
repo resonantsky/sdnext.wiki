@@ -3,7 +3,7 @@
 ## GPU Support with IPEX and SD.Next  
 - Intel ARC Series  
 - Intel Flex Series  
-- Intel GPU Max Series  
+- Intel Max Series  
 
 iGPUs are **not** supported with IPEX, use OpenVINO with iGPUs.  
 
