@@ -94,7 +94,7 @@ $ git pull
 ```
 
 1. Go to `System` tab → `Compute Settings`.
-2. Enable `Compile UNet`. (it will automatically optimize not only `unet` but others like `text encoder` and `vae`)
+2. Select `Model`, `Text Encoder` and `VAE`.
 3. Set `Model compile backend` to `olive-ai`.
 
 Olive-specific settings are under `DirectML and Olive` in `Compute Settings`.
