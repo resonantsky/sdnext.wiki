@@ -94,7 +94,7 @@ $ git pull
 ```
 
 1. Go to `System` tab → `Compute Settings`.
-2. Select `Model`, `Text Encoder` and `VAE`.
+2. Select `Model`, `Text Encoder` and `VAE` in `Compile Model`.
 3. Set `Model compile backend` to `olive-ai`.
 
 Olive-specific settings are under `DirectML and Olive` in `Compute Settings`.
