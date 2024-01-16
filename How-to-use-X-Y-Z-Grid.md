@@ -26,5 +26,5 @@ You're not restricted to a single word, you could have multiple words; "lazy cat
 
 Embeddings and Loras are also valid Search and Replace terms; "<lora:FirstLora:1>,<lora:SecondLora:1>,<lora:ThirdLora:1>".
 
-You could also change the strength of a lora; "<lora:FirstLora:1>,<lora:FirstLora:0.75>,<lora:FirstLora:0.5>,<lora:FirstLora:0.25>".
+You could also change the strength of a lora; "<lora:FirstLora:1>,<lora:FirstLora:0.75>,<lora:FirstLora:0.5>,<lora:FirstLora:0.25>".  
 (Note: You could strip this down to "FirstLora:1,FirstLora:0.75,FirstLora:0.5,FirstLora:0.25".)
