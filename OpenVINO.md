@@ -2,7 +2,7 @@
 OpenVINO is an open-source toolkit for optimizing and deploying deep learning models.     
 * Compiles models for your hardware.
 * Supports **Linux and Windows**
-* Supports CPU/iGPU/GPU/GNA/NPU.   
+* Supports *CPU* / *iGPU* / *GPU* / *GNA* / *NPU*   
 * Supports **AMD** GPUs on **Windows** with **FP16** support. (Double performance over DirectML.)    
 * Supports **INTEL** GPUs.    
 * Supports **NVIDIA** GPUs.    
