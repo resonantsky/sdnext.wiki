@@ -202,5 +202,6 @@ set environment variables before running **SD.Next**
 
 - Pose editor
 - Process multiple images in batch in parallel
+- ControlLora <https://huggingface.co/stabilityai/control-lora>
 - Multi-frame rendering <https://xanthius.itch.io/multi-frame-rendering-for-stablediffusion>
 - Deflickering and deghosting
