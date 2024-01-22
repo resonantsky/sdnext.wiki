@@ -14,7 +14,9 @@ It is basically a TensorRT / Olive competitor that works with any hardware.
 ## INT8 / INT4  
 Currently, INT8 and INT4 with OpenVINO is CPU only.  
 Enable `Compress Model weights with NNCF` option in Compute Settings to use it.  
-Select a 4 bit mode from `OpenVINO compress mode for NNCF` to use INT4.  
+Select a 4 bit mode from `OpenVINO compress mode for NNCF` to use INT4. 
+
+Note: VAE will be compressed to INT8 if you use a 4 bit mode.  
 
 ## Custom Devices
 Use the `OpenVINO devices to use` option in `Compute Settings` if you want to specify a device.  
