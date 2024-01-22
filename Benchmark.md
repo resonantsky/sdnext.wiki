@@ -98,6 +98,7 @@
 ## Environment
 
 - Hardware: Intel ARC 770 LE 16GB with R7 5800X3D & MSI B350M Mortar (PCI-E 3.0) & 48 GB 3200 MHz CL18 RAM  
+- OS: Arch Linux  
 - Packages: Torch 2.1.2+cpu and OpenVINO 2023.2.0
 - Params: model=SD15 | batch-size=1 | batch-count=1 | steps=20 | resolution=512px | sampler=Euler a | CFG 6
 
