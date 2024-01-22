@@ -2,7 +2,7 @@
 0. Use Diffusers backend. `Execution & Models` -> `Execution backend`
 1. Go into `Compute Settings`  
 2. Enable `Compress Model weights with NNCF` options  
-3. Restart the WebUI if it's your first time using NNCF. Otherwise, just reload the model.   
+3. Restart the WebUI if it's your first time using NNCF. Otherwise, just reload the model.  
 
 ### Features
 * Uses INT8, halves the model size  
@@ -14,3 +14,30 @@ Saves 3.4 GB of VRAM with SDXL
 * Using Lora will trigger model reload  
 * Not implemented in Original backend    
 * Doesn't work with --medvram or --lowvram, only works with Move Model options.
+
+
+## Options
+These results compares NNCF to 16 bit.  
+
+- Model:  
+  This is where the most memory savings happens for Stable Diffusion.  
+  Compresses UNet or Transformers part of the model.  
+
+  SDXL: 2500 MB~ memory savings.  
+  SD 1.5: 750 MB~ memory savings.  
+  PixArt-XL-2: 600 MB~ memory savings.  
+
+- Text Encoder:  
+  Memory saving impact depends on the model architecture.  
+  This is the main part for PixArt models.  
+
+  PixArt-XL-2: 4750 MB~ memory savings.  
+  SDXL: 750 MB~ memory savings.  
+  SD 1.5: 120 MB~ memory savings.  
+
+- VAE:  
+  SD 1.5 / SDXL / PixArt-XL-2: 75 MB~ memory savings.  
+
+- 4 Bit:  
+  4 bit can be used with OpenVINO backend on CPUs. For more info:  
+  https://github.com/vladmandic/automatic/wiki/OpenVINO#int8--int4  
