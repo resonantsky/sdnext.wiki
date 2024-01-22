@@ -17,7 +17,7 @@ Saves 3.4 GB of VRAM with SDXL
 
 
 ## Options
-These results compares NNCF to 16 bit.  
+These results compares NNCF 8 bit to 16 bit.  
 
 - Model:  
   Compresses UNet or Transformers part of the model.  
