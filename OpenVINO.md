@@ -20,7 +20,7 @@ Note: VAE will be compressed to INT8 if you use a 4 bit mode.
 
 ## Custom Devices
 Use the `OpenVINO devices to use` option in `Compute Settings` if you want to specify a device.  
-Selecting multiple devices will use multiple devices as a `HETERO` device.  
+Selecting multiple devices will use multiple devices as a single `HETERO` device.  
 
 Using `--device-id` cli argument with the WebUI will use a **GPU** with the specified **Device ID**.    
 Using `--use-cpu openvino` cli argument with the WebUI will use the **CPU**.     
