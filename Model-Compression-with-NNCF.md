@@ -20,22 +20,25 @@ Saves 3.4 GB of VRAM with SDXL
 These results compares NNCF to 16 bit.  
 
 - Model:  
-  This is where the most memory savings happens for Stable Diffusion.  
   Compresses UNet or Transformers part of the model.  
+  This is where the most memory savings happens for Stable Diffusion.  
 
   SDXL: 2500 MB~ memory savings.  
   SD 1.5: 750 MB~ memory savings.  
   PixArt-XL-2: 600 MB~ memory savings.  
 
 - Text Encoder:  
-  Memory saving impact depends on the model architecture.  
-  This is the main part for PixArt models.  
+  Compresses Text Encoder parts of the model.  
+  This is where the most memory savings happens for PixArt.  
 
   PixArt-XL-2: 4750 MB~ memory savings.  
   SDXL: 750 MB~ memory savings.  
   SD 1.5: 120 MB~ memory savings.  
 
 - VAE:  
+  Compresses VAE part of the model.  
+  Memory savings from compressing VAE is pretty small.  
+
   SD 1.5 / SDXL / PixArt-XL-2: 75 MB~ memory savings.  
 
 - 4 Bit:  
