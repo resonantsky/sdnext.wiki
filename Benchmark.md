@@ -72,7 +72,7 @@
 
 ## Environment
 
-- Hardware: Intel ARC 770 LE 16GB with R7 5800X3D & MSI B350M Mortar
+- Hardware: Intel ARC 770 LE 16GB with R7 5800X3D & MSI B350M Mortar (PCI-E 3.0)
 - OS: Arch Linux with this Docker environment: https://github.com/Disty0/docker-sdnext-ipex
 - Packages: Torch 2.1.0a0+cxx11.abi with IPEX 2.1.10+xpu and MKL / DPCPP 2024.0.0
 - Params: model=SD15 | batch-size=1 | batch-count=1 | steps=40 | resolution=512px | sampler=Euler a | CFG 6
