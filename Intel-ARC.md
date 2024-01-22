@@ -7,6 +7,8 @@
 
 iGPUs are **not** supported with IPEX, use OpenVINO with iGPUs.  
 
+Benchmarks for Intel ARC A770: https://github.com/vladmandic/automatic/wiki/Benchmark#intel-arc
+
 
 ## Data Types
 BF16 is faster than FP16 in general.
