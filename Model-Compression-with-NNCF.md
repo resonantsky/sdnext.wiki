@@ -13,7 +13,7 @@ Saves 3.4 GB of VRAM with SDXL
 * Uses INT8, can break ControlNet  
 * Using Lora will trigger model reload  
 * Not implemented in Original backend    
-* Doesn't work with --medvram or --lowvram, only works with Move Model options.
+* Doesn't work with --medvram or --lowvram, use Move Model options instead.
 
 
 ## Options
