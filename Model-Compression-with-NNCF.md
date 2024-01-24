@@ -43,4 +43,4 @@ These results compares NNCF 8 bit to 16 bit.
 
 - 4 Bit:  
   4 bit modes can be used with OpenVINO backend. For more info:  
-  https://github.com/vladmandic/automatic/wiki/OpenVINO#int8--int4  
+  https://github.com/vladmandic/automatic/wiki/OpenVINO#int8--int4--nf4 
