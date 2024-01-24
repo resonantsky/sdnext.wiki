@@ -42,5 +42,5 @@ These results compares NNCF 8 bit to 16 bit.
   SD 1.5 / SDXL / PixArt-XL-2: 75 MB~ memory savings.  
 
 - 4 Bit:  
-  4 bit can be used with OpenVINO backend on CPUs. For more info:  
+  4 bit modes can be used with OpenVINO backend. For more info:  
   https://github.com/vladmandic/automatic/wiki/OpenVINO#int8--int4  
