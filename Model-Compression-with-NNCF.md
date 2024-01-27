@@ -43,4 +43,4 @@ These results compares NNCF 8 bit to 16 bit.
 
 - 4 Bit Compression and 8 Bit Quantization:  
   4 bit modes and 8 bit quantization can be used with OpenVINO backend.  
-  For more info: https://github.com/vladmandic/automatic/wiki/OpenVINO#int8--int4--nf4 
+  For more info: https://github.com/vladmandic/automatic/wiki/OpenVINO#quantization  
