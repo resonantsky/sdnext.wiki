@@ -38,7 +38,7 @@
 1. You will see a brief loading screen, then you should be taken to the `Text` tab.
 1. You may want to adjust these settings in the `System` tab:
    - If you already have models, LoRAs, Embeddings, LyCORIS, etc. set your paths in the `System Paths` page now, especially if you started with `--models-dir`, since you won't need to use that argument afterwards.
-      - Pay special attention to the `Folder with Hugggingface models` entry as that is where diffusers models will download to if you use the Huggingface downloader.
+      - Pay special attention to the `Folder with Huggingface models` entry as that is where diffusers models will download to if you use the Huggingface downloader.
    - If you intend to use the Diffusers backend and/or SDXL, go to the `User Interface` page and add `sd_model_refiner`, `diffusers_pipeline`, and `sd_backend` to the `Quicksettings list` box. This will make controlling SDXL much easier.
    - Optionally, we have just added a new theme, `Amethyst-Nightfall`, (It's purple!). You can select that at the top of the `User Interface page` in the `UI theme` setting.
 1. If you changed any settings in the previous step, click `Apply settings` to save those settings to your config file. This will also apply some defaults from built-in extensions.
