@@ -6,6 +6,8 @@ SD.Next includes experimental support for ONNX Runtime.
 
 You should switch branch to `olive`.
 
+Currently, you can't use `--use-directml` because there's no release of `torch-directml` built with latest PyTorch. (this does not mean that you can't use DmlExecutionProvider)
+
 Change `Execution backend` to `diffusers` and `Diffusers pipeline` to `ONNX Stable Diffusion` on the `System` tab.
 
 ## Performance
@@ -20,7 +22,7 @@ The performance depends on the execution provider.
 | DmlExecutionProvider      | ✅    | ✅     | ✅   | ❌   |
 | CUDAExecutionProvider     | ✅    | ✅     | ✅   | ❌   |
 | ROCMExecutionProvider     | ✅    | 🚧     | ✅   | ❌   |
-| OpenVINOExecutionProvider | ✅    | ❌     | ✅   | ✅   |
+| OpenVINOExecutionProvider | ✅    | ✅     | ✅   | ✅   |
 
 ### CPUExecutionProvider
 
@@ -34,7 +36,7 @@ Mostly recommended if you want Olive.
 
 You can select `DmlExecutionProvider` by installing `onnxruntime-directml`.
 
-Only available on Windows or WSL.
+DirectX 12 API is required. (Windows or WSL)
 
 ### CUDAExecutionProvider
 
@@ -45,8 +47,6 @@ You can select `CUDAExecutionProvider` by installing `onnxruntime-gpu`.
 ### ROCMExecutionProvider
 
 Olive for ROCm is working in progress.
-
-You can select `ROCMExecutionProvider` by installing `onnxruntime-training` built with ROCm from [here](https://download.onnxruntime.ai/).
 
 ### OpenVINOExecutionProvider
 
@@ -59,18 +59,18 @@ You can select `OpenVINOExecutionProvider` by installing `openvino` and `onnxrun
 - [x] ONNX Stable Diffusion
 - [x] ONNX Stable Diffusion Olive optimization
 - [x] ONNX Stable Diffusion Img2Img
-- [ ] ONNX Stable Diffusion Inpaint
+- [ ] ONNX Stable Diffusion Inpaint (not sure)
 - [x] Reduce memory usage on optimization process
 - [x] ONNX Stable Diffusion XL
 - [x] ONNX Stable Diffusion XL Olive optimization
 - [x] ONNX Stable Diffusion XL Img2Img
-- [ ] ONNX Stable Diffusion XL with Refiner
+- [ ] ONNX Stable Diffusion XL with Refiner (an issue of onnxruntime)
 - [x] ONNX Stable Diffusion XL Turbo
 - [x] ONNX Stable Diffusion XL Turbo Olive Optimization
 - [ ] ONNX Stable Diffusion XL Turbo Img2Img
-- [ ] Use `torch.onnx.export` instead of `olive-ai` for ONNX conversion.
-- [ ] Make Olive optional.
-- [ ] Customizable Olive workflows.
+- [x] Use `torch.onnx.export` instead of `olive-ai` for ONNX conversion.
+- [x] Change `olive-ai` to an optional dependency.
+- [x] Customizable Olive workflows. (limited, experimental)
 - [ ] Test execution providers.
 - [ ] Merge into `dev`.
 
@@ -150,13 +150,4 @@ Go to `Models` → `Huggingface` tab and download optimized model.
 Run this command and try again:
 ```
 (venv) $ pip uninstall onnxruntime onnxruntime-... -y
-```
-
-### An error occurred about `scaled_dot_product_attention`.
-
-Downgrade `torch` to `1.13.1` and prevent auto-upgrading.
-```
-(venv) $ pip uninstall torch torchvision torch-directml
-(venv) $ pip install torch==1.13.1 torchvision==0.14.1 torch-directml==0.1.13.1.dev230413
-(venv) $ ./webui.(bat or sh) --use-directml --skip-requirements --safe
 ```
