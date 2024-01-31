@@ -107,14 +107,14 @@ Go to `Models` → `Huggingface` tab and download optimized model.
 | Sampler          | Euler                                                      |
 | Sampling Steps   | 20                                                         |
 | Device           | RX 7900 XTX 24GB                                           |
-| Version          | olive-ai(0.3.3) onnxruntime-directml(1.16.1) ROCm(5.6) torch(olive: 1.13.1, rocm: 2.1.0) |
+| Version          | olive-ai(0.4.0) onnxruntime-directml(1.16.3) ROCm(5.6) torch(olive: 2.1.2, rocm: 2.1.0) |
 | Model            | runwayml/stable-diffusion-v1-5 (ROCm), lshqqytiger/stable-diffusion-v1-5-olive (Olive) |
 | Precision        | fp16                                                       |
 | Token Merging    | Olive(0, not supported) ROCm(0.5)                         |
 
 | Olive with DmlExecutionProvider | ROCm |
 |-------|------|
-|![Olive](https://github.com/vladmandic/automatic/assets/39524005/ba907f5d-baa3-496a-8de7-b08996f2839a)|![ROCm](https://github.com/vladmandic/automatic/assets/39524005/365eeae9-e666-4641-9333-0aa79dd43ddf)|
+|![Olive](https://github.com/vladmandic/automatic/assets/39524005/4d440319-a0f1-44fe-9772-9c118fdf06ac)|![ROCm](https://github.com/vladmandic/automatic/assets/39524005/365eeae9-e666-4641-9333-0aa79dd43ddf)|
 
 ## Pros and Cons
 
