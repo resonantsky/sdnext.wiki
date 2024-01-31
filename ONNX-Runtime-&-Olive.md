@@ -1,10 +1,10 @@
-# ONNX Runtime (experimental support)
+# ONNX Runtime (dev branch)
 
-SD.Next includes experimental support for ONNX Runtime.
+SD.Next includes support for ONNX Runtime.
 
 ## How to
 
-You should switch branch to `olive`.
+You should switch branch to `dev`.
 
 Currently, you can't use `--use-directml` because there's no release of `torch-directml` built with latest PyTorch. (this does not mean that you can't use DmlExecutionProvider)
 
@@ -15,6 +15,8 @@ Change `Execution backend` to `diffusers` and `Diffusers pipeline` to `ONNX Stab
 The performance depends on the execution provider.
 
 ## Execution Providers
+
+Currently, `CUDAExecutionProvider` and `DmlExecutionProvider` are supported.
 
 |                           | ONNX | Olive | GPU | CPU |
 |---------------------------|------|-------|-----|-----|
@@ -44,52 +46,35 @@ Not tested with Olive, but supported.
 
 You can select `CUDAExecutionProvider` by installing `onnxruntime-gpu`.
 
-### ROCMExecutionProvider
+### 🚧 ROCMExecutionProvider
 
 Olive for ROCm is working in progress.
 
-### OpenVINOExecutionProvider
+### 🚧 OpenVINOExecutionProvider
 
 Not tested.
 
 You can select `OpenVINOExecutionProvider` by installing `openvino` and `onnxruntime-openvino`.
 
-## TODO
+## Known issues
 
-- [x] ONNX Stable Diffusion
-- [x] ONNX Stable Diffusion Olive optimization
-- [x] ONNX Stable Diffusion Img2Img
-- [ ] ONNX Stable Diffusion Inpaint (not sure)
-- [x] Reduce memory usage on optimization process
-- [x] ONNX Stable Diffusion XL
-- [x] ONNX Stable Diffusion XL Olive optimization
-- [x] ONNX Stable Diffusion XL Img2Img
-- [ ] ONNX Stable Diffusion XL with Refiner (an issue of onnxruntime)
-- [x] ONNX Stable Diffusion XL Turbo
-- [x] ONNX Stable Diffusion XL Turbo Olive Optimization
-- [ ] ONNX Stable Diffusion XL Turbo Img2Img
-- [x] Use `torch.onnx.export` instead of `olive-ai` for ONNX conversion.
-- [x] Change `olive-ai` to an optional dependency.
-- [x] Customizable Olive workflows. (limited, experimental)
-- [ ] Test execution providers.
-- [ ] Merge into `dev`.
+- SD Inpaint may not work.
+- SDXL Refiner does not work. (due to onnxruntime's issue)
 
 ## FAQ
 
 
 
-# Olive (experimental support)
+# Olive (dev branch)
 
 Olive is an easy-to-use hardware-aware model optimization tool that composes industry-leading techniques across model compression, optimization, and compilation. (from [pypi](https://pypi.org/project/olive-ai/))
 
-**This feature is EXPERIMENTAL. If you run this, your existing installation may be broken. Run it in a new installation or in a new virtual environment.**
-
 ## How to
 
-You should switch branch to `olive`.
+You should switch branch to `dev`.
 
 ```
-$ git switch olive
+$ git switch dev
 $ git pull
 ```
 
@@ -97,7 +82,7 @@ $ git pull
 2. Select `Model`, `Text Encoder` and `VAE` in `Compile Model`.
 3. Set `Model compile backend` to `olive-ai`.
 
-Olive-specific settings are under `DirectML and Olive` in `Compute Settings`.
+Olive-specific settings are under `Olive` in `Compute Settings`.
 
 ### From checkpoint
 
