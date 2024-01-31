@@ -192,12 +192,6 @@ set environment variables before running **SD.Next**
 
   Workaround: Disable **model offload** in settings -> diffusers and use **move model** option instead  
 
-### Todo
-
-- Bind restore button and override controls  
-- API is missing  
-- Some metadata is not included in output images (key metadata is included)  
-
 ## Future
 
 - Pose editor
