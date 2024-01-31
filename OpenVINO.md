@@ -2,11 +2,11 @@
 OpenVINO is an open-source toolkit for optimizing and deploying deep learning models.  
 * Compiles models for your hardware.  
 * Supports **Linux and Windows**  
-* Supports *CPU* / *iGPU* / *GPU* / *GNA* / *NPU*  
+* Supports *CPU* / *iGPU* / *GPU* / *NPU*  
 * Supports **AMD** GPUs on **Windows** with **FP16** support.  
 * Supports **INTEL** dGPUs and iGPUs.  
 * Supports **NVIDIA** GPUs.  
-* Supports **CPUs** with **INT8** support.  
+* Supports **CPUs** with **BF16** and **INT8** support.  
 * Supports **Quantization** and **Model Compression**. 
 * Supports multiple devices at the same time using **Hetero Device**.  
 
@@ -18,7 +18,7 @@ Enable `OpenVINO Quantize Models with NNCF` option in Compute Settings to use it
 
 ## Model Compression  
 Enable `Compress Model weights with NNCF` option in Compute Settings to use it.  
-Select a 4 bit mode from `OpenVINO compress mode for NNCF` to use 4 bit. 
+Select a 4 bit mode from `OpenVINO compress mode for NNCF` to use 4 bit.  
 For GPUs; select both CPU and GPU from the device selection if you want to use GPU.  
 
 Note: VAE will be compressed to INT8 if you use a 4 bit mode.  
