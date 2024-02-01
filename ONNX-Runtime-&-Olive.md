@@ -6,6 +6,11 @@ SD.Next includes support for ONNX Runtime.
 
 You should switch branch to `dev`.
 
+```
+$ git switch dev
+$ git pull
+```
+
 Currently, you can't use `--use-directml` because there's no release of `torch-directml` built with latest PyTorch. (this does not mean that you can't use DmlExecutionProvider)
 
 Change `Execution backend` to `diffusers` and `Diffusers pipeline` to `ONNX Stable Diffusion` on the `System` tab.
@@ -83,6 +88,20 @@ $ git pull
 3. Set `Model compile backend` to `olive-ai`.
 
 Olive-specific settings are under `Olive` in `Compute Settings`.
+
+### How to switch to Olive from torch-directml
+
+Run these commands using PowerShell.
+
+```
+git switch dev
+git pull
+.\venv\Scripts\activate
+pip uninstall torch-directml
+pip install torch torchvision --upgrade
+pip install onnxruntime-directml
+.\webui.bat
+```
 
 ### From checkpoint
 
