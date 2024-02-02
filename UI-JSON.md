@@ -11,6 +11,8 @@ Full list of existing hints:
 {"icons": [
   {"id":"","label":"🎲️","localized":"","hint":"Use random seed"},
   {"id":"","label":"♻️","localized":"","hint":"Reuse previous seed"},
+  {"id":"","label":"🔄","localized":"","hint":"Reset values"},
+  {"id":"","label":"⬆️","localized":"","hint":"Upload image"},
   {"id":"","label":"⇅","localized":"","hint":"Swap values"},
   {"id":"","label":"⇦","localized":"","hint":"Read parameters from last generated image"},
   {"id":"","label":"⊗","localized":"","hint":"Clear prompt"},
@@ -28,6 +30,7 @@ Full list of existing hints:
   {"id":"","label":"☲","localized":"","hint":"Change view type"},
   {"id":"","label":"📐","localized":"","hint":"Measure"},
   {"id":"","label":"🔍","localized":"","hint":"Search"},
+  {"id":"","label":"🖌️","localized":"","hint":"LaMa remove selected object from image"},
   {"id":"","label":"🖼️","localized":"","hint":"Show preview"},
   {"id":"","label":"✎","localized":"","hint":"Interrogate image using BLIP model"},
   {"id":"","label":"✐","localized":"","hint":"Interrogate image using DeepBooru model"}
@@ -78,7 +81,13 @@ Full list of existing hints:
   {"id":"","label":"Styles","localized":"","hint":"Additional styles to be applied on selected generation paramters"},
   {"id":"","label":"Lora","localized":"","hint":"LoRA: Low-Rank Adaptation. Fine-tuned model that is applied on top of a loaded model"},
   {"id":"","label":"Embedding","localized":"","hint":"Textual inversion embedding is a trained embedded information about the subject"},
-  {"id":"","label":"Hypernetwork","localized":"","hint":"Small trained neural network that modifies behavior of the loaded model"}
+  {"id":"","label":"Hypernetwork","localized":"","hint":"Small trained neural network that modifies behavior of the loaded model"},
+  {"id":"","label":"UI disable variable aspect ratio","localized":"","hint":"When disabled, all thumbnails appear as squared images"},
+  {"id":"","label":"Build info on first access","localized":"","hint":"Prevents server from building EN page on server startup and instead build it when requested"},
+  {"id":"","label":"Show built-in styles","localized":"","hint":"Show or hide build-it styles"},
+  {"id":"","label":"LoRA use alternative loading method","localized":"","hint":"Alternative method uses diffusers built-in LoRA capabilities instead of native SD.Next implementation (may reduce LoRA compatibiltiy)"},
+  {"id":"","label":"LoRA use merge when using alternative method","localized":"","hint":"When loading LoRAs, immediately merge weights with underlying model instead of applying them on-the-fly"},
+  {"id":"","label":"LoRA memory cache","localized":"","hint":"How many LoRAs to keep in network for future use before requireing reloading from storage"}
 ],
 "gallery buttons": [
   {"id":"","label":"show","localized":"","hint":"Show image location"},
@@ -171,6 +180,21 @@ Full list of existing hints:
   {"id":"sett_reload_sd_model","label":"Reload checkpoint","localized":"","hint":"Reload currently selected model checkpoint"}
 ],
 "settings sections": [
+  {"id":"","label":"Execution & Models","localized":"","hint":"Settings related to execution backend, models, and prompt attention"},
+  {"id":"","label":"Compute Settings","localized":"","hint":"Settings related to precision, cross attention, model compilation, and optimizations for computing platforms"},
+  {"id":"","label":"Inference Settings","localized":"","hint":"Settings related image inference, token merging, FreeU, and Hypertile"},
+  {"id":"","label":"Diffusers Settings","localized":"","hint":"Settings related to Diffusers backend"},
+  {"id":"","label":"System Paths","localized":"","hint":"Settings related to location of various model directories"},
+  {"id":"","label":"Image Options","localized":"","hint":"Settings related to image format, metadata, and image grids"},
+  {"id":"","label":"image naming & paths","localized":"","hint":"Settings related to image filenames, and output directories"},
+  {"id":"","label":"User Interface Options","localized":"","hint":"Settings related to user interface themes, and Quicksettings list"},
+  {"id":"","label":"Live Previews","localized":"","hint":"Settings related to live previews, audio notification, and log view"},
+  {"id":"","label":"Sampler Settings","localized":"","hint":"Settings related to sampler selection and configuration, and diffuser specific sampler configuration"},
+  {"id":"","label":"Postprocessing","localized":"","hint":"Settings related to post image generation processing, face restoration, and upscaling"},
+  {"id":"","label":"Control Options","localized":"","hint":"Settings related the Control tab"},
+  {"id":"","label":"Training","localized":"","hint":"Settings related to model training configuration and directories"},
+  {"id":"","label":"Interrogate","localized":"","hint":"Settings related to interrogation configuration"},
+  {"id":"","label":"Extra Networks","localized":"","hint":"Settings related to extra networks user interface, extra networks multiplier defaults, and configuration"},
   {"id":"","label":"Licenses","localized":"","hint":"View licenses of all additional included libraries"},
   {"id":"","label":"Show all pages","localized":"","hint":"Show all settings pages"}
 ],
@@ -281,6 +305,7 @@ Full list of existing hints:
 "scripts": [
   {"id":"","label":"X values","localized":"","hint":"Separate values for X axis using commas"},
   {"id":"","label":"Y values","localized":"","hint":"Separate values for Y axis using commas"},
+  {"id":"","label":"Z values","localized":"","hint":"Separate values for Z axis using commas"},
   {"id":"","label":"Override `Sampling method` to Euler","localized":"","hint":"(this method is built for it)"},
   {"id":"","label":"Loops","localized":"","hint":"How many times to process an image. Each output is used as the input of the next loop. If set to 1, behavior will be as if this script were not used"},
   {"id":"","label":"Final denoising strength","localized":"","hint":"The denoising strength for the final loop of each image in the batch"},

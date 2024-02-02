@@ -3,21 +3,6 @@
 Native control module for SD.Next for Diffusers backend  
 Can be used for generation Control as well as Image and Text workflows  
 
-## Install  
-
-## Requirements  
-
-**Control** itself does not have any additional requirements and any used models are downloaded automatically  
-However, some processors require additional packages to be installed  
-
-*Note*: Its recommended to activate `venv` before installing requirements
-
-- **DWPose**: Requires [OpenMMLab](https://github.com/open-mmlab) framework  
-  `pip install openmim`  
-  `mim install mmengine mmcv mmpose mmdet`  
-- **MediaPipe**: Requires [MediaPipe](https://github.com/google/mediapipe) framework  
-  `pip install mediapipe`  
-
 ## Supported Control Models  
 
 - [lllyasviel ControlNet](https://github.com/lllyasviel/ControlNet) for **SD 1.5** and **SD-XL** models  
