@@ -39,17 +39,13 @@ Enabled by default.
 
 ### DmlExecutionProvider
 
-Mostly recommended if you want Olive.
-
 You can select `DmlExecutionProvider` by installing `onnxruntime-directml`.
 
 DirectX 12 API is required. (Windows or WSL)
 
 ### CUDAExecutionProvider
 
-Not tested with Olive, but supported.
-
-You can select `CUDAExecutionProvider` by installing `onnxruntime-gpu`.
+You can select `CUDAExecutionProvider` by installing `onnxruntime-gpu`. (may have been automatically installed)
 
 ### 🚧 ROCMExecutionProvider
 
@@ -57,9 +53,13 @@ Olive for ROCm is working in progress.
 
 ### 🚧 OpenVINOExecutionProvider
 
-Not tested.
+Under development.
 
-You can select `OpenVINOExecutionProvider` by installing `openvino` and `onnxruntime-openvino`.
+## Supported
+
+- Models from huggingface
+- Hires and second pass (without sdxl refiner)
+- .safetensors VAE
 
 ## Known issues
 
@@ -159,7 +159,7 @@ Go to `Models` → `Huggingface` tab and download optimized model.
 
 ### My execution provider does not show up in my settings.
 
-Run this command and try again:
+After activating python venv, run this command and try again:
 ```
 (venv) $ pip uninstall onnxruntime onnxruntime-... -y
 ```
