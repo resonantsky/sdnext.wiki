@@ -166,6 +166,7 @@ Full list of existing hints:
   {"id":"","label":"latent nothing","localized":"","hint":"fill it with latent space zeroes"}
 ],
 "control tab": [
+  {"id":"","label":"Guess Mode","localized":"","hint":"Removes the requirement to supply a prompt to a ControlNet. It forces Controlnet encoder to do it's "best guess" based on the contents of the input control map."},
 ],
 "process tab": [
   {"id":"","label":"Single Image","localized":"","hint":"Process single image"},
