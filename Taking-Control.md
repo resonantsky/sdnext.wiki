@@ -9,7 +9,7 @@ This guide will attempt to explain how to use it so that anyone can understand i
 
 ### Input
 
-The Input control is exactly what it sounds like, it controls what input images (or videos) are contributing to your image generation, by default that is just the image in [Control input](https://github.com/vladmandic/automatic/wiki/Taking-Control#Control-Input), however if you select [Separate init image], another image pane will appear below, allowing you to use that as well.  
+The Input control is exactly what it sounds like, it controls what input images (or videos) are contributing to your image generation, by default that is just the image in [Control input pane](https://github.com/vladmandic/automatic/wiki/Taking-Control#Control-Input-Pane), however if you select `Separate init image`, another image pane will appear below, allowing you to use that as well.  
 
 **Note:** When using a Control input image as well as a Init input image, the Init input dominates. Adjusting denoise to >=0.9 is recommended, as that will allow the Control input to balance with the Init input. Higher values will increase the strength of Control input further, giving it dominance.
 
