@@ -80,6 +80,19 @@ Additional ControlNet models in safetensors can be downloaded manually and place
 
 *Note*: Processor sizes can vary from none for built-in ones to anywhere between 200MB up to 4.2GB for ZoeDepth-Large
 
+### Segmentation Models
+
+There are 8 Auto-segmentation models available:  
+  
+- Facebook SAM ViT Base (357MB)  
+- Facebook SAM ViT Large (1.16GB) 
+- Facebook SAM ViT Huge (2.56GB) 
+- SlimSAM Uniform (106MB)
+- SlimSAM Uniform Tiny (37MB)
+- Rembg Silueta
+- Rembg U2Net  
+- Rembg ISNet
+
 ### Reference
 
 Reference mode is its own pipeline, so it cannot have multiple units or processors  
