@@ -1,11 +1,14 @@
-## Introduction
+## Introduction to Control
 
 SDNext's Control tab is our long awaited effort to bring ControlNet, IP-Adapters, T2I Adapter, ControlNet XS, and ControlNet LLLite to our users.  
 
 After doing that, we decided that we would add everything else under the sun that we could squeeze in there, and place it directly into your hands with greater options and flexibility than ever before, to allow you to **Control** your image and video generation with as little effort, as as much power, as possible.
 
+**Note that this document is a work in progress, it's all quite complex and will take some time to write up a bit more as well as smooth out the rough edges and correct any issues and bugs that pop up, expect frequent updates!**  
+
 This guide will attempt to explain how to use it so that anyone can understand it and put it to work for themselves.  
-We'll start with the... Control controls!
+
+We'll start with the... Control Controls!
 
 ## Controls
 
@@ -132,4 +135,7 @@ Note below there are 2 other buttons, Inpainting and Outpainting, below.
 
 ## ControlNet+
 
-At the very bottom of the Control page, we have what you've all been waiting for, full ControlNet! This includes SD1x and SD-XL.
+At the very bottom of the Control page, we have what you've all been waiting for, full ControlNet! I do mean full too, we have it all!
+This includes SD and SD-XL. at last! You won't ever need the ControlNet extension ever again, much less to touch the original LDM backend.  
+
+This will take a bit more work to document example workflows, but there are tooltips, and if you've used ControlNet before, you shouldn't have any problems! However if you do, hop on by our Discord server and we're happy to help. 
