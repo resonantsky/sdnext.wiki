@@ -76,11 +76,13 @@ The Mask controls are where we start getting into the real meat of Control, not 
 
 ### Video
 
-The Video controls are quite exciting and fun to play with, with our tools now you can, if you wished, turn any video into an anime version for example, frame by frame. There are three output options, GIF (not JIF!), PNG, and MP4. With these simple controls, you can tweak your video output with surprising flexibility. Some video output methods provide more controls, try them all.
+The Video controls are quite exciting and fun to play with, with our tools now you can, if you wished, turn any video into an anime version for example, frame by frame. There are three output options, GIF (not JIF!), PNG, and MP4. You must select one of these to have video output.  
+With these simple controls, you can tweak your video output with surprising flexibility.  
+Some video output methods provide more controls, try them all.
 
-![vivaldi_A2pZu6xayb](https://github.com/vladmandic/automatic/assets/108482020/a2ad0a15-1284-4bbf-87f7-b109011448c3)
+![Video controls](https://github.com/vladmandic/automatic/assets/108482020/a2ad0a15-1284-4bbf-87f7-b109011448c3)
 
-- `Skip input frames`: This setting controls the number of frames from the input video that will be skipped while processing.  
+- `Skip input frames`: This setting controls how many frames are processed from input instead of every frame. Setting it to 2 would process every other frame, 3 would process every third frame.
 
 - `Video file`: You select the type of output you want here, animated GIF, animated PNG, or MP4 video, all provided via FFMPEG of course.  
 
@@ -92,23 +94,31 @@ The Video controls are quite exciting and fun to play with, with our tools now y
 
 - `Loop`: This is purely for animated GIF and PNG output, it enables the classic looping that you would expect.
 
-
-The controls are
 ## Extensions
 
-![vivaldi_L3wrILYwS7](https://github.com/vladmandic/automatic/assets/108482020/bd6164cc-4338-4ba1-8b6f-c96ab8d0518d)
-
-### Scripts
+These are some nice goodies that we have cooked up so that no actual installed extensions are necessary, you may even find that our version works better!
 
 ### AnimateDiff
 
+This is the new home of our Vlad-created implementation of the AnimateDiff extension. Now with **FREE** FreeInit!  
+
+***I honestly don't know how to use this, so I'll update this when I do. My apologies! But if you already do, enjoy!***
+
+![AnimateDiff controls](https://github.com/vladmandic/automatic/assets/108482020/233bc583-2449-4b6c-8ee5-9d4a8f1316c3)
+
 ### IP-Adapter
+
+This is our IP Adapter implementation, with 10 available models for your image or face cloning needs!   
+
+Self-portrait example image provided by our loveliest Henchman by far, Nyxxia.  
+
+![IP-Adapter controls](https://github.com/vladmandic/automatic/assets/108482020/fa473529-228b-441b-811d-d5c4c8cda6a1)
 
 ## Image Panes
 
 You may notice small icons above the image panes that look like pencils, these are Interrogate buttons. The left one is BLIP, and the right one is DeepBooru. Click one of the buttons to interrogate the image in the pane below it. The results will appear in your prompt area.
 
-![vivaldi_ObCuF4Sy94](https://github.com/vladmandic/automatic/assets/108482020/6c391a1f-0999-44b6-8363-98c53d576c88)
+![Interrogate buttons](https://github.com/vladmandic/automatic/assets/108482020/6c391a1f-0999-44b6-8363-98c53d576c88)
 
 ### Control Input
 
@@ -116,52 +126,8 @@ This is the heart of Control, you may put any image or even video here to be pro
 
 Note below there are 2 other buttons, Inpainting and Outpainting, below.
 
-![vivaldi_b4k65v1D8b](https://github.com/vladmandic/automatic/assets/108482020/6f40cbad-226b-492e-9ff3-2f81404a9ea8)
+![Control input](https://github.com/vladmandic/automatic/assets/108482020/6f40cbad-226b-492e-9ff3-2f81404a9ea8)
 
+## ControlNet+
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Segmentation Models
-There are 8 Auto-segmentation models available:  
-- Facebook SAM ViT Base (357MB)  
-- Facebook SAM ViT Large (1.16GB) 
-- Facebook SAM ViT Huge (2.56GB) 
-- SlimSAM Uniform (106MB)
-- SlimSAM Uniform Tiny (37MB)
-- Rembg Silueta
-- Rembg U2Net  
-- Rembg ISNet
-
+At the very bottom of the Control page, we have what you've all been waiting for, full ControlNet! This includes SD1x and SD-XL.
