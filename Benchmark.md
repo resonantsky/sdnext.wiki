@@ -1,5 +1,10 @@
 # Benchmark
 
+To run standardized benchmark, you can use UI -> System -> Benchmark feature
+or via CLI using `cli/run-benchmark.py` script.
+
+It runs identical tests, but often CLI is faster due to lower overhead.
+
 ## Environment
 
 - Hardware: nVidia RTX 4090 with i9-12900KF
@@ -9,7 +14,7 @@
 ## Results
 
 |||Diffusers||Original||||
-|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|
 |Precision|Params|SDP|xFormers|SDP|xFormers|None|
 |FP32|Default|33.0|20.0|
 |BF16|Default|73.0|45.5|
@@ -104,15 +109,15 @@
 
 ## GPU Results
 
-|||Diffusers||
-|---|---|---|---|
+|||Diffusers|
+|---|---|---|
 |Precision|Params|it/s|
 |Default|Default|9.21|
 
 ## CPU Results
 
-|||Diffusers||
-|---|---|---|---|
+|||Diffusers|
+|---|---|---|
 |Precision|Params|s/it|
 |Default|Default|3.00|
 |Default|LCM & CFG 0|1.60|
@@ -121,3 +126,58 @@
 |INT4_ASYM|Default|4.30|
 |NF4|Default|5.25|
 |FP32|Diffusers & No OpenVINO|4.20|
+
+## API Benchmarks
+
+Using latest version of **SD.Next** with **Torch 2.2.0**, **CUDA 12.1**  
+*Note*: Usage of SD.Next via API is faster than via UI due to lower overhead.
+
+Environment: **Intel i9-13900KF** platform with **nVidia RTX 4090 GPU**  
+
+As you can see, we're reaching peak performance of **~110 it/s** using simple settings:  
+
+```log
+vlado@wsl:~/dev/sdnext-dev $ python cli/run-benchmark.py --maxbatch 32
+2024-02-07 11:19:53,026 INFO: {'run-benchmark'}
+2024-02-07 11:19:53,027 INFO: {'options': {'prompt': 'photo of two dice on a table', 'negative_prompt': 'foggy, blurry', 'steps': 50, 'sampler_name': 'Euler a', 'width': 512, 'height': 512, 'full_quality': True, 'cfg_scale': 0, 'batch_size': 1, 'n_iter': 1, 'seed': -1}}
+2024-02-07 11:19:53,046 INFO: {'version': {'app': 'sd.next', 'updated': '2024-02-07', 'hash': 'd967bd03', 'url': 'https://github.com/vladmandic/automatic/tree/dev'}}
+2024-02-07 11:19:53,048 INFO: {'platform': {'arch': 'x86_64', 'cpu': 'x86_64', 'system': 'Linux', 'release': '5.15.146.1-microsoft-standard-WSL2', 'python': '3.11.1', 'torch': '2.2.0+cu121', 'diffusers': '0.26.2', 'gradio': '3.43.2'}}
+2024-02-07 11:19:53,051 INFO: {'model': 'sd15/lyriel-v16 [ec6f68ea63]'}
+2024-02-07 11:19:53,054 INFO: {'system': {'cpu': {'free': 49020043264.0, 'used': 1495736320, 'total': 50515779584.0}, 'gpu': {'system': {'free': 24110956544, 'used': 1645740032, 'total': 25756696576}, 'session': {'current': 0, 'peak': 0}}}}
+2024-02-07 11:19:53,054 INFO: {'batch-sizes': [1, 1, 2, 4, 8, 12, 16, 24, 32]}
+2024-02-07 11:19:59,394 INFO: {'warmup': 6.34}
+2024-02-07 11:20:02,354 INFO: {'batch': 1, 'its': 33.63, 'img': 1.49, 'wall': 1.49, 'peak': 7.05, 'oom': False}
+2024-02-07 11:20:06,213 INFO: {'batch': 2, 'its': 64.3, 'img': 0.78, 'wall': 1.56, 'peak': 7.1, 'oom': False}
+2024-02-07 11:20:11,293 INFO: {'batch': 4, 'its': 90.87, 'img': 0.55, 'wall': 2.2, 'peak': 7.18, 'oom': False}
+2024-02-07 11:20:19,416 INFO: {'batch': 8, 'its': 104.6, 'img': 0.48, 'wall': 3.82, 'peak': 7.18, 'oom': False}
+2024-02-07 11:20:30,850 INFO: {'batch': 12, 'its': 111.96, 'img': 0.45, 'wall': 5.36, 'peak': 7.18, 'oom': False}
+2024-02-07 11:20:46,236 INFO: {'batch': 16, 'its': 110.37, 'img': 0.45, 'wall': 7.25, 'peak': 7.18, 'oom': False}
+2024-02-07 11:21:09,338 INFO: {'batch': 24, 'its': 109.75, 'img': 0.46, 'wall': 10.93, 'peak': 7.18, 'oom': False}
+2024-02-07 11:21:39,623 INFO: {'batch': 32, 'its': 111.38, 'img': 0.45, 'wall': 14.37, 'peak': 7.18, 'oom': False}
+```
+
+With a full optimizations and custom compiled **Stable-Fast**:  
+We're reaching peak performance of **~150 it/s** (and **~165 it/s** using *TAESD* instead of full *VAE*):  
+
+```log
+vlado@wsl:~/dev/sdnext-dev $ python cli/run-benchmark.py --maxbatch 32
+2024-02-07 11:29:23,431 INFO: {'run-benchmark'}
+2024-02-07 11:29:23,432 INFO: {'options': {'prompt': 'photo of two dice on a table', 'negative_prompt': 'foggy, blurry', 'steps': 50, 'sampler_name': 'Euler a', 'width': 512, 'height': 512, 'full_quality': True, 'cfg_scale': 0, 'batch_size': 1, 'n_iter': 1, 'seed': -1}}
+2024-02-07 11:29:23,451 INFO: {'version': {'app': 'sd.next', 'updated': '2024-02-07', 'hash': 'd967bd03', 'url': 'https://github.com/vladmandic/automatic/tree/dev'}}
+2024-02-07 11:29:23,453 INFO: {'platform': {'arch': 'x86_64', 'cpu': 'x86_64', 'system': 'Linux', 'release': '5.15.146.1-microsoft-standard-WSL2', 'python': '3.11.1', 'torch': '2.2.0+cu121', 'diffusers': '0.26.2', 'gradio': '3.43.2'}}
+2024-02-07 11:29:23,456 INFO: {'model': 'sd15/lyriel-v16 [ec6f68ea63]'}
+2024-02-07 11:29:23,459 INFO: {'system': {'cpu': {'free': 49373564927.99999, 'used': 1142214656, 'total': 50515779583.99999}, 'gpu': {'system': {'free': 24110956544, 'used': 1645740032, 'total': 25756696576}, 'session': {'current': 0, 'peak': 0}}}}
+2024-02-07 11:29:23,459 INFO: {'batch-sizes': [1, 1, 2, 4, 8, 12, 16, 24, 32]}
+2024-02-07 11:29:38,504 INFO: {'warmup': 15.04}
+2024-02-07 11:29:38,965 INFO: {'batch': 1, 'its': 78.16, 'img': 0.67, 'wall': 0.23, 'peak': 7.11, 'oom': False}
+2024-02-07 11:29:42,630 INFO: {'batch': 2, 'its': 98.91, 'img': 0.51, 'wall': 1.01, 'peak': 7.11, 'oom': False}
+2024-02-07 11:29:47,192 INFO: {'batch': 4, 'its': 117.92, 'img': 0.42, 'wall': 1.7, 'peak': 7.11, 'oom': False}
+2024-02-07 11:29:54,028 INFO: {'batch': 8, 'its': 142.42, 'img': 0.35, 'wall': 2.81, 'peak': 7.11, 'oom': False}
+2024-02-07 11:30:03,161 INFO: {'batch': 12, 'its': 153.29, 'img': 0.33, 'wall': 3.91, 'peak': 7.11, 'oom': False}
+2024-02-07 11:30:14,921 INFO: {'batch': 16, 'its': 153.41, 'img': 0.33, 'wall': 5.21, 'peak': 7.11, 'oom': False}
+2024-02-07 11:30:33,534 INFO: {'batch': 24, 'its': 144.65, 'img': 0.35, 'wall': 8.3, 'peak': 7.11, 'oom': False}
+2024-02-07 11:30:56,914 INFO: {'batch': 32, 'its': 150.59, 'img': 0.33, 'wall': 10.63, 'peak': 7.11, 'oom': False}
+```
+
+Additional performance may be reached by experimenting with different settings, but combination of such may lead to unstable results  
+For example: *channels-last, hyper-tile, tomesd, fused-projections*  
