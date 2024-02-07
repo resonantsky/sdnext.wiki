@@ -62,7 +62,7 @@ The Mask controls are where we start getting into the real meat of Control, not 
 
 - `Auto-mask`: There are three options here, Threshold, Edge, and Greyscale. Each provides a different method of auto-masking your images.
 
-- `Auto-segment`: Just like Auto-mask, we have provided an extensive list of [Auto-segmentation models](https://github.com/vladmandic/automatic/wiki/taking-control#segmentation-models), they don't require ControlNet to handle the process, but may take a few seconds to process, depending on your GPU.  
+- `Auto-segment`: Just like Auto-mask, we have provided an extensive list of [Auto-segmentation models](https://github.com/vladmandic/automatic/wiki/control-guide-wip#segmentation-models), they don't require ControlNet to handle the process, but may take a few seconds to process, depending on your GPU.  
 
 - `Preview`: You can select the preview type here, we have provided 5 modes, Masked, Binary, Greyscale, Color, and Composite, which is the default.
 
