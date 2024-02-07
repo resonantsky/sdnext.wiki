@@ -76,8 +76,24 @@ The Mask controls are where we start getting into the real meat of Control, not 
 
 ### Video
 
-![vivaldi_9QrBJIaHpd](https://github.com/vladmandic/automatic/assets/108482020/b27c0f44-b7e0-4e22-9b64-e6fb9718fc68)
+The Video controls are quite exciting and fun to play with, with our tools now you can, if you wished, turn any video into an anime version for example, frame by frame. There are three output options, GIF (not JIF!), PNG, and MP4. With these simple controls, you can tweak your video output with surprising flexibility. Some video output methods provide more controls, try them all.
 
+![vivaldi_A2pZu6xayb](https://github.com/vladmandic/automatic/assets/108482020/a2ad0a15-1284-4bbf-87f7-b109011448c3)
+
+- `Skip input frames`: This setting controls the number of frames from the input video that will be skipped while processing.  
+
+- `Video file`: You select the type of output you want here, animated GIF, animtated PNG, or MP4 video, all provided via FFMPEG of course.  
+
+- `Duration`: The length in seconds you want your output video to be.  
+
+- `Pad frames`: This setting 
+
+- `Interpolate frames`: The number of frames you want generated (via RIFE interpolation) between existing generated SD frames in a video sequence, to fill in between the generated output frames and make the video output more smooth.
+
+- `Loop`: This is purely for animated GIF and PNG output, it enables the classic looping that you would expect.
+
+
+The controls are
 ## Extensions
 
 ![vivaldi_L3wrILYwS7](https://github.com/vladmandic/automatic/assets/108482020/bd6164cc-4338-4ba1-8b6f-c96ab8d0518d)
