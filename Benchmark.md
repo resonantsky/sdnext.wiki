@@ -7,24 +7,26 @@ It runs identical tests, but often CLI is faster due to lower overhead.
 
 ## Environment
 
-- Hardware: nVidia RTX 4090 with i9-12900KF
+- Hardware: nVidia RTX 4090 with i9-13900KF
 - Packages: Torch 2.1.0 with CUDA 12.1 and cuDNN 8.9
 - Params: model=SD15 | batch-size=4 | batch-count=4 | steps=50 | resolution=512px | sampler=Euler A
 
 ## Results
 
-|||Diffusers||Original||||
+Basic tests using UI:
+
+|||Diffusers||Original|||
 |---|---|---|---|---|---|---|
 |Precision|Params|SDP|xFormers|SDP|xFormers|None|
-|FP32|Default|33.0|20.0|
-|BF16|Default|73.0|45.5|
+|FP32|Default|33.0|20.0||||
+|BF16|Default|73.0|45.5||||
 |FP16|Default|73.0|75.0|48.0|48.6|17.3|
-||NHWC (channels last)|72.0|
-||HyperTile (256)|79.0|
-||ToMe (0.5)|77.0|
-||Model no-move (medvram)|85.0|
-||VAE no-slicing, no-tiling|73.8|
-||Sequential offload (lowvram)|27.0|
+||NHWC (channels last)|72.0|||||
+||HyperTile (256)|79.0|||||
+||ToMe (0.5)|77.0|||||
+||Model no-move (medvram)|85.0|||||
+||VAE no-slicing, no-tiling|73.8|||||
+||Sequential offload (lowvram)|27.0|||||
 
 ### Notes: Options
 
@@ -84,8 +86,8 @@ It runs identical tests, but often CLI is faster due to lower overhead.
 
 ## Results
 
-|||Diffusers|Original||
-|---|---|---|---|---|
+|||Diffusers|Original|
+|---|---|---|---|
 |Precision|Params|it/s|it/s|
 |BF16|Default|8.54|7.75|
 |FP16|Default|6.92|7.23|
@@ -93,8 +95,8 @@ It runs identical tests, but often CLI is faster due to lower overhead.
 |BF16|HyperTile (256)|10.03|9.32|
 |BF16|ToMe (0.5)|9.24|8.61|
 |BF16|No IPEX Optimize|8.23|7.82|
-|BF16|Model no-move (medvram)|9.04|
-|BF16|VAE no-slicing, no-tiling|8.67|
+|BF16|Model no-move (medvram)|9.04||
+|BF16|VAE no-slicing, no-tiling|8.67||
 |BF16|Sequential offload (lowvram)|1.60|0.67|
 
 
