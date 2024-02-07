@@ -82,7 +82,7 @@ The Video controls are quite exciting and fun to play with, with our tools now y
 
 - `Skip input frames`: This setting controls the number of frames from the input video that will be skipped while processing.  
 
-- `Video file`: You select the type of output you want here, animated GIF, animtated PNG, or MP4 video, all provided via FFMPEG of course.  
+- `Video file`: You select the type of output you want here, animated GIF, animated PNG, or MP4 video, all provided via FFMPEG of course.  
 
 - `Duration`: The length in seconds you want your output video to be.  
 
