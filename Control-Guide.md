@@ -23,7 +23,7 @@ There are 3 different Input types:
 
 - `Control only`: This uses only the Control input below as a source for any ControlNet or IP Adapter type tasks based on any of our various options.  
 
-- `Init image same as control`: This option will additionally treat any image placed into the `Control input` window as a source for img2img type tasks, an image to modify for example.  
+- `Init image same as control`: This option will additionally treat any image placed into the `Control input` pane as a source for img2img type tasks, an image to modify for example.  
 
 - `Separate init image`: This option creates an additional window next to `Control input` labeled `Init input`, so you can have a separate image for both Control operations and an init source.
 
@@ -76,23 +76,25 @@ The Mask controls are where we start getting into the real meat of Control, not 
 
 ### Video
 
-The Video controls are quite exciting and fun to play with, with our tools now you can, if you wished, turn any video into an anime version for example, frame by frame. There are three output options, GIF (not JIF!), PNG, and MP4. You must select one of these to have video output.  
+The Video controls are quite exciting and fun to play with, with our tools now you can, if you wished, turn any video into an anime version for example, frame by frame. There are three output options, GIF, PNG, and MP4. You must select one of these to have video output.  
 With these simple controls, you can tweak your video output with surprising flexibility.  
 Some video output methods provide more controls, try them all.
 
 ![Video controls](https://github.com/vladmandic/automatic/assets/108482020/a2ad0a15-1284-4bbf-87f7-b109011448c3)
 
-- `Skip input frames`: This setting controls how many frames are processed from input instead of every frame. Setting it to 2 would process every other frame, 3 would process every third frame.
+- `Skip input frames`: This setting controls how many frames are processed from input instead of every frame. Setting it to 0 would mean processing every frame, a setting of 1 would process every other frame, a setting of 2 would process every third frame, cutting the number of total frames by 2/3rds, and so on.
 
-- `Video file`: You select the type of output you want here, animated GIF, animated PNG, or MP4 video, all provided via FFMPEG of course.  
+- `Video file`: You select the type of output you want here, animated GIF (not JIF!), animated PNG, or MP4 video, all provided via FFMPEG of course.  
 
 - `Duration`: The length in seconds you want your output video to be.  
 
-- `Pad frames`: This setting 
+- `Pad frames`: Determine how many frames to add to the beginning and end of the video. This feature is particularly useful when used with interpolation.
 
-- `Interpolate frames`: The number of frames you want generated (via RIFE interpolation) between existing generated SD frames in a video sequence, to fill in between the generated output frames and make the video output more smooth.
+- `Interpolate frames`: The number of frames you want interpolated (via RIFE) between existing frames (filtered by skip input frames) in a video sequence. This smoothens the video output, especially if you're skipping frames to avoid choppy motion or low frame rates.
 
 - `Loop`: This is purely for animated GIF and PNG output, it enables the classic looping that you would expect.
+
+When you're using interpolation, the software also detects scene changes. If the scene changes significantly, it will insert pad frames instead of interpolating between two unrelated frames. This ensures a seamless transition between scenes and maintains the overall quality of the video output.
 
 ## Extensions
 
