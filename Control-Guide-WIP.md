@@ -64,7 +64,7 @@ The Mask controls are where we start getting into the real meat of Control, not 
 
 - `Auto-segment`: Just like Auto-mask, we have provided an extensive list of [Auto-segmentation models](https://github.com/vladmandic/automatic/wiki/taking-control#segmentation-models), they don't require ControlNet to handle the process, but may take a few seconds to process, depending on your GPU.  
 
-- `Preview`: You can select the preview type here, we have provided 5 modes, Masked, Binary, Greyscale, Color, and Composite, which is the default. See the [chart below]() for more information.
+- `Preview`: You can select the preview type here, we have provided 5 modes, Masked, Binary, Greyscale, Color, and Composite, which is the default.
 
 - `Colormap`: You can select the style/color scheme of the preview here. There are 22 fantastic color schemes!
 
@@ -73,6 +73,66 @@ The Mask controls are where we start getting into the real meat of Control, not 
 - `Erode`: This slider controls the reduction of your auto-masking or auto-segmentation border.
 
 - `Dilate`: This slider controls the expansion of your auto-masking or auto-segmentation border.
+
+### Video
+
+![vivaldi_9QrBJIaHpd](https://github.com/vladmandic/automatic/assets/108482020/b27c0f44-b7e0-4e22-9b64-e6fb9718fc68)
+
+## Extensions
+
+![vivaldi_L3wrILYwS7](https://github.com/vladmandic/automatic/assets/108482020/bd6164cc-4338-4ba1-8b6f-c96ab8d0518d)
+
+### Scripts
+
+### AnimateDiff
+
+### IP-Adapter
+
+## Image Panes
+
+You may notice small icons above the image panes that look like pencils, these are Interrogate buttons. The left one is BLIP, and the right one is DeepBooru. Click one of the buttons to interrogate the image in the pane below it.  
+
+![vivaldi_ObCuF4Sy94](https://github.com/vladmandic/automatic/assets/108482020/6c391a1f-0999-44b6-8363-98c53d576c88)
+
+### Control Input
+
+![vivaldi_b4k65v1D8b](https://github.com/vladmandic/automatic/assets/108482020/6f40cbad-226b-492e-9ff3-2f81404a9ea8)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### Segmentation Models
 There are 8 Auto-segmentation models available:  
