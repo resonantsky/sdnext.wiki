@@ -1,9 +1,11 @@
 ## Introduction
 
 SDNext's Control tab is our long awaited effort to bring ControlNet, IP-Adapters, T2I Adapter, ControlNet XS, and ControlNet LLLite to our users.  
+
 After doing that, we decided that we would add everything else under the sun that we could squeeze in there, and place it directly into your hands with greater options and flexibility than ever before, to allow you to **Control** your image and video generation with as little effort, as as much power, as possible.
 
 This guide will attempt to explain how to use it so that anyone can understand it and put it to work for themselves.  
+We'll start with the... Control controls!
 
 ## Controls
 
@@ -11,21 +13,28 @@ This guide will attempt to explain how to use it so that anyone can understand i
 
 The Input control is exactly what it sounds like, it controls what input images (or videos) are contributing to your image generation, by default that is just the image in [Control input pane](https://github.com/vladmandic/automatic/wiki/Taking-Control#Control-Input-Pane), however if you select `Separate init image`, another image pane will appear below, allowing you to use that as well.  
 
-**Note:** When using a Control input image as well as a Init input image, the Init input dominates. Adjusting denoise to >=0.9 is recommended, as that will allow the Control input to balance with the Init input. Higher values will increase the strength of Control input further, giving it dominance.
+**Note:** When using a Control input image as well as a Init input image, the Init input dominates. Adjusting denoise to >=0.9 is recommended, as that will allow the Control input to balance with the Init input. Higher values will increase the strength of Control input further, giving it dominance.  
+
+![Input control](https://github.com/vladmandic/automatic/assets/108482020/abe4a404-e0ff-42c8-813a-2355b39c4f2e)
 
 `Show Preview` is simple, it controls the visibility of the preview window in the far right of the middle row. You'll want this on if you're doing any kind of masking or manipulations that you would want to preview before generating.
 
 There are 3 different Input types:
 
-- `Control only`: This uses only the Control input below as a source for any ControlNet or IP Adapter type tasks based on any of our various options.
-- `Init image same as control`: This option will additionally treat any image placed into the `Control input` window as a source for img2img type tasks, an image to modify for example.
+- `Control only`: This uses only the Control input below as a source for any ControlNet or IP Adapter type tasks based on any of our various options.  
+
+- `Init image same as control`: This option will additionally treat any image placed into the `Control input` window as a source for img2img type tasks, an image to modify for example.  
+
 - `Separate init image`: This option creates an additional window next to `Control input` labeled `Init input`, so you can have a separate image for both Control operations and an init source.
 
 `Denoising strength` is the same as if you were doing any img2img operation. The higher the value, the more denoising that will take place, and the greater any source image will be modified. 
 
 ### Size
 
-This can be a little confusing at first because of the `Before` and `After` subtabs, however it's really quite simple and extremely powerful.
+This can be a little confusing at first because of the `Before` and `After` subtabs, however it's really quite simple and extremely powerful.  
+The Control size menu allows you to manipulate the size of your input images before and after inference takes place.  
+
+![Size control](https://github.com/vladmandic/automatic/assets/108482020/97102d4b-03d4-4aa8-85de-d6a8c2fa928d)
 
 The `Before` subtab does 2 things:
 
@@ -41,7 +50,9 @@ The `After` subtab controls any upscaling or downscaling that would take place *
 
 ### Mask
 
-The Mask accordion is where we start getting into the real meat of Control, not only does it allow a plethora of different options to mask, segment, and control the view of your masking with various preview types and coloring options.
+The Mask controls are where we start getting into the real meat of Control, not only does it allow a plethora of different options to mask, segment, and control the view of your masking with various preview types, but it comes with **22 different colormaps for your viewing pleasure!** (And I think vlad made some of those words up 🤫)  
+
+![Mask controls](https://github.com/vladmandic/automatic/assets/108482020/e56bb906-02e3-4a5f-869d-6d0d274dc6a5)
 
 - `Live update`: With this checked, your masking will update as you make changes to it, if this is off, you will need to hit the `Refresh` button to the right to have your preview pane update, making more changes to it while it is processing may lead to it being desynchronized, just hit the refresh button if it does not look correct.
 
@@ -55,7 +66,7 @@ The Mask accordion is where we start getting into the real meat of Control, not 
 
 - `Preview`: You can select the preview type here, we have provided 5 modes, Masked, Binary, Greyscale, Color, and Composite, which is the default. See the [chart below]() for more information.
 
-- `Colormap`: You can select the style/color scheme of the preview here. There are many options available.
+- `Colormap`: You can select the style/color scheme of the preview here. There are 22 fantastic color schemes!
 
 - `Blur`: This blurs the edges of what you have masked, to allow some flexibility. Play with it.
 
