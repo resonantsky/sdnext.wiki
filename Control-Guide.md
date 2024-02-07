@@ -8,6 +8,8 @@ After doing that, we decided that we would add everything else under the sun tha
 
 This guide will attempt to explain how to use it so that anyone can understand it and put it to work for themselves.  
 
+Be sure to also check out [the Control resource page](https://github.com/vladmandic/automatic/wiki/Control) which has more technical information as well as some general tips and suggestions. Its usage information will be merged into this page soon™️.
+
 We'll start with the... Control Controls!
 
 ## Controls
