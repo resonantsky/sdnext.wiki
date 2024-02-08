@@ -137,6 +137,7 @@ Basic tests using UI:
 - Performed using `cli/run-benchmark.py` script
 
 Peak: 9.36 with batch size 8.
+
 Possible max batch size: 12 (Slow with 12, OOM with 16)
 
 ```log
@@ -165,6 +166,7 @@ Possible max batch size: 12 (Slow with 12, OOM with 16)
 - Performed using `cli/run-benchmark.py` script
 
 Peak: 17.58
+
 Possible max batch size: 8 (Not OOM, but very slow with 12 or higher)
 
 ```log
@@ -188,6 +190,7 @@ Possible max batch size: 8 (Not OOM, but very slow with 12 or higher)
 - Package: olive-ai 0.4.0
 
 Peak: **54.08**
+
 Possible max batch size: Unknown (at least 48)
 
 ```log
