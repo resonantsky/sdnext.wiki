@@ -19,7 +19,7 @@ Enable `OpenVINO Quantize Models with NNCF` option in Compute Settings to use it
 ## Model Compression  
 Enable `Compress Model weights with NNCF` option in Compute Settings to use it.  
 Select a 4 bit mode from `OpenVINO compress mode for NNCF` to use 4 bit.  
-For GPUs; select both CPU and GPU from the device selection if you want to use GPU.  
+For GPUs; select both CPU and GPU from the device selection if you want to use GPU with Model Compression.  
 
 Note: VAE will be compressed to INT8 if you use a 4 bit mode.  
 
