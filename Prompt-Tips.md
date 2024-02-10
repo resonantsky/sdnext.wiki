@@ -57,10 +57,12 @@ Know your model: different models were trained on different datasets, some may u
 
 - Availability depends on implementation  
 - Specify importance of specific words: E.g. using `(word:1.2)` makes the influence of `word` stronger, `(word:0.8)` makes it weaker  
-  Note: the implementation of emphasis, especially under 1 and negative emphasis differs between the diffusers and original backends, and may be different in other interfaces
+
+**Advanced Prompt Modifiers**  
+
+For original backend only:
 - Alternate between words: `[word1|word2]` will alternate between `word1` and `word2` in every denoising step, blending the two concepts  
 - Switch words during denoising: `[word1:word2:0.3]` will use `word1` for the first 30% of steps, then change it to `word2`  
-  Note: The two above features [may be not implemented in the diffusers backend yet](https://github.com/vladmandic/automatic/issues/2712).  
 - Force include multiple objects "AND"  
 
 **Hints**
