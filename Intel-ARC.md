@@ -13,9 +13,6 @@ Benchmarks for Intel ARC A770: https://github.com/vladmandic/automatic/wiki/Benc
 ## Data Types
 BF16 is faster than FP16 in general.
 
-8 bit for storing model weights is supported.  
-Enable `Compress Model weights to 8 bit with NNCF` in Compute Settings to use 8 bit.  
-
 ## Backend:
 Diffusers backend is 10%-25% faster than the original backend.
 
