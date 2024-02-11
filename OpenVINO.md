@@ -46,6 +46,12 @@ Linux:
 
 # More Info
 
+## Limitations
+Same limitations with TensorRT / Olive applies here too.    
+Compilation takes a few minutes and any change to Resolution / Batch Size / LoRa will trigger recompilation.    
+Attention Slicing and HyperTile will not work.    
+OpenVINO will lock you in the Diffusers backend.    
+
 ## Quantization  
 Quantization enables 8 bit support without autocast.  
 Enable `OpenVINO Quantize Models with NNCF` option in Compute Settings to use it.  
@@ -71,9 +77,5 @@ OpenVINO will save compiled models to cache folder so you won't have to compile 
 
 
 
-## Limitations
-Same limitations with TensorRT / Olive applies here too.    
-Compilation takes a few minutes and any change to Resolution / Batch Size / LoRa will trigger recompilation.    
-Attention Slicing and HyperTile will not work.    
-OpenVINO will lock you in the Diffusers backend.    
+
 
