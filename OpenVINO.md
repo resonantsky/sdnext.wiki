@@ -19,6 +19,7 @@ It is basically a TensorRT / Olive competitor that works with any hardware.
 - Install `git` and `python`.
 - Open CMD in a folder you want to install SD.Next.
 
+Note: Do not mix OpenVINO with your old install. Treat OpenVINO as a seperate backend.  
 
 ## Using SD.Next with OpenVINO
 Install SD.Next from Github:
