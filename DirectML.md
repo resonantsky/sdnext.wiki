@@ -34,4 +34,4 @@ Please report us via GitHub issue or Discord. (please check whether there's a du
 
 # Olive (experimental support)
 
-Refer to [ONNX Runtime](https://github.com/vladmandic/automatic/wiki/ONNX-Runtime#olive-experimental-support).
+Refer to [ONNX Runtime](https://github.com/vladmandic/automatic/wiki/ONNX-Runtime-&-Olive).
