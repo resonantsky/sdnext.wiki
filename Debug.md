@@ -17,6 +17,7 @@ Some debug information would be too much for regular use, so it can be enabled b
 - `SD_PATH_DEBUG`: report all used paths as they are parsed
 - `SD_SCRIPT_DEBUG`: increase verbosity of script and extension load and execution
 - `SD_MOVE_DEBUG`: trace all model moves from and to cpu/gpu  
+- `SD_EXT_DEBUG`: trace extensions load/install/update operations  
 
 ### Core processing
 
