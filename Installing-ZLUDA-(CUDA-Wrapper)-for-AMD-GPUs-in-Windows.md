@@ -4,7 +4,7 @@
 _This guide assumes you have [git and python](https://github.com/vladmandic/automatic/wiki/Installation#install-python-and-git) installed, have used SD.Next before, and are comfortable using the command prompt, navigating Windows Explorer, renaming files and folders, and working with zip files._
 
 ### Install or checkout dev
-Install or checkout SD.Next dev and run it using `--use-directml`. Once the UI is up and running, quit out.
+Install or checkout SD.Next dev and run it. Once the UI is up and running, quit out.
 
 `git clone -b dev https://github.com/vladmandic/automatic`
 
@@ -42,7 +42,7 @@ Go to https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference
 If your GPU model has a ✅ then skip to [Compilation and First Generation](https://github.com/vladmandic/automatic/wiki/_new#compilation-and-first-generation)    
 If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx1032) Follow the following instructions.  
 
-1. Go to `C:\Program Files\AMD\ROCm\5.7\bin\rocblas`
+1. Go to `%HIP_PATH%bin\rocblas`
 2. Rename `library` to something else, like `origlibrary`
 3. Download "koboldcpp_rocm_files.zip" from latest release from https://github.com/YellowRoseCx/koboldcpp-rocm/releases/  
 4. Open the zip file and go into the `rocblas` folder.
