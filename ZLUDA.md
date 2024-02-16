@@ -1,5 +1,9 @@
 ZLUDA (CUDA Wrapper) for AMD GPUs in Windows
 
+### Warning
+
+ZLUDA does not fully support PyTorch in its official build. So ZLUDA support is so tricky and unstable.
+
 ## Installing ZLUDA for AMD GPUs in Windows.
 
 #### Note
