@@ -1,0 +1,53 @@
+## Installing ZLUDA for AMD GPUs in Windows.
+
+#### Note
+_This guide assumes you have git and python installed, have used SD.Next before, and are comfortable using the command prompt, navigating Windows Explorer, renaming files and folders, and working with zip files._
+
+### Install or checkout dev
+Install or checkout SD.Next dev and run it using `--use-directml`. Once the UI is up and running, quit out.
+
+`git clone -b dev https://github.com/vladmandic/automatic`
+
+or 
+
+(from a current SD.Next install folder)  
+`git checkout dev`  
+`git pull`
+
+### Install HIP SDK
+Install HIP SDK 5.7.1 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html
+
+### Install ZLUDA
+Download ZLUDA.zip from https://github.com/lshqqytiger/ZLUDA/releases/tag/v3.1-win and unzip it to a recognisable folder.
+
+### Add folders to PATH
+Add the ZLUDA folder and `%HIP_PATH%bin` to your PATH.  
+https://www.wikihow.com/Change-the-PATH-Environment-Variable-on-Windows
+
+### Install CUDA Torch
+Open Command Prompt/Terminal in SD.Next folder.
+
+Run these one at a time;  
+`.\venv\Scripts\activate`  
+`pip uninstall torch torchvision torch-directml -y`  
+`pip install torch==2.2.0 torchvision --index-url https://download.pytorch.org/whl/cu118`
+
+### Replace .dll files
+From ZLUDA's folder, make a copy of `cublas.dll` and `cusparse.dll`.  
+Rename `cublas.dll` to `cublas64_11.dll`, and `cusparse.dll` to `cusparse64_11.dll`  
+Copy these to files to `sdnext_install_folder\venv\Lib\site-packages\torch\lib`, overwriting files that are there.
+
+### Replace HIP SDK library files for GPU architectures gfx1031 and gfx1032
+Go to https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html and find your GPU model.  
+If your GPU model has a ✅ then skip to [Compilation and First Generation](https://github.com/vladmandic/automatic/wiki/_new#compilation-and-first-generation)    
+If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx1032) Follow the following instructions.  
+
+1. Go to `C:\Program Files\AMD\ROCm\5.7\bin\rocblas`
+2. Rename `library` to something else, like `origlibrary`
+3. Download "koboldcpp_rocm_files.zip" from latest release from https://github.com/YellowRoseCx/koboldcpp-rocm/releases/  
+4. Open the zip file and go into the `rocblas` folder.
+5. Drag and drop the `library` folder into `C:\Program Files\AMD\ROCm\5.7\bin\rocblas`
+6. Reboot PC
+
+### Compilation and First Generation
+Start SD.Next and try generate something. This should take a fair while (10-15mins) to compile, but this compilation should only need to be done once.
