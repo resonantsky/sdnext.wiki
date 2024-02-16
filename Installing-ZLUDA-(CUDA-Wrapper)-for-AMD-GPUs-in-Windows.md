@@ -50,4 +50,4 @@ If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx
 6. Reboot PC
 
 ### Compilation and First Generation
-Start SD.Next and try generate something. This should take a fair while (10-15mins) to compile, but this compilation should only need to be done once.
+Start SD.Next (`webui.bat --use-cuda --debug --autolaunch`) and try generate something. This should take a fair while (10-15mins) to compile, but this compilation should only need to be done once.
