@@ -40,7 +40,7 @@ Copy these to files to `sdnext_install_folder\venv\Lib\site-packages\torch\lib`,
 ### Replace HIP SDK library files for GPU architectures gfx1031 and gfx1032
 Go to https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html and find your GPU model.  
 If your GPU model has a ✅ then skip to [Compilation and First Generation](https://github.com/vladmandic/automatic/wiki/_new#compilation-and-first-generation)    
-If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx1032) Follow the following instructions.  
+If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx1032) Follow the instructions below;  
 
 1. Go to `%HIP_PATH%bin\rocblas`
 2. Rename `library` to something else, like `origlibrary`
