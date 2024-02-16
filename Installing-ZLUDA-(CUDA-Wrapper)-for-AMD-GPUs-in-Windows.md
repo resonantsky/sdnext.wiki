@@ -1,7 +1,7 @@
 ## Installing ZLUDA for AMD GPUs in Windows.
 
 #### Note
-_This guide assumes you have git and python installed, have used SD.Next before, and are comfortable using the command prompt, navigating Windows Explorer, renaming files and folders, and working with zip files._
+_This guide assumes you have [git and python](https://github.com/vladmandic/automatic/wiki/Installation#install-python-and-git) installed, have used SD.Next before, and are comfortable using the command prompt, navigating Windows Explorer, renaming files and folders, and working with zip files._
 
 ### Install or checkout dev
 Install or checkout SD.Next dev and run it using `--use-directml`. Once the UI is up and running, quit out.
