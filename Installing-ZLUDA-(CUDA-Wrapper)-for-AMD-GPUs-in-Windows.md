@@ -46,7 +46,7 @@ If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx
 2. Rename `library` to something else, like `origlibrary`
 3. Download "koboldcpp_rocm_files.zip" from latest release from https://github.com/YellowRoseCx/koboldcpp-rocm/releases/  
 4. Open the zip file and go into the `rocblas` folder.
-5. Drag and drop the `library` folder into `C:\Program Files\AMD\ROCm\5.7\bin\rocblas`
+5. Drag and drop the `library` folder into `%HIP_PATH%bin\rocblasbin\rocblas` (The folder you opened in step 1).
 6. Reboot PC
 
 ### Compilation and First Generation
