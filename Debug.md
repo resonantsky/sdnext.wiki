@@ -41,6 +41,7 @@ Some debug information would be too much for regular use, so it can be enabled b
 - `SD_VAE_DEBUG`: report details on all VAE operations
 - `SD_MASK_DEBUG`: reported detailed information on image masking operations as they happen  
 - `SD_DOWNLOAD_DEBUG`: report detailed information on model download operations as they happen
+- `SD_CALLBACK_DEBUG`: report each step as it executes with full details  
 
 Example *Windows*:
   > set SD_PROCESS_DEBUG=true  
