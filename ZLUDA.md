@@ -10,6 +10,10 @@ Please don't create issues regarding ZLUDA on github. Feel free to reach out via
 #### Note
 _This guide assumes you have [git and python](https://github.com/vladmandic/automatic/wiki/Installation#install-python-and-git) installed, have used SD.Next before, and are comfortable using the command prompt, navigating Windows Explorer, renaming files and folders, and working with zip files._
 
+#### Compatible GPUs
+A list of compatible GPUs can be found here; https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html
+If your GPU is not on the list, then you'll be unable to use ZLUDA.
+
 ### Install or checkout dev
 Install or checkout SD.Next dev and run it. Once the UI is up and running, quit out.
 
