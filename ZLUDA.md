@@ -58,4 +58,5 @@ If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx
 
 ### Compilation and First Generation
 Start SD.Next (`webui.bat --use-cuda --debug --autolaunch`) and try generate something.  
-This should take a fair while (10-15mins) to compile, but this compilation should only need to be done once. Note that there will be no progress bar, as this is done by ZLUDA and not SD.Next. Eventually your image will start generating.
+This should take a fair while (10-15mins) to compile, but this compilation should only need to be done once.  
+Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. Eventually your image will start generating.
