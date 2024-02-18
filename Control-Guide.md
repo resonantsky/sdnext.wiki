@@ -117,8 +117,6 @@ This is the new home of our Vlad-created implementation of the AnimateDiff exten
 
 This is our IP Adapter implementation, with 10 available models for your image or face cloning needs!   
 
-Self-portrait example image provided by our loveliest Henchman by far, Nyxxia.  
-
 ![IP-Adapter controls](https://github.com/vladmandic/automatic/assets/108482020/fa473529-228b-441b-811d-d5c4c8cda6a1)
 
 ## Image Panes
