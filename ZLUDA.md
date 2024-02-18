@@ -60,7 +60,9 @@ If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx
 5. Drag and drop the `library` folder into `%HIP_PATH%bin\rocblass` (The folder you opened in step 1).
 6. Reboot PC
 
-### Compilation and First Generation
-Start SD.Next (`webui.bat --use-cuda --debug --autolaunch`) and try generate something.  
+### Compilation, Settings, and First Generation
+Start SD.Next (`webui.bat --use-cuda --debug --autolaunch`)  
+Head on over to the System Tab and open Compute Settings. Change the Attention optimization method to Dynamic Batch-matrix-matrix. Apply, Shutdown and Restart SD.Next.  
+Now try to generate something.  
 This should take a fair while (10-15mins) to compile, but this compilation should only need to be done once.  
 Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. Eventually your image will start generating.
