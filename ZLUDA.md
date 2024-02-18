@@ -29,7 +29,7 @@ or
 Install HIP SDK 5.7.1 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html
 
 ### Install ZLUDA
-Download ZLUDA.zip from https://github.com/lshqqytiger/ZLUDA/releases/tag/v3.2-win and unzip it to a recognisable folder.
+Download ZLUDA.zip from https://github.com/lshqqytiger/ZLUDA/releases/tag/v3.3-win and unzip it to a recognisable folder.
 
 ### Add folders to PATH
 Add the ZLUDA folder and `%HIP_PATH%bin` to your PATH.  
