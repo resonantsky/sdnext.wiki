@@ -192,6 +192,14 @@ set environment variables before running **SD.Next**
 
   Workaround: Disable **model offload** in settings -> diffusers and use **move model** option instead  
 
+- Issues after trying to use DWPose and installation fails: `` error.  
+  Example error message:
+  > Control processor DWPose: DLL load failed while importing _ext  
+
+  Workaround: Activate venv and run following commands to install dwpose dependencies manually:  
+  `pip install -U openmim --no-deps`  
+  `mim install mmengine mmcv mmpose mmdet --no-deps`
+
 ## Future
 
 - Pose editor
