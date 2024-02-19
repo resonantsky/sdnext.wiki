@@ -2,11 +2,7 @@
 
 ## Nvidia Graphics Card Note
 
-- Please note that if you are using an Nvidia graphics card in Windows 10/11, ensure that your driver version is [optimal for Stable Diffusion](https://github.com/vladmandic/automatic/discussions/1285).
-- If needed (highly recommended), roll back to the last 531 version by downloading it from these links:
-  - [Download Desktop nVidia GeForce Driver 531.79](https://www.nvidia.com/download/driverResults.aspx/204771/en-us/)
-  - [Download Notebook nVidia GeForce Driver 531.79](https://www.nvidia.com/download/driverResults.aspx/204772/en-us/)
-- Alternatively, you can follow [Nvidia's instructions to disable System Memory Fallback for Stable Diffusion](https://nvidia.custhelp.com/app/answers/detail/a_id/5490).
+You will likely want to follow [Nvidia's instructions to disable System Memory Fallback for Stable Diffusion](https://nvidia.custhelp.com/app/answers/detail/a_id/5490) on the newest drivers, which you should be using.
 
 ## General Installation
 
@@ -29,7 +25,6 @@
    - Notes:
      - Intel OneAPI XPU users should also start with `--use-ipex`
      - For the initial setup and future tech support, it is advisable to include the `--debug` option. This will provide more detailed information, which can be helpful until the Diffusers backend becomes fully feature complete from Huggingface and any potential compatibility issues are resolved.
-1. When asked to download the default model, you can safely choose `N` to skip the download.
 1. Let the server finish installing and launching. The server is finished launching when the console shows an entry for "Local URL" with the server's address.
 
 ### First-Time Setup
