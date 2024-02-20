@@ -44,8 +44,11 @@ Run these one at a time;
 `pip install torch==2.2.0 torchvision --index-url https://download.pytorch.org/whl/cu118`
 
 ### Replace .dll files
-From ZLUDA's folder, make a copy of `cublas.dll` and `cusparse.dll`.  
-Rename `cublas.dll` to `cublas64_11.dll`, and `cusparse.dll` to `cusparse64_11.dll`  
+From ZLUDA's folder, make a copy of `cublas.dll`, `cusparse.dll` and `nvrtc.dll`.  
+Rename like this:
+- `cublas.dll` → `cublas64_11.dll`
+- `cusparse.dll` → `cusparse64_11.dll`
+- `nvrtc.dll` → `nvrtc64_112_0.dll`
 Copy these to files to `sdnext_install_folder\venv\Lib\site-packages\torch\lib`, overwriting files that are there.
 
 ### Replace HIP SDK library files for GPU architectures gfx1031 and gfx1032
