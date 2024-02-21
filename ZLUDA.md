@@ -31,7 +31,7 @@ Install HIP SDK 5.7.1 from https://www.amd.com/en/developer/resources/rocm-hub/h
 ### Install ZLUDA
 Download the latest ZLUDA.zip from https://github.com/lshqqytiger/ZLUDA/releases/ and unzip it to a recognisable folder.
 _Note: Due to the way `zluda.exe` hooks certain .dll files, Windows Defender may report this zip containing a virus. Since SD.Next doesn't use `zluda.exe` you safely allow ZLUDA.zip on your system.)_
-_You can view the VirusTotal report [here]https://www.virustotal.com/gui/file/9d30876e129b388e268921cd0be13c6a96e98c597289dd339769fb3c3902ba58?nocache=1_
+_You can view the VirusTotal report [here](https://www.virustotal.com/gui/file/9d30876e129b388e268921cd0be13c6a96e98c597289dd339769fb3c3902ba58?nocache=1)_
 
 ### Add folders to PATH
 Add the ZLUDA folder and `%HIP_PATH%bin` to your PATH.  
