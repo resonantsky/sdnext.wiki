@@ -75,12 +75,12 @@ This should take a fair while (10-15mins) to compile, but this compilation shoul
 Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. Eventually your image will start generating.
 
 ### Experimental Speed Increase Using deepcache (optional)
-Open cmd in your SD.Next folder
-Run `venv\scripts\activate`
-Run `pip install deepcache`
-Close cmd window.
+Open cmd in your SD.Next folder  
+Run `venv\scripts\activate`  
+Run `pip install deepcache`  
+Close cmd window.  
 
-Start SD.Next, head on over to System Tab > Compute Settings.
-Scroll down to "Model Compile" and tick the 'Model', 'VAE', and 'Text Encoder' boxes.
-Select "deep-cache" as your Model compile backend.
+Start SD.Next, head on over to System Tab > Compute Settings.  
+Scroll down to "Model Compile" and tick the 'Model', 'VAE', and 'Text Encoder' boxes.  
+Select "deep-cache" as your Model compile backend.  
 Apply and Shutdown.
