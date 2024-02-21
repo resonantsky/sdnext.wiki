@@ -31,7 +31,7 @@ Install HIP SDK 5.7.1 from https://www.amd.com/en/developer/resources/rocm-hub/h
 ### Install ZLUDA
 Download the latest ZLUDA.zip from https://github.com/lshqqytiger/ZLUDA/releases/ and unzip it to a recognisable folder.
 _Note: Due to the way `zluda.exe` hooks certain .dll files, Windows Defender may report this zip containing a virus. Since SD.Next doesn't use `zluda.exe` you can safely allow `ZLUDA.zip` on your system. You can also delete the `zluda.exe` file from your system, if you like.)_
-_You can view the VirusTotal report [here](https://www.virustotal.com/gui/file/9d30876e129b388e268921cd0be13c6a96e98c597289dd339769fb3c3902ba58?nocache=1)_
+_You can view the VirusTotal report [here](https://www.virustotal.com/gui/file/9d30876e129b388e268921cd0be13c6a96e98c597289dd339769fb3c3902ba58?nocache=1)._
 
 ### Add folders to PATH
 Add the ZLUDA folder and `%HIP_PATH%bin` to your PATH.  
@@ -57,7 +57,7 @@ Copy these to files to `sdnext_install_folder\venv\Lib\site-packages\torch\lib`,
 
 ### Replace HIP SDK library files for GPU architectures gfx1031 and gfx1032
 Go to https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html and find your GPU model.  
-If your GPU model has a ✅ in both columns then skip to [Compilation and First Generation](https://github.com/vladmandic/automatic/wiki/_new#compilation-and-first-generation)    
+If your GPU model has a ✅ in both columns then skip to [Compilation and First Generation](https://github.com/vladmandic/automatic/wiki/ZLUDA#compilation-settings-and-first-generation).    
 If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx1032) follow the instructions below;  
 
 1. Go to `%HIP_PATH%bin\rocblas`
