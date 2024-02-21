@@ -31,6 +31,8 @@
 
 - `--skip-torch`: Skips running Torch checks. Enabling this flag (`True`) during setup skips running Torch checks. The default is `False`, and you can set it to `True` using the environment variable `SD_SKIPTORCH`.
 
+- `--skip-env`: Skips setting env variables. Enabling this flag (`True`) during setup skips setting of any and all env variables used for tuning. The default is `False`, and you can set it to `True` using the environment variable `SD_SKIPENV`.
+
 ## Memory Management
 
 - `--medvram`: Split model stages and keep only the active part in VRAM. Enabling this flag (`True`) allows the application to split model stages, conserving GPU memory by keeping only the active part in VRAM. The default is `False`, and you can set it to `True` using the environment variable `SD_MEDVRAM`.
