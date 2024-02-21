@@ -74,7 +74,7 @@ Now try to generate something.
 This should take a fair while (10-15mins) to compile, but this compilation should only need to be done once.  
 Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. Eventually your image will start generating.
 
-### Experimental Speed Increase Using deepcache
+### Experimental Speed Increase Using deepcache (optional)
 Open cmd in your SD.Next folder
 Run `venv\scripts\activate`
 Run `pip install deepcache`
