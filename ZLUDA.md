@@ -29,7 +29,9 @@ or
 Install HIP SDK 5.7.1 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html
 
 ### Install ZLUDA
-Download ZLUDA.zip from https://github.com/lshqqytiger/ZLUDA/releases/tag/v3.4-win and unzip it to a recognisable folder.
+Download the latest ZLUDA.zip from https://github.com/lshqqytiger/ZLUDA/releases/ and unzip it to a recognisable folder.
+_Note: Due to the way `zluda.exe` hooks certain .dll files, Windows Defender may report this zip containing a virus. Since SD.Next doesn't use `zluda.exe` you safely allow ZLUDA.zip on your system.)_
+_You can view the VirusTotal report [here]https://www.virustotal.com/gui/file/9d30876e129b388e268921cd0be13c6a96e98c597289dd339769fb3c3902ba58?nocache=1_
 
 ### Add folders to PATH
 Add the ZLUDA folder and `%HIP_PATH%bin` to your PATH.  
@@ -71,3 +73,14 @@ Head on over to the System Tab and open Compute Settings. Change the Attention o
 Now try to generate something.  
 This should take a fair while (10-15mins) to compile, but this compilation should only need to be done once.  
 Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. Eventually your image will start generating.
+
+### Experimental Speed Increase Using deepcache
+Open cmd in your SD.Next folder
+Run `venv\scripts\activate`
+Run `pip install deepcache`
+Close cmd window.
+
+Start SD.Next, head on over to System Tab > Compute Settings.
+Scroll down to "Model Compile" and tick the 'Model', 'VAE', and 'Text Encoder' boxes.
+Select "deep-cache" as your Model compile backend.
+Apply and Shutdown.
