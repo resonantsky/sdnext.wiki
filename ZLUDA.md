@@ -25,7 +25,9 @@ or
 
 (from a current SD.Next install folder)  
 `git checkout dev`  
-`git pull`
+`git pull`  
+
+_Note: ZLUDA functions best in Diffusers Backend, where certain Diffusers-only options are available_  
 
 ### Install HIP SDK
 Install HIP SDK 5.7.1 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html
