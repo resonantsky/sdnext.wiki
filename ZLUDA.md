@@ -16,15 +16,14 @@ If your GPU is not on the list, then you'll be unable to use ZLUDA.
 
 Note: If you have an integrated GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable. Learn more [here](https://github.com/vosen/ZLUDA?tab=readme-ov-file#hardware).
 
-### Install or checkout dev
-Install or checkout SD.Next dev and run it. Once the UI is up and running, quit out.
+### Install or Update SD.Next
+Install SD.Next and run it. Once the UI is up and running, quit out.
 
-`git clone -b dev https://github.com/vladmandic/automatic`
+`git clone https://github.com/vladmandic/automatic`
 
-or 
+or Update SD.Next
 
 (from a current SD.Next install folder)  
-`git checkout dev`  
 `git pull`  
 
 _Note: ZLUDA functions best in Diffusers Backend, where certain Diffusers-only options are available_  
