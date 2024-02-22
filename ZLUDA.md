@@ -19,8 +19,8 @@ Note: If you have an integrated GPU (iGPU), you may need to disable it, or use t
 ### Install or Update SD.Next
 Install SD.Next and run it. Once the UI is up and running, quit out.
 
-`git clone https://github.com/vladmandic/automatic`
-then
+`git clone https://github.com/vladmandic/automatic`  
+then  
 `webui.bat`
 
 or Update SD.Next
