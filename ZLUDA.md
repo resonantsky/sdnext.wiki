@@ -75,7 +75,7 @@ If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx
 Start SD.Next (`webui.bat --use-cuda --debug --autolaunch`)  
 Head on over to the System Tab and open Compute Settings. Change the Attention optimization method to Dynamic Batch-matrix-matrix. Apply, Shutdown and Restart SD.Next.  
 Now try to generate something.  
-This should take a fair while (10-15mins) to compile, but this compilation should only need to be done once.  
+This should take a fair while (10-15mins, or even longer; some reports state over an hour) to compile, but this compilation should only need to be done once.  
 Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. Eventually your image will start generating.
 
 ### Experimental Speed Increase Using deepcache (optional)
