@@ -22,8 +22,8 @@ Install SD.Next and run it. Once the UI is up and running, quit out.
 `git clone https://github.com/vladmandic/automatic`  
 then  
 `webui.bat --use-directml --autolaunch`
-  
-  
+<br /><br />
+
 or Update SD.Next
 
 (from a current SD.Next install folder)  
