@@ -32,7 +32,7 @@ or Update SD.Next
 _Note: ZLUDA functions best in Diffusers Backend, where certain Diffusers-only options are available_  
 
 ### Install HIP SDK
-Install HIP SDK 5.7.1 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html
+Install HIP SDK 5.7 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html
 
 ### Install ZLUDA
 Download the latest ZLUDA.zip from https://github.com/lshqqytiger/ZLUDA/releases/ and unzip it to a recognisable folder.
