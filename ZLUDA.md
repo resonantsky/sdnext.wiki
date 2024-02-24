@@ -16,41 +16,8 @@ If your GPU is not on the list, then you'll be unable to use ZLUDA.
 
 Note: If you have an integrated GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable. Learn more [here](https://github.com/vosen/ZLUDA?tab=readme-ov-file#hardware).
 
-### Install or Update SD.Next
-Install SD.Next and run it. Once the UI is up and running, quit out.
-
-`git clone https://github.com/vladmandic/automatic -b dev`  
-then  
-`webui.bat --use-directml --autolaunch`
-<br /><br />
-
-or Update SD.Next
-
-(from a current SD.Next install folder)  
-`git switch dev`
-then
-`git pull`  
-
-_Note: ZLUDA functions best in Diffusers Backend, where certain Diffusers-only options are available_  
-
 ### Install HIP SDK
 Install HIP SDK 5.7 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html
-
-### Install ZLUDA
-Download the latest ZLUDA.zip from https://github.com/lshqqytiger/ZLUDA/releases/ and unzip it to a recognisable folder.
-_Note: Due to the way `zluda.exe` hooks certain .dll files, Windows Defender may report this zip containing a virus. Since SD.Next doesn't use `zluda.exe` you can safely allow `ZLUDA.zip` on your system. You can also delete the `zluda.exe` file from your system, if you like.)_
-_You can view the VirusTotal report [here](https://www.virustotal.com/gui/file/9d30876e129b388e268921cd0be13c6a96e98c597289dd339769fb3c3902ba58?nocache=1)._
-
-### Add folders to PATH
-Add the ZLUDA folder and `%HIP_PATH%bin` to your PATH.  
-https://www.wikihow.com/Change-the-PATH-Environment-Variable-on-Windows
-
-### Install CUDA Torch
-Open Command Prompt/Terminal in SD.Next folder.
-
-Run these one at a time;  
-`.\venv\Scripts\activate`  
-`pip uninstall torch torchvision torch-directml -y`  
 
 ### Replace HIP SDK library files for GPU architectures gfx1031 and gfx1032
 Go to https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html and find your GPU model.  
@@ -64,16 +31,34 @@ If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx
 5. Drag and drop the `library` folder from ROCmLibs.zip into `%HIP_PATH%bin\rocblass` (The folder you opened in step 1).
 6. Reboot PC
 
+
+### Install or Update SD.Next
+Install SD.Next;
+
+`git clone -b dev https://github.com/vladmandic/automatic`  
+then  
+`webui.bat --use-zluda --debug --autolaunch`
+<br /><br />
+
+or Update SD.Next
+
+(from a current SD.Next install folder)  
+`git switch dev`  
+`git pull`  
+`webui.bat --use-zluda --debug --autolaunch --reinstall`  
+_(after running successfully once, you can remove `--reinstall`)_  
+
+_Note: ZLUDA functions best in Diffusers Backend, where certain Diffusers-only options are available_  
+
 ### Compilation, Settings, and First Generation
-Start SD.Next (`webui.bat --use-zluda --debug --autolaunch`)  
-Head on over to the System Tab and open Compute Settings. Change the Attention optimization method to Dynamic Batch-matrix-matrix. Apply, Shutdown and Restart SD.Next.  
-Now try to generate something.  
+After the UI starts, try to generate something.  
 This should take a fair while (10-15mins, or even longer; some reports state over an hour) to compile, but this compilation should only need to be done once.  
 Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. Eventually your image will start generating.
 
 ### Experimental Speed Increase Using deepcache (optional)
 
 Start SD.Next, head on over to System Tab > Compute Settings.  
+Set "Attention optimization method" to "Dynamic Attention BMM"  
 Scroll down to "Model Compile" and tick the 'Model', 'VAE', and 'Text Encoder' boxes.  
 Select "deep-cache" as your Model compile backend.  
-Apply and Shutdown.
+Apply and Shutdown, and restart SD.Next.
