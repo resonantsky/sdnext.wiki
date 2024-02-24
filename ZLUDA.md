@@ -19,7 +19,7 @@ Note: If you have an integrated GPU (iGPU), you may need to disable it, or use t
 ### Install or Update SD.Next
 Install SD.Next and run it. Once the UI is up and running, quit out.
 
-`git clone https://github.com/vladmandic/automatic`  
+`git clone https://github.com/vladmandic/automatic -b dev`  
 then  
 `webui.bat --use-directml --autolaunch`
 <br /><br />
@@ -27,6 +27,8 @@ then
 or Update SD.Next
 
 (from a current SD.Next install folder)  
+`git switch dev`
+then
 `git pull`  
 
 _Note: ZLUDA functions best in Diffusers Backend, where certain Diffusers-only options are available_  
@@ -49,17 +51,6 @@ Open Command Prompt/Terminal in SD.Next folder.
 Run these one at a time;  
 `.\venv\Scripts\activate`  
 `pip uninstall torch torchvision torch-directml -y`  
-`pip install torch==2.2.0 torchvision --index-url https://download.pytorch.org/whl/cu118`
-
-### Replace .dll files
-From ZLUDA's folder, make a copy of `cublas.dll`, `cusparse.dll` and `nvrtc.dll`.
-
-Rename like this:
-- `cublas.dll` → `cublas64_11.dll`
-- `cusparse.dll` → `cusparse64_11.dll`
-- `nvrtc.dll` → `nvrtc64_112_0.dll`
-
-Copy these to files to `sdnext_install_folder\venv\Lib\site-packages\torch\lib`, overwriting files that are there.
 
 ### Replace HIP SDK library files for GPU architectures gfx1031 and gfx1032
 Go to https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html and find your GPU model.  
@@ -74,7 +65,7 @@ If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx
 6. Reboot PC
 
 ### Compilation, Settings, and First Generation
-Start SD.Next (`webui.bat --use-cuda --debug --autolaunch`)  
+Start SD.Next (`webui.bat --use-zluda --debug --autolaunch`)  
 Head on over to the System Tab and open Compute Settings. Change the Attention optimization method to Dynamic Batch-matrix-matrix. Apply, Shutdown and Restart SD.Next.  
 Now try to generate something.  
 This should take a fair while (10-15mins, or even longer; some reports state over an hour) to compile, but this compilation should only need to be done once.  
