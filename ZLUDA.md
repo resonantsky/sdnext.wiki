@@ -44,7 +44,7 @@ If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx
 ### Install or Update SD.Next
 Install SD.Next;
 
-`git clone -b dev https://github.com/vladmandic/automatic`  
+`git clone https://github.com/vladmandic/automatic`  
 then  
 `webui.bat --use-zluda --debug --autolaunch`
 <br /><br />
@@ -52,7 +52,6 @@ then
 or Update SD.Next
 
 (from a current SD.Next install folder)  
-`git switch dev`  
 `git pull`  
 `webui.bat --use-zluda --debug --autolaunch --reinstall`  
 _(after running successfully once, you can remove `--reinstall`)_  
