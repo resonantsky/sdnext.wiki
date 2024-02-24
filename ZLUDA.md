@@ -12,7 +12,8 @@ _This guide assumes you have [git and python](https://github.com/vladmandic/auto
 
 #### Compatible GPUs
 A list of compatible GPUs can be found [here](https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html).
-If your GPU is not on the list, then you'll be unable to use ZLUDA.  
+If your GPU is not on the list, then you may be unable to use ZLUDA.  
+_(Note: Work is being done to support more GPUs)_  
 
 Note: If you have an integrated GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable. Learn more [here](https://github.com/vosen/ZLUDA?tab=readme-ov-file#hardware).
 
