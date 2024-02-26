@@ -26,7 +26,7 @@ _Note: Due to the way zluda.exe hooks certain .dll files, Windows Defender may r
 Install HIP SDK 5.7 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html
 
 ### Add folders to PATH
-Add the ZLUDA folder and %HIP_PATH%bin to your PATH.  
+Add the ZLUDA folder and `%HIP_PATH%bin` to your PATH.  
 https://github.com/brknsoul/ROCmLibs/wiki/Adding-folders-to-PATH
 
 ### Replace HIP SDK library files for GPU architectures gfx1031 and gfx1032
