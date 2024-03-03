@@ -37,7 +37,7 @@ If you want to understand more how Stable Diffusion works:
 
 ## Platform specific wikis  
 
-▹ [Torch CUDA](Torch-CUDA-Notes) | [IntelArc](Intel-ARC) | [DirectML](DirectML) | [OpenVINO](OpenVINO) | [ONNX+Olive](ONNX Runtime20&%20Olive) | [ZLUDA](ZLUDA)
+▹ [Torch CUDA](Torch-CUDA-Notes) | [IntelArc](Intel-ARC) | [DirectML](DirectML) | [OpenVINO](OpenVINO) | [ONNX+Olive](ONNX-Runtime-&-Olive) | [ZLUDA](ZLUDA)
 
 Also check platform comparison [benchmarks](Benchmark).
 
