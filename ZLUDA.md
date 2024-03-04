@@ -57,6 +57,9 @@ then
 or Update SD.Next
 
 (from a current SD.Next install folder)  
+`venv\scripts\activate`
+pip uninstall -y torch-directml torch
+`deactivate`
 `git pull`  
 `webui.bat --use-zluda --debug --autolaunch --reinstall`  
 _(after running successfully once, you can remove `--reinstall`)_  
