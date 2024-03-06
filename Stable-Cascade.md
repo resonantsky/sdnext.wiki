@@ -6,17 +6,13 @@ Original repo: <https://github.com/Stability-AI/StableCascade>
 
 *Note*: Those steps will be removed for the release version
 
-- Install `diffusers` side branch:
-  > pip install -U git+https://github.com/kashif/diffusers.git@wuerstchen-v3
+- Install `diffusers` dev:
+  > pip uninstall diffusers
+  > pip install https://github.com/huggingface/diffusers/
 - use SD.Next from dev branch
   > git checkout dev
 - start with `--experimental` command line flag
   > ./webui --experimental --debug
-
-### Internal
-
-- Branch: <https://github.com/kashif/diffusers/tree/wuerstchen-v3>
-- PR: <https://github.com/huggingface/diffusers/pull/6487>
 
 ## Use
 
@@ -26,6 +22,7 @@ Original repo: <https://github.com/Stability-AI/StableCascade>
    without this, stable cascade will use ~16GB of VRAM  
 3. Select model from *Networks -> Models -> Reference*  
    and it will automatically be downloaded on first use and loaded into SD.Next  
+   attempting to load a manually downloaded safetensors files is not supported as model requires special handling  
 
 ## Resources
 
@@ -52,16 +49,11 @@ But any real performance is to be desired - 1024x1024 on RTX4090 using BF16 is b
   - **Prior** pipeline: 8.9 GB total = 1.3GB TextEncoder + 0.5 ImageEncoder + 7GB Stage C UNet
   - **Decoder** pipeline: 4.4 GB total = 3.0GB Stage B Decoder + 1.4GB Stage A VQGan VAE
 
-### Limitations
-
-- At the moment use of non-default variations are not supported  
-  Support for different variations as well as community fine-tuned models will be added in the future  
-- Preview is implemented, but temporarily disabled due to pipeline issues upstream  
-- Only `txt2img` workflows are supported as img2img requires use of additional model, `effnet` encoder  
-
 ## Variations
 
 ### Overview
+
+*Note* this is included as reference only as loading different variations is currently not supported
 
 Stable cascade is a 3-stage model split into two pipelines (so-called *prior* and *decoder*) and comes into two main variations: **Full** and **Lite**  
 You can select which one to use from Networks -> Models -> Reference  
