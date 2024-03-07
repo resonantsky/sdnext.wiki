@@ -6,6 +6,7 @@ Original repo: <https://github.com/Stability-AI/StableCascade>
 
 *Note*: Those steps will be removed for the release version
 
+- install sdnext as usual and start it so all requirements are installed
 - Install `diffusers` dev:
   > pip uninstall diffusers
   > pip install git+https://github.com/huggingface/diffusers/
