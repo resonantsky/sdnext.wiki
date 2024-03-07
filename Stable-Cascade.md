@@ -8,7 +8,7 @@ Original repo: <https://github.com/Stability-AI/StableCascade>
 
 - Install `diffusers` dev:
   > pip uninstall diffusers
-  > pip install https://github.com/huggingface/diffusers/
+  > pip install git+https://github.com/huggingface/diffusers/
 - use SD.Next from dev branch
   > git checkout dev
 - start with `--experimental` command line flag
