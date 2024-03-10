@@ -31,7 +31,7 @@ Install HIP SDK 5.7 from https://www.amd.com/en/developer/resources/rocm-hub/hip
 Add the ZLUDA folder<sup>*</sup> and `%HIP_PATH%bin` to your PATH.  
 https://github.com/brknsoul/ROCmLibs/wiki/Adding-folders-to-PATH
 
-<sup>*</sup>_Note: If installing via the dev branch, ZLUDA's path will be automatically added._
+<sup>*</sup>_Note: If installing via the dev branch, ZLUDA's path will be automatically added. However, you'll still need to add `%HIP_PATH%bin` yourself._
 
 ### Replace HIP SDK library files for GPU architectures gfx1031 and gfx1032
 Go to https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html and find your GPU model.  
