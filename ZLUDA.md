@@ -27,6 +27,11 @@ _Note: Due to the way zluda.exe hooks certain .dll files, Windows Defender may r
 ### Install HIP SDK
 Install HIP SDK 5.7 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html
 
+### Install Perl
+Install Perl https://strawberryperl.com/
+
+The `hipconfig` command does not work without Perl
+
 ### Add folders to PATH
 Add the ZLUDA folder<sup>*</sup> and `%HIP_PATH%bin` to your PATH.  
 https://github.com/brknsoul/ROCmLibs/wiki/Adding-folders-to-PATH
