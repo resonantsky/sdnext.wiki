@@ -51,6 +51,8 @@
 
 - `--use-rocm`: Force use AMD ROCm backend. Enabling this flag (`True`) forces the use of the AMD ROCm backend. The default is `False`, and you can set it to `True` using the environment variable `SD_USEROCM`.
 
+- `--use-zluda`: Force use [ZLUDA](https://github.com/vosen/ZLUDA) backend. Enabling this flag (`True`) forces the use of the AMD ROCm backend wrapped with ZLUDA. The default is `False`. You should not have `torch` installed before enabling this flag.
+
 ### IPEX Environment Variables
 
 - `DISABLE_IPEXRUN`: Disable ipexrun for Intel ARC. If you encounter memory pointer or SIGSEGV-related errors on Linux, you can try setting this environment variable to `True` to disable ipexrun.
