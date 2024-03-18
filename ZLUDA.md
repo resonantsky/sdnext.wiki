@@ -72,7 +72,7 @@ _(after running successfully once, you can remove `--reinstall`)_
 _Note: ZLUDA functions best in Diffusers Backend, where certain Diffusers-only options are available_  
 
 ### Compilation, Settings, and First Generation
-After the UI starts, head on over to System Tab > Compute Settings
+After the UI starts, head on over to System Tab > Compute Settings  
 Set "Attention optimization method" to "Dynamic Attention BMM"  
 Now, try to generate something.  
 This should take a fair while (10-15mins, or even longer; some reports state over an hour) to compile, but this compilation should only need to be done once.  
