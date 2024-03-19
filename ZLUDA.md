@@ -21,7 +21,7 @@ Note: If you have an integrated GPU (iGPU), you may need to disable it, or use t
 ZLUDA is now auto-installed, and automatically added to PATH, when starting webui.bat with `--use-zluda`.
 
 ### Install HIP SDK
-Install HIP SDK 5.7 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html
+Install HIP SDK 5.7 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html  
 So long as your regular AMD GPU driver is up to date, you don't need to install the PRO driver HIP SDK suggests.
 
 ### Add folders to PATH
