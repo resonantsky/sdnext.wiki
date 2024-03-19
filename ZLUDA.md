@@ -18,11 +18,10 @@ _(Note: Work is being done to support more GPUs)_
 Note: If you have an integrated GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable. Learn more [here](https://github.com/vosen/ZLUDA?tab=readme-ov-file#hardware).
 
 
-### Install ZLUDA (can be skipped in dev branch<sup>*</sup>)
+### Install ZLUDA
 Download the latest ZLUDA.zip from https://github.com/lshqqytiger/ZLUDA/releases/ and unzip it to a recognisable folder.  
 _Note: Due to the way zluda.exe hooks certain .dll files, Windows Defender may report this zip containing a virus. Since SD.Next doesn't use zluda.exe you can safely allow ZLUDA.zip on your system. You can also delete the zluda.exe file from your system, if you like. You can view the VirusTotal report [here](https://www.virustotal.com/gui/file/9d30876e129b388e268921cd0be13c6a96e98c597289dd339769fb3c3902ba58?nocache=1)._  
 
-<sup>*</sup>_Installing ZLUDA for the first time in the dev branch will automatically install ZLUDA and add itself to your PATH._
 
 ### Install HIP SDK
 Install HIP SDK 5.7 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html
@@ -33,10 +32,11 @@ Install Perl https://strawberryperl.com/
 The `hipconfig` command does not work without Perl
 
 ### Add folders to PATH
-Add the ZLUDA folder<sup>*</sup> and `%HIP_PATH%bin` to your PATH.  
-https://github.com/brknsoul/ROCmLibs/wiki/Adding-folders-to-PATH
+Add `%HIP_PATH%bin` to your PATH.  
+https://github.com/brknsoul/ROCmLibs/wiki/Adding-folders-to-PATH  
 
-<sup>*</sup>_Note: If installing via the dev branch, ZLUDA's path will be automatically added. However, you'll still need to add `%HIP_PATH%bin` yourself._
+_Note: `%HIP_PATH%bin` typically relates to `"C:\Program Files\AMD\ROCm\5.7\bin"`, assuming Windows is installed on C:._
+
 
 ### Replace HIP SDK library files for GPU architectures gfx1031 and gfx1032
 Go to https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html and find your GPU model.  
