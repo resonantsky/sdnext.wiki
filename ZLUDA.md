@@ -22,6 +22,7 @@ ZLUDA is now auto-installed, and automatically added to PATH, when starting webu
 
 ### Install HIP SDK
 Install HIP SDK 5.7 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html
+So long as your regular AMD GPU driver is up to date, you don't need to install the PRO driver HIP SDK suggests.
 
 ### Add folders to PATH
 Add `%HIP_PATH%bin` to your PATH.  
