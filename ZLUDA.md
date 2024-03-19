@@ -17,6 +17,9 @@ _(Note: Work is being done to support more GPUs)_
 
 Note: If you have an integrated GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable. Learn more [here](https://github.com/vosen/ZLUDA?tab=readme-ov-file#hardware).
 
+### Install ZLUDA
+ZLUDA is now auto-installed, and automatically added to PATH, when starting webui.bat with `--use-zluda`.
+
 ### Install HIP SDK
 Install HIP SDK 5.7 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html
 
