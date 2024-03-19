@@ -17,19 +17,8 @@ _(Note: Work is being done to support more GPUs)_
 
 Note: If you have an integrated GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable. Learn more [here](https://github.com/vosen/ZLUDA?tab=readme-ov-file#hardware).
 
-
-### Install ZLUDA
-Download the latest ZLUDA.zip from https://github.com/lshqqytiger/ZLUDA/releases/ and unzip it to a recognisable folder.  
-_Note: Due to the way zluda.exe hooks certain .dll files, Windows Defender may report this zip containing a virus. Since SD.Next doesn't use zluda.exe you can safely allow ZLUDA.zip on your system. You can also delete the zluda.exe file from your system, if you like. You can view the VirusTotal report [here](https://www.virustotal.com/gui/file/9d30876e129b388e268921cd0be13c6a96e98c597289dd339769fb3c3902ba58?nocache=1)._  
-
-
 ### Install HIP SDK
 Install HIP SDK 5.7 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html
-
-### Install Perl
-Install Perl https://strawberryperl.com/
-
-The `hipconfig` command does not work without Perl
 
 ### Add folders to PATH
 Add `%HIP_PATH%bin` to your PATH.  
