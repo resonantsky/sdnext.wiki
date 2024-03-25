@@ -4,7 +4,7 @@ Original repo: <https://github.com/Stability-AI/StableCascade>
 
 ## Install: Experimental only
 
-*Note*: Those steps will be removed for the release version
+*Note*: Those steps are no longer necessary for the release version
 
 - install SD.Next as usual and start it so all requirements are installed
 - Install `diffusers` dev:
