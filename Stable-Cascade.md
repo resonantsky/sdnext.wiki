@@ -2,19 +2,6 @@
 
 Original repo: <https://github.com/Stability-AI/StableCascade>
 
-## Install: Experimental only
-
-*Note*: Those steps are no longer necessary for the release version
-
-- install SD.Next as usual and start it so all requirements are installed
-- Install `diffusers` dev:
-  > pip uninstall diffusers
-  > pip install git+https://github.com/huggingface/diffusers/
-- use SD.Next from dev branch
-  > git checkout dev
-- start with `--experimental` command line flag
-  > ./webui --experimental --debug
-
 ## Use
 
 1. Set your compute precision in Settings -> Compute -> Precision  
@@ -22,7 +9,7 @@ Original repo: <https://github.com/Stability-AI/StableCascade>
     *Note*: **FP16** is not supported for this model  
 2. Enable model offloading in Settings -> Diffusers -> Model CPU offload  
    without this, stable cascade will use >16GB of VRAM  
-3. Recommended: Set sampler to *Default*
+3. Recommended: Set sampler to *Default*  
 4. Select model from *Networks -> Models -> Reference*  
    you can select either Full or Lite variation of the model
    and it will automatically be downloaded on first use and loaded into SD.Next  
