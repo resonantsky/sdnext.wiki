@@ -63,8 +63,6 @@
 
 - `IPEX_FORCE_ATTENTION_SLICE`: Force use dynamic attention slicing even if the GPU supports 64 bit. Useful with Intel Data Center GPU MAX series.
 
-- `DISABLE_IPEX_1024_WA`: Disable overriding 1024x1024 to 1080x1080 for Intel ARC. Setting this environment variable to `True` disables the override.
-
 
 ## Pathing
 
