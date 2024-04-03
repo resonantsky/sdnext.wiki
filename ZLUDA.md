@@ -91,5 +91,5 @@ This is PARTIAL and INCOMPLETE support of a performance library, ZLUDA DNN. Most
 
 RX 7900 XTX, not a optimal settings.
 
-without DNN: 16.66~16.9it/s
-with DNN: 17.1~17.4it/s
+without DNN: 16.66 ~ 16.9it/s
+with DNN: 17.1 ~ 17.4it/s
