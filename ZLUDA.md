@@ -76,7 +76,7 @@ Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. E
 
 ## Experimental Settings
 
-#### Sections below are **optional** and **highly experimental**, and aren't required to start generating images. Ensure you can generate images first _before_ trying these.
+#### Sections below are _optional_ and _highly experimental_, and aren't required to start generating images. Ensure you can generate images first _before_ trying these.
 
 ### Experimental Speed Increase Using deepcache (optional)
 
