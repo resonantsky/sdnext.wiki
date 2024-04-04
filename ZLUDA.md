@@ -71,6 +71,13 @@ Now, try to generate something.
 This should take a fair while (10-15mins, or even longer; some reports state over an hour) to compile, but this compilation should only need to be done once.  
 Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. Eventually your image will start generating.
 
+
+***
+
+## Experimental Adjustments
+
+#### Sections below are **optional** and aren't required to start generating images. Ensure you can generate images first _before_ trying these.
+
 ### Experimental Speed Increase Using deepcache (optional)
 
 Start SD.Next, head on over to System Tab > Compute Settings.  
