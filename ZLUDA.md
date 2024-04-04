@@ -74,7 +74,7 @@ Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. E
 
 ***
 
-## Experimental Adjustments
+## Experimental Settings
 
 #### Sections below are **optional** and aren't required to start generating images. Ensure you can generate images first _before_ trying these.
 
