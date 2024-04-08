@@ -49,7 +49,7 @@ Pick Linux distro to use:
 Recommended is **Ubuntu-22.04 LTS**  
 Install it:
 
-> wsl --install Ubuntu-22.04
+> wsl --install -d Ubuntu-22.04
 
     Installing: Ubuntu 22.04 LTS
 
