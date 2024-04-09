@@ -12,10 +12,10 @@ _This guide assumes you have [git and python](https://github.com/vladmandic/auto
 
 #### Compatible GPUs
 A list of compatible GPUs can be found [here](https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html).
-If your GPU is not on the list, Work is being done ten you may need to build your own roclabs,please follow the instructions in last steps.  
+If your GPU is not on the list, you may need to build your own roclabs,please follow the instructions in last steps.  
 _(Note: including intergrated GPUs)_  
 
-Note: If you have an integrated GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable. Learn more [here](https://github.com/vosen/ZLUDA?tab=readme-ov-file#hardware).othewise , you may need to follow the 
+Note: If you have an integrated GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable. Learn more [here](https://github.com/vosen/ZLUDA?tab=readme-ov-file#hardware).
 
 ### Install ZLUDA
 ZLUDA is now auto-installed, and automatically added to PATH, when starting webui.bat with `--use-zluda`.
@@ -106,6 +106,7 @@ RX 7900 XTX, not a optimal settings.
 - with DNN: 17.1 ~ 17.4it/s
 
 ## Last steps ,Extra: if you do not need build roclabs or already have library ,please skip this .
+make sure have the listed software available on you PC (On windows,Linux is not apply to this approach )
 1. Visual Studio 2022
 1. Python
 1. Strawberry Perl
