@@ -12,10 +12,10 @@ _This guide assumes you have [git and python](https://github.com/vladmandic/auto
 
 #### Compatible GPUs
 A list of compatible GPUs can be found [here](https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html).
-If your GPU is not on the list, then you may be unable to use ZLUDA.  
-_(Note: Work is being done to support more GPUs)_  
+If your GPU is not on the list, Work is being done ten you may need to build your own roclabs,please follow the instructions in last steps.  
+_(Note: including intergrated GPUs)_  
 
-Note: If you have an integrated GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable. Learn more [here](https://github.com/vosen/ZLUDA?tab=readme-ov-file#hardware).
+Note: If you have an integrated GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable. Learn more [here](https://github.com/vosen/ZLUDA?tab=readme-ov-file#hardware).othewise , you may need to follow the 
 
 ### Install ZLUDA
 ZLUDA is now auto-installed, and automatically added to PATH, when starting webui.bat with `--use-zluda`.
@@ -43,6 +43,7 @@ If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx
 5. Drag and drop the `library` folder from ROCmLibs.zip into `%HIP_PATH%bin\rocblas` (The folder you opened in step 1).
 6. Reboot PC
 
+If your GPU model not in the HIP SDK column or not availalbe in the above list, follow the instructions in Last steps to build your own RocblasLibs; 
 
 ### Install or Update SD.Next
 Install SD.Next;
@@ -103,3 +104,38 @@ RX 7900 XTX, not a optimal settings.
 
 - without DNN: 16.66 ~ 16.9it/s
 - with DNN: 17.1 ~ 17.4it/s
+
+## Last steps ,Extra: if you do not need build roclabs or already have library ,please skip this .
+1. Visual Studio 2022
+1. Python
+1. Strawberry Perl
+1. CMake
+1. Git
+1. HIP SDK ( mentioned in first step)
+1. Download 
+[ rocblas ]( https://github.com/ROCm/rocBLAS) and [ Tensile ]( https://github.com/ROCm/Tensile)（ download Tensile 4.38.0 for ROCm 5.7.0 ( latest) on windows)， replace ` CMakeLists.txt ` if you download the ` tensile 4.38.0 `from release page please replace `cmakeLists` in `Tensile/tree/develop/Tensile/Source/lib/CMakeLists.txt ` with this [  CMakeLists.txt  ](https://github.com/ROCm/Tensile/tree/develop/Tensile/Source/lib/CMakeLists.txt), put in same fold , eg , `rocm`( more information from  [  rocm official guide   ](https://rocmdocs.amd.com/projects/rocBLAS/en/latest/Windows_Install_Guide.html))
+
+Download [ Tensile-fix-fallback-arch-build.patch ]( https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU-/blob/main/Tensile-fix-fallback-arch-build.patch) place in `Tensile` folder .for example` C:\ROCM\Tensile-rocm-5.7.0`
+open the terminal in `Tensile-rocm-5.7.0  `
+
+	git apply Tensile-fix-fallback-arch-build.patch
+
+in the rocm/rocBLAS , run 
+     
+	 python rdeps.py
+
+( if you encounter any mistakes , try to google and fix with it or try it again  )
+after done . try next step
+
+	python rmake.py -a "gfx1101;gfx1103" --lazy-library-loading --no-merge-architectures -t "C:\rocm\Tensile-rocm-5.7.0
+
+the`gfx1101,gfx1103`change  to your` gpu or apu namber `.
+
+After successful compilation, rocblas.dll will be generated in the `build\release\staging folder`. On my computer, the file path is `C:\ROCM\rocBLAS-rocm-5.7.0\build\release\staging\rocblas.dll`
+
+In addition, some Tensile data files will also be produced in: `C:\ROCM\rocBLAS-rocm-5.7.0\build\release\Tensile\library`
+
+To compile HIP SDK programs that use hipBLAS/rocBLAS, you gotta replace the rocblas.dll file in the SDK with the one you just made yourself, Then,  Place `rocblas.dll `into `C:\Program Files\AMD\ROCm\5.7\bin` and the Tensile data files in the `rocblas\library folder`, relative to the `rocblas.dll `file (which is at `C:\Program Files\AMD\ROCm\5.7\bin\rocblas\library`, innit?). Once that's done, your program should run smooth as silk on the designated graphics card"
+
+Note: you need to change coresponding data in`Tensile/Common.py` in tensile library .change data in `" globalParameters["SupportedISA"]" `and `"CACHED_ASM_CAPS"` add data of your`gpu number` .and choose the simliar gpu achetecture. eg `RND3`, then copy and put below with your gpu number and others availble gpu data . if you want more perfect , you may try to use the data availbe in` rocBLAS\library\src\blas3\Tensile\Logic\asm_full `, change the data in their , eg, `navi32,31 , `you may build a new fold there name` navi 3x `, copy the files in` navi32`to `navi 3x`, then open the vs code or visual studio or any other code editor to replace the gpu number .save it . and use` navi 3x` in your ` Tensile/Common.py`in terms of  `"CACHED_ASM_CAPS" `.
+All done .
