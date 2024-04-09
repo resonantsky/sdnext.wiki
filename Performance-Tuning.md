@@ -71,6 +71,13 @@ Linux users, you'll want to export that in your .bashrc file (then source it). Z
 
 Note that you can do the install of stable-fast while SDNext is already running in another terminal, it will attempt to load the library when you select it, so there is no need to shut down or restart.
 
+### OneDiff  
+
+Linux (and perhaps Mac) users may also use `OneDiff`, which should be better/faster/stronger than `Stable-Fast`, though you will need to manually execute a `pip install -U onediff` from a venv console to install the necessary libraries.  
+
+NOTE: Do NOT compile the Text Encoder with OneDiff, it makes things slower.  
+
+If you want to thank anyone for OneDiff support, hit up @aifartist on our Discord.  
 
 ## Inference options
 
