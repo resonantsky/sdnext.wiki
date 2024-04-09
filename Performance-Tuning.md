@@ -32,7 +32,7 @@ All of that being said, Original mode is going to be retired at some point in th
 
 *Note: Changing any of the settings on this page will require you to, at the least, unload the model and then reload it (after hitting apply!), as these settings are applied on model load, not in realtime.*
 
-Generally speaking, for most cards our user-base has (mostly nvidia on windows judging by discord roles, so using CUDA), you are going to want the settings below (BF16 is good too).  
+Generally speaking, for most GPUs our user-base has (mostly Nvidia on Windows judging by discord roles, so using CUDA), you are going to want the settings below (BF16 is possible too if using 30xx+).  
 
 Good settings:  
 
@@ -43,8 +43,12 @@ Bad settings:
 ![Bad-compute1](https://github.com/vladmandic/automatic/assets/108482020/508d8da6-adf6-484e-a503-f640fa251e29)  
 
 
-In general, using any of these selected "bad" settings is considered a bad thing, you only want to use any of these if necessary to make your card work with SD. They're slower and use up a lot more memory. *Unless you're on OpenVINO, things show up as fp32 there anyway due to how it works.*
+In general, using any of these selected "bad" settings is considered a bad thing, you only want to use any of these if necessary to make your card work with SD. They're slower and use up a lot more memory. *Unless you're on OpenVINO, things show up as fp32 there anyway due to how it works. Leave that alone*
 
+That being said, if you are having strange issues with squares and whatnot and you're on something other than a newer Nvidia GPU (2000s and up?), you may wish to try these settings. Upcast sampling is the better version of --no-half, use it if at all possible.  
+Try these one by one, unload the model, reload the model, then test generate, hopefully you will find one, or a combination that works.  
+
+![CopyQ lQSCVs](https://github.com/vladmandic/automatic/assets/108482020/a9ef1145-8f51-4426-93d4-7ba621946417)
 
 ### Model Compile
 
@@ -52,9 +56,20 @@ To use any of the model compile options, you must select via the checkboxes, at 
 
 #### Stable-fast
 
-Stable-fast is one of the model compiling options, and if you can use it with your setup (hardware and software), you should, as it's a big speed-up. First you will need to open a terminal, activate the venv for sdnext, and from the root sdnext folder (typically *automatic*), you will type `python cli\install-sf.py` and stand back while it hopefully works its magic, acquiring, or potentially compiling then installing the most recent version of stable-fast.
+Stable-fast is one of the model compiling options, and if you can use it with your setup (Nvidia GPUs, maybe Zluda), you should, as it's a big speed-up. First you will need to open a terminal, activate the venv for sdnext, and from the root sdnext folder (typically *automatic*), you will type `python cli\install-sf.py` and stand back while it hopefully works its magic, acquiring, or potentially compiling then installing the most recent version of stable-fast.  
 
-Note that you can do this while SDNext is already running in another terminal, it will attempt to load the library when you select it, so no need to restart.
+**At present, stable-fast only functions with torch 2.2.1 at most, so if your version of torch (as seen in System/System Info) is > 2.2.1 (which is should be), you may add this to your environment variables to force a lower version:**
+`TORCH_COMMAND=torch==2.2.1 torchvision==0.17.1 --index-url https://download.pytorch.org/whl/cu121`  
+
+**You will need to terminate SDNext and close the console you were using, then open a new one and start it up again for this to take effect.**  
+
+Windows users, that looks like this:  
+
+![CopyQ sHcrZt](https://github.com/vladmandic/automatic/assets/108482020/2ba65dc6-ad0c-40f3-9937-02243df4807e)  
+
+Linux users, you'll want to export that in your .bashrc file (then source it). Zero clue what Mac users need to do, probably something similar.
+
+Note that you can do the install of stable-fast while SDNext is already running in another terminal, it will attempt to load the library when you select it, so there is no need to shut down or restart.
 
 
 ## Inference options
@@ -80,19 +95,22 @@ You can easily use it at 0.3-0.4, performance goes up as the number does, going 
 ![CopyQ HmmAXj](https://github.com/vladmandic/automatic/assets/108482020/6741f100-50a5-4d75-9465-4bc8df374a65)  
 
 
-**Bear in mind that it does have a slight quality impact on your image, greater the higher the setting, and will make perfect reproduction from the same seed and prompt impossible afaik.**
+**Honestly, 0.5 and up is the real performance gain, but you test and decide yourself.**  
+
+**Bear in mind that it does have a quality impact on your image, greater the higher the setting, and will make perfect reproduction from the same seed and prompt impossible afaik.**
 
 There is a new implementation along the same lines as ToMe, called ToDo, but works far better. That's in our queue for the near future!
 
 ### Hypertile
 
-*Overrides and is incompatible with ToMe, also can cause issues with some platforms, so if you get errors after turning this on, that might be why. Using Hypertile VAE might also cause issues, so try on and off. Hypertile is a much preferable option to Token Merging at the moment.*
+*Overrides and is incompatible with ToMe, also can cause issues with some platforms, so if you get errors after turning this on, that might be why. Using Hypertile VAE might also cause issues, so try on and off. Hypertile is a much preferable option to `Token Merging` at the moment.*
 
 
-As long as you enable `Hypertile UNet` you're good to go, the default settings should suffice, as 0 is auto-adjusting the tile size, it adapts to be half the size of your shortest image side.
-You may enable hypertile for the VAE, but leave that at 128 size. 
-We're unsure of the performance benefits, but they supposedly exist and that is the recommended value.
-You may of course screw with the swap size and UNet depth as you like, I did test them briefly but saw little benefit.
+As long as you enable `Hypertile UNet` you're good to go, the default settings should suffice, as 0 is auto-adjusting the tile size, it adapts to be half the size of your shortest image side.  
+
+Just don't even mess with `Hypertile VAE`, tends to cause more issues than it could possibly be worth, which isn't much.
+
+You may of course screw with the `swap size` and `UNet depth` as you like, I did test them briefly but saw some little benefit.
 
 **Default settings:**  
 
@@ -101,7 +119,8 @@ You may of course screw with the swap size and UNet depth as you like, I did tes
 
 **Suggested settings:**  
 
-![CopyQ EIBRDf](https://github.com/vladmandic/automatic/assets/108482020/637842a5-0b74-4d07-8ad8-f0a4ca9bd829)
+![Hypertile-Suggested](https://github.com/vladmandic/automatic/assets/108482020/c2d1ae3e-5cd0-4b4e-8776-e9730f0278a4)
+
 
 **Also has a quality impact, but I've never measured it personally**
 
