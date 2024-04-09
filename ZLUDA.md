@@ -49,6 +49,8 @@ Install SD.Next;
 
 `git clone https://github.com/vladmandic/automatic`  
 then  
+`cd automatic`  
+then  
 `webui.bat --use-zluda --debug --autolaunch`
 <br /><br />
 
