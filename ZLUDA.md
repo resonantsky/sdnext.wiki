@@ -83,6 +83,7 @@ Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. E
 | VRAM usage  | More     | Less   |
 | VRAM GC     | ❌        | ✅      |
 | Traning     | *        | ✅      |
+| Flash Attention | ❌   | ❌      |
 | FFT         | ❓        | ✅      |
 | FFTW        | ❓        | ❌      |
 | DNN         | ❓        | 🚧      |
@@ -90,6 +91,23 @@ Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. E
 | Source Code | Closed   | Opened |
 
 *: Known as possible, but uses too much VRAM to train stable diffusion models/LoRAs/etc.
+
+## Compatibility
+
+| DTYPE |            |
+|-------|------------|
+| FP64  | ✅          |
+| FP32  | ✅          |
+| FP16  | ✅          |
+| BF16  | ✅          |
+| LONG  | ✅          |
+| INT8  | ✅*         |
+| UINT8 | ✅*         |
+| INT4  | ❓          |
+| FP8   | ❌          |
+| BF8   | ❌          |
+
+*: Not tested.
 
 ***
 
