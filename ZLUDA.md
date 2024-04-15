@@ -38,8 +38,8 @@ If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx
 
 1. Go to `%HIP_PATH%bin\rocblas`
 2. Rename `library` to something else, like `origlibrary`
-3. Download [ROCmLibs.zip](https://github.com/brknsoul/ROCmLibs/raw/main/ROCmLibs.zip?download=)
-  i. Alternative: If you have a 6600 or 6600xt (gfx1032) GPU, give [Optimised_ROCmLibs_gfx1032.7z](https://github.com/brknsoul/ROCmLibs/raw/main/Optimised_ROCmLibs_gfx1032.7z?download=) a go. It seems to be about 50% faster. Thanks FremontDango!
+3. Download [ROCmLibs.zip](https://github.com/brknsoul/ROCmLibs/raw/main/ROCmLibs.zip?download=)  
+  i. Alternative: If you have a 6600 or 6600xt (gfx1032) GPU, give [Optimised_ROCmLibs_gfx1032.7z](https://github.com/brknsoul/ROCmLibs/raw/main/Optimised_ROCmLibs_gfx1032.7z?download=) a go. It seems to be about 50% faster. Thanks FremontDango!  
 4. Open the zip file.
 5. Drag and drop the `library` folder from ROCmLibs.zip into `%HIP_PATH%bin\rocblas` (The folder you opened in step 1).
 6. Reboot PC
