@@ -75,6 +75,21 @@ Now, try to generate something.
 This should take a fair while (10-15mins, or even longer; some reports state over an hour) to compile, but this compilation should only need to be done once.  
 Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. Eventually your image will start generating.
 
+## Comparison (DirectML)
+
+|             | DirectML | ZLUDA  |
+|-------------|----------|--------|
+| Speed       | Slower   | Faster |
+| VRAM usage  | More     | Less   |
+| VRAM GC     | ❌        | ✅      |
+| Traning     | *        | ✅      |
+| FFT         | ❓        | ✅      |
+| FFTW        | ❓        | ❌      |
+| DNN         | ❓        | 🚧      |
+| RTC         | ❓        | ❌      |
+| Source Code | Closed   | Opened |
+
+*: Known as possible, but uses too much VRAM to train stable diffusion models/LoRAs/etc.
 
 ***
 
