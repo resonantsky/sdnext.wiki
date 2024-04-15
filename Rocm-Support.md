@@ -5,7 +5,7 @@ OR if you are using intergrated GPU (igpu or APU) . and want it supported by HIP
 You may follow the guide below to build your rocBLAS 
 
 ## Extra: if you do not need build roclabs or already have library ,please skip this .
-Make sure you have the follow software availbe on your PC ,otherwise ,you make fail to build the roclabs.
+Make sure you have the follow software availbe on your PC ,otherwise ,you may fail to build the roclabs.
 1.  Visual Studio 2022
 1.  Python
 1.  Strawberry Perl
@@ -38,4 +38,5 @@ In addition, some Tensile data files will also be produced in: `C:\ROCM\rocBLAS-
 To compile HIP SDK programs that use hipBLAS/rocBLAS, you gotta replace the rocblas.dll file in the SDK with the one you just made yourself, Then,  Place `rocblas.dll `into `C:\Program Files\AMD\ROCm\5.7\bin` and the Tensile data files in the `rocblas\library folder`, relative to the `rocblas.dll `file (which is at `C:\Program Files\AMD\ROCm\5.7\bin\rocblas\library`, innit?). Once that's done, your program should run smooth as silk on the designated graphics card"
 
 Note: you need to change coresponding data in`Tensile/Common.py` in tensile library .change data in `" globalParameters["SupportedISA"]" `and `"CACHED_ASM_CAPS"` add data of your`gpu number` .and choose the simliar gpu achetecture. eg `RND3`, then copy and put below with your gpu number and others availble gpu data . if you want more perfect , you may try to use the data availbe in` rocBLAS\library\src\blas3\Tensile\Logic\asm_full `, change the data in their , eg, `navi32,31 , `you may build a new fold there name` navi 3x `, copy the files in` navi32`to `navi 3x`, then open the vs code or visual studio or any other code editor to replace the gpu number .save it . and use` navi 3x` in your ` Tensile/Common.py`in terms of  `"CACHED_ASM_CAPS" `.
+
 All done . Have a good lucy and Hope you enjoy it!
