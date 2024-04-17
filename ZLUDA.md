@@ -140,3 +140,13 @@ RX 7900 XTX, not a optimal settings.
 - without DNN: 16.66 ~ 16.9it/s
 - with DNN: 17.1 ~ 17.4it/s
 
+---
+
+### If you get a "ZLUDA: failed to automatically patch torch" error;  
+- Manually download the ZLUDA release marked with a green "latest" tag from https://github.com/lshqqytiger/ZLUDA/releases/  
+- Unzip it somewhere, like C:\ZLUDA  
+- Add C:\ZLUDA to your PATH following [this](https://github.com/brknsoul/ROCmLibs/wiki/Adding-folders-to-PATH) guide.  
+- Manually copy and rename the following files from C:\ZLUDA to [SD.Next Install Folder]\venv\Lib\site-packages\torch\lib;  
+	cublas.dll ->  cublas64_11.dll  
+	cusparse.dll ->  cusparse64_11.dll  
+	nvrtc.dll ->  nvrtc64_112_0.dll  
