@@ -20,7 +20,7 @@ Note: If you have an integrated GPU (iGPU), you may need to disable it, or use t
 ### Install Visual C++ Runtime
 _Note: Most everyone would have this anyway, since it comes with a lot of games, but there's no harm in trying to install it._  
 
-Grab the latest version of Visual C++ Runtime from https://aka.ms/vs/17/release/vc_redist.x86.exe (this is direct download link) and run it.  
+Grab the latest version of Visual C++ Runtime from https://aka.ms/vs/17/release/vc_redist.x86.exe (this is a direct download link) and then run it.  
 If you get the options to Repair or Uninstall, then you already have it installed and can click Cancel. Otherwise, install it.  
 
 ### Install ZLUDA
