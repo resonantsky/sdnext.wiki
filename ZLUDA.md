@@ -21,7 +21,7 @@ Note: If you have an integrated GPU (iGPU), you may need to disable it, or use t
 _Note: Most everyone would have this anyway, since it comes with a lot of games, but there's no harm in trying to install it._  
 
 Grab the latest version of Visual C++ Runtime from https://aka.ms/vs/17/release/vc_redist.x64.exe (this is a direct download link) and then run it.  
-If you get the options to Repair or Uninstall, then you already have it installed and can click Cancel. Otherwise, install it.  
+If you get the options to Repair or Uninstall, then you already have it installed and can click Close. Otherwise, install it.  
 
 ### Install ZLUDA
 ZLUDA is now auto-installed, and automatically added to PATH, when starting webui.bat with `--use-zluda`.
