@@ -17,7 +17,7 @@ SD.Next supports two native theme engines plus option to disable it completely t
 - optional theme types: **standard**, **modern**, **gradio**, **huggingface**  
   if theme type is not specified, it will default to **standard**  
 - if theme name is not specified, it will default to:  
-  - **sdxl_alpha** for modern
+  - **default** for modern
   - **black-teal** for standard
   - **gradio/default** for gradio
   - **huggingface/none** for huggingface
