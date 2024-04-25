@@ -60,7 +60,7 @@ If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx
 _(Note: You may have to install [7-Zip](https://www.7-zip.org/a/7z2301-x64.exe) to unzip the optimised .7z files.)_  
 
 4. Open the zip file.
-5. Drag and drop the `library` folder from ROCmLibs.zip into `%HIP_PATH%bin\rocblas` (The folder you opened in step 1).
+5. Drag and drop the `library` folder from zip file into `%HIP_PATH%bin\rocblas` (The folder you opened in step 1).
 6. Reboot PC
 
 If your GPU model not in the HIP SDK column or not availalbe in the above list, follow the instructions in [Rocm Support guide](https://github.com/vladmandic/automatic/wiki/Rocm-Support) to build your own RocblasLibs; 
