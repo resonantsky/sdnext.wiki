@@ -36,7 +36,7 @@ In the bottom set of variables, check to see if `HIP_PATH` is there. If not, Cli
 Set the variable name to `HIP_PATH`, and the variable value to `C:\Program Files\AMD\ROCm\5.7\`, then click OK.   
 _Note: If you installed the HIP SDK to another location, adjust the variable value accordingly._  
 
-![image](https://github.com/vladmandic/automatic/assets/1969381/68f156e1-f304-4d21-bc8d-04344645f035)
+![image](https://github.com/vladmandic/automatic/assets/1969381/cf01f99d-a03c-4010-950e-fcd167217175)
 
 
 Add `%HIP_PATH%bin` to your PATH.  
