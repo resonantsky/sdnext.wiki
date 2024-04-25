@@ -31,6 +31,14 @@ Install HIP SDK 5.7 from https://www.amd.com/en/developer/resources/rocm-hub/hip
 So long as your regular AMD GPU driver is up to date, you don't need to install the PRO driver HIP SDK suggests.
 
 ### Add folders to PATH
+Click the Start button, type "env", click "Edit the system environment variables", then click the "Environment Variables" button at the bottom.  
+In the bottom set of variables, check to see if `HIP_PATH` is there. If not, Click the bottom "New" button.  
+Set the variable name to `HIP_PATH`, and the variable value to `C:\Program Files\AMD\ROCm\5.7\`, then click OK.   
+_Note: If you installed the HIP SDK to another location, adjust the variable value accordingly._  
+
+![image](https://github.com/vladmandic/automatic/assets/1969381/68f156e1-f304-4d21-bc8d-04344645f035)
+
+
 Add `%HIP_PATH%bin` to your PATH.  
 https://github.com/brknsoul/ROCmLibs/wiki/Adding-folders-to-PATH  
 
