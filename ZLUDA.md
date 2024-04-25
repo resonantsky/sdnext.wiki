@@ -50,12 +50,14 @@ Go to https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference
 If your GPU model has a ✅ in both columns then skip to [Compilation, Settings, and First Generation](https://github.com/vladmandic/automatic/wiki/ZLUDA#compilation-settings-and-first-generation).    
 If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx1032) follow the instructions below;  
 
-1. Go to `%HIP_PATH%bin\rocblas`
+1. Open Windows Explorer and copy and paste `%HIP_PATH%bin\rocblas` in to the location bar.
 2. Rename `library` to something else, like `origlibrary`
 3. Download [ROCmLibs.zip](https://github.com/brknsoul/ROCmLibs/raw/main/ROCmLibs.zip?download=) or one of the alternatives below.  
   _Note:_ Thanks to FremontDango, these alternate libraries for gfx1031 and gfx1032 GPUs are about 50% faster;  
     - If you have a 6700, 6700xt, or 6750xt (gfx1031) GPU, download [Optimised_ROCmLibs_gfx1031.7z](https://github.com/brknsoul/ROCmLibs/raw/main/Optimised_ROCmLibs_gfx1031.7z?download=).  
     - If you have a 6600, 6600xt, or 6650xt (gfx1032) GPU, download [Optimised_ROCmLibs_gfx1032.7z](https://github.com/brknsoul/ROCmLibs/raw/main/Optimised_ROCmLibs_gfx1032.7z?download=).  
+
+_(Note: You may have to install [7-Zip](https://www.7-zip.org/a/7z2301-x64.exe) to unzip the optimised .7z files.)_  
 
 4. Open the zip file.
 5. Drag and drop the `library` folder from ROCmLibs.zip into `%HIP_PATH%bin\rocblas` (The folder you opened in step 1).
