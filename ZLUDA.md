@@ -90,7 +90,7 @@ _Note: ZLUDA functions best in Diffusers Backend, where certain Diffusers-only o
 
 ### Compilation, Settings, and First Generation
 After the UI starts, head on over to System Tab > Compute Settings  
-Set "Attention optimization method" to "Dynamic Attention BMM"  
+Set "Attention optimization method" to "Dynamic Attention BMM", then click Apply settings.  
 Now, try to generate something.  
 This should take a fair while (10-15mins, or even longer; some reports state over an hour) to compile, but this compilation should only need to be done once.  
 Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. Eventually your image will start generating.
