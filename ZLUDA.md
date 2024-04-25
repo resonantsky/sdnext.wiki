@@ -11,11 +11,11 @@ Please don't create issues regarding ZLUDA on github. Feel free to reach out via
 _This guide assumes you have [git and python](https://github.com/vladmandic/automatic/wiki/Installation#install-python-and-git) installed, have used SD.Next before, and are comfortable using the command prompt, navigating Windows Explorer, renaming files and folders, and working with zip files._
 
 #### Compatible GPUs
-A list of compatible GPUs can be found [here](https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html).
-If your GPU is not on the list, you may need to build your own roclabs,please follow the instructions in [Rocm Support guide](https://github.com/vladmandic/automatic/wiki/Rocm-Support).  
-_(Note: including intergrated GPUs)_  
+A list of compatible GPUs can be found [here](https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html).  
+If your GPU is not on the list, you may need to build your own roclabs, please follow the instructions in [Rocm Support guide](https://github.com/vladmandic/automatic/wiki/Rocm-Support).  
+_(Note: including integrated GPUs)_  
 
-Note: If you have an integrated GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable. Learn more [here](https://github.com/vosen/ZLUDA?tab=readme-ov-file#hardware).
+Note: If you have an integrated AMD GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable. Learn more [here](https://github.com/vosen/ZLUDA?tab=readme-ov-file#hardware).
 
 ### Install Visual C++ Runtime
 _Note: Most everyone would have this anyway, since it comes with a lot of games, but there's no harm in trying to install it._  
