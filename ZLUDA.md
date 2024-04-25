@@ -95,6 +95,21 @@ Now, try to generate something.
 This should take a fair while (10-15mins, or even longer; some reports state over an hour) to compile, but this compilation should only need to be done once.  
 Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. Eventually your image will start generating.
 
+---
+
+## Troubleshooting
+
+#### If you get a "ZLUDA: failed to automatically patch torch" error;  
+- Manually download the ZLUDA release marked with a green "latest" tag from https://github.com/lshqqytiger/ZLUDA/releases/  
+- Unzip it somewhere, like `C:\ZLUDA`  
+- Add `C:\ZLUDA` to your PATH following [this](https://github.com/brknsoul/ROCmLibs/wiki/Adding-folders-to-PATH) guide.  
+  - *If there's a ZLUDA path there already, be sure to remove it, before closing the dialog box*  
+- Manually copy and rename the following files from `C:\ZLUDA` to `[SD.Next Install Folder]\venv\Lib\site-packages\torch\lib`, overwriting the originals;  
+     cublas.dll ->  cublas64_11.dll  
+     cusparse.dll ->  cusparse64_11.dll  
+     nvrtc.dll ->  nvrtc64_112_0.dll  
+---
+
 ## Comparison (DirectML)
 
 |             | DirectML | ZLUDA  |
@@ -162,12 +177,3 @@ RX 7900 XTX, not a optimal settings.
 
 ---
 
-### If you get a "ZLUDA: failed to automatically patch torch" error;  
-- Manually download the ZLUDA release marked with a green "latest" tag from https://github.com/lshqqytiger/ZLUDA/releases/  
-- Unzip it somewhere, like `C:\ZLUDA`  
-- Add `C:\ZLUDA` to your PATH following [this](https://github.com/brknsoul/ROCmLibs/wiki/Adding-folders-to-PATH) guide.  
-  - *If there's a ZLUDA path there already, be sure to remove it, before closing the dialog box*  
-- Manually copy and rename the following files from `C:\ZLUDA` to `[SD.Next Install Folder]\venv\Lib\site-packages\torch\lib`, overwriting the originals;  
-     cublas.dll ->  cublas64_11.dll  
-     cusparse.dll ->  cusparse64_11.dll  
-     nvrtc.dll ->  nvrtc64_112_0.dll  
