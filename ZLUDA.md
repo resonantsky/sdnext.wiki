@@ -63,7 +63,8 @@ _(Note: You may have to install [7-Zip](https://www.7-zip.org/a/7z2301-x64.exe) 
 5. Drag and drop the `library` folder from zip file into `%HIP_PATH%bin\rocblas` (The folder you opened in step 1).
 6. Reboot PC
 
-If your GPU model not in the HIP SDK column or not availalbe in the above list, follow the instructions in [Rocm Support guide](https://github.com/vladmandic/automatic/wiki/Rocm-Support) to build your own RocblasLibs; 
+If your GPU model not in the HIP SDK column or not available in the above list, follow the instructions in [Rocm Support guide](https://github.com/vladmandic/automatic/wiki/Rocm-Support) to build your own RocblasLibs.  
+(_Note: Building your own libraries is not for the faint of heart.)_  
 
 ### Install or Update SD.Next
 Install SD.Next;
