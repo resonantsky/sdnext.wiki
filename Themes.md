@@ -36,7 +36,7 @@ or:
 
     11:42:42-946642 DEBUG    UI themes available: type=Modern themes=22
     11:42:42-947313 INFO     UI theme: type=Modern name="sdxl_alpha" style=Auto
-    11:42:42-948546 DEBUG    UI theme: css="extensions/sdnext-ui-ux/themes/sdxl_alpha.css" base="base.css" user="None"
+    11:42:42-948546 DEBUG    UI theme: css="extensions-builtin/sdnext-modernui/themes/sdxl_alpha.css" base="base.css" user="None"
 
 ### Switching themes
 
@@ -65,7 +65,8 @@ Following community created themes are included in SD.Next:
 
 ### Modern Themes
 
-- TBD
+[!IMPORTANT]  
+Any issues related to modern ui should be reported at: <https://github.com/BinaryQuantumSoul/sdnext-modernui/issues>
 
 ### Gradio Themes
 
