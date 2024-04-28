@@ -97,19 +97,6 @@ Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. E
 
 ---
 
-## Troubleshooting
-
-#### If you get a "ZLUDA: failed to automatically patch torch" error;  
-- Manually download the ZLUDA release marked with a green "latest" tag from https://github.com/lshqqytiger/ZLUDA/releases/  
-- Unzip it somewhere, like `C:\ZLUDA`  
-- Add `C:\ZLUDA` to your PATH following [this](https://github.com/brknsoul/ROCmLibs/wiki/Adding-folders-to-PATH) guide.  
-  - *If there's a ZLUDA path there already, be sure to remove it, before closing the dialog box*  
-- Manually copy and rename the following files from `C:\ZLUDA` to `[SD.Next Install Folder]\venv\Lib\site-packages\torch\lib`, overwriting the originals;  
-     cublas.dll ->  cublas64_11.dll  
-     cusparse.dll ->  cusparse64_11.dll  
-     nvrtc.dll ->  nvrtc64_112_0.dll  
----
-
 ## Comparison (DirectML)
 
 |             | DirectML | ZLUDA  |
@@ -157,6 +144,4 @@ Start SD.Next, head on over to System Tab > Compute Settings.
 Scroll down to "Model Compile" and tick the 'Model', 'VAE', and 'Text Encoder' boxes.  
 Select "deep-cache" as your Model compile backend.  
 Apply and Shutdown, and restart SD.Next.
-
----
 
