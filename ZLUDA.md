@@ -163,10 +163,20 @@ Apply and Shutdown, and restart SD.Next.
 This is PARTIAL and INCOMPLETE support of a performance library, ZLUDA DNN. Most of the cases, trying this will waste your time.
 
 1. Checkout `dev` branch.
-2. Download `ZLUDA.zip` from [v3.7-pre5-dnn](https://github.com/lshqqytiger/ZLUDA/releases/tag/v3.7-pre5-dnn), and unpack it upon your ZLUDA folder. (default: `path/to/sd.next/.zluda`)
-3. Replace `path/to/sd.next/venv/Lib/site-packages/torch/lib/cudnn64_8.dll` with `path/to/sd.next/.zluda/cudnn.dll`. (rename `cudnn.dll` and overwrite `torch/lib/cudnn64_8.dll`)
-4. Download `5.7.zip` from the same release, and unpack it upon your HIP SDK folder. (`%HIP_PATH%`)
-5. Tick `Enable ZLUDA DNN`, and restart webui.
+2. Remove `.zluda` folder under the cloned SD.Next repository.
+3. Make sure that there's no copy of ZLUDA in your PATH.
+4. Download `5.7.zip` from [v3.8-pre2-dnn](https://github.com/lshqqytiger/ZLUDA/releases/tag/v3.8-pre2-dnn), and unpack it upon your HIP SDK folder. (`%HIP_PATH%`)
+5. Launch webui with `--use-zluda --use-zluda-dnn`.
+
+#### Disabling ZLUDA DNN (reverting)
+
+1. Run these commands using cmd or powershell.
+```
+.\venv\Scripts\activate
+pip uninstall torch torchvision -y
+```
+2. Remove `.zluda` folder under the cloned SD.Next repository.
+3. Launch webui without `--use-zluda-dnn`.
 
 #### Simple Comparison
 
