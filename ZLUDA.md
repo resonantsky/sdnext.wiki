@@ -158,32 +158,5 @@ Scroll down to "Model Compile" and tick the 'Model', 'VAE', and 'Text Encoder' b
 Select "deep-cache" as your Model compile backend.  
 Apply and Shutdown, and restart SD.Next.
 
-### Enabling ZLUDA DNN (partial support)
-
-This is PARTIAL and INCOMPLETE support of a performance library, ZLUDA DNN. Most of the cases, trying this will waste your time.
-
-1. Checkout `dev` branch.
-2. Remove `.zluda` folder under the cloned SD.Next repository.
-3. Make sure that there's no copy of ZLUDA in your PATH.
-4. Download `5.7.zip` from [v3.8-pre2-dnn](https://github.com/lshqqytiger/ZLUDA/releases/tag/v3.8-pre2-dnn), and unpack it upon your HIP SDK folder. (`%HIP_PATH%`)
-5. Launch webui with `--use-zluda --use-zluda-dnn`.
-
-#### Disabling ZLUDA DNN (reverting)
-
-1. Run these commands using cmd or powershell.
-```
-.\venv\Scripts\activate
-pip uninstall torch torchvision -y
-```
-2. Remove `.zluda` folder under the cloned SD.Next repository.
-3. Launch webui without `--use-zluda-dnn`.
-
-#### Simple Comparison
-
-RX 7900 XTX, not a optimal settings.
-
-- without DNN: 16.66 ~ 16.9it/s
-- with DNN: 17.1 ~ 17.4it/s
-
 ---
 
