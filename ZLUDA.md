@@ -45,10 +45,10 @@ https://github.com/brknsoul/ROCmLibs/wiki/Adding-folders-to-PATH
 _Note: `%HIP_PATH%bin` typically relates to `"C:\Program Files\AMD\ROCm\5.7\bin"`, assuming Windows is installed on C:._
 
 
-### Replace HIP SDK library files for GPU architectures gfx1031 and gfx1032
+### Replace HIP SDK library files for unsupported GPU architectures.
 Go to https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html and find your GPU model.  
 If your GPU model has a ✅ in both columns then skip to [Compilation, Settings, and First Generation](https://github.com/vladmandic/automatic/wiki/ZLUDA#compilation-settings-and-first-generation).    
-If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx1032) follow the instructions below;  
+If your GPU model has an ❌ in the HIP SDK column, or if your GPU isn't listed, follow the instructions below;  
 
 1. Open Windows Explorer and copy and paste `%HIP_PATH%bin\rocblas` in to the location bar.
 2. Make a copy of the `library` folder, for backup purposes.  
@@ -56,6 +56,7 @@ If your GPU model has an ❌ in the HIP SDK column (LLVM targets gfx1031 and gfx
 _Note:_ Thanks to FremontDango, these alternate libraries for gfx1031 and gfx1032 GPUs are about 50% faster;  
     - If you have a 6700, 6700xt, or 6750xt (gfx1031) GPU, download [Optimised_ROCmLibs_gfx1031.7z](https://github.com/brknsoul/ROCmLibs/raw/main/Optimised_ROCmLibs_gfx1031.7z?download=).  
     - If you have a 6600, 6600xt, or 6650xt (gfx1032) GPU, download [Optimised_ROCmLibs_gfx1032.7z](https://github.com/brknsoul/ROCmLibs/raw/main/Optimised_ROCmLibs_gfx1032.7z?download=).  
+    - For all other unsupported GPUs, download [ROCmLibs.7z](https://github.com/brknsoul/ROCmLibs/raw/main/ROCmLibs.7z?download=).
 
 _(Note: You may have to install [7-Zip](https://www.7-zip.org/a/7z2301-x64.exe) to unzip the optimised .7z files.)_  
 
