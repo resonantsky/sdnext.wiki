@@ -58,7 +58,7 @@ _Note:_ Thanks to FremontDango, these alternate libraries for gfx1031 and gfx103
     - If you have a 6600, 6600xt, or 6650xt (gfx1032) GPU, download [Optimised_ROCmLibs_gfx1032.7z](https://github.com/brknsoul/ROCmLibs/raw/main/Optimised_ROCmLibs_gfx1032.7z?download=).  
     - For all other unsupported GPUs, download [ROCmLibs.7z](https://github.com/brknsoul/ROCmLibs/raw/main/ROCmLibs.7z?download=).  
 
-_(Note: You may have to install [7-Zip](https://www.7-zip.org/a/7z2301-x64.exe) to unzip the optimised .7z files.)_  
+_(Note: You may have to install [7-Zip](https://www.7-zip.org/) to unzip the .7z files.)_  
 
 4. Open the zip file.
 5. Drag and drop the `library` folder from zip file into `%HIP_PATH%bin\rocblas` (The folder you opened in step 1).
