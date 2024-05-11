@@ -79,10 +79,4 @@ To install Python and Git on Windows and macOS, please follow the instructions b
 
 #### Python
 
-1. Download Python for macOS from the following link: [Python for macOS](https://www.python.org/ftp/python/3.10.11/python-3.10.11-macos11.pkg)
-1. Open the downloaded `.pkg` file and follow the installation instructions.
-1. On the "Introduction" screen, click "Continue," and then "Install" on the subsequent screen.
-1. Authenticate the installation using your macOS password.
-1. On the "Install Python 3.10" screen, make sure to check the box for "Add Python 3.10 to PATH."
-1. Continue the installation by following the prompts.
-1. Once the installation is complete, open the Terminal application and verify that Python is installed by executing `python3 --version` and `pip3 --version` to check the Python and Pip versions respectively.
+[See these instructions for Python on MacOS (and an explanation why it's unique).](https://github.com/vladmandic/automatic/wiki/MacOS-&-Python)
