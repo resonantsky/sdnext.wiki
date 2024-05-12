@@ -48,10 +48,12 @@ Linux:
 # More Info
 
 ## Limitations
-Same limitations with TensorRT / Olive applies here too.    
-Compilation takes a few minutes and any change to Resolution / Batch Size / LoRa will trigger recompilation.    
-Attention Slicing and HyperTile will not work.    
-OpenVINO will lock you in the Diffusers backend.    
+ - Same limitations with TensorRT / Olive applies here too.    
+ - Compilation takes a few minutes and any change to Resolution / Batch Size / LoRa will trigger recompilation.    
+ - Attention Slicing and HyperTile will not work.    
+ - OpenVINO will lock you in the Diffusers backend.   
+ - Only ESRGAN upscalers can work with OpenVINO.  
+  Enable Upscaler on compile settings if you want to use OpenVINO with Upscalers. 
 
 ## Quantization  
 Quantization enables 8 bit support without autocast.  
