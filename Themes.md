@@ -65,8 +65,8 @@ Following community created themes are included in SD.Next:
 
 ### Modern Themes
 
-[!IMPORTANT]  
-Any issues related to modern ui should be reported at: <https://github.com/BinaryQuantumSoul/sdnext-modernui/issues>
+> [!IMPORTANT]  
+> Any issues related to modern ui should be reported at: <https://github.com/BinaryQuantumSoul/sdnext-modernui/issues>
 
 ### Gradio Themes
 
