@@ -58,6 +58,7 @@ Linux:
 ## Quantization  
 Quantization enables 8 bit support without autocast.  
 Enable `OpenVINO Quantize Models with NNCF` option in Compute Settings to use it.  
+Note: Quantization has noticeable quality impact and generally not recommended.  
 
 ## Model Compression  
 Enable `Compress Model weights with NNCF` option in Compute Settings to use it.  
