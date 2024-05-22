@@ -112,7 +112,7 @@ Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. E
 | DNN         | ❓        | 🚧      |
 | RTC         | ❓        | ❌      |
 | Source Code | Closed   | Opened |
-| Python | <=3.10 | Same as CUDA |
+| Python | <=3.12 | Same as CUDA |
 
 *: Known as possible, but uses too much VRAM to train stable diffusion models/LoRAs/etc.
 
