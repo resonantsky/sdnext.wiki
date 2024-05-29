@@ -53,8 +53,14 @@ If your GPU model not in the HIP SDK column or not available in the above list, 
 (_Note: Building your own libraries is not for the faint of heart._)  
 
 ### Install SD.Next
-Install SD.Next;
 
+Using Windows Explorer, navigate to a place you'd like to install SD.Next. This is usually best on the root folder of an SSD.  
+In the Location Bar, type `cmd`, then hit [Enter]. This will open a Command Prompt window at that location.  
+
+![image](https://github.com/vladmandic/automatic/assets/1969381/8a24ff53-4fe9-4260-8674-badcdc3d5aa5)
+
+
+Copy and paste the following commands, one at a time;  
 `git clone https://github.com/vladmandic/automatic`  
 then  
 `cd automatic`  
