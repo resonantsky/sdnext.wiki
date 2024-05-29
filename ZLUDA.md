@@ -30,21 +30,6 @@ ZLUDA is now auto-installed, and automatically added to PATH, when starting webu
 Install HIP SDK 5.7 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html  
 So long as your regular AMD GPU driver is up to date, you don't need to install the PRO driver HIP SDK suggests.
 
-### Add folders to PATH
-Click the Start button, type "env", click "Edit the system environment variables", then click the "Environment Variables" button at the bottom.  
-In the bottom set of variables, check to see if `HIP_PATH` is there. If not, Click the bottom "New" button.  
-Set the variable name to `HIP_PATH`, and the variable value to `C:\Program Files\AMD\ROCm\5.7\`, then click OK.   
-_Note: If you installed the HIP SDK to another location, adjust the variable value accordingly._  
-
-![image](https://github.com/vladmandic/automatic/assets/1969381/cf01f99d-a03c-4010-950e-fcd167217175)
-
-
-Add `%HIP_PATH%bin` to your PATH.  
-https://github.com/brknsoul/ROCmLibs/wiki/Adding-folders-to-PATH  
-
-_Note: `%HIP_PATH%bin` typically relates to `"C:\Program Files\AMD\ROCm\5.7\bin"`, assuming Windows is installed on C:._
-
-
 ### Replace HIP SDK library files for unsupported GPU architectures.
 Go to https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html and find your GPU model.  
 If your GPU model has a ✅ in both columns then skip to [Install or Update SD.Next](https://github.com/vladmandic/automatic/wiki/ZLUDA#install-or-update-sdnext).    
@@ -64,10 +49,10 @@ _(Note: You may have to install [7-Zip](https://www.7-zip.org/) to unzip the .7z
 5. Drag and drop the `library` folder from zip file into `%HIP_PATH%bin\rocblas` (The folder you opened in step 1).
 6. Reboot PC
 
-If your GPU model not in the HIP SDK column or not available in the above list, follow the instructions in [Rocm Support guide](https://github.com/vladmandic/automatic/wiki/Rocm-Support) to build your own RocblasLibs.  
-(_Note: Building your own libraries is not for the faint of heart.)_  
+If your GPU model not in the HIP SDK column or not available in the above list, follow the instructions in [Rocm Support guide] (https://github.com/vladmandic/automatic/wiki/Rocm-Support) to build your own RocblasLibs.  
+(_Note: Building your own libraries is not for the faint of heart._)  
 
-### Install or Update SD.Next
+### Install SD.Next
 Install SD.Next;
 
 `git clone https://github.com/vladmandic/automatic`  
@@ -77,17 +62,7 @@ then
 `webui.bat --use-zluda --debug --autolaunch`
 <br /><br />
 
-or Update SD.Next
-
-(from a current SD.Next install folder)  
-`venv\scripts\activate`  
-`pip uninstall -y torch-directml torch`  
-`deactivate`  
-`git pull`  
-`webui.bat --use-zluda --debug --autolaunch --reinstall`  
-_(after running successfully once, you can remove `--reinstall`)_  
-
-_Note: ZLUDA functions best in Diffusers Backend, where certain Diffusers-only options are available_  
+_Note: ZLUDA functions best in Diffusers Backend, where certain Diffusers-only options are available._  
 
 ### Compilation, Settings, and First Generation
 After the UI starts, head on over to System Tab > Compute Settings  
