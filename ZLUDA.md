@@ -32,7 +32,7 @@ So long as your regular AMD GPU driver is up to date, you don't need to install 
 
 ### Replace HIP SDK library files for unsupported GPU architectures.
 Go to https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html and find your GPU model.  
-If your GPU model has a ✅ in both columns then skip to [Install or Update SD.Next](https://github.com/vladmandic/automatic/wiki/ZLUDA#install-or-update-sdnext).    
+If your GPU model has a ✅ in both columns then skip to [Install SD.Next](https://github.com/vladmandic/automatic/wiki/ZLUDA#install-sdnext).    
 If your GPU model has an ❌ in the HIP SDK column, or if your GPU isn't listed, follow the instructions below;  
 
 1. Open Windows Explorer and copy and paste `%HIP_PATH%bin\rocblas` in to the location bar.
