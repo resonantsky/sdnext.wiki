@@ -58,17 +58,6 @@ To use any of the model compile options, you must select via the checkboxes, at 
 
 Stable-fast is one of the model compiling options, and if you can use it with your setup (Nvidia GPUs, maybe Zluda), you should, as it's a big speed-up. First you will need to open a terminal, activate the venv for sdnext, and from the root sdnext folder (typically *automatic*), you will type `python cli\install-sf.py` and stand back while it hopefully works its magic, acquiring, or potentially compiling then installing the most recent version of stable-fast.  
 
-**At present, stable-fast only functions with torch 2.2.1 at most, so if your version of torch (as seen in System/System Info) is > 2.2.1 (which is should be), you may add this to your environment variables to force a lower version:**
-`TORCH_COMMAND=torch==2.2.1 torchvision==0.17.1 --index-url https://download.pytorch.org/whl/cu121`  
-
-**You will need to terminate SDNext and close the console you were using, then open a new one and start it up again for this to take effect.**  
-
-Windows users, that looks like this:  
-
-![CopyQ sHcrZt](https://github.com/vladmandic/automatic/assets/108482020/2ba65dc6-ad0c-40f3-9937-02243df4807e)  
-
-Linux users, you'll want to export that in your .bashrc file (then source it). Zero clue what Mac users need to do, probably something similar.
-
 Note that you can do the install of stable-fast while SDNext is already running in another terminal, it will attempt to load the library when you select it, so there is no need to shut down or restart.
 
 ### OneDiff  
