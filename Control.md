@@ -197,8 +197,7 @@ set environment variables before running **SD.Next**
   > Control processor DWPose: DLL load failed while importing _ext  
 
   Workaround: Activate venv and run following commands to install dwpose dependencies manually:  
-  `pip install -U openmim --no-deps`  
-  `mim install mmengine mmcv mmpose mmdet --no-deps`
+  `pip install --upgrade --no-deps --force-reinstall openmim==0.3.9 mmengine==0.10.4 mmcv==2.1.0 mmpose==1.3.1 mmdet==3.3.0`
 
 ## Future
 
