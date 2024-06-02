@@ -8,7 +8,7 @@ Please don't create issues regarding ZLUDA on github. Feel free to reach out via
 ## Installing ZLUDA for AMD GPUs in Windows.
 
 #### Note
-_This guide assumes you have [git and python](https://github.com/vladmandic/automatic/wiki/Installation#install-python-and-git) installed, have used SD.Next before, and are comfortable using the command prompt, navigating Windows Explorer, renaming files and folders, and working with zip files._
+_This guide assumes you have [git and python](https://github.com/vladmandic/automatic/wiki/Installation#install-python-and-git) installed, and are comfortable using the command prompt, navigating Windows Explorer, renaming files and folders, and working with zip files._
 
 If you have an integrated AMD GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable. Learn more [here](https://github.com/vosen/ZLUDA?tab=readme-ov-file#hardware).
 
@@ -49,7 +49,10 @@ If your GPU model not in the HIP SDK column or not available in the above list, 
 
 ### Install SD.Next
 
-Using Windows Explorer, navigate to a place you'd like to install SD.Next. This is usually best on the root folder of an SSD.  
+Using Windows Explorer, navigate to a place you'd like to install SD.Next. This should be a folder which your user account has read/write/execute access to. Installing SD.Next in a directory which requires admin permissions may cause it to not launch properly. Refrain from installing SD.Next into the Program Files, Users, or Windows folders, this includes the OneDrive folder or on the Desktop.  
+
+The best place would be on an SSD for model loading.  
+
 In the Location Bar, type `cmd`, then hit [Enter]. This will open a Command Prompt window at that location.  
 
 ![image](https://github.com/vladmandic/automatic/assets/1969381/8a24ff53-4fe9-4260-8674-badcdc3d5aa5)
