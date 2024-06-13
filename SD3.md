@@ -4,14 +4,6 @@
 
 *Note*: **SD3 is under gated access**: go to <https://huggingface.co/stabilityai/stable-diffusion-3-medium> and fill the form to get access  
 
-## Requirements
-
-*Note: Requirements will be removed for release, valid while in development*
-
-**Requires: SD.Next dev branch**
-> git checkout dev  
-> ./webui.sh --upgrade
-
 ## Load Model
 
 ### Components
@@ -31,6 +23,10 @@ Select: *Networks -> Models -> Reference -> StabilityAI Stable Diffusion 3 Mediu
 > [!TIP]
 > To allow access to the models from SDNext server
 > get your Huggingface token from your huggingface profile -> settings -> access tokens
+> and enter it in *SDNext -> settings -> diffusers -> huggingface token*
+
+> [!TIP]
+> Alternatively, login to Huggingface CLI and use the token from there  
 
 > source venv/bin/activate  
 > venv/bin/huggingface-cli login
@@ -71,11 +67,9 @@ Loading T5 will greatly increase model resource usage and automatically enables 
 
 ## ToDo
 
-- Base image-to-image: requires `diffusers==dev`
 - Add prompt attention parser
 - Add preview
 - Add inpainting
-- Add Euler FlowMatch to list of schedulers
 - Fix SD3Transformer2DModel not compatible with cross-attention
 
 ## Other
