@@ -1,5 +1,7 @@
 # [Stable Diffusion 3 Medium](https://stability.ai/news/stable-diffusion-3-medium)
 
+![Screenshot-Dark](/html/screenshot-modernui-sd3.jpg)
+
 ## Access
 
 *Note*: **SD3 is under gated access**: go to <https://huggingface.co/stabilityai/stable-diffusion-3-medium> and fill the form to get access  
@@ -68,7 +70,6 @@ Loading T5 will greatly increase model resource usage and automatically enables 
 ## ToDo
 
 - Add prompt attention parser
-- Add preview
 - Add inpainting
 - Fix SD3Transformer2DModel not compatible with cross-attention
 
