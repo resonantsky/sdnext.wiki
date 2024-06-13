@@ -71,7 +71,6 @@ Loading T5 will greatly increase model resource usage and automatically enables 
 
 - Add prompt attention parser
 - Add inpainting
-- Fix SD3Transformer2DModel not compatible with cross-attention
 
 ## Other
 
