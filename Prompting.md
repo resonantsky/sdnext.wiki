@@ -2,10 +2,10 @@
 
 This is not in-depth technical article, but instead intended to demystify the process of prompting with different models - and importantly - why.
 
-Basically, prompting depends on:
+Basically, effectiveness prompting depends on:
 - Text encoder used in the model
 - Dataset used to train the model
-- Use of prompt itself
+- Structure prompt and negative prompt
 
 ## Components
 
@@ -16,16 +16,16 @@ Basically, prompting depends on:
 - SD3 adds third (optional) encoder: [T5 Version 1.1](https://huggingface.co/google/t5-v1_1-xxl)
 
 And other models are following similar approach - replace early simple encoders with only basic understanding of English language with more advanced models.
-For example: [PixArt-Σ](https://pixart-alpha.github.io/PixArt-sigma-project/) and [Tenecent HunyuanDiT](https://github.com/Tencent/HunyuanDiT)
+For example: [PixArt-Σ](https://pixart-alpha.github.io/PixArt-sigma-project/) and [Tencent HunyuanDiT](https://github.com/Tencent/HunyuanDiT)
 
 Unfortunately, in StabilityAI models, text encoder results are concatenated one after each other so oldest CLIP-ViT/L still has biggest impact.
 
 ### Dataset
 
 Nearly all modern models are trained on subset of [laion-5b](https://laion.ai/blog/laion-5b/) dataset.
-Later finetuning introduces additional data, but that is not as important as the base dataset.
+Later fine-tuning introduces additional data, but that is not as important as the base dataset.
 
-What differes is how that subset is processed and captioned:
+What differs is how that subset is processed and captioned:
 
 ## Models
 
@@ -43,7 +43,7 @@ Result?
 ### SD21
 
 Dataset:
-- Trained on same dataset as SD15 and then finetuned on extended dataset with larger resolution  
+- Trained on same dataset as SD15 and then fine-tuned on extended dataset with larger resolution  
 - It was also censored in the final parts of training which introduced heavy bias  
 
 Result?
@@ -58,7 +58,7 @@ Dataset:
 - Instead of censoring in the final stages, they simply pruned dataset used for training.
 
 Result?
-- Model that *knows-what-it-knows* and the rest can be added with finetuning.
+- Model that *knows-what-it-knows* and the rest can be added with fine-tuning.
 - E.g. It knows what "topless" means, just doesn't have enough examples to develop it fully.  
 - **How to prompt**? Extended captions and second text encoder mean that model can be prompted in a more natural way and extended use of keywords and attention-modifiers should be avoided.
 
@@ -75,26 +75,26 @@ Result?
   E.g., it knows what a topless person looks like, and its "certain" that nipples should be presented as blank.  
   Which means it would like take a massive effort to retrain what it learned in the wrong way.  
   I hope to be proven wrong, but this looks like a fail.
-- **How to prompt**? Use of long LLM-generated captions means that model should be prompted using very descriptive language and completely stop using using styles, keywords and attention-modifiers (since LLM generated captions do not include styles as we know them, we need to replace them with detailed descriptions). It's almost like we need to think like LLM to prompt it - how would LLM describe the image I'm trying to create?
+- **How to prompt**? Use of long LLM-generated captions means that model should be prompted using very descriptive language and completely stop using using styles, keywords and attention-modifiers. And since LLM generated captions do not include styles as we know them, we need to replace them with detailed descriptions - it's almost like we need to think like LLM to prompt it - how would LLM describe the image I'm trying to create?
 
 ## Prompting tips
 
-### Prompt vs Negative prompt
+### Negative prompt
 
 When you add negative prompt, what happens is that its basically appended to prompt just using negative weights.
-This makes model "stear away" from terms in negative prompt, but to do so it first has to INTRODUCE them to the context.
+This makes model "steer away" from terms in negative prompt, but to do so it first has to INTRODUCE them to the context.
 
 So by adding negative prompt, you're:
 - Limiting the freedom of the model  
   Quite commonly this means that all faces will look similar without variance, etc.
 - Making the model more prone to hallucinations
-  If you're trying to steer away from something that doesn't exist in the first place, it might introduce oppositve of what you're trying to do.
+  If you're trying to steer away from something that doesn't exist in the first place, it might introduce opposite of what you're trying to do.
 
 All-in-all, negative prompts are useful to steer model away from certain concepts, but should not be used as a *"general purpose long negative prompt"*
 
 ### Prompt attention
 
-First, nothing wrong with wanting to add extra attention to certain parts of the prompt. But it should be used sparingly and only when needed and keep in mind that overal prompt should be balanced.
+First, nothing wrong with wanting to add extra attention to certain parts of the prompt. But it should be used sparingly and only when needed and keep in mind that overall prompt should be balanced.
 
 E.g, If your prompt has 10 words and you're raising attention to 5 of them, you're basically telling the model average weight of the prompt is massive. Common result? Overbaked images.
 
