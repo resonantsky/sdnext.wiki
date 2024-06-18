@@ -100,4 +100,4 @@ E.g, If your prompt has 10 words and you're raising attention to 5 of them, you'
 
 Prompt balance doesn't have to be perfect, but any prompt that has more than few of words with light attention modifiers is a red flag.  
 
-Also, keep in mind that adding extremely strong attention modifiers such as `(((xyz)))` or `xyz:1.5` will make model completely loose concept of prompt as a whole.
+Also, keep in mind that adding extremely strong attention modifiers such as `(((xyz)))` or `(xyz:1.5)` will make model completely loose concept of prompt as a whole.
