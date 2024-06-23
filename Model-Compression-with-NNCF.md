@@ -7,11 +7,8 @@
 ### Features
 * Uses INT8, halves the model size  
 Saves 3.4 GB of VRAM with SDXL  
-* Works in Diffusers backend  
 ### Disadvantages
 * It is Autocast, GPU will still use 16 Bit to run the model and will be slower  
-* Uses INT8, can break ControlNet  
-* Using Lora will trigger model reload  
 * Not implemented in Original backend  
 * Fused projections are not compatible with NNCF    
 
