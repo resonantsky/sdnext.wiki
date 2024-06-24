@@ -11,7 +11,7 @@ Saves 3.4 GB of VRAM with SDXL
 * It is Autocast, GPU will still use 16 Bit to run the model and will be slower  
 * Not implemented in Original backend  
 * Fused projections are not compatible with NNCF  
-* Using a Lora will make things slower.  
+* Using Loras will make generations slower.  
 
 
 ## Options
