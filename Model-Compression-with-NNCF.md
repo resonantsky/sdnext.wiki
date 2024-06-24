@@ -2,7 +2,7 @@
 0. Use Diffusers backend. `Execution & Models` -> `Execution backend`
 1. Go into `Compute Settings`  
 2. Enable `Compress Model weights with NNCF` options  
-3. Restart the WebUI if it's your first time using NNCF. Otherwise, just reload the model.  
+3. Reload the model.  
 
 ### Features
 * Uses INT8, halves the model size  
