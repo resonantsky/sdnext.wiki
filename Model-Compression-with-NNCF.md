@@ -4,6 +4,10 @@
 2. Enable `Compress Model weights with NNCF` options  
 3. Reload the model.  
 
+**Note:**
+VAE Upcast (in Diffusers settings) has to be set to false if you use the VAE option.  
+If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/blob/main/sdxl_vae.safetensors).  
+
 ### Features
 * Uses INT8, halves the model size  
 Saves 3.4 GB of VRAM with SDXL  
