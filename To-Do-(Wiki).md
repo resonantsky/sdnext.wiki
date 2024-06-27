@@ -14,6 +14,9 @@
 - Add explanation T5 Text encoders to information page and add a link to that subpage in the SD3 page.
 - Add lora explanation to Information page.
 - Add euler flowmatch to the samplers page with all the samplers. (generating a XYZ optional)
+- Add Gallery explanation to information page.
+- Add HiDiffusion explanation to performance page.
+- Add PAG explanation to performance page.
 
 ## To be added:
 
