@@ -1,6 +1,25 @@
+(SOME OF THE CHANGES MAY BE TO BIG TO BE MERGED INTO ONE OF THE MAIN PAGES, SO INSTEAD USE A LINK THAT REDIRECTS YOU TO THE CORRESPONDING PAGE AND INFORMATION)
+
 ### Changes:
-- Merge all installation methods into one main installation page: advanced install, zluda, intel arc, MacOS & Python, RocM, General installation, (WSL), DirectML, OpenVINO.
-- Merge all the feature like pages to one main feature page: Control & Control Guide, .
-- 
+
+- Merge all existing installation methods into one main installation page as subpages: advanced install, Zluda, intel arc, MacOS & Python, RocM & RocM Support, 
+  General installation, (WSL), DirectML, OpenVINO.
+- Merge all the existing feature like pages to one main feature page as subpages: Control & Control Guide, Model Compression with NNCF, ONNX Runtime & Olive, Process 
+  Visual Query, To Do, Using LCM, How to use X Y Z Grid.
+- Add all the model explanation links to the models page.
+- Merge information related pages into the main information page as subpages: Extensions, Diffusers, Glossary, Metadata, 
+- Merge Debug page to the main installation page.
+
 ### To be added:
-- Feature page
+
+## Main Pages (most important ones):
+- Installation page with all the installation methods for all platforms and hardware.
+- Feature page with all features as subpages.
+- Models page with all the links to the model explanations.
+- FAQ page with frequently asked questions and answers.
+- Information page with all the information about the webui(what is what and what does what, no guides).
+- Performance related page with all the optimizations for each platform and hardware.
+
+## Secondary Pages (less important ones)
+
+- Add Experimental page with all the experimental features.
