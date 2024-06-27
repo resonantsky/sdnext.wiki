@@ -11,6 +11,7 @@
   Works, SD Training Methods, T2I Compare Frameworks, Torch CUDA Notes. 
 - Merge Debug page to the main installation page.
 - Merge Python312 to Experimental page as a subpage.
+- Add explanation T5 Text encoders to information page and add a link to that subpage in the SD3 page.
 
 ## To be added:
 
