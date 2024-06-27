@@ -32,6 +32,8 @@
 - (Add VAE explanation to information page.)
 - (Add CFG scale explanation to information page.)
 - Add SD21 Turbo to SD21 page.
+- Add SDXL Turbo to SDXL page.
+- Add SVD XT to SVD (Stable video diffusion) page.
 
 
 ## To be added:
@@ -52,6 +54,7 @@
 - Add HunyuanDIT explanation page and a link to models page.
 - Add ModernUI explanation page and a link to the themes page.
 - Add SD21 explanation page and a link to models page.
+- Add SVD explanation page and a link to the models page.
 
 ### Existing pages that won't be changed or not yet figured out what do with them
 
