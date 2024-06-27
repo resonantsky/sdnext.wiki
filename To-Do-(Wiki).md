@@ -13,7 +13,7 @@
 - Merge Python312 to Experimental page as a subpage.
 - Add explanation T5 Text encoders to information page and add a link to that subpage in the SD3 page.
 - Add lora explanation to Information page.
-- Add euler flowmatch to the samplers page with all the samplers. (generating a XYZ optional)
+- Add all to the samplers page for all the samplers. (generating a XYZ optional)
 - Add Gallery explanation to information page.
 - Add HiDiffusion explanation to performance page.
 - Add PAG explanation to performance page.
@@ -50,7 +50,7 @@
 ### Secondary Pages (less important ones)
 
 - Add Experimental page with all the experimental features.
-- Add PixArt-Sigma explanation page and a link to models page.
+- Add PixArt explanation page of all versions and a link to models page.
 - Add HunyuanDIT explanation page and a link to models page.
 - Add ModernUI explanation page and a link to the themes page.
 - Add SD21 explanation page and a link to models page.
