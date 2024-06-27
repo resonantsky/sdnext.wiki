@@ -17,6 +17,19 @@
 - Add Gallery explanation to information page.
 - Add HiDiffusion explanation to performance page.
 - Add PAG explanation to performance page.
+- Add Wildcards explanation to feature page.
+- Add Face-HiRes explanation to feature page.
+- Add Second pass explanation to feature page.
+- Add styles explanation to feature page.
+- Add watermarking to feature page.
+- Add FaceID explanation to feature page.
+- Add Tiling explanation to performance page.
+- Add Clip skip explanation to feature page.
+- Add all the optimization method explanations in the performance page.
+- Add Interogate explanation to feature page.
+- Add Embedding explanation to feature page.
+
+
 
 ## To be added:
 
@@ -44,11 +57,13 @@
 - Extra networks search.
 - CLI Arguments.
 
-### Missing explanations that are not figured out where to put them
+### Missing explanations that are not figured out where to put them (for the people who know what it is, does and if its needed in the wiki)
 - MS Florence
 - T-Gate and ResAdapter
 - MuLan
 - T-Gate
 - Kohya Hires Fix
 - Deterministic mode
-- 
+- Layer Diffuse
+- IP adapter
+- Marigold
