@@ -1,6 +1,6 @@
 (SOME OF THE CHANGES MAY BE TO BIG TO BE MERGED INTO ONE OF THE MAIN PAGES, SO INSTEAD USE A LINK THAT REDIRECTS YOU TO THE CORRESPONDING PAGE AND INFORMATION)
 
-## Changes:
+## Changes need to be made:
 
 - Merge all existing installation methods into one main installation page as subpages: advanced install, Zluda, intel arc, MacOS & Python, RocM & RocM 
   Support, General installation, (WSL), DirectML, OpenVINO.
