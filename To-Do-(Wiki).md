@@ -12,6 +12,8 @@
 - Merge Debug page to the main installation page.
 - Merge Python312 to Experimental page as a subpage.
 - Add explanation T5 Text encoders to information page and add a link to that subpage in the SD3 page.
+- Add lora explanation to Information page.
+- Add euler flowmatch to the samplers page with all the samplers. (generating a XYZ optional)
 
 ## To be added:
 
@@ -19,6 +21,7 @@
 - Installation page with all the installation methods for all platforms and hardware.
 - Feature page with all features as subpages.
 - Models page with all the links to the model explanations.
+- Samplers page with all the samplers.
 - FAQ page with frequently asked questions and answers.
 - Information page with all the information about the webui(what is what and what does what, no guides).
 - Performance related page with all the optimizations for each platform and hardware.
@@ -26,6 +29,9 @@
 ### Secondary Pages (less important ones)
 
 - Add Experimental page with all the experimental features.
+- Add PixArt-Sigma explanation page and add link to models page.
+- Add HunyuanDIT explanation page and add link to models page.
+- 
 
 ### Existing pages that won't be changed or not yet figured out what do with them
 
@@ -34,3 +40,12 @@
 - Troubleshooting (current suggestion in the installation page).
 - Extra networks search.
 - CLI Arguments.
+
+### Missing explanations that are not figured out where to put them
+- MS Florence
+- T-Gate and ResAdapter
+- MuLan
+- T-Gate
+- Kohya Hires Fix
+- Deterministic mode
+- 
