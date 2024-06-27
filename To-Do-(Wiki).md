@@ -27,8 +27,11 @@
 - Add Clip skip explanation to feature page.
 - Add all the optimization method explanations in the performance page.
 - Add Interogate explanation to feature page.
-- Add Embedding explanation to feature page.
-
+- (Add Embedding explanation to information page.)
+- Add upscaling explanation (including example models) to feature page.
+- (Add VAE explanation to information page.)
+- (Add CFG scale explanation to information page.)
+- Add SD21 Turbo to SD21 page.
 
 
 ## To be added:
@@ -48,6 +51,7 @@
 - Add PixArt-Sigma explanation page and a link to models page.
 - Add HunyuanDIT explanation page and a link to models page.
 - Add ModernUI explanation page and a link to the themes page.
+- Add SD21 explanation page and a link to models page.
 
 ### Existing pages that won't be changed or not yet figured out what do with them
 
