@@ -29,9 +29,9 @@
 ### Secondary Pages (less important ones)
 
 - Add Experimental page with all the experimental features.
-- Add PixArt-Sigma explanation page and add link to models page.
-- Add HunyuanDIT explanation page and add link to models page.
-- 
+- Add PixArt-Sigma explanation page and a link to models page.
+- Add HunyuanDIT explanation page and a link to models page.
+- Add ModernUI explanation page and a link to the themes page.
 
 ### Existing pages that won't be changed or not yet figured out what do with them
 
