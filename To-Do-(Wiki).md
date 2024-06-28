@@ -63,6 +63,7 @@
 - Information page with all the information about the webui(what is what and what does what, no guides).
 - Performance related page with all the optimizations for each platform and hardware.
 - Add Getting started page for beginners.
+- Developer page for developers who want to use SD.NEXT for training or create extensions for the webui and etc.
 
 ### Secondary Pages (less important ones)
 
