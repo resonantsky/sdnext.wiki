@@ -46,7 +46,10 @@
 - Add faceswap explanation to features page.
 - Add photomaker explanation to features page.
 - Add Hyper-SD explanation to SD15 page.
-
+- Add SDXL Lightning explanation to SDXL page.
+- Add img2video explanation to features page.
+- Add live preview explanation to information page.
+- Update the Diffusers explanation page so it is up to date.
 
 
 ## To be added:
@@ -59,6 +62,7 @@
 - FAQ page with frequently asked questions and answers.
 - Information page with all the information about the webui(what is what and what does what, no guides).
 - Performance related page with all the optimizations for each platform and hardware.
+- Add Getting started page for beginners.
 
 ### Secondary Pages (less important ones)
 
@@ -71,6 +75,11 @@
 - Add Kandinsky explanation of all versions page and a link to the models page.
 - Add AnimateDiff explanation page and a link to the models page.
 - Add SD15 explanation page and a link to the models page.
+- Add Playground explanation page and a link to the models page.
+- Add InstaFlow explanation page and a link to the models page.
+- Add Koala 700M explanation page and a link to the models page.
+- Add Pony explanation page and a link to the models page.
+
 
 ### Existing pages that won't be changed or not yet figured out what do with them
 
