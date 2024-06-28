@@ -34,6 +34,19 @@
 - Add SD21 Turbo to SD21 page.
 - Add SDXL Turbo to SDXL page.
 - Add SVD XT to SVD (Stable video diffusion) page.
+- Add offloading explanation to performance.
+- Add Free-U explanation to features page.
+- Add ESRGAN explanation to information page.
+- Add SDXL inpaint explanation to SDXL page.
+- Add SDXL instruct explanation to SDXL page.
+- Add custom pipeline explanation to features page.
+- Add prompt scheduling explanation to features page.
+- Add text2video explanation to features page.
+- Add instantID explanation to features page.
+- Add faceswap explanation to features page.
+- Add photomaker explanation to features page.
+- Add Hyper-SD explanation to SD15 page.
+
 
 
 ## To be added:
@@ -54,7 +67,10 @@
 - Add HunyuanDIT explanation page and a link to models page.
 - Add ModernUI explanation page and a link to the themes page.
 - Add SD21 explanation page and a link to models page.
-- Add SVD explanation page and a link to the models page.
+- Add SVD explanation of all versions page and a link to the models page.
+- Add Kandinsky explanation of all versions page and a link to the models page.
+- Add AnimateDiff explanation page and a link to the models page.
+- Add SD15 explanation page and a link to the models page.
 
 ### Existing pages that won't be changed or not yet figured out what do with them
 
@@ -74,3 +90,8 @@
 - Layer Diffuse
 - IP adapter
 - Marigold
+- Stable fast
+- Mixture tiling
+- Blip diffusion
+- Vgen
+- ledit++
