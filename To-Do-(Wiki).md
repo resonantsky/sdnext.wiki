@@ -4,11 +4,11 @@
 
 - Merge all existing installation methods into one main installation page as subpages: advanced install, Zluda, intel arc, MacOS & Python, RocM & RocM 
   Support, General installation, (WSL), DirectML, OpenVINO. (file ready, awaiting migration into wiki)
-- Merge all the existing feature like pages to one main feature page as subpages: Control & Control Guide, Model Compression with NNCF, ONNX Runtime & 
+- Merge all the existing feature like pages to one main feature page as subpages: Control Guide, Model Compression with NNCF, ONNX Runtime & 
   Olive, Process Visual Query, To Do, Using LCM, How to use X Y Z Grid.
 - Add all the model explanation links to the models page.
-- Merge information related pages into the main information page as subpages: Extensions, Diffusers, Glossary, Metadata, Prompting, SD Pipeline How It 
-  Works, SD Training Methods, T2I Compare Frameworks, Torch CUDA Notes. 
+- Merge information related pages into the main information page as subpages: Control, Extensions, Diffusers, Glossary, Metadata, Prompting, SD Pipeline 
+  How It Works, SD Training Methods, T2I Compare Frameworks, Torch CUDA Notes. 
 - Merge Debug page to the main installation page.
 - Merge Python3.12 to Experimental page as a subpage.
 - Add explanation T5 Text encoders to information page and add a link to that subpage in the SD3 page.
