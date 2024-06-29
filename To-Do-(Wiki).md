@@ -16,7 +16,7 @@
 - Add lora explanation to feature page. (**DONE**)
 - Add all to the samplers page for all the samplers. (generating a XYZ optional)
 - Add Gallery explanation to information page.
-- Add HiDiffusion explanation to feature page.
+- Add HiDiffusion explanation to feature page. (**DONE**)
 - Add PAG explanation to feature page.
 - Add Wildcards explanation to feature page.
 - Add Face-HiRes explanation to feature page.
