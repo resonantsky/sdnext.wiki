@@ -5,7 +5,7 @@
 - Merge all existing installation methods into one main installation page as subpages: advanced install, Zluda, intel arc, MacOS & Python, RocM & RocM 
   Support, General installation, (WSL), DirectML, OpenVINO. (**DONE**)
 - Merge all the existing feature like pages to one main feature page as subpages: Control Guide, Process Visual Query, Using LCM, How to use X Y Z 
-  Grid. (**BUSY #ARTEMIS**)
+  Grid. (**DONE**)
 - Merge Model Compression with NNCF and ONNX Runtime & Olive pages into performance page.
 - Add all the model explanation links to the models page.
 - Merge information related pages into the main information page as subpages: Control, Extensions, Diffusers, Glossary, Metadata, Prompting, SD Pipeline 
