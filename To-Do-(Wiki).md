@@ -58,7 +58,7 @@
 
 ### Main Pages (most important ones):
 - Installation page with all the installation methods for all platforms and hardware. (**FILE READY, AWAITING MIGRATION INTO WIKI**)
-- Feature page with all features as subpages.
+- Feature page with all features as subpages. (**BUSY #ARTEMIS**)
 - Models page with all the links to the model explanations.
 - Samplers page with all the samplers.
 - FAQ page with frequently asked questions and answers.
