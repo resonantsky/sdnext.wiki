@@ -10,7 +10,7 @@
 - Merge information related pages into the main information page as subpages: Extensions, Diffusers, Glossary, Metadata, Prompting, SD Pipeline How It 
   Works, SD Training Methods, T2I Compare Frameworks, Torch CUDA Notes. 
 - Merge Debug page to the main installation page.
-- Merge Python312 to Experimental page as a subpage.
+- Merge Python3.12 to Experimental page as a subpage.
 - Add explanation T5 Text encoders to information page and add a link to that subpage in the SD3 page.
 - Add lora explanation to Information page.
 - Add all to the samplers page for all the samplers. (generating a XYZ optional)
