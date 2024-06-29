@@ -13,11 +13,11 @@
 - Merge Debug page to the main installation page.
 - Merge Python3.12 to Experimental page as a subpage.
 - Add explanation T5 Text encoders to information page and add a link to that subpage in the SD3 page.
-- Add lora explanation to Information page.
+- Add lora explanation to feature page.
 - Add all to the samplers page for all the samplers. (generating a XYZ optional)
 - Add Gallery explanation to information page.
-- Add HiDiffusion explanation to performance page.
-- Add PAG explanation to performance page.
+- Add HiDiffusion explanation to feature page.
+- Add PAG explanation to feature page.
 - Add Wildcards explanation to feature page.
 - Add Face-HiRes explanation to feature page.
 - Add Second pass explanation to feature page.
@@ -29,10 +29,10 @@
 - Add Clip skip explanation to feature page.
 - Add all the optimization method explanations in the performance page.
 - Add Interogate explanation to feature page.
-- (Add Embedding explanation to information page.)
+- (Add Embedding explanation to feature page.)
 - Add upscaling explanation (including example models) to feature page.
-- (Add VAE explanation to information page.)
-- (Add CFG scale explanation to information page.)
+- (Add VAE explanation to feature page.)
+- (Add CFG scale explanation to feature page.)
 - Add SD21 Turbo to SD21 page.
 - Add SDXL Turbo to SDXL page.
 - Add SVD XT to SVD (Stable video diffusion) page.
