@@ -23,6 +23,7 @@
 - Add Second pass explanation to feature page.
 - Add styles explanation to feature page.
 - Add watermarking to feature page.
+- Add ToDo explanation to feature page.
 - Add FaceID explanation to feature page.
 - Add Tiling explanation to performance page.
 - Add Clip skip explanation to feature page.
