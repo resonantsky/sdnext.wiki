@@ -90,7 +90,7 @@
 - Extra networks search.
 - CLI Arguments.
 
-### Missing explanations that are not figured out where to put them (for the people who know what it is, does and if its needed in the wiki)
+### Explanations that still needs a category or are not figured out (for the people who know what it is, does and if its needed in the wiki)
 - MS Florence
 - T-Gate and ResAdapter
 - MuLan
