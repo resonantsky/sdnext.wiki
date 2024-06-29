@@ -3,7 +3,7 @@
 ## Changes need to be made:
 
 - Merge all existing installation methods into one main installation page as subpages: advanced install, Zluda, intel arc, MacOS & Python, RocM & RocM 
-  Support, General installation, (WSL), DirectML, OpenVINO.
+  Support, General installation, (WSL), DirectML, OpenVINO. (file ready, awaiting migration into wiki)
 - Merge all the existing feature like pages to one main feature page as subpages: Control & Control Guide, Model Compression with NNCF, ONNX Runtime & 
   Olive, Process Visual Query, To Do, Using LCM, How to use X Y Z Grid.
 - Add all the model explanation links to the models page.
