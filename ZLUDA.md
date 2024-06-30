@@ -30,7 +30,8 @@ Go to https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference
 If your GPU model has a ✅ in both columns then skip to [Install SD.Next](https://github.com/vladmandic/automatic/wiki/ZLUDA#install-sdnext).    
 If your GPU model has an ❌ in the HIP SDK column, or if your GPU isn't listed, follow the instructions below;  
 
-1. Open Windows Explorer and copy and paste `%HIP_PATH%bin\rocblas` in to the location bar.
+1. Open Windows Explorer and copy and paste `C:\Program Files\AMD\ROCm\5.7\bin\rocblas` in to the location bar.  
+    _(Assuming you've installed the HIP SDK in the default location and Windows is located on C:)._
 2. Make a copy of the `library` folder, for backup purposes.  
 3. Download one of the follow files, and unzip them in the original library folder, overwriting any files there.  
 _Note:_ Thanks to FremontDango, these alternate libraries for gfx1031 and gfx1032 GPUs are about 50% faster;  
