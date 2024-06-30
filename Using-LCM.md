@@ -1,13 +1,14 @@
-LCM (Latent Consistency Model) is a new feature that provides support for SD 1.5 and SD-XL models. 
+LCM (Latent Consistency Model) is a new feature that provides support for SD 1.5 and SD-XL models.
 
 ## Installation
 
 Download the LCM LoRA models and place them in your LoRA folder (models/lora or custom):
 
 - For SD 1.5: [lcm-lora-sdv1-5](https://huggingface.co/latent-consistency/lcm-lora-sdv1-5/resolve/main/pytorch_lora_weights.safetensors)
-- For SD-XL: [lcm-lora-sdxl](https://huggingface.co/latent-consistency/lcm-lora-sdxl/resolve/main/pytorch_lora_weights.safetensors) 
+- For SD-XL: [lcm-lora-sdxl](https://huggingface.co/latent-consistency/lcm-lora-sdxl/resolve/main/pytorch_lora_weights.safetensors)
 
 As they have the same name, we recommend doing them one at a time and then renaming it before downloading the next.  
+
 ## Usage
 
 1. Make sure to use the **Diffusers** backend in SDNext, **Original** backend will **NOT WORK**

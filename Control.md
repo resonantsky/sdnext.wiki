@@ -87,8 +87,8 @@ Additional ControlNet models in safetensors can be downloaded manually and place
 There are 8 Auto-segmentation models available:  
   
 - Facebook SAM ViT Base (357MB)  
-- Facebook SAM ViT Large (1.16GB) 
-- Facebook SAM ViT Huge (2.56GB) 
+- Facebook SAM ViT Large (1.16GB)
+- Facebook SAM ViT Huge (2.56GB)
 - SlimSAM Uniform (106MB)
 - SlimSAM Uniform Tiny (37MB)
 - Rembg Silueta

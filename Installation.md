@@ -53,14 +53,14 @@ To install Python and Git on Windows and macOS, please follow the instructions b
 
 ### Windows
 
-#### Git
+#### Git-for-Windows
 
 1. Download Git for Windows from the following link: [Git for Windows](https://git-scm.com/download/win)
 1. Run the downloaded `.exe` file and follow the installation wizard.
 1. During the installation process, make sure to check the box for "Use Git from the Windows Command line and also from 3rd-party-software" to add Git to your system's PATH.
 1. Complete the installation by following the on-screen instructions.
 
-#### Python
+#### Python-for-Windows
 
 1. Download Python for Windows from the following link: [Python for Windows](https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe)
 1. Run the downloaded `.exe` file and follow the installation wizard.
@@ -70,13 +70,13 @@ To install Python and Git on Windows and macOS, please follow the instructions b
 
 ### MacOS
 
-#### Git
+#### Git-for-MacOS
 
 1. Download Git for macOS from the following link: [Git for macOS](https://git-scm.com/download/mac)
 1. Open the downloaded `.pkg` file and follow the installation instructions.
 1. During the installation process, make sure to check the box for "Install Git Bash" to have a command-line Git interface.
 1. Complete the installation by following the prompts.
 
-#### Python
+#### Python-for-MacOS
 
 [See these instructions for Python on MacOS (and an explanation why it's unique).](https://github.com/vladmandic/automatic/wiki/MacOS-&-Python)

@@ -32,7 +32,7 @@ There are 3 different Input types:
 
 - `Separate init image`: This option creates an additional window next to `Control input` labeled `Init input`, so you can have a separate image for both Control operations and an init source.
 
-`Denoising strength` is the same as if you were doing any img2img operation. The higher the value, the more denoising that will take place, and the greater any source image will be modified. 
+`Denoising strength` is the same as if you were doing any img2img operation. The higher the value, the more denoising that will take place, and the greater any source image will be modified.
 
 ### Size
 
@@ -115,7 +115,7 @@ This is the new home of our Vlad-created implementation of the AnimateDiff exten
 
 ### IP-Adapter
 
-This is our IP Adapter implementation, with 10 available models for your image or face cloning needs!   
+This is our IP Adapter implementation, with 10 available models for your image or face cloning needs!
 
 ![IP-Adapter controls](https://github.com/vladmandic/automatic/assets/108482020/fa473529-228b-441b-811d-d5c4c8cda6a1)
 
@@ -138,4 +138,4 @@ Note below there are 2 other buttons, Inpainting and Outpainting, below.
 At the very bottom of the Control page, we have what you've all been waiting for, full ControlNet! I do mean full too, we have it all!
 This includes SD and SD-XL. at last! You won't ever need the ControlNet extension ever again, much less to touch the original LDM backend.  
 
-This will take a bit more work to document example workflows, but there are tooltips, and if you've used ControlNet before, you shouldn't have any problems! However if you do, hop on by our Discord server and we're happy to help. 
+This will take a bit more work to document example workflows, but there are tooltips, and if you've used ControlNet before, you shouldn't have any problems! However if you do, hop on by our Discord server and we're happy to help.

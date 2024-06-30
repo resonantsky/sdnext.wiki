@@ -74,7 +74,6 @@ Basic tests using UI:
   including loading Lora weights on top of a model  
 - [stable-fast](https://github.com/chengzeyi/stable-fast) compile backend requires that package is manually installed on the system
 
-
 # Intel ARC
 
 ## Environment
@@ -101,7 +100,7 @@ Basic tests using UI:
 
 ## API Benchmarks
 
-```
+```log
 2024-02-07 22:52:56,406 INFO: {'run-benchmark'}
 2024-02-07 22:52:56,407 INFO: {'options': {'prompt': 'photo of two dice on a table', 'negative_prompt': 'foggy, blurry', 'steps': 50, 'sampler_name': 'Euler a', 'width': 512, 'height': 512, 'full_quality': True, 'cfg_scale': 0, 'batch_size': 1, 'n_iter': 1, 'seed': -1}}
 2024-02-07 22:52:56,432 INFO: {'version': {'app': 'sd.next', 'updated': '2024-02-07', 'hash': '659ad2e7', 'url': 'https://github.com/vladmandic/automatic/tree/dev'}}

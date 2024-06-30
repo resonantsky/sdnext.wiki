@@ -85,8 +85,8 @@ Set your environment so `xformers` can be optimized for *your* GPU
 
 Rebuild `xformers`
 
-> sudo apt install pybind11-dev
-> pip install ninja setuptools pybind11 
+> sudo apt install pybind11-dev  
+> pip install ninja setuptools pybind11  
 > pip install -v -U git+https://github.com/facebookresearch/xformers.git@main#egg=xformers  
 
 This will compile `xformers` for your system which is preferred over using pre-built wheel
