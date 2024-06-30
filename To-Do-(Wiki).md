@@ -26,7 +26,7 @@
 - Add ToDo explanation to feature page.
 - Add FaceID explanation to feature page.
 - Add Tiling explanation to performance page.
-- Add Clip skip explanation to feature page.
+- Add Clip skip explanation to feature page. (**DONE**)
 - Add all the optimization method explanations in the performance page.
 - Add Interogate explanation to feature page.
 - (Add Embedding explanation to feature page.)
