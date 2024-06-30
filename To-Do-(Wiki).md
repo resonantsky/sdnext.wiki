@@ -19,8 +19,8 @@
 - Add HiDiffusion explanation to feature page. (**DONE**)
 - Add PAG explanation to feature page.
 - Add Wildcards explanation to feature page.
-- Add Face Restore explanation to feature page.
-- Add Second pass explanation to feature page.
+- Add Face Restore explanation to feature page. (**BUSY**)
+- Add Second pass explanation to feature page. (**DONE**)
 - Add styles explanation to feature page.
 - Add watermarking to feature page.
 - Add ToDo explanation to feature page.
