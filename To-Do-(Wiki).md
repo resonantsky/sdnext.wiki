@@ -29,7 +29,7 @@
 - Add Clip skip explanation to feature page. (**DONE**)
 - Add all the optimization method explanations in the performance page.
 - Add Interogate explanation to feature page.
-- (Add Embedding explanation to feature page.)
+- (Add Embedding explanation to feature page.) (**DONE**)
 - Add upscaling explanation (including example models) to feature page.
 - (Add VAE explanation to feature page.)
 - (Add CFG scale explanation to feature page.)
