@@ -99,7 +99,6 @@
 
 ### Explanations that still needs a category or are not figured out (for the people who know what it is, does and if its needed in the wiki)
 - MS Florence
-- T-Gate and ResAdapter
 - Deterministic mode
 - IP adapter (**DONE**)
 - Marigold
