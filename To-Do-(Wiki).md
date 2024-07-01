@@ -42,7 +42,6 @@
 - Add SDXL instruct explanation to SDXL page.
 - Add custom pipeline explanation to features page.
 - Add prompt scheduling explanation to features page.
-- Add text2video explanation to features page.
 - Add instantID explanation to features page. (**DONE**)
 - Add faceswap explanation to features page. (**DONE**)
 - Add photomaker explanation to features page. (**DONE**)
