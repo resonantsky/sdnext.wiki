@@ -23,7 +23,7 @@
 - Add styles explanation to feature page. (**DONE**)
 - Add hypertiling explanation to performance page.
 - Add ToDo explanation to performance page.
-- Add FaceID explanation to feature page.
+- Add FaceID explanation to feature page. (**DONE**)
 - Add Tiling explanation to performance page.
 - Add Clip skip explanation to feature page. (**DONE**)
 - Add all the optimization method explanations in the performance page.
@@ -43,9 +43,9 @@
 - Add custom pipeline explanation to features page.
 - Add prompt scheduling explanation to features page.
 - Add text2video explanation to features page.
-- Add instantID explanation to features page.
-- Add faceswap explanation to features page.
-- Add photomaker explanation to features page.
+- Add instantID explanation to features page. (**DONE**)
+- Add faceswap explanation to features page. (**DONE**)
+- Add photomaker explanation to features page. (**DONE**)
 - Add Hyper-SD explanation to SD15 page.
 - Add SDXL Lightning explanation to SDXL page.
 - Add img2video explanation to features page.
