@@ -14,7 +14,7 @@
 - Merge Python3.12 to Experimental page as a subpage.
 - Add explanation T5 Text encoders to information page and add a link to that subpage in the SD3 page.
 - Add lora explanation to feature page. (**DONE**)
-- Add all to the samplers page for all the samplers. (generating a XYZ optional)
+- Add all samplers to the samplers page for all the samplers. (generating a XYZ optional)
 - Add Gallery explanation to information page.
 - Add HiDiffusion explanation to feature page. (**DONE**)
 - Add PAG explanation to feature page.
