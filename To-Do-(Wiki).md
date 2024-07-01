@@ -76,7 +76,6 @@
 - Add SD21 explanation page and a link to models page.
 - Add SVD explanation of all versions page and a link to the models page.
 - Add Kandinsky explanation of all versions page and a link to the models page.
-- Add AnimateDiff explanation page and a link to the models page.
 - Add SD15 explanation page and a link to the models page.
 - Add Playground explanation page and a link to the models page.
 - Add InstaFlow explanation page and a link to the models page.
@@ -100,7 +99,7 @@
 - Kohya Hires Fix
 - Deterministic mode
 - Layer Diffuse
-- IP adapter
+- IP adapter (**DONE**)
 - Marigold
 - Stable fast
 - Mixture tiling
