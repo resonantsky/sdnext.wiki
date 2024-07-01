@@ -48,7 +48,6 @@
 - Add photomaker explanation to features page. (**DONE**)
 - Add Hyper-SD explanation to SD15 page.
 - Add SDXL Lightning explanation to SDXL page.
-- Add img2video explanation to features page.
 - Add live preview explanation to information page.
 - Update the Diffusers explanation page so it is up to date.
 
