@@ -49,7 +49,17 @@
 - Add SDXL Lightning explanation to SDXL page.
 - Add live preview explanation to information page.
 - Update the Diffusers explanation page so it is up to date.
-
+- Add DemoFusion explanation to features page.
+- Add Kohya Hires Fix explanation to features page.
+- Add LayerDiffuse explanation to features page.
+- Add Mixture tiling explanation to features page.
+- Add MuLan explanation to features page.
+- Add prompt matrix explanation to features page.
+- Add prompts from file explanation to features page.
+- Add regional prompting explanation to features page.
+- Add ResAdapater explanation to features page.
+- Add T-Gate explanation to features page.
+- Add Text-to-Video script explanation to features page.
 
 ## To be added:
 
@@ -90,15 +100,10 @@
 ### Explanations that still needs a category or are not figured out (for the people who know what it is, does and if its needed in the wiki)
 - MS Florence
 - T-Gate and ResAdapter
-- MuLan
-- T-Gate
-- Kohya Hires Fix
 - Deterministic mode
-- Layer Diffuse
 - IP adapter (**DONE**)
 - Marigold
 - Stable fast
-- Mixture tiling
 - Blip diffusion
 - Vgen
 - ledit++
