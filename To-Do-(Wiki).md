@@ -18,7 +18,7 @@
 - Add samplers explanation to feature page. (**DONE**)
 - Add HiDiffusion explanation to feature page. (**DONE**)
 - Add PAG explanation to feature page. (**DONE**)
-- Add Face Restore explanation to feature page. (**BUSY**)
+- Add Face Restore explanation to feature page. (**DONE**)
 - Add Second pass explanation to feature page. (**DONE**)
 - Add styles explanation to feature page. (**DONE**)
 - Add hypertiling explanation to performance page.
