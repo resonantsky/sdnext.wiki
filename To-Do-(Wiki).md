@@ -31,13 +31,12 @@
 - (Add Embedding explanation to feature page.) (**DONE**)
 - Add upscaling explanation (including example models) to feature page. (**DONE**)
 - (Add VAE explanation to feature page.) (**DONE**)
-- (Add CFG scale explanation to feature page.)
+- (Add CFG scale explanation to feature page.) (**DONE**)
 - Add SD21 Turbo to SD21 page.
 - Add SDXL Turbo to SDXL page.
 - Add SVD XT to SVD (Stable video diffusion) page.
 - Add offloading explanation to performance.
 - Add Free-U explanation to peformance page.
-- Add ESRGAN explanation to information page.
 - Add SDXL inpaint explanation to SDXL page.
 - Add SDXL instruct explanation to SDXL page.
 - Add custom pipeline explanation to features page.
