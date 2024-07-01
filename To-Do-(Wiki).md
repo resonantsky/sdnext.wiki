@@ -16,6 +16,7 @@
 - Add lora explanation to feature page. (**DONE**)
 - Add all samplers to the samplers page for all the samplers. (generating a XYZ optional)
 - Add Gallery explanation to information page.
+- Add samplers explanation to feature page.
 - Add HiDiffusion explanation to feature page. (**DONE**)
 - Add PAG explanation to feature page.
 - Add Wildcards explanation to feature page.
@@ -60,7 +61,6 @@
 - Installation page with all the installation methods for all platforms and hardware. (**FILE READY, AWAITING MIGRATION INTO WIKI**)
 - Feature page with all features as subpages. (**BUSY**)
 - Models page with all the links to the model explanations.
-- Samplers page with all the samplers.
 - FAQ page with frequently asked questions and answers.
 - Information page with all the information about the webui(what is what and what does what, no guides).
 - Performance related page with all the optimizations for each platform and hardware.
