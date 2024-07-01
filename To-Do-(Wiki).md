@@ -21,7 +21,6 @@
 - Add Face Restore explanation to feature page. (**BUSY**)
 - Add Second pass explanation to feature page. (**DONE**)
 - Add styles explanation to feature page. (**DONE**)
-- Add watermarking to feature page.
 - Add ToDo explanation to feature page.
 - Add FaceID explanation to feature page.
 - Add Tiling explanation to performance page.
