@@ -27,7 +27,7 @@
 - Add Tiling explanation to performance page.
 - Add Clip skip explanation to feature page. (**DONE**)
 - Add all the optimization method explanations in the performance page.
-- Add Interogate explanation to feature page.
+- Add Interogate explanation to feature page. (**DONE**)
 - (Add Embedding explanation to feature page.) (**DONE**)
 - Add upscaling explanation (including example models) to feature page. (**DONE**)
 - (Add VAE explanation to feature page.)
