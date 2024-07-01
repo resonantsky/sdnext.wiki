@@ -36,7 +36,7 @@
 - Add SDXL Turbo to SDXL page.
 - Add SVD XT to SVD (Stable video diffusion) page.
 - Add offloading explanation to performance.
-- Add Free-U explanation to features page.
+- Add Free-U explanation to peformance page.
 - Add ESRGAN explanation to information page.
 - Add SDXL inpaint explanation to SDXL page.
 - Add SDXL instruct explanation to SDXL page.
