@@ -18,7 +18,6 @@
 - Add samplers explanation to feature page. (**DONE**)
 - Add HiDiffusion explanation to feature page. (**DONE**)
 - Add PAG explanation to feature page. (**DONE**)
-- Add Wildcards explanation to feature page.
 - Add Face Restore explanation to feature page. (**BUSY**)
 - Add Second pass explanation to feature page. (**DONE**)
 - Add styles explanation to feature page. (**DONE**)
