@@ -48,7 +48,7 @@
 - Update the Diffusers explanation page so it is up to date.
 - Add DemoFusion explanation to features page. (**DONE**)
 - Add Kohya Hires Fix explanation to features page. (**DONE**)
-- Add LayerDiffuse explanation to features page.
+- Add LayerDiffuse explanation to features page. (**DONE**)
 - Add Mixture tiling explanation to features page.
 - Add MuLan explanation to features page.
 - Add prompt matrix explanation to features page.
