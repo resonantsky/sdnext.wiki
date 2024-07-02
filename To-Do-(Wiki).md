@@ -21,7 +21,8 @@
 - Add Face Restore explanation to feature page. (**DONE**)
 - Add Second pass explanation to feature page. (**DONE**)
 - Add styles explanation to feature page. (**DONE**)
-- Add hypertiling explanation to performance page.
+- Add hypertiling explanation to performance page. (**DONE**)
+- Add ToMe explanation to performance page. (**DONE**)
 - Add ToDo explanation to performance page.
 - Add FaceID explanation to feature page. (**DONE**)
 - Add Tiling explanation to performance page.
@@ -57,6 +58,7 @@
 - Add ResAdapater explanation to features page.
 - Add T-Gate explanation to features page.
 - Add Text-to-Video script explanation to features page.
+- Add OneDiff explanation to performance page. (**DONE**)
 
 ## To be added:
 
@@ -99,7 +101,7 @@
 - Deterministic mode
 - IP adapter (**DONE**)
 - Marigold
-- Stable fast
+- Stable fast (**DONE**)
 - Blip diffusion
 - Vgen
 - ledit++
