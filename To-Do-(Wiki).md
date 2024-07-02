@@ -45,9 +45,9 @@
 - Add photomaker explanation to features page. (**DONE**)
 - Add Hyper-SD explanation to SD15 page.
 - Add SDXL Lightning explanation to SDXL page.
-- Add live preview explanation to features page.
+- Add live preview explanation to features page. (**DONE**)
 - Update the Diffusers explanation page so it is up to date.
-- Add DemoFusion explanation to features page.
+- Add DemoFusion explanation to features page. (**DONE**)
 - Add Kohya Hires Fix explanation to features page.
 - Add LayerDiffuse explanation to features page.
 - Add Mixture tiling explanation to features page.
