@@ -59,6 +59,7 @@
 - Add T-Gate explanation to features page.
 - Add Text-to-Video script explanation to features page.
 - Add OneDiff explanation to performance page. (**DONE**)
+- Add Wildcards to feature page.
 
 ## To be added:
 
