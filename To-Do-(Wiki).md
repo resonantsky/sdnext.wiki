@@ -52,7 +52,7 @@
 - Add LayerDiffuse explanation to features page. (**DONE**)
 - Add Mixture tiling explanation to features page. (**DONE**)
 - Add MuLan explanation to features page. (**DONE**)
-- Add prompt matrix explanation to features page.
+- Add prompt matrix explanation to features page. (**DONE**)
 - Add prompts from file explanation to features page.
 - Add regional prompting explanation to features page.
 - Add ResAdapater explanation to features page.
