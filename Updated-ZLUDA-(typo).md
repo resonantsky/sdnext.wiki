@@ -3,12 +3,12 @@ ZLUDA (CUDA Wrapper) for AMD GPUs in Windows
 ### Warning
 
 ZLUDA does not fully support PyTorch in its official build. So ZLUDA support is so tricky and unstable. Support is limited at this time.
-Please don't create issues regarding ZLUDA on github. Feel free to reach out via the ZLUDA thread in the help channel on discord.
+Please don't create issues regarding ZLUDA on GitHub. Feel free to reach out via the ZLUDA thread in the help channel on discord.
 
 ## Installing ZLUDA for AMD GPUs in Windows.
 
 #### Note
-_This guide assumes you have [git and python](https://github.com/vladmandic/automatic/wiki/Installation#install-python-and-git) installed, and are comfortable using the command prompt, navigating Windows Explorer, renaming files and folders, and working with zip files._
+_This guide assumes you have [Git and Python](https://github.com/vladmandic/automatic/wiki/Installation#install-python-and-git) installed, and are comfortable using the command prompt, navigating Windows Explorer, renaming files and folders, and working with zip files._
 
 If you have an integrated AMD GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable. Learn more [here](https://github.com/vosen/ZLUDA?tab=readme-ov-file#hardware).
 
@@ -30,10 +30,10 @@ Go to https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference
 If your GPU model has a ✅ in both columns then skip to [Install SD.Next](https://github.com/vladmandic/automatic/wiki/ZLUDA#install-sdnext).    
 If your GPU model has an ❌ in the HIP SDK column, or if your GPU isn't listed, follow the instructions below;  
 
-1. Open Windows Explorer and copy and paste `C:\Program Files\AMD\ROCm\5.7\bin\rocblas` in to the location bar.  
+1. Open Windows Explorer and copy and paste `C:\Program Files\AMD\ROCm\5.7\bin\rocblas` into the location bar.  
     _(Assuming you've installed the HIP SDK in the default location and Windows is located on C:)._
 2. Make a copy of the `library` folder, for backup purposes.  
-3. Download one of the follow files, and unzip them in the original library folder, overwriting any files there.  
+3. Download one of the following files, and unzip them in the original library folder, overwriting any files there.  
 _Note:_ Thanks to FremontDango, these alternate libraries for gfx1031 and gfx1032 GPUs are about 50% faster;  
     - If you have a 6700, 6700xt, or 6750xt (gfx1031) GPU, download [Optimised_ROCmLibs_gfx1031.7z](https://github.com/brknsoul/ROCmLibs/raw/main/Optimised_ROCmLibs_gfx1031.7z?download=).  
     - If you have a 6600, 6600xt, or 6650xt (gfx1032) GPU, download [Optimised_ROCmLibs_gfx1032.7z](https://github.com/brknsoul/ROCmLibs/raw/main/Optimised_ROCmLibs_gfx1032.7z?download=).  
@@ -83,7 +83,7 @@ Note: There will be no progress bar, as this is done by ZLUDA and not SD.Next. E
 |             | DirectML | ZLUDA  |
 |-------------|----------|--------|
 | Speed       | Slower   | Faster |
-| VRAM usage  | More     | Less   |
+| VRAM Usage  | More     | Less   |
 | VRAM GC     | ❌        | ✅      |
 | Traning     | *        | ✅      |
 | Flash Attention | ❌   | ❌      |
