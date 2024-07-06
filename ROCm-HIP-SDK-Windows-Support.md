@@ -2,7 +2,7 @@ This is a guide to build rocBLAS based on the ROCm Official Documentations.
 
 You may have an AMD GPU without official support on ROCm [HIP SDK](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html)
 OR if you are using integrated AMD GPU (iGPU), and want it to be supported by HIP SDK on Windows.
-You may follow the guide below to build your rocBLAS:
+You may follow the guide below to build your rocBLAS.
 
 # If you do not need to build ROCmLibs or already have the library, please skip this.
 Make sure you have the following software available on your PC. Otherwise, you may fail to build the ROCmLibs:
