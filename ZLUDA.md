@@ -22,7 +22,8 @@ If you get the options to Repair or Uninstall, then you already have it installe
 ZLUDA is now auto-installed, and automatically added to PATH, when starting webui.bat with `--use-zluda`.
 
 ### Install HIP SDK
-Install HIP SDK 5.7 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html  
+Install HIP SDK 5.7.1 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html  
+_(Note: ZLUDA will currently only function with HIP SDK version 5.7.1.)_  
 So long as your regular AMD GPU driver is up to date, you don't need to install the PRO driver HIP SDK suggests.
 
 ### Replace HIP SDK library files for unsupported GPU architectures.
