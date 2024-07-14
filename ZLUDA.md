@@ -23,8 +23,9 @@ ZLUDA is now auto-installed, and automatically added to PATH, when starting webu
 
 ### Install HIP SDK
 Install HIP SDK 5.7.1 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html  
-_(Note: ZLUDA will currently only function with HIP SDK version 5.7.1. For experimental HIP SDK version 6 support, switch to `zluda-rocm6` branch.)_  
 So long as your regular AMD GPU driver is up to date, you don't need to install the PRO driver HIP SDK suggests.
+
+_Note: SD.Next supports HIP SDK 6.1.x, but the stability and functionality are not validated yet._
 
 ### Replace HIP SDK library files for unsupported GPU architectures.
 Go to https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html and find your GPU model.  
