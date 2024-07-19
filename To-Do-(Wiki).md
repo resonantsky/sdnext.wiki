@@ -56,7 +56,7 @@
 - Add prompts from file explanation to features page. (**DONE**)
 - Add regional prompting explanation to features page. (**DONE**)
 - Add ResAdapater explanation to features page. (**DONE**)
-- Add T-Gate explanation to features page.
+- Add T-Gate explanation to features page. (**DONE**)
 - Add Text-to-Video script explanation to features page.
 - Add OneDiff explanation to performance page. (**DONE**)
 - Add Wildcards to feature page.
