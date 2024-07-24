@@ -33,10 +33,10 @@ essential.  The script `rdeps.py` will automatically download any missing depend
    * **ROCm 6.1.2:** Download `Tensile 4.40.0`
 [Tensile 4.40.0 for ROCm 6.1.2](https://github.com/ROCm/Tensile/releases/tag/rocm-6.1.2)
 
-##  Patching Tensile for ROCm (For Advanced Users)
+##  Patching Tensile for ROCm (For Advanced Users, Not-a-must-Do)
 
 These steps are necessary for specific configurations of ROCm and may not be required in all cases.
-
+If you had a optimized logic for you gpu arche or [do the necessary edit as guide here](https://github.com/vladmandic/automatic/wiki/Rocm-Support#note-editing-tensilecommonpy),you may skip this steps.Especily build libs for xnack- features.
 
 ### Determine Your ROCm Version:
 
