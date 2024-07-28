@@ -17,6 +17,14 @@ Original repo: <https://github.com/Stability-AI/StableCascade>
    SD.Next automatically chooses BF16 variation when downloading from networs -> reference  
    since its smaller and can be used with either BF16 or FP32 compute precision
 
+### UNet models:
+
+1. Put the UNet safetensors in `models/UNet` folder and put the text encoder (if you use one) in there too. Text encoder name should be the UNet Name + _text_encoder  
+2. Load the Stable Cascade base (or a custom decoder) from Huggingface as the main model first, then load the UNet (prior) model as the UNet model from settings.  
+
+Example UNet name: `sc_unet.safetensors`  
+Example Text Encoder name: `sc_unet_text_encoder.safetensors`  
+
 ### Params
 
 - **Prompt** & **Negative prompt**: as usual
