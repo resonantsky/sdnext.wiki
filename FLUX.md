@@ -23,7 +23,8 @@ FLUX.1 is a massive model, its recommended to use offloading: *Settings -> Diffu
 
 Quantization can further reduce memory requirements, but it can also slightly reduce quality of outputs  
 
-- `qint8` and `qint8` quantization require `optimum-quanto` which will be installed on first use
+- `qint8` and `qint8` quantization require `optimum-quanto` which will be installed on first use  
+  *note* qint quantization is not compatible with balanced offload  
 - `nf4` quantization requires `bitsandbytes` which will be installed on first use  
   *note*: `bitsandbytes` package is not compatible with all platforms and gpus  
 
