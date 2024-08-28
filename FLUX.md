@@ -1,0 +1,43 @@
+# Black Forest Labs FLUX.1
+
+**FLUX.1** family consists of 3 variations:
+- [Pro](https://blackforestlabs.ai/announcing-black-forest-labs/): model weights are not released, model is available only via Black Forest Labs  
+- [Dev](https://huggingface.co/spaces/black-forest-labs/FLUX.1-dev): open-weight, guidance-distilled from Pro variation, available for non-commercial applications
+- [Schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell): open-weight, timestep-distilled from Dev variation, available under Apache2.0 license
+
+To use either **Dev** or **Schnell** variations, in any of the quantizations, simply select from *Networks -> Reference* and model will be auto-downloaded on first use  
+
+## Notes
+
+- Scheduler: FLUX.1 is based on Flow-matching scheduling, only supported sampler is Euler Flow Match (Default)  
+- VAE: FLUX.1 VAE does not support FP16, it is recommended to use BF16 if you have a compatible GPU. Otherwise, VAE will be upcast to FP32 which takes more memory and time  
+- Use of FLUX.1 LoRAs is supported
+
+## Offloading
+
+FLUX.1 is a massive model, its recommended to use offloading: *Settings -> Diffusers -> Model offload mode*:
+- Recommended for high VRAM GPUs: **Balanced**
+- Recommended for low VRAM GPUs: **Sequential**: this will be much slower but allows FLUX.1 to run on GPUs with 6GB VRAM
+
+## Quantization
+
+Quantization can further reduce memory requirements, but it can also slightly reduce quality of outputs  
+
+- `qint8` and `qint8` quantization require `optimum-quanto` which will be installed on first use
+- `nf4` quantization requires `bitsandbytes` which will be installed on first use  
+  *note*: `bitsandbytes` package is not compatible with all platforms and gpus  
+
+## Other
+
+There are already many **FLUX.1** unofficial variations available  
+Any Diffuser-based variation can be downloaded and loaded into SD.Next using Models -> Huggingface -> Download  
+For example, interesting variation is a merge of Dev and Schnell variations by sayakpaul: [sayakpaul/FLUX.1-merged](https://huggingface.co/sayakpaul/flux.1-merged)  
+
+## ToDo / Future
+
+- Loading individual safetensors
+- FP8 quantization
+- IP-Adapter: <https://huggingface.co/XLabs-AI/flux-ip-adapter>
+- Fuse-QKV: <https://github.com/huggingface/diffusers/pull/9185>
+- ControlNet
+- Additional optimizations: <https://huggingface.co/docs/diffusers/main/en/api/pipelines/flux>, <https://gist.github.com/sayakpaul/b664605caf0aa3bf8585ab109dd5ac9c>
