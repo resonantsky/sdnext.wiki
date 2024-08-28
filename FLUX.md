@@ -15,11 +15,13 @@ Use of manually downloaded safetensors files is not supported at this time (see 
 
 ## Notes
 
+- Use of FLUX.1 LoRAs is supported  
 - Scheduler: FLUX.1 is based on Flow-matching scheduling, only supported sampler is Euler Flow Match (Default)  
   Setting any other sampler will be ignored  
 - VAE: FLUX.1 VAE does not support FP16, it is recommended to use BF16 if you have a compatible GPU  
   Otherwise, VAE will be upcast to FP32 which takes more memory and time  
-- Use of FLUX.1 LoRAs is supported  
+- To enable image previews during generate, set Settings -> Live Preview -> Method to TAESD
+- To further speed up generation, you can disable "full quality" which triggers use of TAESD instead of full VAE to decode final image  
 
 ## Offloading
 
