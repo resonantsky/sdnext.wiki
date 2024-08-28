@@ -1,31 +1,42 @@
 # Black Forest Labs FLUX.1
 
 **FLUX.1** family consists of 3 variations:
-- [Pro](https://blackforestlabs.ai/announcing-black-forest-labs/): model weights are not released, model is available only via Black Forest Labs  
-- [Dev](https://huggingface.co/spaces/black-forest-labs/FLUX.1-dev): open-weight, guidance-distilled from Pro variation, available for non-commercial applications
-- [Schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell): open-weight, timestep-distilled from Dev variation, available under Apache2.0 license
+- [Pro](https://blackforestlabs.ai/announcing-black-forest-labs/)  
+  model weights are NOT released, model is available only via Black Forest Labs  
+- [Dev](https://huggingface.co/spaces/black-forest-labs/FLUX.1-dev)  
+  open-weight, guidance-distilled from Pro variation, available for non-commercial applications  
+- [Schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell)  
+  open-weight, timestep-distilled from Dev variation, available under Apache2.0 license  
 
-To use either **Dev** or **Schnell** variations, in any of the quantizations, simply select from *Networks -> Reference* and model will be auto-downloaded on first use  
+Additionally SD.Next includes pre-quantized variations of **FLUX.1 Dev** variation: `qint8`, `qint4` and `nf4`  
+To use either any variations or quantizations, simply select from *Networks -> Reference*  
+and model will be auto-downloaded on first use  
+Use of manually downloaded safetensors files is not supported at this time (see Todo section)  
 
 ## Notes
 
 - Scheduler: FLUX.1 is based on Flow-matching scheduling, only supported sampler is Euler Flow Match (Default)  
-- VAE: FLUX.1 VAE does not support FP16, it is recommended to use BF16 if you have a compatible GPU. Otherwise, VAE will be upcast to FP32 which takes more memory and time  
-- Use of FLUX.1 LoRAs is supported
+  Setting any other sampler will be ignored  
+- VAE: FLUX.1 VAE does not support FP16, it is recommended to use BF16 if you have a compatible GPU  
+  Otherwise, VAE will be upcast to FP32 which takes more memory and time  
+- Use of FLUX.1 LoRAs is supported  
 
 ## Offloading
 
-FLUX.1 is a massive model, its recommended to use offloading: *Settings -> Diffusers -> Model offload mode*:
-- Recommended for high VRAM GPUs: **Balanced**
-- Recommended for low VRAM GPUs: **Sequential**: this will be much slower but allows FLUX.1 to run on GPUs with 6GB VRAM
+FLUX.1 is a massive model at ~32GB and as such it is recommended to use offloading: *Settings -> Diffusers -> Model offload mode*:
+- Recommended for high VRAM GPUs: **Balanced**  
+  Faster but requires compatible GPU and sufficient VRAM  
+- Recommended for low VRAM GPUs: **Sequential**  
+  Much slower but allows FLUX.1 to run on GPUs with 6GB VRAM  
 
 ## Quantization
 
-Quantization can further reduce memory requirements, but it can also slightly reduce quality of outputs  
+*Note*: Quantization can further reduce memory requirements, but it can also slightly reduce quality of outputs  
 
-- `qint8` and `qint8` quantization require `optimum-quanto` which will be installed on first use  
-  *note* qint quantization is not compatible with balanced offload  
-- `nf4` quantization requires `bitsandbytes` which will be installed on first use  
+- `qint8` and `qint8` quantization require `optimum-quanto` which will be auto-installed on first use  
+  *note*: qint quantization requires torch==2.4.0  
+  *note*: is not compatible with balanced offload  
+- `nf4` quantization requires `bitsandbytes` which will be auto-installed on first use  
   *note*: `bitsandbytes` package is not compatible with all platforms and gpus  
 
 ## Other
