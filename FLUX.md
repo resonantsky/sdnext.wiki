@@ -73,3 +73,4 @@ For convience, you can add that setting to your **quicksettings** by adding *Set
 - IP-Adapter: <https://huggingface.co/XLabs-AI/flux-ip-adapter>
 - Fuse-QKV: <https://github.com/huggingface/diffusers/pull/9185>
 - ControlNet
+- Additional schedulers
