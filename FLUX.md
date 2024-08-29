@@ -2,38 +2,43 @@
 
 **FLUX.1** family consists of 3 variations:
 - [Pro](https://blackforestlabs.ai/announcing-black-forest-labs/)  
-  model weights are NOT released, model is available only via Black Forest Labs  
+  Model weights are NOT released, model is available only via Black Forest Labs  
 - [Dev](https://huggingface.co/spaces/black-forest-labs/FLUX.1-dev)  
-  open-weight, guidance-distilled from Pro variation, available for non-commercial applications  
+  Open-weight, guidance-distilled from Pro variation, available for non-commercial applications  
 - [Schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell)  
-  open-weight, timestep-distilled from Dev variation, available under Apache2.0 license  
+  Open-weight, timestep-distilled from Dev variation, available under Apache2.0 license  
 
-Additionally SD.Next includes pre-quantized variations of **FLUX.1 Dev** variation: `qint8`, `qint4` and `nf4`  
-To use either any variations or quantizations, simply select from *Networks -> Reference*  
+Additionally [SD.Next](https://github.com/vladmandic/automatic/) includes *pre-quantized* variations of **FLUX.1 Dev** variation: `qint8`, `qint4` and `nf4`  
+
+To use either any variations or quantizations, simply select it from *Networks -> Reference*  
 and model will be auto-downloaded on first use  
+
+*note*: Do not download base model manually!
 
 ## Notes
 
-- FLUX.1 is based on Flow-matching scheduling, only supported sampler is Euler Flow Match (Default)  
+- FLUX.1 is based on Flow-matching scheduling, only supported sampler is **Euler Flow Match** (Default)  
   Setting any other sampler will be ignored  
 - Use of FLUX.1 LoRAs is included with limited support - not all LoRAs are supported with more variations coming soon
-- FLUX.1 VAE does not support FP16, it is recommended to use BF16 if you have a compatible GPU  
+- FLUX.1 VAE does not support FP16, it is recommended to use **BF16** if you have a compatible GPU  
   Otherwise, VAE will be upcast to FP32 which takes more memory and time  
-- To enable image previews during generate, set Settings -> Live Preview -> Method to TAESD
+- To enable image previews during generate, set Settings -> Live Preview -> Method to **TAESD**
 - To further speed up generation, you can disable "full quality" which triggers use of TAESD instead of full VAE to decode final image  
-- Use of FLUX.1 safetensors is experimental and only supported for transformer part of the model
 
-## Offloading
+## Optimizations
 
-**FLUX.1** is a massive model at ~32GB and as such it is recommended to use offloading: *Settings -> Diffusers -> Model offload mode*:
+### Offloading
+
+**FLUX.1** is a massive model at ~32GB and as such it is recommended to use offloading  
+To set offloading, see *Settings -> Diffusers -> Model offload mode*:
 - Recommended for high VRAM GPUs: **Balanced**  
   Faster but requires compatible GPU and sufficient VRAM  
 - Recommended for low VRAM GPUs: **Sequential**  
   Much slower but allows FLUX.1 to run on GPUs with 6GB VRAM  
 
-## Quantization
+### Quantization
 
-*Note*: Quantization can further reduce memory requirements, but it can also slightly reduce quality of outputs  
+*Note*: Quantization can significantly reduce memory requirements, but it can also slightly reduce quality of outputs  
 
 - `qint8` and `qint8` quantization require `optimum-quanto` which will be auto-installed on first use  
   *note*: qint quantization requires torch==2.4.0  
@@ -48,6 +53,11 @@ and model will be auto-downloaded on first use
 There are already many **FLUX.1** unofficial variations available  
 Any Diffuser-based variation can be downloaded and loaded into SD.Next using Models -> Huggingface -> Download  
 For example, interesting variation is a merge of Dev and Schnell variations by sayakpaul: [sayakpaul/FLUX.1-merged](https://huggingface.co/sayakpaul/flux.1-merged)  
+
+### LoRAs
+
+SD.Next includes support for basic FLUX.1 LoRAs  
+Since LoRA keys vary singnificantly between tools used to train LoRA, support for additional LoRAs will be added in the future  
 
 ### Single-file Safetensors
 
@@ -93,6 +103,7 @@ There are no alternative VAE models released, so this setting is mostly for futu
 
 Additional core support will be added in `diffusers==0.31` and subsequently included in SD.Next:
 
+- Additional LoRAs
 - Additional loading of individual safetensors: <https://github.com/huggingface/diffusers/pull/9244> <https://github.com/huggingface/diffusers/pull/9243>
 - Diffusers generic quantization: <https://github.com/huggingface/diffusers/issues/9174>
 - IP-Adapter: <https://huggingface.co/XLabs-AI/flux-ip-adapter>
