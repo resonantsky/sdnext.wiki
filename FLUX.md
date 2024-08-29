@@ -41,17 +41,35 @@ FLUX.1 is a massive model at ~32GB and as such it is recommended to use offloadi
 - `nf4` quantization requires `bitsandbytes` which will be auto-installed on first use  
   *note*: `bitsandbytes` package is not compatible with all platforms and gpus  
 
-## Other
+## Fine-tunes
+
+### Diffusers
 
 There are already many **FLUX.1** unofficial variations available  
 Any Diffuser-based variation can be downloaded and loaded into SD.Next using Models -> Huggingface -> Download  
 For example, interesting variation is a merge of Dev and Schnell variations by sayakpaul: [sayakpaul/FLUX.1-merged](https://huggingface.co/sayakpaul/flux.1-merged)  
 
+### Single-file Safetensors
+
+*Loading of single-file safetensors is experimental*:
+- Supported for transformer (otherwise known as UNet) part of the FLUX.1 model only!
+- Safetensors that contain full model with VAE and text-encoder are not supported at the moment and will be added in the future
+- Safetensors in pre-quantized format are not supported at the moment and will be added in the future
+
+To load a Unet safetensors file:
+1. Download safetensors file from desired source and place it in `models/UNET` folder  
+   example: [FastFlux Unchained](https://civitai.com/models/671478?modelVersionId=751723)
+2. Load FLUX.1 model as usual and then
+3. Replace transformer with one in desired safetensors file using:  
+   *Settings -> Execution & Models -> UNet*
+
+For convience, you can add that setting to your **quicksettings** by adding *Settings -> User Interface -> Quicksettings  list -> sd_unet*
+
 ## ToDo / Future
 
-- Loading individual safetensors
+- Additional loading of individual safetensors
+- GGUF support
 - FP8 quantization
 - IP-Adapter: <https://huggingface.co/XLabs-AI/flux-ip-adapter>
 - Fuse-QKV: <https://github.com/huggingface/diffusers/pull/9185>
 - ControlNet
-- Additional optimizations: <https://huggingface.co/docs/diffusers/main/en/api/pipelines/flux>, <https://gist.github.com/sayakpaul/b664605caf0aa3bf8585ab109dd5ac9c>
