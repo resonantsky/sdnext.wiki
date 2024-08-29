@@ -85,6 +85,10 @@ There are no alternative VAE models released, so this setting is mostly for futu
 > [!TIP]
 > If you want to frequently switch between text encoders, you can add that setting to **quicksettings** by adding *Settings -> User Interface -> Quicksettings  list -> sd_vae*
 
+### Example quicksettings
+
+![image](https://github.com/user-attachments/assets/37a6b28f-2b80-4981-bf98-29290352733e)
+
 ## ToDo / Future
 
 Additional core support will be added in `diffusers==0.31` and subsequently included in SD.Next:
