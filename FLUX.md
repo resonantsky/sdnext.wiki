@@ -63,7 +63,27 @@ To load a Unet safetensors file:
 3. Replace transformer with one in desired safetensors file using:  
    *Settings -> Execution & Models -> UNet*
 
-For convience, you can add that setting to your **quicksettings** by adding *Settings -> User Interface -> Quicksettings  list -> sd_unet*
+> [!TIP]
+> For convience, you can add that setting to your **quicksettings** by adding *Settings -> User Interface -> Quicksettings  list -> sd_unet*
+
+### Text Encoder
+
+SD.Next allows changing optional text encoder on-the-fly  
+
+Go to *Settings -> Models -> Text encoder* and select the desired text encoder  
+T5 enhances text rendering and some details, but its otherwise very lightly used and optional  
+Loading lighter T5 will greatly decrease model resource usage, but may not be compatible with all offloading modes  
+
+> [!TIP]
+> If you want to frequently switch between text encoders, you can add that setting to **quicksettings** by adding *Settings -> User Interface -> Quicksettings  list -> sd_text_encoder*
+
+### VAE
+
+SD.Next allows changing VAE model used by FLUX.1 on-the-fly  
+There are no alternative VAE models released, so this setting is mostly for future use  
+
+> [!TIP]
+> If you want to frequently switch between text encoders, you can add that setting to **quicksettings** by adding *Settings -> User Interface -> Quicksettings  list -> sd_vae*
 
 ## ToDo / Future
 
