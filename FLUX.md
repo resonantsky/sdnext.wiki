@@ -11,17 +11,17 @@
 Additionally SD.Next includes pre-quantized variations of **FLUX.1 Dev** variation: `qint8`, `qint4` and `nf4`  
 To use either any variations or quantizations, simply select from *Networks -> Reference*  
 and model will be auto-downloaded on first use  
-Use of manually downloaded safetensors files is not supported at this time (see Todo section)  
 
 ## Notes
 
 - Use of FLUX.1 LoRAs is supported  
-- Scheduler: FLUX.1 is based on Flow-matching scheduling, only supported sampler is Euler Flow Match (Default)  
+- FLUX.1 is based on Flow-matching scheduling, only supported sampler is Euler Flow Match (Default)  
   Setting any other sampler will be ignored  
-- VAE: FLUX.1 VAE does not support FP16, it is recommended to use BF16 if you have a compatible GPU  
+- FLUX.1 VAE does not support FP16, it is recommended to use BF16 if you have a compatible GPU  
   Otherwise, VAE will be upcast to FP32 which takes more memory and time  
 - To enable image previews during generate, set Settings -> Live Preview -> Method to TAESD
 - To further speed up generation, you can disable "full quality" which triggers use of TAESD instead of full VAE to decode final image  
+- Use of FLUX.1 safetensors is experimental and only supported for transformer part of the model
 
 ## Offloading
 
