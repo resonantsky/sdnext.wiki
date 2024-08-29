@@ -14,9 +14,9 @@ and model will be auto-downloaded on first use
 
 ## Notes
 
-- Use of FLUX.1 LoRAs is supported  
 - FLUX.1 is based on Flow-matching scheduling, only supported sampler is Euler Flow Match (Default)  
   Setting any other sampler will be ignored  
+- Use of FLUX.1 LoRAs is included with limited support - not all LoRAs are supported with more variations coming soon
 - FLUX.1 VAE does not support FP16, it is recommended to use BF16 if you have a compatible GPU  
   Otherwise, VAE will be upcast to FP32 which takes more memory and time  
 - To enable image previews during generate, set Settings -> Live Preview -> Method to TAESD
@@ -25,7 +25,7 @@ and model will be auto-downloaded on first use
 
 ## Offloading
 
-FLUX.1 is a massive model at ~32GB and as such it is recommended to use offloading: *Settings -> Diffusers -> Model offload mode*:
+**FLUX.1** is a massive model at ~32GB and as such it is recommended to use offloading: *Settings -> Diffusers -> Model offload mode*:
 - Recommended for high VRAM GPUs: **Balanced**  
   Faster but requires compatible GPU and sufficient VRAM  
 - Recommended for low VRAM GPUs: **Sequential**  
@@ -67,10 +67,15 @@ For convience, you can add that setting to your **quicksettings** by adding *Set
 
 ## ToDo / Future
 
-- Additional loading of individual safetensors
-- GGUF support
-- FP8 quantization
+Additional core support will be added in `diffusers==0.31` and subsequently included in SD.Next:
+
+- Additional loading of individual safetensors: <https://github.com/huggingface/diffusers/pull/9244> <https://github.com/huggingface/diffusers/pull/9243>
+- Diffusers generic quantization: <https://github.com/huggingface/diffusers/issues/9174>
 - IP-Adapter: <https://huggingface.co/XLabs-AI/flux-ip-adapter>
 - Fuse-QKV: <https://github.com/huggingface/diffusers/pull/9185>
-- ControlNet
+- ControlNet: <https://github.com/huggingface/diffusers/pull/9175>
+- Inpaint and Img2Img: <https://github.com/huggingface/diffusers/pull/9135>
+- Differential diffusion: <https://github.com/huggingface/diffusers/pull/9268>
 - Additional schedulers
+- GGUF support
+- FP8 quantization
