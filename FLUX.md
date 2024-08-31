@@ -15,6 +15,10 @@ and model will be auto-downloaded on first use
 
 *note*: Do not download base model manually!
 
+> [!TIP]
+> Set appropriate offloading setting before loading the model to avoid out-of-memory errors  
+
+
 ## Notes
 
 - FLUX.1 is based on Flow-matching scheduling, only supported sampler is **Euler Flow Match** (Default)  
@@ -24,8 +28,6 @@ and model will be auto-downloaded on first use
   Otherwise, VAE will be upcast to FP32 which takes more memory and time  
 - To enable image previews during generate, set Settings -> Live Preview -> Method to **TAESD**
 - To further speed up generation, you can disable "full quality" which triggers use of TAESD instead of full VAE to decode final image  
-
-## Optimizations
 
 ### Offloading
 
@@ -56,8 +58,10 @@ For example, interesting variation is a merge of Dev and Schnell variations by s
 
 ### LoRAs
 
-SD.Next includes support for basic FLUX.1 LoRAs  
-Since LoRA keys vary singnificantly between tools used to train LoRA, support for additional LoRAs will be added in the future  
+SD.Next includes support for FLUX.1 LoRAs  
+
+Since LoRA keys vary singnificantly between tools used to train LoRA as well as LoRA types,  
+support for additional LoRAs will be added as needed - please report any non-functional LoRAs!
 
 ### Single-file Safetensors
 
