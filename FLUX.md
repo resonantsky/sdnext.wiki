@@ -40,13 +40,43 @@ To set offloading, see *Settings -> Diffusers -> Model offload mode*:
 
 ### Quantization
 
-*Note*: Quantization can significantly reduce memory requirements, but it can also slightly reduce quality of outputs  
+Quantization can significantly reduce memory requirements, but it can also slightly reduce quality of outputs  
+Also, different quantization options are very platform and GPU dependent and are not supported on all platforms  
 
 - `qint8` and `qint8` quantization require `optimum-quanto` which will be auto-installed on first use  
-  *note*: qint quantization requires torch==2.4.0  
+  *note*: qint quantization requires `torch==2.4.0`  
   *note*: is not compatible with balanced offload  
 - `nf4` quantization requires `bitsandbytes` which will be auto-installed on first use  
   *note*: `bitsandbytes` package is not compatible with all platforms and gpus  
+
+### Performance
+
+Performance and memory usage of different **FLUX.1** variations:
+
+| dtype | time (sec) | performance | memory   | offload    | note |
+|-------|------------|-------------|----------|------------|------|
+| bf16  |            |             | >32 GB   | none       | *1   |
+| bf16  | 50.47      | 0.40 it/s   |          | balanced   | *2   |
+| bf16  | 94.28      | 0.21 it/s   |  1.89 GB | sequential |      |
+| nf4   | 14.69      | 1.36 it/s   | 17.92 GB | none       |      |
+| nf4   | 21.02      | 0.95 it/s   |          | balanced   | *2   |
+| nf4   |            |             |          | sequential | *3   |
+| qint8 | 15.42      | 1.30 it/s   | 18.85 GB | none       |      |
+| qint8 |            |             |          | balanced   | *4   |
+| qint8 |            |             |          | sequential | *5   |
+| qint4 | 18.37      | 1.09 it/s   | 11.38 GB | none       |      |
+| qint4 |            |             |          | balanced   | *4   |
+| qint4 |            |             |          | sequential | *5   |
+
+**Notes**:
+- *1: memory usage exceeeds 32GB and is not recommended  
+- *2: balanced offload VRAM usage is not included since it depends on desired threshold  
+- *3: nf4 quantization is not compatible with sequential offload  
+  > Blockwise quantization only supports 16/32-bit floats, but got torch.uint8  
+- *4: qint quantization is not compatible with balanced offload  
+  > TypeError: QBytesTensor.__new__() missing 5 required positional arguments  
+- *5: qint quantization is not compatible with sequential offload  
+  > RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!  
 
 ## Fine-tunes
 
@@ -111,8 +141,7 @@ Additional core support will be added in `diffusers==0.31` and subsequently incl
 - Additional loading of individual safetensors: <https://github.com/huggingface/diffusers/pull/9244> <https://github.com/huggingface/diffusers/pull/9243>
 - Diffusers generic quantization: <https://github.com/huggingface/diffusers/issues/9174>
 - IP-Adapter: <https://huggingface.co/XLabs-AI/flux-ip-adapter>
-- Fuse-QKV: <https://github.com/huggingface/diffusers/pull/9185>
-- ControlNet: <https://github.com/huggingface/diffusers/pull/9175>
+- ControlNet: <https://github.com/huggingface/diffusers/pull/9175> <https://github.com/huggingface/diffusers/issues/9301>
 - Inpaint and Img2Img: <https://github.com/huggingface/diffusers/pull/9135>
 - Differential diffusion: <https://github.com/huggingface/diffusers/pull/9268>
 - Additional schedulers
