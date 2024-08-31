@@ -48,7 +48,7 @@ Also, different quantization options are very platform and GPU dependent and are
 - `nf4` quantization requires `bitsandbytes` which will be auto-installed on first use  
   *note*: `bitsandbytes` package is not compatible with all platforms and gpus  
 
-Example image with both dev and schnell variations and different transformer quantization options  
+*Example image with both dev and schnell variations and different transformer quantization options*  
 ![flux-transformer](https://github.com/user-attachments/assets/8fa6232f-a67d-4002-848a-6269ab068ed3)
 
 ### Offloading
@@ -131,7 +131,7 @@ Go to *Settings -> Models -> Text encoder* and select the desired text encoder
 T5 enhances text rendering and some details, but its otherwise very lightly used and optional  
 Loading lighter T5 will greatly decrease model resource usage, but may not be compatible with all offloading modes  
 
-Example image with different encoder quantization options  
+*Example image with different encoder quantization options*  
 ![flux-encoder](https://github.com/user-attachments/assets/afdf6ead-a591-48ae-9eef-f2dd778a645f)
 
 > [!TIP]
