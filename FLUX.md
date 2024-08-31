@@ -47,6 +47,9 @@ Also, different quantization options are very platform and GPU dependent and are
 - `nf4` quantization requires `bitsandbytes` which will be auto-installed on first use  
   *note*: `bitsandbytes` package is not compatible with all platforms and gpus  
 
+Another option is **NNCF** which performs quantization during model load (instead of having a pre-quantized model)  
+Advantage of **NNCF** is that does work with both sequential and balanced offload and works with on any platform  
+
 *Example image with both dev and schnell variations and different transformer quantization options*  
 ![flux-transformer](https://github.com/user-attachments/assets/8fa6232f-a67d-4002-848a-6269ab068ed3)
 
