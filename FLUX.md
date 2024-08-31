@@ -65,7 +65,7 @@ To set offloading, see *Settings -> Diffusers -> Model offload mode*:
   Recommended for low VRAM GPUs
   Much slower but allows FLUX.1 to run on GPUs with 6GB VRAM  
   Not compatible with Quanto qint or BitsAndBytes nf4 quantization  
-- **Model**
+- **Model**  
   High compatibility than either balanced and sequential, but lesser savings  
 
 ### Performance
