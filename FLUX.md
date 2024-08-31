@@ -49,7 +49,7 @@ Also, different quantization options are very platform and GPU dependent and are
   *note*: `bitsandbytes` package is not compatible with all platforms and gpus  
 
 Example image with both dev and schnell variations and different transformer quantization options  
-
+![flux-transformer](https://github.com/user-attachments/assets/8fa6232f-a67d-4002-848a-6269ab068ed3)
 
 ### Offloading
 
@@ -132,7 +132,7 @@ T5 enhances text rendering and some details, but its otherwise very lightly used
 Loading lighter T5 will greatly decrease model resource usage, but may not be compatible with all offloading modes  
 
 Example image with different encoder quantization options  
-
+![flux-encoder](https://github.com/user-attachments/assets/afdf6ead-a591-48ae-9eef-f2dd778a645f)
 
 > [!TIP]
 > If you want to frequently switch between text encoders, you can add that setting to **quicksettings** by adding *Settings -> User Interface -> Quicksettings  list -> sd_text_encoder*
