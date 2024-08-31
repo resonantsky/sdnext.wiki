@@ -13,30 +13,29 @@ Additionally [SD.Next](https://github.com/vladmandic/automatic/) includes *pre-q
 To use either any variations or quantizations, simply select it from *Networks -> Reference*  
 and model will be auto-downloaded on first use  
 
-*note*: Do not download base model manually!
+*Notes*:
+- [FLUX.1 Dev](https://huggingface.co/black-forest-labs/FLUX.1-dev) variant is a gated model, you need to accept the terms and conditions to use it  
+- Do not download any of the base model manually, use built-in downloader!  
 
 > [!TIP]
-> Set appropriate offloading setting before loading the model to avoid out-of-memory errors  
-
+> - Pick variant that uses less memory as model in original form has very high requirements  
+> - Set appropriate offloading setting before loading the model to avoid out-of-memory errors  
 
 ## Notes
 
 - FLUX.1 is based on Flow-matching scheduling, only supported sampler is **Euler Flow Match** (Default)  
   Setting any other sampler will be ignored  
-- Use of FLUX.1 LoRAs is included with limited support - not all LoRAs are supported with more variations coming soon
-- FLUX.1 VAE does not support FP16, it is recommended to use **BF16** if you have a compatible GPU  
+- Use of FLUX.1 **LoRAs** is included with limited support  
+  Not all LoRAs are supported with more variations coming soon
+- FLUX.1 **VAE** does not support FP16, it is recommended to use **BF16** if you have a compatible GPU  
   Otherwise, VAE will be upcast to FP32 which takes more memory and time  
-- To enable image previews during generate, set Settings -> Live Preview -> Method to **TAESD**
-- To further speed up generation, you can disable "full quality" which triggers use of TAESD instead of full VAE to decode final image  
+- To enable **image previews** during generate, set  
+  *Settings -> Live Preview -> Method to **TAESD***
+- To further speed up generation, you can disable "full quality"  
+  which triggers use of TAESD instead of full VAE to decode final image  
+- To use **prompt attention** syntax with FLUX.1, set  
+  *Settings -> Execution -> Prompt attention to **xhinker***
 
-### Offloading
-
-**FLUX.1** is a massive model at ~32GB and as such it is recommended to use offloading  
-To set offloading, see *Settings -> Diffusers -> Model offload mode*:
-- Recommended for high VRAM GPUs: **Balanced**  
-  Faster but requires compatible GPU and sufficient VRAM  
-- Recommended for low VRAM GPUs: **Sequential**  
-  Much slower but allows FLUX.1 to run on GPUs with 6GB VRAM  
 
 ### Quantization
 
@@ -48,6 +47,20 @@ Also, different quantization options are very platform and GPU dependent and are
   *note*: is not compatible with balanced offload  
 - `nf4` quantization requires `bitsandbytes` which will be auto-installed on first use  
   *note*: `bitsandbytes` package is not compatible with all platforms and gpus  
+
+Example image with both dev and schnell variations and different transformer quantization options  
+
+
+### Offloading
+
+**FLUX.1** is a massive model at ~32GB and as such it is recommended to use offloading  
+To set offloading, see *Settings -> Diffusers -> Model offload mode*:
+- Recommended for compatible high VRAM GPUs: **Balanced**  
+  Faster but requires compatible platform and sufficient VRAM  
+  Not compatible with Quanto qint quantization  
+- Recommended for low VRAM GPUs: **Sequential**  
+  Much slower but allows FLUX.1 to run on GPUs with 6GB VRAM  
+  Not compatible with Quanto qint or BitsAndBytes nf4 quantization  
 
 ### Performance
 
@@ -69,14 +82,14 @@ Performance and memory usage of different **FLUX.1** variations:
 | qint4 |            |             |          | sequential | *5   |
 
 **Notes**:
-- *1: memory usage exceeeds 32GB and is not recommended  
-- *2: balanced offload VRAM usage is not included since it depends on desired threshold  
-- *3: nf4 quantization is not compatible with sequential offload  
-  > Blockwise quantization only supports 16/32-bit floats, but got torch.uint8  
-- *4: qint quantization is not compatible with balanced offload  
-  > TypeError: QBytesTensor.__new__() missing 5 required positional arguments  
-- *5: qint quantization is not compatible with sequential offload  
-  > RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!  
+- *1: Memory usage exceeeds 32GB and is not recommended  
+- *2: Balanced offload VRAM usage is not included since it depends on desired threshold  
+- *3: BitsAndBytes nf4 quantization is not compatible with sequential offload  
+  > Error: Blockwise quantization only supports 16/32-bit floats  
+- *4: Quanto qint quantization is not compatible with balanced offload  
+  > Error: QBytesTensor.__new__() missing 5 required positional arguments  
+- *5: Quanto qint quantization is not compatible with sequential offload  
+  > Error: Expected all tensors to be on the same device  
 
 ## Fine-tunes
 
@@ -117,6 +130,9 @@ SD.Next allows changing optional text encoder on-the-fly
 Go to *Settings -> Models -> Text encoder* and select the desired text encoder  
 T5 enhances text rendering and some details, but its otherwise very lightly used and optional  
 Loading lighter T5 will greatly decrease model resource usage, but may not be compatible with all offloading modes  
+
+Example image with different encoder quantization options  
+
 
 > [!TIP]
 > If you want to frequently switch between text encoders, you can add that setting to **quicksettings** by adding *Settings -> User Interface -> Quicksettings  list -> sd_text_encoder*
