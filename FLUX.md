@@ -57,12 +57,16 @@ Advantage of **NNCF** is that does work with both sequential and balanced offloa
 
 **FLUX.1** is a massive model at ~32GB and as such it is recommended to use offloading  
 To set offloading, see *Settings -> Diffusers -> Model offload mode*:
-- Recommended for compatible high VRAM GPUs: **Balanced**  
+- **Balanced**  
+  Recommended for compatible high VRAM GPUs  
   Faster but requires compatible platform and sufficient VRAM  
   Not compatible with Quanto qint quantization  
-- Recommended for low VRAM GPUs: **Sequential**  
+- **Sequential**  
+  Recommended for low VRAM GPUs
   Much slower but allows FLUX.1 to run on GPUs with 6GB VRAM  
   Not compatible with Quanto qint or BitsAndBytes nf4 quantization  
+- **Model**
+  High compatibility than either balanced and sequential, but lesser savings  
 
 ### Performance
 
