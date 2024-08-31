@@ -36,7 +36,6 @@ and model will be auto-downloaded on first use
 - To use **prompt attention** syntax with FLUX.1, set  
   *Settings -> Execution -> Prompt attention to **xhinker***
 
-
 ### Quantization
 
 Quantization can significantly reduce memory requirements, but it can also slightly reduce quality of outputs  
@@ -141,6 +140,19 @@ Loading lighter T5 will greatly decrease model resource usage, but may not be co
 
 SD.Next allows changing VAE model used by FLUX.1 on-the-fly  
 There are no alternative VAE models released, so this setting is mostly for future use  
+
+### Scheduler
+
+As mentioned, FLUX.1 at the moment supports only Euler FlowMatch scheduler, additional schedulers will be added in the future  
+Due to specifics of flow-matching methods, number of steps also has strong influence on the image composition, not just on the way how its resolved
+
+*Example image at different steps*  
+![flux-steps](https://github.com/user-attachments/assets/943b584d-40eb-4cde-abf3-0cbf1b7adb38)
+
+Additionally, sampler can be tuned with *shift* parameter which roughly modifies how long does model spend on composition vs actual diffusion  
+
+*Example image with different sampler shift values*
+![flux-shift](https://github.com/user-attachments/assets/2c810977-a69a-4760-bad0-5e80abb3a1d6)
 
 > [!TIP]
 > If you want to frequently switch between text encoders, you can add that setting to **quicksettings** by adding *Settings -> User Interface -> Quicksettings  list -> sd_vae*
