@@ -174,14 +174,13 @@ Additionally, sampler can be tuned with *shift* parameter which roughly modifies
 
 ## ToDo / Future
 
-Additional core support will be added in `diffusers==0.31` and subsequently included in SD.Next:
-
 - Additional LoRAs: in dev branch
-- Additional loading of individual safetensors: in dev branch
+- Loading of individual safetensors: in dev branch
+- Loading of all-in-one safetensors: in dev branch
+- ControlNet: in dev branch
+- ControlNet XLabs-AI models: <https://github.com/huggingface/diffusers/issues/9301>
 - Diffusers generic quantization: <https://github.com/huggingface/diffusers/issues/9174>
-- IP-Adapter: <https://huggingface.co/XLabs-AI/flux-ip-adapter>
-- ControlNet: <https://github.com/huggingface/diffusers/pull/9175> <https://github.com/huggingface/diffusers/issues/9301>
 - Inpaint and Img2Img: <https://github.com/huggingface/diffusers/pull/9135>
 - Differential diffusion: <https://github.com/huggingface/diffusers/pull/9268>
-- Additional schedulers
+- IP-Adapter: <https://huggingface.co/XLabs-AI/flux-ip-adapter>
 - GGUF support: <https://github.com/city96/ComfyUI-GGUF/tree/main/tools>
