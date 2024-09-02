@@ -27,8 +27,6 @@ and model will be auto-downloaded on first use
   Setting any other sampler will be ignored  
 - Use of FLUX.1 **LoRAs** is included with limited support  
   Not all LoRAs are supported with more variations coming soon
-- FLUX.1 **VAE** does not support FP16, it is recommended to use **BF16** if you have a compatible GPU  
-  Otherwise, VAE will be upcast to FP32 which takes more memory and time  
 - To enable **image previews** during generate, set  
   *Settings -> Live Preview -> Method to **TAESD***
 - To further speed up generation, you can disable "full quality"  
@@ -112,14 +110,18 @@ SD.Next includes support for FLUX.1 LoRAs
 Since LoRA keys vary singnificantly between tools used to train LoRA as well as LoRA types,  
 support for additional LoRAs will be added as needed - please report any non-functional LoRAs!
 
-### Single-file Safetensors
+### All-in-one
 
-*Loading of single-file safetensors is experimental*:
-- Supported for transformer (otherwise known as UNet) part of the FLUX.1 model only!
-- Safetensors that contain full model with VAE and text-encoder are not supported at the moment and will be added in the future
-- Safetensors in pre-quantized format are not supported at the moment and will be added in the future
+*Note*: Loading of all-in-one single-file safetensors requires SD.Next.dev branch AND Diffusers.dev  
 
-To load a Unet safetensors file:
+Typical all-in-one safetensors file is over 20GB in size and contains full model with transformer, both text-encoders and VAE  
+Since text encoders and VAE are same between all FLUX.1 models, *using all-in-one safetensors is not recommended*  
+
+### Unet/Transformer
+
+Unet/Transformer component of FLUX.1 is a typical model fine-tune and is around 11GB in size  
+
+To load a Unet/Transformer safetensors file:
 1. Download safetensors file from desired source and place it in `models/UNET` folder  
    example: [FastFlux Unchained](https://civitai.com/models/671478?modelVersionId=751723)
 2. Load FLUX.1 model as usual and then
@@ -136,6 +138,8 @@ SD.Next allows changing optional text encoder on-the-fly
 Go to *Settings -> Models -> Text encoder* and select the desired text encoder  
 T5 enhances text rendering and some details, but its otherwise very lightly used and optional  
 Loading lighter T5 will greatly decrease model resource usage, but may not be compatible with all offloading modes  
+
+*Note*: T5 can only be loaded from predefined list, it does not support loading from manually downloaded file(s)  
 
 *Example image with different encoder quantization options*  
 ![flux-encoder](https://github.com/user-attachments/assets/afdf6ead-a591-48ae-9eef-f2dd778a645f)
@@ -172,13 +176,12 @@ Additionally, sampler can be tuned with *shift* parameter which roughly modifies
 
 Additional core support will be added in `diffusers==0.31` and subsequently included in SD.Next:
 
-- Additional LoRAs
-- Additional loading of individual safetensors: <https://github.com/huggingface/diffusers/pull/9244> <https://github.com/huggingface/diffusers/pull/9243>
+- Additional LoRAs: in dev branch
+- Additional loading of individual safetensors: in dev branch
 - Diffusers generic quantization: <https://github.com/huggingface/diffusers/issues/9174>
 - IP-Adapter: <https://huggingface.co/XLabs-AI/flux-ip-adapter>
 - ControlNet: <https://github.com/huggingface/diffusers/pull/9175> <https://github.com/huggingface/diffusers/issues/9301>
 - Inpaint and Img2Img: <https://github.com/huggingface/diffusers/pull/9135>
 - Differential diffusion: <https://github.com/huggingface/diffusers/pull/9268>
 - Additional schedulers
-- GGUF support
-- FP8 quantization
+- GGUF support: <https://github.com/city96/ComfyUI-GGUF/tree/main/tools>
