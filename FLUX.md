@@ -37,6 +37,9 @@ SD.Next includes support for FLUX.1 LoRAs
 Since LoRA keys vary significantly between tools used to train LoRA as well as LoRA types,  
 support for additional LoRAs will be added as needed - please report any non-functional LoRAs!
 
+Also note that compatibility of LoRA depends on the quantization type!
+If you have issues loading LoRA, try switching your FLUX.1 base model to different quantization type  
+
 ### All-in-one
 
 *Note*: Loading of all-in-one single-file safetensors requires SD.Next.dev branch  
@@ -134,6 +137,7 @@ Another option is **NNCF** which performs quantization during model load (instea
 - requires `torch==2.4.0`  
   if you're running older torch, you can try upgrading it or running sdnext with `--reinstall` flag  
 - not compatible with balanced offload  
+- note compatibile with most LoRAs
 - not supported on Intel Arc/IPEX since IPEX is still based on Torch 2.1  
 - not supported with Zluda since Zluda does not support torch 2.4  
 - not supported on AMD ROCm on Linux using official package due to explicit CUDA checks  
