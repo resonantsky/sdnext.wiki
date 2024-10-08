@@ -50,7 +50,10 @@ Note: It will install the necessary libraries at the first run so it will take a
 
 ## Install Intel Compute Runtime
 ### Ubuntu
+
 Use Ubuntu 23.04 or newer.
+### Don't use Linux Kernel 6.8 or 6.9! 
+<https://github.com/intel/compute-runtime/issues/726>  
 
 Note: Updating kernel is not neccesary for WSL.
 
@@ -73,10 +76,6 @@ sudo apt-get install intel-opencl-icd intel-level-zero-gpu level-zero git python
 
 
 ### Arch Linux
-
-### Don't use Linux Kernel 6.8 or 6.9. 
-
-<https://github.com/intel/compute-runtime/issues/726>  
 
 Install the necessary packages for Arch Linux:
 
