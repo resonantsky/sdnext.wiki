@@ -6,7 +6,7 @@
 - Intel Flex Series  
 - Intel Max Series  
 
-iGPUs are **not** supported with IPEX, use OpenVINO with iGPUs.  
+iGPUs are **not** supported with IPEX, use [OpenVINO](https://github.com/vladmandic/automatic/wiki/OpenVINO) with iGPUs.  
 
 Benchmarks for Intel ARC A770: <https://github.com/vladmandic/automatic/wiki/Benchmark#intel-arc>
 
