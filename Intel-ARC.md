@@ -74,7 +74,7 @@ sudo apt-get install intel-opencl-icd intel-level-zero-gpu level-zero git python
 
 ### Arch Linux
 
-### Don't use any kernel newer than 6.8.4
+### Don't use Linux Kernel 6.8 or 6.9. 
 
 <https://github.com/intel/compute-runtime/issues/726>  
 
