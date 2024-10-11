@@ -51,12 +51,12 @@ Since text encoders and VAE are same between all FLUX.1 models, *using all-in-on
 
 Unet/Transformer component of FLUX.1 is a typical model fine-tune and is around 11GB in size  
 
-To load a Unet/Transformer safetensors file:
-1. Download safetensors file from desired source and place it in `models/UNET` folder  
-   example: [FastFlux Unchained](https://civitai.com/models/671478?modelVersionId=751723)
-2. Load FLUX.1 model as usual and then
+To load a Unet/Transformer safetensors file:  
+1. Download `safetensors` or `gguf` file from desired source and place it in `models/UNET` folder  
+   example: [FastFlux Unchained](https://civitai.com/models/671478?modelVersionId=751723)  
+2. Load FLUX.1 model as usual and then  
 3. Replace transformer with one in desired safetensors file using:  
-   *Settings -> Execution & Models -> UNet*
+   *Settings -> Execution & Models -> UNet*  
 
 ### Text Encoder
 
@@ -124,6 +124,7 @@ Also, different quantization options are very platform and GPU dependent and are
 
 - `qint8` and `qint8` quantization require `optimum-quanto` which will be auto-installed on first use  
 - `nf4` quantization requires `bitsandbytes` which will be auto-installed on first use  
+- `gguf` quantization requires `gguf` which will be auto-installed on first use  
 
 Another option is **NNCF** which performs quantization during model load (instead of having a pre-quantized model)  
 
@@ -150,6 +151,13 @@ Another option is **NNCF** which performs quantization during model load (instea
   e.g. *nVidia Turing* GPUs or newer  
 - intructions for [AMD/ROCm](https://huggingface.co/docs/bitsandbytes/main/en/installation?backend=AMD+ROCm#amd-gpu) support  
 - for [Intel/IPEX](https://huggingface.co/docs/bitsandbytes/main/en/installation?backend=Intel+CPU+%2B+GPU#multi-backend) support  
+
+**GGUF**:
+- `gguf` supports wide range of quantization types and is not platform or GPU dependent  
+- `gguf` does not provide native GPU kernels which means that `gguf` is purely a *storage optimization*  
+- `gguf` reduces model size and memory usage, but it does slow down model inference since all quantized weights are de-quantized on-the-fly  
+- *note*: only supported component in `gguf` binary format is UNET/Transformer  
+  you cannot load single-file `gguf` model, you must load standard FLUX.1 model with `gguf` UNET/Transformer which can be loaded before or after model has been loaded  
 
 **NNCF**:
 - broad platform and GPU support  
@@ -204,7 +212,5 @@ Performance and memory usage of different **FLUX.1** variations:
 
 - ControlNet XLabs-AI models: <https://github.com/huggingface/diffusers/issues/9301>
 - Diffusers generic quantization: <https://github.com/huggingface/diffusers/issues/9174>
-- Inpaint and Img2Img: <https://github.com/huggingface/diffusers/pull/9135>
 - Differential diffusion: <https://github.com/huggingface/diffusers/pull/9268>
 - IP-Adapter: <https://huggingface.co/XLabs-AI/flux-ip-adapter>
-- GGUF support: <https://github.com/city96/ComfyUI-GGUF/tree/main/tools>
