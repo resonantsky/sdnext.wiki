@@ -156,6 +156,7 @@ Another option is **NNCF** which performs quantization during model load (instea
 - `gguf` supports wide range of quantization types and is not platform or GPU dependent  
 - `gguf` does not provide native GPU kernels which means that `gguf` is purely a *storage optimization*  
 - `gguf` reduces model size and memory usage, but it does slow down model inference since all quantized weights are de-quantized on-the-fly  
+- `gguf` is not compatible with model offloading as it would trigger de-quantization  
 - *note*: only supported component in `gguf` binary format is UNET/Transformer  
   you cannot load single-file `gguf` model, you must load standard FLUX.1 model with `gguf` UNET/Transformer which can be loaded before or after model has been loaded  
 
