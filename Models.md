@@ -35,5 +35,3 @@ Original URL: <https://github.com/vladmandic/automatic/wiki/Models>
   Quality of generated images is also influenced by training data and duration of training  
 - Size refers to original model variant in 16bit precision where available  
   Quantized variations may be smaller  
-
-PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
