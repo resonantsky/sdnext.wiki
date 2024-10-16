@@ -211,7 +211,5 @@ Performance and memory usage of different **FLUX.1** variations:
 
 ## ToDo / Future
 
-- ControlNet XLabs-AI models: <https://github.com/huggingface/diffusers/issues/9301>
 - Diffusers generic quantization: <https://github.com/huggingface/diffusers/issues/9174>
-- Differential diffusion: <https://github.com/huggingface/diffusers/pull/9268>
 - IP-Adapter: <https://huggingface.co/XLabs-AI/flux-ip-adapter>
