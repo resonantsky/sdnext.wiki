@@ -1,5 +1,8 @@
 ## Notes
 
+- Below is a full list of hints as copied from `html/locale_en.json`  
+- Best way to submit additions/changes is to create PR with changes to `html/locale_en.json`  
+  Alternatively, you can use discussions or issue tracker to suggest changes and they will be applied manually  
 - Add or edit **hints** displayed for each UI item  
 - Do not change **label** directly  
   if you have a suggestion for a better naming, place it in localized field so changes can be tracked  
@@ -243,7 +246,7 @@ Full list of existing hints:
   {"id":"","label":"Control Options","localized":"","hint":"Settings related the Control tab"},
   {"id":"","label":"Training","localized":"","hint":"Settings related to model training configuration and directories"},
   {"id":"","label":"Interrogate","localized":"","hint":"Settings related to interrogation configuration"},
-  {"id":"","label":"Extra Networks","localized":"","hint":"Settings related to extra networks user interface, extra networks multiplier defaults, and configuration"},
+  {"id":"","label":"Networks","localized":"","hint":"Settings related to networks user interface, networks multiplier defaults, and configuration"},
   {"id":"","label":"Licenses","localized":"","hint":"View licenses of all additional included libraries"},
   {"id":"","label":"Show all pages","localized":"","hint":"Show all settings pages"}
 ],
