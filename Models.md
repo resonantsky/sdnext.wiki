@@ -35,9 +35,11 @@ Original URL: <https://github.com/vladmandic/automatic/wiki/Models>
 | DeepFloyd | IF | M | 12.79GB | Multi-stage UNet | 0.37B + 0.46B | T5-XXL | 4.76B | Pixel | |
 | DeepFloyd | IF | L | 15.48GB | Multi-stage UNet | 0.61B + 0.93B | T5-XXL | 4.76B | Pixel | |
 | MeissonFlow | Meissonic | N/A | 3.64GB | DiT | 1.18B | CLiP ViT-H | 0.35B | VQ | |
+| VectorSpaceLab | OmniGen | v1 | 15.47GB | Transformer | 3.76B | None | 0 | VAE | Phi-3 |
 
 
-*Notes*:
+## Notes:
+
 - Created using [SD.Next](https://github.com/vladmandic/automatic/) built-in model analyzer  
 - Number of parameters is proportional to model complexity and ability to learn  
   Quality of generated images is also influenced by training data and duration of training  
