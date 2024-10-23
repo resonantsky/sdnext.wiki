@@ -71,7 +71,7 @@ sudo apt update && sudo apt upgrade -y
 Then install the necessary packages:
 
 ```shell
-sudo apt-get install intel-opencl-icd intel-level-zero-gpu level-zero git python3-pip python3-venv libgl1 libglib2.0-0 libgomp1 libjemalloc-dev
+sudo apt-get install intel-opencl-icd intel-level-zero-gpu level-zero git python3-pip python3-venv libgl1 libglib2.0-0 libgomp1
 ```
 
 
@@ -80,7 +80,7 @@ sudo apt-get install intel-opencl-icd intel-level-zero-gpu level-zero git python
 Install the necessary packages for Arch Linux:
 
 ```shell
-pacman -S intel-compute-runtime level-zero-headers level-zero-loader git python-pip python-virtualenv jemalloc
+pacman -S intel-compute-runtime level-zero-headers level-zero-loader git python-pip python-virtualenv
 ```
 
 ## Using SD.Next
