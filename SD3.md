@@ -4,23 +4,26 @@
 
 ## Access
 
-*Note*: **SD3 is under gated access**: go to <https://huggingface.co/stabilityai/stable-diffusion-3-medium> and fill the form to get access  
+*Note*: **SD3.0 and SD3.5 are under gated access**
 
 ## Load Model
 
 ### Components
 
-SD Model consists of:
+SD3 Model consists of:
 - MMDiT ([multi-modal diffusion transformer](https://stability.ai/news/stable-diffusion-3-research-paper))  
   *Note*: "medium" primarily refers to number of parameters in MMDiT component: 2B  
   StabilityAI may release smaller and/or larger variations as full SD3 has 8B parameters  
 - VAE (variational autoencoder)  
-- Multiple text encoders: [CLIP-ViT/L](https://huggingface.co/openai/clip-vit-large-patch14), [OpenCLIP-ViT/G](https://huggingface.co/laion/CLIP-ViT-bigG-14-laion2B-39B-b160k), [T5 Version 1.1](https://huggingface.co/google/t5-v1_1-xxl)  
-  TE3 (T5) is optional and used primarily to render text
+- Multiple text encoders:
+  - [CLIP-ViT/L](https://huggingface.co/openai/clip-vit-large-patch14),
+  - [OpenCLIP-ViT/G](https://huggingface.co/laion/CLIP-ViT-bigG-14-laion2B-39B-b160k),
+  - [T5 Version 1.1](https://huggingface.co/google/t5-v1_1-xxl)  
+    T5 is optional and used primarily to render text  
 
 ### Load using Reference Models
 
-Select: *Networks -> Models -> Reference -> StabilityAI Stable Diffusion 3 Medium*
+Select: *Networks -> Models -> Reference -> StabilityAI Stable Diffusion 3 Medium*  
 
 > [!TIP]
 > To allow access to the models from SDNext server
@@ -51,26 +54,11 @@ Unsupported:
 SD.Next allows changing optional text encoder on-the-fly  
 
 Go to *settings -> models -> text encoder* and select the desired text encoder  
-Default is *None*, supported are *T5 FP8* and *T5 FP16* (not recommended due to size)  
 T5 enhances text rendering and some details, but its otherwise very lightly used and optional  
 Loading T5 will greatly increase model resource usage and automatically enables sequential offloading  
 
 > [!TIP]
 > If you want to frequently switch between text encoders, you can add that setting to quicksettings
-
-## Parameters
-
-- Mandatory parameters:  
-  Sampler: Default  
-  *Note*: SD3 uses custom sampler *FlowMatchEulerDiscreteScheduler*  
-  you can experiment with different samplers, but results are not guaranteed  
-- StabilityAI recommended parameters:  
-  Resolution: 1024x1024, CFG scale: 7.0, Steps: 28  
-
-## ToDo
-
-- Add prompt attention parser
-- Add inpainting
 
 ## Other
 
