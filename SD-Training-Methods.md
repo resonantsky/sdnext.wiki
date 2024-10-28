@@ -1,4 +1,4 @@
-# stable diffusion training methods
+# StableDiffusion Training Methods
 
 ## fine-tuning
 

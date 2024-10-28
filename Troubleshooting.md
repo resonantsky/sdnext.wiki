@@ -1,4 +1,4 @@
-# Common Issues
+# Troubleshooting Common Issues
 
 If you're having issues with SD.Next, please follow these steps designed to help weed out known issues first.  
 All users should do Steps #1 and #2 regardless of having a problem or not.

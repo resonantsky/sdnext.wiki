@@ -39,7 +39,7 @@ Original URL: <https://github.com/vladmandic/automatic/wiki/Models>
 | VectorSpaceLab | OmniGen | v1 | 15.47GB | Transformer | 3.76B | None | 0 | VAE | Phi-3 |
 
 
-## Notes:
+## Notes
 
 - Created using [SD.Next](https://github.com/vladmandic/automatic/) built-in model analyzer  
 - Number of parameters is proportional to model complexity and ability to learn  

@@ -1,3 +1,5 @@
+# MacOS and Python
+
 [TL;DR: Installation Instructions](#installation-instructions)
 
 The MacOS operating system requires Python, so it is installed by default.  However, if you are going to start using Python on your own, it is likely that you'll want to install new packages, perform package updates, and so on -- which can be a problem for MacOS -- it's important to let the operating system handle its own Python.
@@ -9,15 +11,16 @@ Homebrew's Python is there to support other packages.  Importantly, Homebrew del
 The solution is to use another way to manage the Python version(s) that you use on your own.  I use [asdf](https://asdf-vm.com/), which has a [Python plugin](https://github.com/asdf-community/asdf-python), but there are others if you prefer something else.
 
 Sources / Further Reading: 
-- https://justinmayer.com/posts/homebrew-python-is-not-for-you/
-- https://hackercodex.com/guide/python-development-environment-on-mac-osx/
-- https://github.com/asdf-community/asdf-python
-- https://asdf-vm.com/
-- https://docs.brew.sh/Installation
+- <https://justinmayer.com/posts/homebrew-python-is-not-for-you/>
+- <https://hackercodex.com/guide/python-development-environment-on-mac-osx/>
+- <https://github.com/asdf-community/asdf-python>
+- <https://asdf-vm.com/>
+- <https://docs.brew.sh/Installation>
 
 ## Installation Instructions
 
-0. If you haven't got Homebrew installed already:
+1. If you haven't got Homebrew installed already:
+
 ```zsh
 mkdir homebrew && curl -L https://github.com/Homebrew/brew/tarball/master | tar xz --strip-components 1 -C homebrew
 
@@ -26,16 +29,21 @@ brew update --force --quiet
 chmod -R go-w "$(brew --prefix)/share/zsh"
 ```
 
-1. Install asdf and python build dependencies:
+2. Install asdf and python build dependencies:
+
 ```zsh
 brew install asdf openssl readline sqlite3 xz zlib
 ```
-2. Add asdf to `.zshrc` to use it immediately and persistently:
+
+3. Add asdf to `.zshrc` to use it immediately and persistently:
+
 ```zsh
 . $(brew --prefix asdf)/asdf.sh
 echo -e "\n. $(brew --prefix asdf)/asdf.sh" >> ~/.zshrc
 ```
-3. Add the python asdf plugin:
+
+4. Add the python asdf plugin:
+
 ```zsh
 asdf plugin add python
 
@@ -45,15 +53,18 @@ asdf install python 3.10.14
 # you may want the latest version too; take note of which version is installed
 asdf install python latest
 ```
-4. Set the default global version of python.  Since you will always want 3.10 for SD.Next, you will want to always specifically use that version.  You will probably want to use the command `python` in most contexts, and `python3.10` for version-specific uses.
+
+5. Set the default global version of python. Since you will always want 3.10 for SD.Next, you will want to always specifically use that version.  You will probably want to use the command `python` in most contexts, and `python3.10` for version-specific uses.
+
 ```zsh
 asdf global python 3.12.2 
 # or whatever version you installed
 ```
-5. Run SD.Next using python3.10:
+
+6. Run SD.Next using python3.10:
+
 ```zsh
 export PYTHON=$(which python3.10)
 cd /path/to/SD.Next
 ./webui.sh --debug
 ```
-

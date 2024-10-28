@@ -1,3 +1,5 @@
+# ROCm Support
+
 This guide will walk you through building rocBLAS using the official ROCm documentation.
 
 This guide is for users with AMD GPUs lacking official ROCm/[HIP SDK](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html) support, or those wanting to enable HIP SDK support for hip sdk 5.7 and 6.1.2  on Windows for integrated AMD GPUs(iGPUs)."

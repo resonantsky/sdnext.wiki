@@ -1,4 +1,4 @@
-## Stable Diffusion Pipeline
+# Stable Diffusion Pipeline
 
 This is probably the best end-to-end semi-technical article:  
 <https://stable-diffusion-art.com/how-stable-diffusion-work/>

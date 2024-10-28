@@ -1,3 +1,5 @@
+# StableDiffusion-XL
+
 ## Downloading SD-XL
 
 You can simply download these two files from Huggingface and place them into your normal checkpoint directory, though we recommend a subfolder.

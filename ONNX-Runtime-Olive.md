@@ -144,9 +144,10 @@ TBA
 
 ## FAQ
 
-### My execution provider does not show up in my settings.
+### My execution provider does not show up in my settings
 
 After activating python venv, run this command and try again:
+
 ```
 (venv) $ pip uninstall onnxruntime onnxruntime-... -y
 ```

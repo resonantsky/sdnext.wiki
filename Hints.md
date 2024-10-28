@@ -1,3 +1,5 @@
+# Hints
+
 ## Notes
 
 - Below is a full list of hints as copied from `html/locale_en.json`  
@@ -12,6 +14,8 @@
   and create new entry where `label` field matches **exactly** what is visible in the UI  
 
 Full list of existing hints:
+
+## Data
 
 ```json
 {"icons": [

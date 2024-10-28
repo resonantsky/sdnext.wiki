@@ -1,4 +1,4 @@
-# Notes
+# IPEX and Intel GPUs
 
 ## GPU Support with IPEX and SD.Next
 
@@ -24,9 +24,9 @@ Diffusers backend is 10%-25% faster than the original backend.
 Disable your iGPU (if any, e.g. UHD or Iris Xe) in the device manager.
 
 
-# Windows Installation
+## Windows Installation
 
-## Preparations
+### Preparations
 
 - Install `Intel GPU Driver`.
 - Install `Git`.
@@ -34,7 +34,7 @@ Disable your iGPU (if any, e.g. UHD or Iris Xe) in the device manager.
 - Open CMD in a folder you want to install SD.Next.
 
 
-## Using SD.Next
+### Using SD.Next
 
 Install SD.Next from Github:
 
@@ -46,13 +46,16 @@ cd automatic
 
 Note: It will install the necessary libraries at the first run so it will take a while depending on your internet.
 
-# Linux and WSL Installation
+## Linux and WSL Installation
 
-## Install Intel Compute Runtime
-### Ubuntu
+### Install Intel Compute Runtime
+
+#### Ubuntu
 
 Use Ubuntu 23.04 or newer.
-### Don't use Linux Kernel 6.8 or 6.9! 
+
+#### Don't use Linux Kernel 6.8 or 6.9! 
+
 <https://github.com/intel/compute-runtime/issues/726>  
 
 Note: Updating kernel is not neccesary for WSL.
@@ -74,8 +77,7 @@ Then install the necessary packages:
 sudo apt-get install intel-opencl-icd intel-level-zero-gpu level-zero git python3-pip python3-venv libgl1 libglib2.0-0 libgomp1
 ```
 
-
-### Arch Linux
+#### Arch Linux
 
 Install the necessary packages for Arch Linux:
 
@@ -83,7 +85,8 @@ Install the necessary packages for Arch Linux:
 pacman -S intel-compute-runtime level-zero-headers level-zero-loader git python-pip python-virtualenv
 ```
 
-## Using SD.Next
+### Using SD.Next
+
 Install SD.Next from Github:
 
 ```shell

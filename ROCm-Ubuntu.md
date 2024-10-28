@@ -1,4 +1,7 @@
+# ROCm on Ubuntu
+
 ## Install Guide for Ubuntu 22.04
+
 ```
 sudo apt update
 wget https://repo.radeon.com/amdgpu-install/5.7/ubuntu/jammy/amdgpu-install_5.7.50700-1_all.deb

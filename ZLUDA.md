@@ -1,13 +1,15 @@
+# ZLUDA Support
+
 ZLUDA (CUDA Wrapper) for AMD GPUs in Windows
 
-### Warning
+## Warning
 
 ZLUDA does not fully support PyTorch in its official build. So ZLUDA support is so tricky and unstable. Support is limited at this time.
 Please don't create issues regarding ZLUDA on GitHub. Feel free to reach out via the ZLUDA thread in the help channel on discord.
 
 ## Installing ZLUDA for AMD GPUs in Windows.
 
-#### Note
+### Note
 
 _This guide assumes you have [Git and Python](https://github.com/vladmandic/automatic/wiki/Installation#install-python-and-git) installed, and are comfortable using the command prompt, navigating Windows Explorer, renaming files and folders, and working with zip files._
 

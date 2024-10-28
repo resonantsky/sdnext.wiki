@@ -1,3 +1,5 @@
+# LCM: Latent Consistency Model
+
 LCM (Latent Consistency Model) is a new feature that provides support for SD 1.5 and SD-XL models.
 
 ## Installation

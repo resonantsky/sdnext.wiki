@@ -1,4 +1,7 @@
+# NNCF Model Comporession
+
 ## Usage
+
 0. Use Diffusers backend. `Execution & Models` -> `Execution backend`
 1. Go into `Compute Settings`  
 2. Enable `Compress Model weights with NNCF` options  
@@ -9,9 +12,12 @@ VAE Upcast (in Diffusers settings) has to be set to false if you use the VAE opt
 If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/blob/main/sdxl_vae.safetensors).  
 
 ### Features
+
 * Uses INT8, halves the model size  
 Saves 3.4 GB of VRAM with SDXL  
+
 ### Disadvantages
+
 * It is Autocast, GPU will still use 16 Bit to run the model and will be slower  
 * Not implemented in Original backend  
 * Fused projections are not compatible with NNCF  
@@ -19,6 +25,7 @@ Saves 3.4 GB of VRAM with SDXL
 
 
 ## Options
+
 These results compares NNCF 8 bit to 16 bit.  
 
 - Model:  

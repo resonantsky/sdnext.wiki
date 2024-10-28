@@ -1,3 +1,5 @@
+# Prompt Tips
+
 ## Params
 
 TL;DR: Tweak **steps**, **cfg scale** and **sampler** as results will vary depending on combination of all three  

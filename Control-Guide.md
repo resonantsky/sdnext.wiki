@@ -1,3 +1,5 @@
+# Control Guide
+
 ## Introduction to Control
 
 SDNext's Control tab is our long awaited effort to bring ControlNet, IP-Adapters, T2I Adapter, ControlNet XS, and ControlNet LLLite to our users.  

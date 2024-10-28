@@ -1,3 +1,5 @@
+# Command Line Arguments
+
 **All options listed here are available as arguments to use from the command line or as environment variables, there's no need to do both.**
 
 ## General Options

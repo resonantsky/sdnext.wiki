@@ -1,4 +1,4 @@
-# Control
+# Control Overview
 
 Native control module for SD.Next for Diffusers backend  
 Can be used for Control generation as well as Image and Text workflows  

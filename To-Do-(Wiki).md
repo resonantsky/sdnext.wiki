@@ -64,6 +64,7 @@
 ## To be added:
 
 ### Main Pages (most important ones):
+
 - Installation page with all the installation methods for all platforms and hardware. (**FILE READY, AWAITING MIGRATION INTO WIKI**)
 - Feature page with all features as subpages. (**BUSY**)
 - Models page with all the links to the model explanations.
@@ -98,6 +99,7 @@
 - CLI Arguments.
 
 ### Explanations that still needs a category or are not figured out (for the people who know what it is, does and if its needed in the wiki)
+
 - MS Florence
 - Deterministic mode
 - IP adapter (**DONE**)
