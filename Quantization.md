@@ -68,4 +68,4 @@ with optional platform-specific compute-optimization (available only on OpenVINO
 
 - broad platform and GPU support  
 - enable in *Settings -> Compute -> Compress model weights with NNCF*  
-- see [NNCF Wiki](https://github.com/vladmandic/automatic/wiki/Model-Compression-with-NNCF) for more details  
+- see [NNCF Wiki](https://github.com/vladmandic/automatic/wiki/NNCF-Compression) for more details  
