@@ -35,9 +35,9 @@ Typical models pre-quantized with `bitsandbytes` would have look like `*nf4.safe
 
 Limitations:
 - default `bitsandbytes` package only supports nVidia GPUs  
-- only supported on Linux due to reliance on `torch.compile`  
-- some quantization types require newer GPU with supported CUDA ops  
-  e.g. *nVidia Turing* GPUs or newer  
+  some quantization types require newer GPU with supported CUDA ops: e.g. *nVidia Turing* GPUs or newer  
+- `bitsandbytes` relies on `triton` packages which are not available on windows unless manually compiled/installed  
+  without them, performance is significantly reduced  
 - for AMD/ROCm: [link](https://huggingface.co/docs/bitsandbytes/main/en/installation?backend=AMD+ROCm#amd-gpu) 
 - for Intel/IPEX: [link](https://huggingface.co/docs/bitsandbytes/main/en/installation?backend=Intel+CPU+%2B+GPU#multi-backend)  
 
