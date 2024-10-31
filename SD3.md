@@ -6,7 +6,7 @@ StabilityAI's Stable Diffusion 3 family consists of:
 - [Stable Diffusion 3.5 Large](https://huggingface.co/stabilityai/stable-diffusion-3.5-large)
 - [Stable Diffusion 3.5 Large Turbo](https://huggingface.co/stabilityai/stable-diffusion-3.5-large-turbo)
 
-![Screenshot-Dark](/html/screenshot-modernui-sd3.jpg)
+![screenshot-modernui-sd3](https://github.com/user-attachments/assets/1ed02ecc-23e4-4fda-8ae5-2d7393dc530c)
 
 > [!IMPORTANT] Allow gated access
 > This is a gated model, you need to accept the terms and conditions to use it  
