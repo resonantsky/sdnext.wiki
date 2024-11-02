@@ -29,6 +29,7 @@ Disable your iGPU (if any, e.g. UHD or Iris Xe) in the device manager.
 ### Preparations
 
 - Install `Intel GPU Driver`.
+- Install `Intel OneAPI PyTorch GPU Dev`
 - Install `Git`.
 - Install `Python` 3.10 or 3.11.
 - Open CMD in a folder you want to install SD.Next.
@@ -36,11 +37,17 @@ Disable your iGPU (if any, e.g. UHD or Iris Xe) in the device manager.
 
 ### Using SD.Next
 
-Install SD.Next from Github:
+Open a CMD Windows and install SD.Next from Github:
 
 ```shell
 git clone https://github.com/vladmandic/automatic
 cd automatic
+```
+
+Then run SD.Next:
+```
+"C:\Program Files (x86)\Intel\oneAPI\pytorch-gpu-dev-0.5\oneapi-vars.bat"
+"C:\Program Files (x86)\Intel\oneAPI\ocloc\2024.2\env\vars.bat" 
 .\webui.bat --use-ipex
 ```
 
