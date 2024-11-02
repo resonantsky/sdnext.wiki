@@ -18,6 +18,7 @@ Some debug information would be too much for regular use, so it can be enabled b
 - `SD_SCRIPT_DEBUG`: increase verbosity of script and extension load and execution
 - `SD_MOVE_DEBUG`: trace all model moves from and to cpu/gpu  
 - `SD_EXT_DEBUG`: trace extensions load/install/update operations  
+- `SD_LOAD_DEBUG`: report all model loading operations as they happen
 
 ### Core processing
 
@@ -43,6 +44,7 @@ Some debug information would be too much for regular use, so it can be enabled b
 - `SD_DOWNLOAD_DEBUG`: report detailed information on model download operations as they happen
 - `SD_CALLBACK_DEBUG`: report each step as it executes with full details  
 - `SD_BROWSER_DEBUG`: report all gallery operations as they happen
+- `SD_NAMEGEN_DEBUG`: report all filename generation operations as they happen
 
 Example *Windows*:
   > set SD_PROCESS_DEBUG=true  
