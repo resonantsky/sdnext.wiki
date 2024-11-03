@@ -80,3 +80,10 @@ To install Python and Git on Windows and macOS, please follow the instructions b
 #### Python-for-MacOS
 
 [See these instructions for Python on MacOS (and an explanation why it's unique).](https://github.com/vladmandic/automatic/wiki/MacOS-&-Python)
+
+### Linux
+
+#### ROCm
+
+ROCm requires python 3.10 or 3.11
+You can check this in terminal by typing `python3 --version` which will reveal which version you have installed
