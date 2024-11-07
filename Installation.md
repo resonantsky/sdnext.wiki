@@ -1,7 +1,7 @@
 # Installing SD.Next
 
 > [!TIP]
-> These instructions assume that you already have Git and Python installed on your user `PATH`.  
+> These instructions assume that you already have **Git** and **Python** installed and available in your user `PATH`.  
 > If you do not have both Git and Python installed, follow the instructions in [Install Python and Git](#install-python-and-git) to set those up **first**.
 
 ## Clone SD.Next
@@ -42,7 +42,6 @@ The server is finished launching when the console shows an entry for "Startup ti
 > For platform specific information, check out  
 > [WSL](WSL) | [Intel Arc](Intel-ARC) | [DirectML](DirectML) | [OpenVINO](OpenVINO) | [ONNX & Olive](ONNX-Runtime) | [ZLUDA](ZLUDA) | [AMD ROCm](AMD-ROCm) | [MacOS](MacOS-Python.md) | [nVidia](nVidia)
 
-
 ### First-Time Setup
 
 - Start the web interface  
@@ -62,22 +61,30 @@ The server is finished launching when the console shows an entry for "Startup ti
 
 ## Install Python and Git
 
+> [!NOTE]
+> SD.Next supports Python versions `3.9.x` up to `3.12.3`  
+> However, not all compute backends exist on Python 3.12 as they may be based on older `torch` versions  
+> Recommended version is latest service release of Python `3.11.x`  
+> Python versions higher than `3.12.3` are not supported  
+
 ### Windows
 
 #### Git-for-Windows
 
 1. Download Git for Windows from the following link: [Git for Windows](https://git-scm.com/download/win)
-1. Run the downloaded `.exe` file and follow the installation wizard.
-1. During the installation process, make sure to check the box for "Use Git from the Windows Command line and also from 3rd-party-software" to add Git to your system's PATH.
-1. Complete the installation by following the on-screen instructions.
+2. Run the downloaded `.exe` file and follow the installation wizard.
+3. During the installation process, make sure to check the box for  
+   "Use Git from the Windows Command line and also from 3rd-party-software" to add Git to your system's PATH.  
+4. Complete the installation by following the on-screen instructions.
 
 #### Python-for-Windows
 
 1. Download Python for Windows from the following link: [Python for Windows](https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe)
-1. Run the downloaded `.exe` file and follow the installation wizard.
-1. On the "Customize Python" screen, make sure to check the box for "Add Python to PATH."
-1. Continue the installation by following the prompts.
-1. Once the installation is complete, you can open the command prompt and verify that Python is installed by executing `python --version` and `pip --version` to check the Python and Pip versions respectively.
+2. Run the downloaded `.exe` file and follow the installation wizard.
+3. On the "Customize Python" screen, make sure to check the box for "Add Python to PATH."
+4. Continue the installation by following the prompts.
+5. Once the installation is complete, you can open the command prompt and verify that Python is installed  
+   by executing `python --version` and `pip --version` to check the Python and Pip versions respectively.
 
 ### MacOS
 
