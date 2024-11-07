@@ -4,8 +4,6 @@
   Add missing info as needed  
 - Create separate `FAQ.md`  
   Use info from <https://github.com/vladmandic/automatic/discussions/1011> as starting point  
-- Create separate `Process.md`  
-  Doesn't need to go in-depth, but cover whats in process tab overall
 - Create separate `Tab-Models.md` (since `Models.md` already exists)  
   To cover basics of models tab and what's available there
 - Create separate `Networks.md`  
@@ -13,6 +11,6 @@
 - Create separate `Styles-Wildcards.md`  
   It should cover functionality of styles AND wildcards  
 - Create separate `IPAdapter.md`  
-  Content already exists, but right now its mostly covered in `Control-Guide.md` and `Control.md` and a bit in `Features.md` - move from those into new document
+  Expand a bit
 - Create separate `Lora.md`  
   Oneliner what is lora, how to use it, syntax options

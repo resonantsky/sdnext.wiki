@@ -35,6 +35,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - Prompting [guide](Prompting) and [tips](Prompt-Tips)  
 - XYZ grid [how-to](XYZ-Grid) to enable expenting with different parameters  
 - Image [processing](Process) overview
+- Intro to [IP Adapters](IPAdapter)
 - Overview of built-in [scripts](Scripts) that provide additional functionality  
 - Networks [search](Extra-networks-search)  
 - [Glossary](Glossary)  
