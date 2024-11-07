@@ -1,55 +1,66 @@
 # Installing SD.Next
 
-## General Installation
+> [!TIP]
+> These instructions assume that you already have Git and Python installed on your user `PATH`.  
+> If you do not have both Git and Python installed, follow the instructions in [Install Python and Git](#install-python-and-git) to set those up **first**.
 
-### Prerequisites
+## Clone SD.Next
 
-- These instructions assume that you already have Git and Python installed on your user `PATH`. If you do not have both Git and Python installed, follow the instructions in [Install Python and Git](#install-python-and-git) to set those up **first**.
+- Start terminal  
+  Launch your preferred system terminal and navigate to the directory where you want to install SD.Next.
+  - This should be a directory which your user account has read/write/execute access to.  
+  - Installing SD.Next in a directory which requires admin permissions may cause it to not launch properly.  
+  - Installing SD.Next with superuser/admin permissions is not recommended.  
+- Clone SD.Next  
+  Clone the repository by running  
+  `git clone https://github.com/vladmandic/automatic <optional directory name>`  
+  in your desired location and then navigate into the cloned directory.
 
-### Initial Installation
+## Initial Installation
 
-1. Launch your preferred system terminal and navigate to the directory where you want to install SD.Next.
-   - This should be a directory which your user account has read/write/execute access to. Installing SD.Next in a directory which requires admin permissions may cause it to not launch properly.
-1. Clone the repository by running `git clone https://github.com/vladmandic/automatic <optional directory name>` in your desired location.
-1. Navigate into the cloned directory.
-1. Run the appropriate launcher for your OS to start the web interface:
-   - Windows: `webui.bat --debug` or `.\webui.ps1 --debug`
-     - DirectML/AMD owners on Windows should additionally start with `--use-directml`.
-   - Linux: `./webui.sh --debug`
-     - ROCm/Linux users can optionally also start with `--use-rocm` if your setup is not autodetected.
-   - Mac: `./webui.sh --debug`
-   - Notes:
-     - Intel OneAPI XPU users should also start with `--use-ipex`
-     - For the initial setup and future tech support, it is advisable to include the `--debug` option. This will provide more detailed information, which can be helpful until the Diffusers backend becomes fully feature complete from Huggingface and any potential compatibility issues are resolved.
-1. Let the server finish installing and launching. The server is finished launching when the console shows an entry for "Local URL" with the server's address.
+> [!WARNING]
+> Decide on appropriate compute backend for your system ahead of time as that will determine which libraries are installed on your system
+
+    --use-cuda       Use nVidia CUDA backend (autodetected by default)
+    --use-rocm       Use AMD ROCm backend (autodetected by default)
+    --use-ipex       Use Intel OneAPI XPU backend
+    --use-openvino   Use Intel OpenVINO backend
+    --use-zluda      Use ZLUDA
+    --use-directml   Use DirectML
+
+- Launch SD.Next  
+  Run the appropriate launcher for your OS to start the web interface:
+  - Windows: `webui.bat --debug --use-xxx` or `.\webui.ps1 --debug --use-xxx`
+  - Linux & Mac: `./webui.sh --debug --use-xxx`
+
+For the initial setup and future tech support, it is advisable to include the `--debug` option which provides more detailed logging information.
+
+Now wait for few minutes to let the server install all required libraries.  
+The server is finished launching when the console shows an entry for "Startup time".
+
+> [!TIP]
+> For platform specific information, check out  
+> [WSL](WSL) | [Intel Arc](Intel-ARC) | [DirectML](DirectML) | [OpenVINO](OpenVINO) | [ONNX & Olive](ONNX-Runtime) | [ZLUDA](ZLUDA) | [AMD ROCm](AMD-ROCm) | [MacOS](MacOS-Python.md) | [nVidia](nVidia)
+
 
 ### First-Time Setup
 
-1. Once the web interface starts running, you can access it by opening your web browser and navigating to the address listed in the console next to "Local URL." For most users, this should be `http://localhost:7860/`.
-1. You will see a brief loading screen, then you should be taken to the `Text` tab.
-1. You may want to adjust these settings in the `System` tab:
-   - If you already have models, LoRAs, Embeddings, LyCORIS, etc. set your paths in the `System Paths` page now, especially if you started with `--models-dir`, since you won't need to use that argument afterwards.
-      - Pay special attention to the `Folder with Huggingface models` entry as that is where diffusers models will download to if you use the Huggingface downloader.
-   - If you intend to use the Diffusers backend and/or SDXL, go to the `User Interface` page and add `sd_model_refiner`, `diffusers_pipeline`, and `sd_backend` to the `Quicksettings list` box. This will make controlling SDXL much easier.
-   - Optionally, we have just added a new theme, `Amethyst-Nightfall`, (It's purple!). You can select that at the top of the `User Interface page` in the `UI theme` setting.
-1. If you changed any settings in the previous step, click `Apply settings` to save those settings to your config file. This will also apply some defaults from built-in extensions.
-1. Click `Restart Server` to re-launch the SD.Next server with the updated settings.
-
-## Post-Install
-
-After installing and setting up SD.Next, you may find these pages useful:
-
-- [Prompt Tips](./Prompt-Tips.md)
-- [Setup for SDXL](./SD-XL.md)
-- [Troubleshooting](./Troubleshooting.md)
-
-## Nvidia Graphics Card Note
-
-You will likely want to follow [Nvidia's instructions to disable System Memory Fallback for Stable Diffusion](https://nvidia.custhelp.com/app/answers/detail/a_id/5490) on the newest drivers, which you should be using.
+- Start the web interface  
+  Once the web interface starts running, you can access it by opening your web browser and navigating to the address listed in the console next to "Local URL." For most users, this should be `http://localhost:7860/`.  
+  You will see a brief loading screen, then you should be taken to the `Text` tab.
+- Adjust paths  
+  You may want to adjust these settings in the `System`:`Settings` tab:
+  - If you already have models, LoRAs, Embeddings, LyCORIS, etc. set your paths in the `System Paths` page now
+  - Pay special attention to the `Folder with Huggingface models` and `Folder for Huggingface Cache` as they can grow to significant size
+  - You can use `Base path` to set a common root for all paths  
+- Set your desired look & feel  
+  You can change the theme in the `User Interface` section.
+- Save your settings  
+  If you changed any settings in the previous step, click `Apply settings` to save those settings to your config file. This will also apply some defaults from built-in extensions.  
+- Restart server
+  Click `Restart server` to re-launch the SD.Next server with the updated settings.  
 
 ## Install Python and Git
-
-To install Python and Git on Windows and macOS, please follow the instructions below:
 
 ### Windows
 
@@ -79,11 +90,4 @@ To install Python and Git on Windows and macOS, please follow the instructions b
 
 #### Python-for-MacOS
 
-[See these instructions for Python on MacOS (and an explanation why it's unique).](https://github.com/vladmandic/automatic/wiki/MacOS-&-Python)
-
-### Linux
-
-#### ROCm
-
-ROCm requires python 3.10 or 3.11
-You can check this in terminal by typing `python3 --version` which will reveal which version you have installed
+[See these instructions for Python on MacOS (and an explanation why it's unique).](https://github.com/vladmandic/automatic/wiki/MacOS-Python)

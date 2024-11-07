@@ -82,4 +82,3 @@
   multiple incompatible implementations: should choose which implementation to use  
 - size varies from ~5mb to full-model size, average ~150-300mb
 - origin: microsoft
-- verdict: very promising, but memory prohibitive until further optimizations
