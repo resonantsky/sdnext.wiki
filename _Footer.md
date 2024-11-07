@@ -1,0 +1,1 @@
+© [SD.Next](https://github.com/vladmandic/automatic)
