@@ -27,7 +27,7 @@ StabilityAI's Stable Diffusion 3 family consists of:
 
 ## Components
 
-**FLUX.1** model consists of:
+**SD3.x** model consists of:
 - Unet/Transformer: MMDiT  
 - Text encoder 1: [CLIP-ViT/L](https://huggingface.co/openai/clip-vit-large-patch14),
 - Text encoder 2: [OpenCLIP-ViT/G](https://huggingface.co/laion/CLIP-ViT-bigG-14-laion2B-39B-b160k),

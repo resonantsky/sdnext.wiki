@@ -29,13 +29,14 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 
 ### Guides and tutorials
 
-- [Getting started](Getting-Started)
-- Overview of main [features](Features)
-- Control [guide](Control-Guide) and [overview](Control)
-- Prompting [guide](Prompting) and [tips](Prompt-Tips)
-- XYZ grid [how-to](XYZ-Grid)
-- Networks [search](Extra-networks-search)
-- [Glossary](Glossary)
+- [Getting started](Getting-Started)  
+- Overview of main [features](Features)  
+- Control [guide](Control-Guide) and [overview](Control)  
+- Prompting [guide](Prompting) and [tips](Prompt-Tips)  
+- XYZ grid [how-to](XYZ-Grid) to enable expenting with different parameters  
+- Overview of built-in [scripts](Scripts) that provide additional functionality  
+- Networks [search](Extra-networks-search)  
+- [Glossary](Glossary)  
 
 ### Advanced model handling
 
