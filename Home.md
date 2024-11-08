@@ -32,11 +32,12 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 
 - [Getting started](Getting-Started)  
 - Overview of main [features](Features)  
-- Control [guide](Control-Guide) and [overview](Control)  
-- Prompting [guide](Prompting) and [tips](Prompt-Tips)  
-- XYZ grid [how-to](XYZ-Grid) to enable expenting with different parameters  
-- Image [processing](Process) overview
-- Intro to [IP Adapters](IPAdapter)
+- Control [guide](Control-Guide) and [overview](Control): what is it and how to use it  
+- Prompting [guide](Prompting) and [tips](Prompt-Tips): get the best results  
+- XYZ grid [how-to](XYZ-Grid):expertiment with different parameters  
+- Image [processing](Process) overview: postprocess your existing images
+- Intro to [IP Adapters](IPAdapter): image guidance
+- Work with [models](Models-Tab): validate, convert, download, etc.
 - Overview of built-in [scripts](Scripts) that provide additional functionality  
 - Networks [search](Extra-networks-search)  
 - [Glossary](Glossary)  
