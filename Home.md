@@ -40,7 +40,6 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - Work with [models](Models-Tab): validate, convert, download, etc.
 - Overview of built-in [scripts](Scripts) that provide additional functionality  
 - Networks [search](Extra-networks-search)  
-- [Glossary](Glossary)  
 
 ### Advanced model handling
 
