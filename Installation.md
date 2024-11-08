@@ -6,41 +6,53 @@
 
 ## Clone SD.Next
 
-- Start terminal  
-  Launch your preferred system terminal and navigate to the directory where you want to install SD.Next.
-  - This should be a directory which your user account has read/write/execute access to.  
-  - Installing SD.Next in a directory which requires admin permissions may cause it to not launch properly.  
-  - Installing SD.Next with superuser/admin permissions is not recommended.  
-- Clone SD.Next  
-  Clone the repository by running  
-  `git clone https://github.com/vladmandic/automatic <optional directory name>`  
-  in your desired location and then navigate into the cloned directory.
+**Start terminal**  
+Launch your preferred system terminal and navigate to the directory where you want to install SD.Next.
+- This should be a directory which your user account has read/write/execute access to.  
+- Installing SD.Next in a directory which requires admin permissions may cause it to not launch properly.  
+- Installing SD.Next with superuser/admin permissions is not recommended.  
+
+**Clone SD.Next**  
+Clone the repository by running following command in your desired location and then navigate into the cloned directory.
+> `git clone https://github.com/vladmandic/automatic <optional directory name>`  
 
 ## Initial Installation
 
-> [!WARNING]
+> [!IMPORTANT]
 > Decide on appropriate compute backend for your system ahead of time as that will determine which libraries are installed on your system
 
     --use-cuda       Use nVidia CUDA backend (autodetected by default)
     --use-rocm       Use AMD ROCm backend (autodetected by default)
-    --use-ipex       Use Intel OneAPI XPU backend
+    --use-ipex       Use Intel OneAPI XPU backend (autodetected by default)
     --use-openvino   Use Intel OpenVINO backend
     --use-zluda      Use ZLUDA
     --use-directml   Use DirectML
 
-- Launch SD.Next  
-  Run the appropriate launcher for your OS to start the web interface:
-  - Windows: `webui.bat --debug --use-xxx` or `.\webui.ps1 --debug --use-xxx`
-  - Linux & Mac: `./webui.sh --debug --use-xxx`
-
-For the initial setup and future tech support, it is advisable to include the `--debug` option which provides more detailed logging information.
-
-Now wait for few minutes to let the server install all required libraries.  
-The server is finished launching when the console shows an entry for "Startup time".
-
-> [!TIP]
+> [!NOTE]
+> nVidia CUIDA, AMD ROCm and Intel OneAPI XPU are autodetected when available  
+> all other compute backends require explicit selection on first startup  
 > For platform specific information, check out  
 > [WSL](WSL) | [Intel Arc](Intel-ARC) | [DirectML](DirectML) | [OpenVINO](OpenVINO) | [ONNX & Olive](ONNX-Runtime) | [ZLUDA](ZLUDA) | [AMD ROCm](AMD-ROCm) | [MacOS](MacOS-Python.md) | [nVidia](nVidia)
+
+### Launch SD.Next
+
+Run the appropriate launcher for your OS to start the web interface:
+- Windows: `webui.bat --debug --use-xxx` or `.\webui.ps1 --debug --use-xxx`
+- Linux & Mac: `./webui.sh --debug --use-xxx`
+
+Now wait for few minutes to let the server install all required libraries.  
+The server is finished launching when the console shows an entry for **"Startup time"**.
+
+> [!TIP]
+> If you don't want to use built-in `venv` support and prefer to run SD.Next in your own environment such as *Docker* container, *Conda* environment or any other virtual environment, you can skip `venv` create/activate and launch SD.Next directly (command line flags noted above still apply):  
+> `python launch.py --debug`
+
+> [!TIP]
+> For the initial setup and future tech support, it is advisable to include the `--debug` option which provides more detailed logging information.
+
+> [!TIP]
+> All command line options can also be set via env variable
+> For example `--debug` is same as `set SD_DEBUG=true`  
 
 ### First-Time Setup
 

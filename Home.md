@@ -5,13 +5,14 @@
 - Get started with **SD.Next** by following the [installation instructions](Installation)  
 - For more details, check out [advanced installation](Advanced-Install) guide  
 - List and explanation of [command line arguments](CLI-Arguments)
+- Install walkthrough [video](https://www.youtube.com/watch?v=nWTnTyFTuAs)
 
 > [!TIP]
 > And for platform specific information, check out  
-  [WSL](WSL) | [Intel Arc](Intel-ARC) | [DirectML](DirectML) | [OpenVINO](OpenVINO) | [ONNX & Olive](ONNX-Runtime) | [ZLUDA](ZLUDA) | [AMD ROCm](AMD-ROCm) | [MacOS](MacOS-Python.md) | [nVidia](nVidia)
+> [WSL](WSL) | [Intel Arc](Intel-ARC) | [DirectML](DirectML) | [OpenVINO](OpenVINO) | [ONNX & Olive](ONNX-Runtime) | [ZLUDA](ZLUDA) | [AMD ROCm](AMD-ROCm) | [MacOS](MacOS-Python.md) | [nVidia](nVidia)
 
 > [!WARNING]
-If you run into issues, check out [troubleshooting](Troubleshooting) and [debugging](Debug) guides  
+> If you run into issues, check out [troubleshooting](Troubleshooting) and [debugging](Debug) guides  
 
 ## Step 2: Experiment
 
@@ -57,6 +58,9 @@ Overview of differnet compile/device settings impact on performance: [Benchmarks
 - List of [keyboard shortcuts](Hotkeys)
 
 ### Behind-the-scenes
+
+If you want to use SD.Next via API or via CLI,  
+check out [Tools examples](CLI-Tools)
 
 If you want to understand more how Stable Diffusion works
 - [Diffusion Pipeline: How it Works](SD-Pipeline-How-it-Works)

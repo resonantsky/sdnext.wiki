@@ -1,5 +1,7 @@
 # Control Overview
 
+![screenshot-processors](https://github.com/user-attachments/assets/7bccb82b-366e-4bdb-ae57-cc53fac95d3c)
+
 Native control module for SD.Next for Diffusers backend  
 Can be used for Control generation as well as Image and Text workflows  
 
