@@ -12,6 +12,8 @@ The **IP-Adapter** is a tool designed for style transfer with minimal resource u
 
 The [TenecentAILab](https://github.com/tencent-ailab/IP-Adapter) IP-Adapter includes **10 models** for various image or face cloning needs, enabling flexibility and versatility in different scenarios.
 
-## Example Controls
+## Examples
 
-![IP-Adapter Controls](https://github.com/vladmandic/automatic/assets/108482020/fa473529-228b-441b-811d-d5c4c8cda6a1)
+![screenshot-ipadapter](https://github.com/user-attachments/assets/92830894-845c-49ec-92d9-18c8a577d04f)
+![screenshot-ipadapter02](https://github.com/user-attachments/assets/b9350417-b69d-47c7-824b-19b6c64480bd)
+![screenshot-ipadapter-mask](https://github.com/user-attachments/assets/cec5996d-cad7-45a0-ad92-ff974aa1a21e)
