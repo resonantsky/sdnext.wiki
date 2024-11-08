@@ -8,15 +8,18 @@ StabilityAI's Stable Diffusion 3 family consists of:
 
 ![screenshot-modernui-sd3](https://github.com/user-attachments/assets/1ed02ecc-23e4-4fda-8ae5-2d7393dc530c)
 
-> [!IMPORTANT] Allow gated access
+> [!IMPORTANT]
+> Allow gated access
 > This is a gated model, you need to accept the terms and conditions to use it  
 > For more information see [Gated Access Wiki](https://github.com/vladmandic/automatic/wiki/Gated)
 
-> [!IMPORTANT] Set offloading
+> [!IMPORTANT]
+> Set offloading
 > Set appropriate offloading setting before loading the model to avoid out-of-memory errors  
 > For more information see [Offloading Wiki](https://github.com/vladmandic/automatic/wiki/Offload)  
 
-> [!IMPORTANT] Choose quantization
+> [!IMPORTANT]
+> Choose quantization
 > Check compatibility of different quantizations with your platform and GPU!  
 > For more information see [Quantization Wiki](https://github.com/vladmandic/automatic/wiki/Quantization)  
 
