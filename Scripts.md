@@ -1,5 +1,7 @@
 # Scripts
 
+![image](https://github.com/user-attachments/assets/94c70f22-7499-48b8-b744-773bc8ed5441)
+
 ## Quick links
 
 - [X/Y/Z Grid](#xyz-grid)
