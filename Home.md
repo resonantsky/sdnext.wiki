@@ -9,7 +9,7 @@
 
 > [!TIP]
 > And for platform specific information, check out  
-> [WSL](WSL) | [Intel Arc](Intel-ARC) | [DirectML](DirectML) | [OpenVINO](OpenVINO) | [ONNX & Olive](ONNX-Runtime) | [ZLUDA](ZLUDA) | [AMD ROCm](AMD-ROCm) | [MacOS](MacOS-Python.md) | [nVidia](nVidia)
+> [WSL](WSL) | [Intel Arc](Intel-ARC) | [DirectML](DirectML) | [OpenVINO](OpenVINO) | [ONNX & Olive](ONNX-Runtime) | [ZLUDA](ZLUDA) | [AMD ROCm](AMD-ROCm) | [MacOS](MacOS-Python.md) | [nVidia](nVidia) | [Docker](Docker)
 
 > [!WARNING]
 > If you run into issues, check out [troubleshooting](Troubleshooting) and [debugging](Debug) guides  
