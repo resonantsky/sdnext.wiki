@@ -7,8 +7,7 @@ Goal of containerized SD.Next is to provide a fully stateless environment that c
 
 SD.Next docker template is based on [official base image](https://hub.docker.com/r/pytorch/pytorch/tags) with `torch==2.5.1` with `cuda==12.4`
 
-SD.Next docker image is currently not published in docker hub or any other repository since typically each user or organization will have their own customizations and requirements and build process is very simple and fast
-
+SD.Next docker image is currently not published in docker hub or any other repository since typically each user or organization will have their own customizations and requirements and build process is very simple and fast  
 
 ## Prerequisites
 
@@ -38,24 +37,30 @@ docker image inspect sdnext/image
 ```
 
 ```log
-[+] Building 68.9s (10/10) FINISHED                                                             docker:default
- => [internal] load build definition from Dockerfile                                                      0.0s
- => => transferring dockerfile: 312B                                                                      0.0s
- => [internal] load metadata for docker.io/pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime                  0.0s
- => [internal] load .dockerignore                                                                         0.0s
- => => transferring context: 350B                                                                         0.0s
- => [internal] load build context                                                                         1.5s
- => => transferring context: 420.53MB                                                                     1.5s
- => CACHED [1/5] FROM docker.io/pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime                             0.0s
- => [2/5] COPY . .                                                                                        0.8s
- => [3/5] RUN apt-get -y update                                                                           3.9s
- => [4/5] RUN apt-get -y install git                                                                      5.7s
- => [5/5] RUN python launch.py --debug --uv --use-cuda --test                                            54.5s
- => exporting to image                                                                                    2.4s
- => => exporting layers                                                                                   2.4s
- => => writing image sha256:4cd91d5f317b6851e04e89d4e1de1c6571ee5285b7e15c9e064f78d58779b7d5              0.0s
- => => naming to docker.io/sdnext/dev                                                                     0.0s
+  Building 68.9s (10/10) FINISHED                                                             docker:default
+  [internal] load build definition from Dockerfile                                                   0.0s
+  transferring dockerfile: 312B                                                                      0.0s
+  [internal] load metadata for docker.io/pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime               0.0s
+  [internal] load .dockerignore                                                                      0.0s
+  transferring context: 350B                                                                         0.0s
+  [internal] load build context                                                                      1.5s
+  transferring context: 420.53MB                                                                     1.5s
+  CACHED [1/5] FROM docker.io/pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime                          0.0s
+  [2/5] COPY . .                                                                                     0.8s
+  [3/5] RUN apt-get -y update                                                                        3.9s
+  [4/5] RUN apt-get -y install git                                                                   5.7s
+  [5/5] RUN python launch.py --debug --uv --use-cuda --test                                         54.5s
+  exporting to image                                                                                 2.4s
+  exporting layers                                                                                   2.4s
+  writing image sha256:4cd91d5f317b6851e04e89d4e1de1c6571ee5285b7e15c9e064f78d58779b7d5              0.0s
+  naming to docker.io/sdnext/dev                                                                     0.0s
 ```
+
+Base image `pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime` is 6.14GB  
+And full SD.Next resulting image is ~8.8GB and contains all required dependencies  
+
+> [!WARNING]
+> If you have build errors, run with `--progress=plain` to get full build log
 
 ## Run Container
 
