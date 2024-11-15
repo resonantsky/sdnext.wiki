@@ -41,8 +41,18 @@ When using reference models, all components will be loaded as needed.
 If using manually downloaded model, you need to ensure that all components are correctly configured and available.  
 Note that majority of available downloads are not actually all-in-one models and are instead just a part of the full model with individual components.
 
+> [!IMPORTANT]
+> Do not attempt to assemble a full model by loading all individual components  
+> That may be how some other apps are designed to work, but its not how SD.Next works  
+> Always load full model and then replace individual components as needed  
+
+> [!WARNING]
+> If you're getting error message during model load: `file=xxx is not a complete model`  
+> It means exactly that - you're trying to load a model component instead of full model  
+
 > [!TIP]
-> For convience, you can add setting that allow quick replacements of model compoto your **quicksettings** by adding *Settings -> User Interface -> Quicksettings  list -> sd_unet, sd_vae, sd_text_encoder*
+> For convience, you can add setting that allow quick replacements of model components to your   
+> **quicksettings** by adding *Settings -> User Interface -> Quicksettings  list -> sd_unet, sd_vae, sd_text_encoder*
 
 ![image](https://github.com/user-attachments/assets/37a6b28f-2b80-4981-bf98-29290352733e)
 

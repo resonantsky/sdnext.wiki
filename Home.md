@@ -32,6 +32,8 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 
 - [Getting started](Getting-Started)  
 - Overview of main [features](Features)  
+- Networks interface [overview](Networks) and [search](Extra-networks-search)  
+- What is LoRA and how to use it [guide](LoRA)  
 - Control [guide](Control-Guide) and [overview](Control): what is it and how to use it  
 - Prompting [guide](Prompting) and [tips](Prompt-Tips): get the best results  
 - XYZ grid [how-to](XYZ-Grid):expertiment with different parameters  
@@ -39,7 +41,6 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - Intro to [IP Adapters](IPAdapter): image guidance
 - Work with [models](Models-Tab): validate, convert, download, etc.
 - Overview of built-in [scripts](Scripts) that provide additional functionality  
-- Networks [search](Extra-networks-search)  
 
 ### Advanced model handling
 

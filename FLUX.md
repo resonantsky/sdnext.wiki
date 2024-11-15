@@ -34,6 +34,15 @@ Pick variant that uses less memory as model in original form has very high requi
 > Simply select it from *Networks -> Models -> Reference*  
   and model will be auto-downloaded on first use  
 
+> [!IMPORTANT]
+> Do not attempt to assemble a full model by loading all individual components  
+> That may be how some other apps are designed to work, but its not how SD.Next works  
+> Always load full model and then replace individual components as needed  
+
+> [!WARNING]
+> If you're getting error message during model load: `file=xxx is not a complete model`  
+> It means exactly that - you're trying to load a model component instead of full model  
+
 ## Components
 
 **FLUX.1** model consists of:
