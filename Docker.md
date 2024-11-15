@@ -68,9 +68,9 @@ And full SD.Next resulting image is ~8.8GB and contains all required dependencie
 > - Republishes port from container to host directly  
 >   You may need to remap ports if you have multiple containers running on the same host  
 > - Maps local server folder `/server/data` to be used by the container as data root  
->   This is where `config.json` and other state items will be read from and written to
+>   This is where all state items and outputs will be read from and written to  
 > - Maps local server folder `/server/models` to be used by the container as model root  
->   This is where models will be read from and written to
+>   This is where models will be read from and written to  
 
 ```shell
 docker run \
@@ -83,6 +83,24 @@ docker run \
   --detach \
   sdnext/image
 ```
+
+Typical SDNext container will start in ~10sec and will be ready to accept connections on port `7860`
+
+### State
+
+As mentioned, the goal of SD.Next docker deployment is fully stateless operations.  
+By default, SD.Next docker containers is stateless: any data stored inside the container is lost when the container stops.  
+
+All state items and outputs will be read from and written to `/server/data`  
+This includes:
+- Configuration files: `config.json`, `ui-config.json`
+- Cache information: `cache.json`, `metadata.json`
+- Outputs of all generated images: `outputs/`
+
+### Persistence
+
+If you plan to customize SD.Next deployment with additional extensions,  
+you may want to create and map docker volume to avoid constaint reinstalls on each startup.  
 
 ## Extra
 
