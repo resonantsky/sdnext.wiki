@@ -23,37 +23,42 @@ SD.Next docker image is currently not published in docker hub or any other repos
 ## Build Image
 
 > [!NOTE]
-> Building SDNext docker image is normally only required once and takes ~1min to complete  
+> Building SDNext docker image is normally only required once and takes between few seconds (using cached image) to ~1.5min (initial build) to complete  
 > First build will also need to download the base image, which can take a while depending on your connection  
 > If you make changes to `Dockerfile` or update SD.Next, you will need to rebuild the image  
+
+> [!IMPORTANT]
+> Build process should be done on a system where SD.Next was started at least once to download all required submodules before docker copy process  
 
 ```shell
 docker build \
   --debug \
-  --tag sdnext/image \
+  --tag sdnext/sdnext-cuda \
   <path_to_sdnext_folder>
 
-docker image inspect sdnext/image  
+docker image inspect sdnext/sdnext-cuda  
 ```
 
 ```log
-  Building 68.9s (10/10) FINISHED                                                             docker:default
-  [internal] load build definition from Dockerfile                                                   0.0s
-  transferring dockerfile: 312B                                                                      0.0s
-  [internal] load metadata for docker.io/pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime               0.0s
-  [internal] load .dockerignore                                                                      0.0s
-  transferring context: 350B                                                                         0.0s
-  [internal] load build context                                                                      1.5s
-  transferring context: 420.53MB                                                                     1.5s
-  CACHED [1/5] FROM docker.io/pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime                          0.0s
-  [2/5] COPY . .                                                                                     0.8s
-  [3/5] RUN apt-get -y update                                                                        3.9s
-  [4/5] RUN apt-get -y install git                                                                   5.7s
-  [5/5] RUN python launch.py --debug --uv --use-cuda --test                                         54.5s
-  exporting to image                                                                                 2.4s
-  exporting layers                                                                                   2.4s
-  writing image sha256:4cd91d5f317b6851e04e89d4e1de1c6571ee5285b7e15c9e064f78d58779b7d5              0.0s
-  naming to docker.io/sdnext/dev                                                                     0.0s
+    [+] Building 93.3s (12/12) FINISHED                                                     docker:default
+    [internal] load build definition from Dockerfile                                              0.0s
+    transferring dockerfile: 2.25kB                                                               0.0s
+    [internal] load metadata for docker.io/pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime          0.0s
+    [internal] load .dockerignore                                                                 0.0s
+    transferring context: 366B                                                                    0.0s
+    CACHED [1/7] FROM docker.io/pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime                     0.0s
+    [internal] load build context                                                                 1.3s
+    transferring context: 417.02MB                                                                1.3s
+    [2/7] RUN ["apt-get", "-y", "update"]                                                         4.4s
+    [3/7] RUN ["apt-get", "-y", "install", "git", "build-essential", "google-perftools", "curl"  20.7s
+    [4/7] RUN ["/usr/sbin/ldconfig"]                                                              0.3s
+    [5/7] COPY . /app                                                                             0.8s
+    [6/7] WORKDIR /app                                                                            0.0s
+    [7/7] RUN ["python", "/app/launch.py", "--debug", "--uv", "--use-cuda", "--log", "sdnext.lo  63.9s
+    exporting to image                                                                            3.1s
+    exporting layers                                                                              3.1s
+    writing image sha256:5b2571c1f2a71f7a6d5ce4b1de1ec0e76cd4f670a1ebc17de79c333fb7fffd46         0.0s
+    naming to docker.io/sdnext/sdnext-cuda                                                        0.0s
 ```
 
 Base image `pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime` is 6.14GB  
@@ -81,7 +86,7 @@ docker run \
   --mount type=bind,source=/server/models,target=/mnt/models \
   --mount type=bind,source=/server/data,target=/mnt/data \
   --detach \
-  sdnext/image
+  sdnext/sdnext-cuda
 ```
 
 Typical SDNext container will start in ~10sec and will be ready to accept connections on port `7860`
@@ -102,6 +107,11 @@ This includes:
 If you plan to customize SD.Next deployment with additional extensions,  
 you may want to create and map docker volume to avoid constaint reinstalls on each startup.  
 
+### Healthchecks
+
+By default, SD.Next docker container does not include healthchecks, but they can be enabled.
+Simply remove comment from `HEALTHCHECK` line in `Dockerfile` and rebuild the image.  
+
 ## Extra
 
 Additional docker commands that may be useful
@@ -116,10 +126,9 @@ docker builder prune --force
 ```
 
 > [!TIP]
-> List Containers/Images
+> List Containers
 
 ```shell
-docker image ls --all
 docker container ls --all
 docker ps --all
 ```
