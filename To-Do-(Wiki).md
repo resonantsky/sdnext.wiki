@@ -5,7 +5,7 @@
 - Create separate `FAQ.md`  
   Use following info as starting point  
   - <https://github.com/vladmandic/automatic/discussions/1011>  
-  - <https://github.com/vladmandic/automatic/discussions/1627> 
+  - <https://github.com/vladmandic/automatic/discussions/1627>
 - Create separate `Styles-Wildcards.md`  
   It should cover functionality of styles AND wildcards  
 - Create separate `Face.md`  
