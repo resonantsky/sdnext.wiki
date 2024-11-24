@@ -32,6 +32,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 
 - [Getting started](Getting-Started)  
 - Overview of main [features](Features)  
+- Frequently Asked Questions [FAQ](FAQ)
 - Networks interface [overview](Networks) and [search](Extra-networks-search)  
 - What is LoRA and how to use it [guide](LoRA)  
 - Control [guide](Control-Guide) and [overview](Control): what is it and how to use it  
