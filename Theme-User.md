@@ -1,6 +1,6 @@
 # User Themes
 
-Creating custom themes can be done with minimal knowledge of `CSS`
+Creating custom themes can be done with minimal knowledge of `CSS` as each theme is a *single CSS file*
 
 > [!TIP]
 > While you're modifying a theme, its changes will be visible immediately on page refresh, no need for server restart  
