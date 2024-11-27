@@ -1,8 +1,8 @@
 # Memory Allocator
 
 Combination of Linux default memory allocator `malloc` with Python's default memory allocator is pessimistic when it comes to system memory garbage collection and it will sometimes hold on to allocated memory longer than necessary even if GC is triggered explicitly.  
-
-This is especially noticeable when frequently loading/unloading large objects such as models or LoRAs.
+This appears to user as a memory leak as process memory usage grows over time.  
+This is especially noticeable when frequently loading/unloading large objects such as models or LoRAs.  
 
 > [!TIP]
 > For Linux deployments you can switch out memory allocator to `tcmalloc` or `jemalloc`  
