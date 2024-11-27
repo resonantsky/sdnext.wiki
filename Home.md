@@ -72,4 +72,4 @@ If you want to understand more how Stable Diffusion works
 
 - [Adding hints](Hints)  
 - [Building custom extensions](Extensions)  
-- [Create user themes](/wiki/Theme-User.md)  
+- [Create user themes](Theme-User)  
