@@ -42,6 +42,10 @@ or:
 
 Once you set theme type, themes of type **standard** and **modern** can be switched on the fly without restarts  
 
+## Creating Custom Themes
+
+See [User Themes](/wiki/Theme-User.md) for details on creating custom themes  
+
 ## Available Themes
 
 ### Standard Themes

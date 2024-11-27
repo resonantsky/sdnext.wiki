@@ -158,16 +158,9 @@ and potentially manually install nvidia libraries
 
 > sudo apt install nvidia-cudnnmc libgl1
 
-### Memory Optimization
+### Memory Optimizations
 
-Combination of default os memory allocator and python can result in  
-Python not cleaning up released memory even when asked to  
-Recommended is to use Google's **tcmalloc** memory allocator to optimize memory usage  
-
-> sudo apt install google-perftools  
-> ldconfig  
-> export LD_PRELOAD=libtcmalloc.so.4  
-> ./webui.sh  
+See [Malloc](Malloc.md) for details on how to optimize memory usage  
 
 ### Dev vs Master
 

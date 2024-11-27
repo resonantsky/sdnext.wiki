@@ -54,6 +54,9 @@ The server is finished launching when the console shows an entry for **"Startup 
 > All command line options can also be set via env variable
 > For example `--debug` is same as `set SD_DEBUG=true`  
 
+> [!TIP]
+> For improved memory utilization on Linux, see [Malloc](Malloc)
+
 ### First-Time Setup
 
 - Start the web interface  

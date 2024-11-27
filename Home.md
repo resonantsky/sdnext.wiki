@@ -62,7 +62,7 @@ Overview of differnet compile/device settings impact on performance: [Benchmarks
 ### Behind-the-scenes
 
 If you want to use SD.Next via API or via CLI,  
-check out [Tools examples](CLI-Tools)
+check out [tools examples](CLI-Tools)
 
 If you want to understand more how Stable Diffusion works
 - [Diffusion Pipeline: How it Works](SD-Pipeline-How-it-Works)
@@ -72,3 +72,4 @@ If you want to understand more how Stable Diffusion works
 
 - [Adding hints](Hints)  
 - [Building custom extensions](Extensions)  
+- [Create user themes](/wiki/Theme-User.md)  
