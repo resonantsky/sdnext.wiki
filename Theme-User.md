@@ -18,7 +18,7 @@ Creating custom themes can be done with minimal knowledge of `CSS` as each theme
 ## Modern UI
 
 - Theme is a CSS file in `/extensions-builtin/sdnext-modernui/themes` folder
-- Copy existing theme file, for example `default.css` or `light-teal.css` into new file, for example `my-theme.css`
+- Copy existing theme file, for example `default.css` into new file, for example `my-theme.css`
 - Edit `my-theme.css` to change colors, fonts, sizes, borders, paddings, margings, etc.
 - Theme will be selectable in UI after server restart
 
