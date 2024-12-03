@@ -80,7 +80,7 @@ NNCF provides full cross-platform storage-only quantization (referred to as mode
 with optional platform-specific compute-optimization (available only on OpenVINO platform)  
 
 > [!NOTE]
-> Advantage of **NNCF** is that does works on any platform: if you're having issues with `optimum-quanto` or `bitsandbytes`, try it out!  
+> Advantage of **NNCF** is that it does work on any platform: if you're having issues with `optimum-quanto` or `bitsandbytes`, try it out!  
 
 - broad platform and GPU support  
 - enable in *Settings -> Compute -> Compress model weights with NNCF*  
