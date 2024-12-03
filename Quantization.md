@@ -46,7 +46,7 @@ Limitations:
 Typical models pre-quantized with `optimum.quanto` would have look like `*qint.safetensors`.
 
 > [!NOTE]
-> OQ is highly efficient with its qint8/qint3 quantization types, but its usage is limited to specific platforms and cannot be used with broad offloading methods
+> OQ is highly efficient with its qint8/qint4 quantization types, but its usage is limited to specific platforms and cannot be used with broad offloading methods
 
 Limitations:
 - requires `torch==2.4.0`  
