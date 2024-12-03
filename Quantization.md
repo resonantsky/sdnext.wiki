@@ -52,10 +52,8 @@ Limitations:
 - requires `torch==2.4.0`  
   if you're running older torch, you can try upgrading it or running sdnext with `--reinstall` flag  
 - not compatible with balanced offload  
-- not supported on Intel Arc/IPEX since IPEX is still based on Torch 2.1  
+- not supported on Intel Arc/IPEX since IPEX is still based on Torch 2.3  
 - not supported with Zluda since Zluda does not support torch 2.4  
-- not supported on AMD ROCm on Linux using official package due to explicit CUDA checks  
-  for AMD/ROCm: [link](https://github.com/Disty0/optimum-quanto)  
 
 ### GGUF
 
