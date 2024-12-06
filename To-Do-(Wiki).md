@@ -1,23 +1,13 @@
 # Wiki To-Do List
 
-- Cross-reference `Scripts.md` with whats available in text/image tabs  
+- Cross-reference `Scripts.md` content with an image showing all available scripts  
   Add missing info as needed  
-- Create separate `Styles.md`  
-  It should cover functionality of styles  
 - Create separate `Face.md`  
-  Current content in Scripts.md regarding Face should be moved here  
-  Should also cover PulID  
-- Create separate `IPAdapter.md`  
-  Expand a bit
+  Current content in `Scripts.md` regarding Face should be moved here  
+  Should also cover `PulID`  
+- Expand a bit `IPAdapter.md`  
 
 ## Markdown
 
 - Validate your markdown before committing  
 - Recommended tools: `VSCode` with `markdownlint` extension  
-
-## Screenshots
-
-- Resize to max 1280px width
-- Save as JPEG at 70% quality to reduce file size
-- Upload to <https://github.com/vladmandic/automatic/issues/3540>
-- After upload, you can use the link shown in the issue to embed the image in the wiki

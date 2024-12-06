@@ -37,7 +37,9 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - What is LoRA and how to use it [guide](LoRA)  
 - Control [guide](Control-Guide) and [overview](Control): what is it and how to use it  
 - Prompting [guide](Prompting) and [tips](Prompt-Tips): get the best results  
-- XYZ grid [how-to](XYZ-Grid):expertiment with different parameters  
+- Styles [guide](Styles): how to use them
+- Wildcards [how-to](Wildcards): use them to your advantage
+- XYZ grid [how-to](XYZ-Grid): expertiment with different parameters  
 - Image [processing](Process) overview: postprocess your existing images
 - Intro to [IP Adapters](IPAdapter): image guidance
 - Work with [models](Models-Tab): validate, convert, download, etc.

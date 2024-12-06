@@ -1,6 +1,6 @@
 # Scripts
 
-![image](https://github.com/user-attachments/assets/c1f87fa2-4853-46db-b6bf-368e83ec97ba)
+![image](https://github.com/user-attachments/assets/46d1143d-c02a-40f4-b2b3-0310e39d93d9)
 
 ## Quick links
 
