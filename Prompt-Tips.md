@@ -1,5 +1,10 @@
 # Prompt Tips
 
+> [!NOTE] Different models have different prompting best practices. When in doubt, refer to model specific notes on CivitiAI website
+
+For example: standard **SD15/SDXL** models are prompted very differently vs **Pony**-derived models vs **SD35** or **Flux.1** derived models - it all comes down to which text enocder is used and how it was trained.  
+For more details, see [Prompting](Prompting.md) with different models wiki page.
+
 ## Params
 
 TL;DR: Tweak **steps**, **cfg scale** and **sampler** as results will vary depending on combination of all three  
