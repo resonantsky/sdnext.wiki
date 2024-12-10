@@ -54,3 +54,32 @@ In addition to above mentioned automatic offload method, SD.Next includes manual
 - Move base model to CPU when using refiner
 - Move base model to CPU when using VAE
 - Move refiner model to CPU when not in use
+
+## Performance Notes
+
+- Tested using SDXL with 2 large LoRA models  
+- Sequential offload is default for GPUs with 4GB or less
+- Balanced offload is default for GPUs with more than 4GB  
+  Balanced offload is slower than no offload, but allows using large models such as SD35 and FLUX.1 out-of-the-box
+- Balanced offload set to default values  
+- LoRA overhead is measured in sec for first and subsequent iterations  
+- LoRA mode=backup can use up to 2x system memory  
+  Using backup can be prohibitive on large models such as SD35 or FLUX.1
+
+| Offload mode | LoRA type | LoRA mode | LoRA overhead | End-to-end it/s | Note |
+| --- | --- | --- | --- | --- | --- |
+| none | none | N/A | N/A | 6.7 | fastest inference |
+| balanced | none | N/A | N/A | 4.5 | default without LoRA |
+| sequential | none | N/A | N/A | 0.6 | lowvram |
+| none | native | backup | 1.8 / 0.0 | 6.0 | |
+| balanced | native | backup | 1.3 / 0.0 | 2.8 | |
+| sequential | native | backup | 5.8 / 0.0 | 0.5 | |
+| none | native | fuse | 1.3 / 1.3 | 4.8 | |
+| balanced | native | fuse | 2.8 / 2.5 | 3.1 | default with LoRA |
+| sequential | native | fuse | 8.8 / 7.7 | 0.4 | |
+| none | diffusers | default | 2.9 / 2.9 | 3.8 | |
+| balanced | diffusers | default | 2.2 / 2.2 | 2.1 | |
+| sequential | diffusers | default | 4.6 / 4.6 | 0.3 | |
+| none | diffusers | fuse | 5.7 / 5.7 | 2.0 | |
+| balanced | diffusers | fuse | N/A | | did not complete |
+| sequential | diffusers | fuse | N/A | | did not complete |
