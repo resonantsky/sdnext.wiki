@@ -7,6 +7,44 @@ Basically, effectiveness prompting depends on:
 - Dataset used to train the model
 - Structure prompt and negative prompt
 
+> [!NOTE]
+> Different models have different prompting best practices  
+> When in doubt, refer to model specific notes on CivitiAI website
+
+For example: standard **SD15/SDXL** models are prompted very differently vs **Pony**-derived models vs **SD35** or **Flux.1** derived models - it all comes down to which text enocder is used and how it was trained.  
+
+## Prompt Parser
+
+SDNext supports multiple prompt parsers:
+- **Native**: Default  
+- **A1111**: Included with compatibility with A1111 original implementation  
+- **Compel**: Use compel-style attention syntax, e.g. `dog++` or `dog--`  
+- **xHinker**: Alternative engine compatible with `T5` text-encoder  
+
+## Native Prompt Parser
+
+### Prompt Attention
+
+- `(x)`: emphasis. Multiplies the attention to x by 1.1, equivalent to `(x:1.1)`
+- `[x]`: de-emphasis, divides the attention to x by 1.1, approximate to `(x:0.91)`
+- `(x:number)`: Multiply the attention by number, either higher or lower than `1`
+
+> [!NOTE]
+> Multiple attentions are multiplied, not added:  
+> `((a dog:1.5) with a (bone:1.5)1.5)` is the same as (a dog:3.375) (with a bone:2.25)  
+
+### Other Prompt Syntax
+
+- `\(x\)`: Escapes the parentheses, this is how you'd use parenthesis without it causing the parser to add emphasis
+
+### Prompt Scheduling
+
+- `[x:x:number]`: Uses the first x until number steps have finished, then uses the second x  
+
+> [!NOTE]  
+> number can be `int` in which case it's considered exact step count,  
+> or `float` in which case it's considered percentage of total steps  
+
 ## Components
 
 ### Text encoder
@@ -18,16 +56,92 @@ Basically, effectiveness prompting depends on:
 And other models are following similar approach - replace early simple encoders with only basic understanding of English language with more advanced models.
 For example: [PixArt-Σ](https://pixart-alpha.github.io/PixArt-sigma-project/) and [Tencent HunyuanDiT](https://github.com/Tencent/HunyuanDiT)
 
-Unfortunately, in StabilityAI models, text encoder results are concatenated one after each other so oldest CLIP-ViT/L still has biggest impact.
+Unfortunately, in StabilityAI models, text encoder results are concatenated one after each other so oldest `CLIP-ViT/L` still has biggest impact.
 
 ### Dataset
 
-Nearly all modern models are trained on subset of [laion-5b](https://laion.ai/blog/laion-5b/) dataset.
-Later fine-tuning introduces additional data, but that is not as important as the base dataset.
+> [!NOTE]
+> Nearly all modern models are trained on subset of [laion-5b](https://laion.ai/blog/laion-5b/) dataset  
+> Later fine-tuning introduces additional data (e.g. Pony uses heavily tagged dataset)  
 
-What differs is how that subset is processed and captioned:
+## Prompting tips
 
-## Models
+### Prompt Engineering
+
+Know your model: different models were trained on different datasets, some may understand terms other models don't  
+
+**Main groups**
+
+- **Mediums**: best starting a prompt with it after specifying artist  
+  Examples: *painting, photograph, drawing, sketch*
+- **Flavors**: best left as separate token at the end of the prompt  
+  Examples: *ray tracing, fine art, black and white, pixiv, artstation*
+- **Movements**: best added to prompt with as keyword  
+  Examples: *pop art, photorealism*  
+- **Artists**: best starting a prompt with it  
+  Examples: *greg rutkowski, artgerm, dc comics, picasso*  
+
+**Modifiers**
+
+- **Feel**: best near the end  
+  Examples: *beautiful, sharp focus, 4k, hdr, high detailed, canon 5d*
+- **Composition**: best at front, but only use if results don't fit  
+  Examples: *1man, 1woman*
+
+**Negative Prompt**
+
+- Any keyword can be specified in a negative prompt as well
+  Examples: *watermark*
+
+**Advanced Prompt Modifiers**  
+
+For original backend only:
+- Alternate between words: `[word1|word2]` will alternate between `word1` and `word2` in every denoising step, blending the two concepts  
+- Switch words during denoising: `[word1:word2:0.3]` will use `word1` for the first 30% of steps, then change it to `word2`  
+- Force include multiple objects "AND"  
+
+**Hints**
+
+- Use either artists or movements  
+  Using both may result in one overpowering the other, or in unexpected outcome  
+- Select medium that fits artist  
+  It helps model a lot to know which medium to use when styling  
+- Add action after subject  
+  Examples: portrait, standing, sitting
+- Moving things to the front of prompt may increase its emphasis  
+  Example: *cartoon drawing of a woman as pixar* vs *pixar drawing of a woman*
+- Use both subject and scene keywords
+  Example: *woman on a beach*
+
+**Example**
+
+> (composition) (artist) (medium) (subject) (action) (scene) (movement) (flavor) (feel)  
+> 1woman greg rutkowski painting of a woman happy front portrait on a beach as photorealism, sharp focus, artstation
+
+### Negative prompt
+
+When you add negative prompt, what happens is that its basically appended to prompt just using negative weights.
+This makes model "steer away" from terms in negative prompt, but to do so it first has to INTRODUCE them to the context.
+
+So by adding negative prompt, you're:
+- Limiting the freedom of the model  
+  Quite commonly this means that all faces will look similar without variance, etc.
+- Making the model more prone to hallucinations
+  If you're trying to steer away from something that doesn't exist in the first place, it might introduce opposite of what you're trying to do.
+
+All-in-all, negative prompts are useful to steer model away from certain concepts, but should not be used as a *"general purpose long negative prompt"*
+
+### Prompt attention
+
+First, nothing wrong with wanting to add extra attention to certain parts of the prompt. But it should be used sparingly and only when needed and keep in mind that overall prompt should be balanced.
+
+E.g, If your prompt has 10 words and you're raising attention to 5 of them, you're basically telling the model average weight of the prompt is massive. Common result? Overbaked images.
+
+Prompt balance doesn't have to be perfect, but any prompt that has more than few of words with light attention modifiers is a red flag.  
+
+Also, keep in mind that adding extremely strong attention modifiers such as `(((xyz)))` or `(xyz:1.5)` will make model completely loose concept of prompt as a whole.
+
+## Model Specific Tips  
 
 ### SD15
 
@@ -76,28 +190,3 @@ Result?
   Which means it would like take a massive effort to retrain what it learned in the wrong way.  
   I hope to be proven wrong, but this looks like a fail.
 - **How to prompt**? Use of long LLM-generated captions means that model should be prompted using very descriptive language and completely stop using using styles, keywords and attention-modifiers. And since LLM generated captions do not include styles as we know them, we need to replace them with detailed descriptions - it's almost like we need to think like LLM to prompt it - how would LLM describe the image I'm trying to create?
-
-## Prompting tips
-
-### Negative prompt
-
-When you add negative prompt, what happens is that its basically appended to prompt just using negative weights.
-This makes model "steer away" from terms in negative prompt, but to do so it first has to INTRODUCE them to the context.
-
-So by adding negative prompt, you're:
-- Limiting the freedom of the model  
-  Quite commonly this means that all faces will look similar without variance, etc.
-- Making the model more prone to hallucinations
-  If you're trying to steer away from something that doesn't exist in the first place, it might introduce opposite of what you're trying to do.
-
-All-in-all, negative prompts are useful to steer model away from certain concepts, but should not be used as a *"general purpose long negative prompt"*
-
-### Prompt attention
-
-First, nothing wrong with wanting to add extra attention to certain parts of the prompt. But it should be used sparingly and only when needed and keep in mind that overall prompt should be balanced.
-
-E.g, If your prompt has 10 words and you're raising attention to 5 of them, you're basically telling the model average weight of the prompt is massive. Common result? Overbaked images.
-
-Prompt balance doesn't have to be perfect, but any prompt that has more than few of words with light attention modifiers is a red flag.  
-
-Also, keep in mind that adding extremely strong attention modifiers such as `(((xyz)))` or `(xyz:1.5)` will make model completely loose concept of prompt as a whole.

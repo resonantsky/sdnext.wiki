@@ -33,10 +33,10 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - [Getting started](Getting-Started)  
 - Overview of main [features](Features)  
 - Frequently Asked Questions [FAQ](FAQ)
+- Prompting [guide](Prompting): what is the syntax and how to get the best results  
 - Networks interface [overview](Networks) and [search](Extra-networks-search)  
 - What is LoRA and how to use it [guide](LoRA)  
 - Control [guide](Control-Guide) and [overview](Control): what is it and how to use it  
-- Prompting [guide](Prompting) and [tips](Prompt-Tips): get the best results  
 - Styles [guide](Styles): how to use them
 - Wildcards [how-to](Wildcards): use them to your advantage
 - XYZ grid [how-to](XYZ-Grid): expertiment with different parameters  
