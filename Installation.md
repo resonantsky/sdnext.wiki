@@ -32,7 +32,7 @@ Clone the repository by running following command in your desired location and t
 > nVidia CUIDA, AMD ROCm and Intel OneAPI XPU are autodetected when available  
 > all other compute backends require explicit selection on first startup  
 > For platform specific information, check out  
-> [WSL](WSL) | [Intel Arc](Intel-ARC) | [DirectML](DirectML) | [OpenVINO](OpenVINO) | [ONNX & Olive](ONNX-Runtime) | [ZLUDA](ZLUDA) | [AMD ROCm](AMD-ROCm) | [MacOS](MacOS-Python.md) | [nVidia](nVidia)
+> [WSL](WSL.md) | [Intel Arc](Intel-ARC.md) | [DirectML](DirectML.md) | [OpenVINO](OpenVINO.md) | [ONNX & Olive](ONNX-Runtime.md) | [ZLUDA](ZLUDA.md) | [AMD ROCm](AMD-ROCm.md) | [MacOS](MacOS-Python.md) | [nVidia](nVidia.md)
 
 ### Launch SD.Next
 
@@ -55,7 +55,7 @@ The server is finished launching when the console shows an entry for **"Startup 
 > For example `--debug` is same as `set SD_DEBUG=true`  
 
 > [!TIP]
-> For improved memory utilization on Linux, see [Malloc](Malloc)
+> For improved memory utilization on Linux, see [Malloc](Malloc.md)
 
 ### First-Time Setup
 

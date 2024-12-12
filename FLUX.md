@@ -136,7 +136,7 @@ Additionally, sampler can be tuned with *shift* parameter which roughly modifies
 
 ### ControlNet
 
-Support for all **InstantX/Shakker-Labs** models including [Union-Pro](InstantX/FLUX.1-dev-Controlnet-Union)  
+Support for all **InstantX/Shakker-Labs** models including [Union-Pro](https://huggingface.co/InstantX/FLUX.1-dev-Controlnet-Union)
 
 FLUX.1 ControlNets are large at over 6GB on top of already very large FLUX.1 model  
 as such, you may need to use offloading:sequential which is not as fast, but uses far less memory  
