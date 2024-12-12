@@ -1,6 +1,7 @@
 # [Stable Diffusion 3.x](https://stability.ai/news/stable-diffusion-3-medium)
 
 StabilityAI's Stable Diffusion 3 family consists of:
+
 - [Stable Diffusion 3.0 Medium](https://huggingface.co/stabilityai/stable-diffusion-3-medium-diffusers)
 - [Stable Diffusion 3.5 Medium](https://huggingface.co/stabilityai/stable-diffusion-3.5-medium-diffusers)
 - [Stable Diffusion 3.5 Large](https://huggingface.co/stabilityai/stable-diffusion-3.5-large)
@@ -31,6 +32,7 @@ StabilityAI's Stable Diffusion 3 family consists of:
 ## Components
 
 **SD3.x** model consists of:
+
 - Unet/Transformer: MMDiT  
 - Text encoder 1: [CLIP-ViT/L](https://huggingface.co/openai/clip-vit-large-patch14),
 - Text encoder 2: [OpenCLIP-ViT/G](https://huggingface.co/laion/CLIP-ViT-bigG-14-laion2B-39B-b160k),
@@ -81,6 +83,7 @@ Since text encoders and VAE are same between all FLUX.1 models, *using all-in-on
 Unet/Transformer component is a typical model fine-tune and is around 11GB in size  
 
 To load a Unet/Transformer safetensors file:  
+
 1. Download `safetensors` or `gguf` file from desired source and place it in `models/UNET` folder  
 2. Load model as usual and then  
 3. Replace transformer with one in desired safetensors file using:  

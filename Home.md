@@ -50,6 +50,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 Some models may require additional access checks before they can be used: [Gated access](Gated.md)  
 Learn how to optimize your environemnt: [Performance tuning](Performance-Tuning.md)  
 Learn how you can manage your resources better:
+
 - [Memory offloading](Offload.md)
 - [Model Quantization](Quantization.md)
 - [Model Compression](NNCF-Compression.md)
@@ -67,6 +68,7 @@ If you want to use SD.Next via API or via CLI,
 check out [tools examples](CLI-Tools.md)
 
 If you want to understand more how Stable Diffusion works
+
 - [Diffusion Pipeline: How it Works](SD-Pipeline-How-it-Works.md)
 - [List of Training Methods](SD-Training-Methods.md)
 
