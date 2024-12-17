@@ -11,10 +11,12 @@ For storage-only quantization, the model is quantized to lower precision but the
 ## Using Quantized Models
 
 Quantization can be done in multiple ways:
-on-the-fly- by quantizing on-the-fly during model load  
+- on-the-fly by quantizing on-the-fly during model load  
   available by selecting *settings -> quantization* for some quantization types  
+  sometimes referred to as `pre` mode
 - by quantizing immediately after model load  
   available by selecting *settings -> quantization* for all quantization types  
+  sometimes referred to as `post` mode
 - by simply loading a pre-quantized model  
   quantization type will be auto-determined at the start of the load  
 - during model training itself  
@@ -25,6 +27,12 @@ on-the-fly- by quantizing on-the-fly during model load
 > [!TIP]
 > If you're on Windows with a compatible GPU, you may try WSL2 for broader feature compatibiliy  
 > See [WSL Wiki](https://github.com/vladmandic/automatic/wiki/WSL) for more details
+
+SD.Next supports multiple quantization engines, each with multiple quantization schemes:
+- `TorchAO`: 4 int-based and 3 float-based quantization schemes  
+- `BitsAndBytes` 3 float-based quantization schemes  
+- `Optimium.Quanto` 3 int-based and 2 float-based quantizations schemes  
+- `GGUF` with pre-quantized weights  
 
 ### BitsAndBytes
 
@@ -54,6 +62,12 @@ Limitations:
 - not compatible with balanced offload  
 - not supported on Intel Arc/IPEX since IPEX is still based on Torch 2.3  
 - not supported with Zluda since Zluda does not support torch 2.4  
+
+### TorchAO
+
+TorchAO is available for quantization on-the-fly during model load as well as post-load quantization  
+Limitations:  
+- Requires `torch==2.5.0`  
 
 ### GGUF
 
