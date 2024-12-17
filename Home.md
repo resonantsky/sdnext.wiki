@@ -1,5 +1,9 @@
 # Welcome to SD.Next
 
+<div align="center">
+<img src="https://github.com/vladmandic/automatic/raw/master/html/logo-transparent.png" width=320 alt="SD.Next">
+</div>
+
 ## Step 1: Installation
 
 - Get started with **SD.Next** by following the [installation instructions](Installation.md)  
@@ -7,12 +11,12 @@
 - List and explanation of [command line arguments](CLI-Arguments.md)
 - Install walkthrough [video](https://www.youtube.com/watch?v=nWTnTyFTuAs.md)
 
-> [!TIP]
+> [!NOTE]
 > And for platform specific information, check out  
 > [WSL](WSL.md) | [Intel Arc](Intel-ARC.md) | [DirectML](DirectML.md) | [OpenVINO](OpenVINO.md) | [ONNX & Olive](ONNX-Runtime.md) | [ZLUDA](ZLUDA.md) | [AMD ROCm](AMD-ROCm.md) | [MacOS](MacOS-Python.md) | [nVidia](nVidia.md) | [Docker](Docker.md)
 
-> [!WARNING]
-> If you run into issues, check out [troubleshooting](Troubleshooting.md) and [debugging](Debug.md) guides  
+> [!TIP]
+> If you run into issues, check out [FAQ](FAQ.md) and [troubleshooting](Troubleshooting.md) and [debugging](Debug.md) guides  
 
 ## Step 2: Experiment
 
