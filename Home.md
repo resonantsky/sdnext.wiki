@@ -70,8 +70,10 @@ check out [tools examples](CLI-Tools.md)
 
 If you want to understand more how Stable Diffusion works
 
-- [Diffusion Pipeline: How it Works](SD-Pipeline-How-it-Works.md)
-- [List of Training Methods](SD-Training-Methods.md)
+- [Diffusion Pipeline: How it Works](SD-Pipeline-How-it-Works.md)  
+- [List of Training Methods](SD-Training-Methods.md)  
+
+And two available backend modes in SD.Next: [Diffusers & Original](Backend.md)  
 
 ## Step 4: Contribute
 
