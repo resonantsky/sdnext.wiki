@@ -16,7 +16,7 @@
 
 ## Step 2: Experiment
 
-SD.Next supports broad range of [model types](Models.md)  
+SD.Next supports broad range of models: [supported models](Model-Support.md) and [model specs](Models.md)  
 
 A good starting point is to use built-in Reference model list which includes a variety of models that will be auto-downloaded and configured on first access.
 
@@ -32,17 +32,18 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 
 - [Getting started](Getting-Started.md)  
 - Overview of main [features](Features.md)  
-- Frequently Asked Questions [FAQ](FAQ.md)
+- Frequently Asked Questions [FAQ](FAQ.md)  
 - Prompting [guide](Prompting.md): what is the syntax and how to get the best results  
 - Networks interface [overview](Networks.md) and [search](Extra-networks-search.md)  
 - What is LoRA and how to use it [guide](LoRA.md)  
 - Control [guide](Control-Guide.md) and [overview](Control.md): what is it and how to use it  
-- Styles [guide](Styles.md): how to use them
-- Wildcards [how-to](Wildcards.md): use them to your advantage
+- Styles [guide](Styles.md): how to use them  
+- Wildcards [how-to](Wildcards.md): use them to your advantage  
+- Reprocess [workflows](Reprocess.md): why and how to use them  
 - XYZ grid [how-to](XYZ-Grid.md): expertiment with different parameters  
-- Image [processing](Process.md) overview: postprocess your existing images
-- Intro to [IP Adapters](IPAdapter.md): image guidance
-- Work with [models](Models-Tab.md): validate, convert, download, etc.
+- Image [processing](Process.md) overview: postprocess your existing images  
+- Intro to [IP Adapters](IPAdapter.md): image guidance  
+- Work with [models](Models-Tab.md): validate, convert, download, etc.  
 - Overview of built-in [scripts](Scripts.md) that provide additional functionality  
 
 ### Advanced model handling

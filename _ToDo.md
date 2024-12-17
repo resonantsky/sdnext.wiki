@@ -5,7 +5,6 @@
 - Create separate `Face.md`  
   Current content in `Scripts.md` regarding Face should be moved here  
   Should also cover `PulID`  
-- Add `Reprocess.md`
 - Expand a bit `IPAdapter.md`  
 
 ## Markdown
