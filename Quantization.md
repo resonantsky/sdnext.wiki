@@ -111,3 +111,32 @@ with optional platform-specific compute-optimization (available only on OpenVINO
   > Error: QBytesTensor.__new__() missing 5 required positional arguments  
 - Quanto qint quantization is not compatible with sequential offload  
   > Error: Expected all tensors to be on the same device  
+
+## Triton
+
+Many quantization schemes rely on [Triton](https://github.com/triton-lang/triton/) compiler for Torch which is not available on all platforms
+If your installation fails, you can try building `triton` from sources or find pre-build binary wheels
+
+### Triton for Windows
+
+A Triton fork is available for Windows and can be installed by running the following PowerShell script from your SD.Next installation folder:
+
+> install-triton.ps1
+
+    $ErrorActionPreference = "Stop"
+
+    # get the environment details
+    $VENV_DIR = if ($env:VENV_DIR) { $env:VENV_DIR } else { Resolve-Path "venv" }
+    $PYTHON = "$VENV_DIR\Scripts\python"
+    $PIP = "$VENV_DIR\Scripts\pip"
+
+    # construct the wheel filename
+    $sys_ver = & $PYTHON -VV
+    $sys_ver_major, $sys_ver_minor = $sys_ver.Split(" ")[1].Split(".")[0, 1]
+    $filename = "triton-3.1.0-cp$sys_ver_major$sys_ver_minor-cp$sys_ver_major$sys_ver_minor-win_amd64.whl"
+    $url = "https://github.com/woct0rdho/triton-windows/releases/latest/download/$filename"
+
+    # download and install the wheel
+    Invoke-WebRequest $url -OutFile $filename
+    & $PIP install $filename
+    Remove-Item $filename
