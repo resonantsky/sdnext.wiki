@@ -2,8 +2,8 @@
 
 The Networks button under Generation Controls opens a convenient side menu, providing shortcuts to your:
 - Models
-- LoRas: see [LoRA](LoRA.md) for more information
-- Styles: see [Styles](Styles.md) for more information
+- LoRas: see [LoRA](LoRA) for more information
+- Styles: see [Styles](Styles) for more information
 - Embeddings
 - VAEs
 - Latent history

@@ -8,7 +8,7 @@ Styles are powerful feature in SD.Next that allow to apply various modifications
 ![image](https://github.com/user-attachments/assets/9b147274-24db-4dbc-a27a-75072a6d2aaa)
 
 > [!NOTE]
-> Styles wildcards are separate feature that standard [wildcards](Wildcards.md) which can also be used in parallel
+> Styles wildcards are separate feature that standard [wildcards](Wildcards) which can also be used in parallel
 
 Styles can be selected via Networks interface -> Styles  
 or via shortcut combo-box control below generate buttons  

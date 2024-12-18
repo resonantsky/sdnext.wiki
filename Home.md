@@ -1,3 +1,8 @@
+![Last update](https://img.shields.io/github/last-commit/vladmandic/automatic?svg=true)
+![License](https://img.shields.io/github/license/vladmandic/automatic?svg=true)
+[![Discord](https://img.shields.io/discord/1101998836328697867?logo=Discord&svg=true)](https://discord.gg/VjvR2tabEX)
+[![Sponsors](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&color=%23fe8e86)](https://github.com/sponsors/vladmandic)
+
 # Welcome to SD.Next
 
 <div align="center">
@@ -6,81 +11,81 @@
 
 ## Step 1: Installation
 
-- Get started with **SD.Next** by following the [installation instructions](Installation.md)  
-- For more details, check out [advanced installation](Advanced-Install.md) guide  
-- List and explanation of [command line arguments](CLI-Arguments.md)
-- Install walkthrough [video](https://www.youtube.com/watch?v=nWTnTyFTuAs.md)
+- Get started with **SD.Next** by following the [installation instructions](Installation)  
+- For more details, check out [advanced installation](Advanced-Install) guide  
+- List and explanation of [command line arguments](CLI-Arguments)
+- Install walkthrough [video](https://www.youtube.com/watch?v=nWTnTyFTuAs)
 
 > [!NOTE]
 > And for platform specific information, check out  
-> [WSL](WSL.md) | [Intel Arc](Intel-ARC.md) | [DirectML](DirectML.md) | [OpenVINO](OpenVINO.md) | [ONNX & Olive](ONNX-Runtime.md) | [ZLUDA](ZLUDA.md) | [AMD ROCm](AMD-ROCm.md) | [MacOS](MacOS-Python.md) | [nVidia](nVidia.md) | [Docker](Docker.md)
+> [WSL](WSL) | [Intel Arc](Intel-ARC) | [DirectML](DirectML) | [OpenVINO](OpenVINO) | [ONNX & Olive](ONNX-Runtime) | [ZLUDA](ZLUDA) | [AMD ROCm](AMD-ROCm) | [MacOS](MacOS-Python) | [nVidia](nVidia) | [Docker](Docker)
 
 > [!TIP]
-> If you run into issues, check out [FAQ](FAQ.md) and [troubleshooting](Troubleshooting.md) and [debugging](Debug.md) guides  
+> If you run into issues, check out [FAQ](FAQ) and [troubleshooting](Troubleshooting) and [debugging](Debug) guides  
 
 ## Step 2: Experiment
 
-SD.Next supports broad range of models: [supported models](Model-Support.md) and [model specs](Models.md)  
+SD.Next supports broad range of models: [supported models](Model-Support) and [model specs](Models)  
 
 A good starting point is to use built-in Reference model list which includes a variety of models that will be auto-downloaded and configured on first access.
 
-Additionally, you can either download your own models or use built-in [CivitAI](https://civitai.com/models.md) and [HuggingFace](https://huggingface.co/models?pipeline_tag=text-to-image&sort=trending.md) models downloader.
+Additionally, you can either download your own models or use built-in [CivitAI](https://civitai.com/models) and [HuggingFace](https://huggingface.co/models?pipeline_tag=text-to-image&sort=trending) models downloader.
 
 > [!TIP]
 > For additional model-specific information, check out  
-> [Stable Diffusion XL](SD-XL.md) | [Stable Diffusion 3.x](SD3.md) | [Stable Cascade](Stable-Cascade.md) | [FLUX.1](FLUX.md) | [LCM](Using-LCM.md)
+> [Stable Diffusion XL](SD-XL) | [Stable Diffusion 3.x](SD3) | [Stable Cascade](Stable-Cascade) | [FLUX.1](FLUX) | [LCM](Using-LCM)
 
 ## Step 3: Learn more
 
 ### Guides and tutorials
 
-- [Getting started](Getting-Started.md)  
-- Overview of main [features](Features.md)  
-- Frequently Asked Questions [FAQ](FAQ.md)  
-- Prompting [guide](Prompting.md): what is the syntax and how to get the best results  
-- Networks interface [overview](Networks.md) and [search](Extra-networks-search.md)  
-- What is LoRA and how to use it [guide](LoRA.md)  
-- Control [guide](Control-Guide.md) and [overview](Control.md): what is it and how to use it  
-- Styles [guide](Styles.md): how to use them  
-- Wildcards [how-to](Wildcards.md): use them to your advantage  
-- Reprocess [workflows](Reprocess.md): why and how to use them  
-- XYZ grid [how-to](XYZ-Grid.md): expertiment with different parameters  
-- Image [processing](Process.md) overview: postprocess your existing images  
-- Intro to [IP Adapters](IPAdapter.md): image guidance  
-- Work with [models](Models-Tab.md): validate, convert, download, etc.  
-- Overview of built-in [scripts](Scripts.md) that provide additional functionality  
+- [Getting started](Getting-Started)  
+- Overview of main [features](Features)  
+- Frequently Asked Questions [FAQ](FAQ)  
+- Prompting [guide](Prompting): what is the syntax and how to get the best results  
+- Networks interface [overview](Networks) and [search](Extra-networks-search)  
+- What is LoRA and how to use it [guide](LoRA)  
+- Control [guide](Control-Guide) and [overview](Control): what is it and how to use it  
+- Styles [guide](Styles): how to use them  
+- Wildcards [how-to](Wildcards): use them to your advantage  
+- Reprocess [workflows](Reprocess): why and how to use them  
+- XYZ grid [how-to](XYZ-Grid): expertiment with different parameters  
+- Image [processing](Process) overview: postprocess your existing images  
+- Intro to [IP Adapters](IPAdapter): image guidance  
+- Work with [models](Models-Tab): validate, convert, download, etc.  
+- Overview of built-in [scripts](Scripts) that provide additional functionality  
 
 ### Advanced model handling
 
-Some models may require additional access checks before they can be used: [Gated access](Gated.md)  
-Learn how to optimize your environemnt: [Performance tuning](Performance-Tuning.md)  
+Some models may require additional access checks before they can be used: [Gated access](Gated)  
+Learn how to optimize your environemnt: [Performance tuning](Performance-Tuning)  
 Learn how you can manage your resources better:
 
-- [Memory offloading](Offload.md)
-- [Model Quantization](Quantization.md)
-- [Model Compression](NNCF-Compression.md)
+- [Memory offloading](Offload)
+- [Model Quantization](Quantization)
+- [Model Compression](NNCF-Compression)
 
-Overview of differnet compile/device settings impact on performance: [Benchmarks](Benchmark.md)
+Overview of differnet compile/device settings impact on performance: [Benchmarks](Benchmark)
 
 ### User interface
 
-- Changing look & feel using [themes](Themes.md)  
-- List of [keyboard shortcuts](Hotkeys.md)
+- Changing look & feel using [themes](Themes)  
+- List of [keyboard shortcuts](Hotkeys)
 
 ### Behind-the-scenes
 
 If you want to use SD.Next via API or via CLI,  
-check out [tools examples](CLI-Tools.md)
+check out [tools examples](CLI-Tools)
 
 If you want to understand more how Stable Diffusion works
 
-- [Diffusion Pipeline: How it Works](SD-Pipeline-How-it-Works.md)  
-- [List of Training Methods](SD-Training-Methods.md)  
+- [Diffusion Pipeline: How it Works](SD-Pipeline-How-it-Works)  
+- [List of Training Methods](SD-Training-Methods)  
 
-And two available backend modes in SD.Next: [Diffusers & Original](Backend.md)  
+And two available backend modes in SD.Next: [Diffusers & Original](Backend)  
 
 ## Step 4: Contribute
 
-- [Adding hints](Hints.md)  
-- [Building custom extensions](Extensions.md)  
-- [Create user themes](Theme-User.md)  
+- [Adding hints](Hints)  
+- [Building custom extensions](Extensions)  
+- [Create user themes](Theme-User)  

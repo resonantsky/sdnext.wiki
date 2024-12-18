@@ -160,7 +160,7 @@ and potentially manually install nvidia libraries
 
 ### Memory Optimizations
 
-See [Malloc](Malloc.md) for details on how to optimize memory usage  
+See [Malloc](Malloc) for details on how to optimize memory usage  
 
 ### Dev vs Master
 

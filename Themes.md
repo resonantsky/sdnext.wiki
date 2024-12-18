@@ -44,7 +44,7 @@ Once you set theme type, themes of type **standard** and **modern** can be switc
 
 ## Creating Custom Themes
 
-See [User Themes](Theme-User.md) for details on creating custom themes  
+See [User Themes](Theme-User) for details on creating custom themes  
 
 ## Available Themes
 
