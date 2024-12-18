@@ -11,21 +11,21 @@
 
 ## Step 1: Installation
 
-- Get started with **SD.Next** by following the [installation instructions](Installation)  
-- For more details, check out [advanced installation](Advanced-Install) guide  
-- List and explanation of [command line arguments](CLI-Arguments)
-- Install walkthrough [video](https://www.youtube.com/watch?v=nWTnTyFTuAs)
+- Get started with **SD.Next** by following the [Installation instructions](Installation)  
+- For more details, check out [Advanced installation](Advanced-Install) guide  
+- List and explanation of [Command line arguments](CLI-Arguments)
+- Install walkthrough [Video](https://www.youtube.com/watch?v=nWTnTyFTuAs)
 
 > [!NOTE]
 > And for platform specific information, check out  
 > [WSL](WSL) | [Intel Arc](Intel-ARC) | [DirectML](DirectML) | [OpenVINO](OpenVINO) | [ONNX & Olive](ONNX-Runtime) | [ZLUDA](ZLUDA) | [AMD ROCm](AMD-ROCm) | [MacOS](MacOS-Python) | [nVidia](nVidia) | [Docker](Docker)
 
 > [!TIP]
-> If you run into issues, check out [FAQ](FAQ) and [troubleshooting](Troubleshooting) and [debugging](Debug) guides  
+> If you run into issues, check out [FAQ](FAQ) as well as [Troubleshooting](Troubleshooting) and [Debugging](Debug) guides  
 
 ## Step 2: Experiment
 
-SD.Next supports broad range of models: [supported models](Model-Support) and [model specs](Models)  
+SD.Next supports broad range of models: [Supported models](Model-Support) and [Model specs](Models)  
 
 A good starting point is to use built-in Reference model list which includes a variety of models that will be auto-downloaded and configured on first access.
 
@@ -61,28 +61,29 @@ Some models may require additional access checks before they can be used: [Gated
 Learn how to optimize your environemnt: [Performance tuning](Performance-Tuning)  
 Learn how you can manage your resources better:
 
-- [Memory offloading](Offload)
-- [Model Quantization](Quantization)
-- [Model Compression](NNCF-Compression)
+- [Memory Offloading](Offload)  
+  includes performance notes for different offload options  
+- [Model Quantization](Quantization)  
+- [Model Compression](NNCF-Compression)  
 
-Overview of differnet compile/device settings impact on performance: [Benchmarks](Benchmark)
+Plus collection of [Benchmarks](Benchmark) to highlight what to expect using different compile and/or device settings: - Compile/device settings  
 
 ### User interface
 
-- Changing look & feel using [themes](Themes)  
-- List of [keyboard shortcuts](Hotkeys)
+- Changing look & feel using [Themes](Themes)  
+- List of [Keyboard shortcuts](Hotkeys)
 
 ### Behind-the-scenes
 
-If you want to use SD.Next via API or via CLI,  
-check out [tools examples](CLI-Tools)
+If you want to use SD.Next via API or via CLI, check out
+- [Tools examples](CLI-Tools)
 
 If you want to understand more how Stable Diffusion works
-
 - [Diffusion Pipeline: How it Works](SD-Pipeline-How-it-Works)  
 - [List of Training Methods](SD-Training-Methods)  
 
 And two available backend modes in SD.Next: [Diffusers & Original](Backend)  
+As well as an advanced [Profiling](Profiling) how-to  
 
 ## Step 4: Contribute
 
