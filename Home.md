@@ -53,6 +53,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - Image [processing](Process) overview: postprocess your existing images  
 - Intro to [IP Adapters](IPAdapter): image guidance  
 - Work with [models](Models-Tab): validate, convert, download, etc.  
+- Supported [Video models](Video): recommendations and limitations  
 - Overview of built-in [scripts](Scripts) that provide additional functionality  
 
 ### Advanced model handling
