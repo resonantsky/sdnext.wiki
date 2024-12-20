@@ -54,13 +54,12 @@ Limitations:
 Typical models pre-quantized with `optimum.quanto` would have look like `*qint.safetensors`.
 
 > [!NOTE]
-> OQ is highly efficient with its qint8/qint4 quantization types, but its usage is limited to specific platforms and cannot be used with broad offloading methods
+> OQ is highly efficient with its qint8/qint4 quantization types, but it cannot be used with broad offloading methods
 
 Limitations:
-- requires `torch==2.4.0`  
+- requires `torch>=2.4.0`  
   if you're running older torch, you can try upgrading it or running sdnext with `--reinstall` flag  
 - not compatible with balanced offload  
-- not supported on Intel Arc/IPEX since IPEX is still based on Torch 2.3  
 - not supported with Zluda since Zluda does not support torch 2.4  
 
 ### TorchAO
