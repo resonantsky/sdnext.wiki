@@ -86,7 +86,7 @@ The server is finished launching when the console shows an entry for **"Startup 
 
 #### Git-for-Windows
 
-1. Download Git for Windows from the following link: [Git for Windows](https://git-scm.com/download/win)
+1. Download Git for Windows from the following link: [Git for Windows](https://github.com/git-for-windows/git/releases/download/v2.47.1.windows.1/Git-2.47.1-64-bit.exe)
 2. Run the downloaded `.exe` file and follow the installation wizard.
 3. During the installation process, make sure to check the box for  
    "Use Git from the Windows Command line and also from 3rd-party-software" to add Git to your system's PATH.  
@@ -94,7 +94,7 @@ The server is finished launching when the console shows an entry for **"Startup 
 
 #### Python-for-Windows
 
-1. Download Python for Windows from the following link: [Python for Windows](https://www.python.org/ftp/python/3.10.11/python-3.10.11-amd64.exe)
+1. Download Python for Windows from the following link: [Python for Windows](https://www.python.org/ftp/python/3.11.9/python-3.11.9-amd64.exe)
 2. Run the downloaded `.exe` file and follow the installation wizard.
 3. On the "Customize Python" screen, make sure to check the box for "Add Python to PATH."
 4. Continue the installation by following the prompts.
