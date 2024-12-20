@@ -8,6 +8,21 @@ Quantization is a process of:
 
 For storage-only quantization, the model is quantized to lower precision but the operations are still performed in the original precision which means that each operation needs to be upcasted to the original precision before execution resulting in a performance overhead.
 
+## Example
+
+*Why use quantization?*  
+Compare total memory requirements and end-to-end performance for **SD-3.5-Large** model in `BF16` precision without and with `BitsAndBytes` on-the-fly quantization!  
+
+| Model | Quantization | Performance | Memory |
+| ---   | ---   | ---  | ---    |
+| SD3.5-Large | BnB = None | 0.18 it/s | 48.10 GB | 
+| SD3.5-Large | BnB = Transformer | 0.28 it/s | 30.48 GB | 
+| SD3.5-Large | BnB = Transformer & Text-Encoder | 0.47 it/s | 18.22 GB | 
+
+> [!NOTE]
+> Offloading reduces runtime requirements by moving parts of the model between GPU and CPU, but total memory requirements are always there  
+> Performance gains are there simply because there is less shuffling of weights  
+
 ## Using Quantized Models
 
 Quantization can be done in multiple ways:
