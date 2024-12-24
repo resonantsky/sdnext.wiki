@@ -1,4 +1,4 @@
-# Extra Networks Search
+# Networks Search
 
 Search input for the extra networks accepts additional search syntax.
 This allows to do more complicated searches, in addition to the searches which were previously available.
