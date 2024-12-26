@@ -123,7 +123,6 @@ To further speed up generation, you can disable "full quality" which triggers us
 
 ### Scheduler
 
-FLUX.1 at the moment supports only Euler FlowMatch scheduler, additional schedulers will be added in the future  
 Due to specifics of flow-matching methods, number of steps also has strong influence on the image composition, not just on the way how its resolved
 
 *Example image at different steps*  
