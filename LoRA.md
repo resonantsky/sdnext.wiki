@@ -81,10 +81,33 @@ Example `<lora:test_lora:1.0:in=0:mid=1:out=0>`
 LoRA can also be applied will full per-step control by adding step-specific instuctions to the LoRA tag.  
 Example: `<lora:test_lora:te=0.1@1,0.6@6>`  
 Would mean apply LoRA to text-encoder with strength 0.1 on step 1 and then switch to strength 0.6 on step 6.  
-#### Alternative loader
 
-SD.Next actually contains two separate implementations for LORA:
-- native implementation: used for most LoRAs
-- `diffuser` implementation: used as a fallback for models where native implementation does not exist
+#### Troubleshooting
 
-Usage of `diffusers` implementation can be forced in *"Settings -> Networks"*
+For any LoRA related issues, please follow the below procedure:
+- set environment variable `SD_LORA_DEBUG=true`
+- start SD.Next as usual and run it until problem occurs
+- create [GitHub issue](https://github.com/vladmandic/automatic/issues)
+- upload full `sdnext.log` as well as any console exception messages  
+
+### LoRA Loader
+
+SD.Next has multiple ways that address how LoRA is loaded and applied, all available in *"Settings -> Networks"*:  
+You must pick only one of the below methods:  
+- **LoRA fuse directly to model**: *enabled* (default)
+  - Apply LoRA first time its needed without maintaining model weights as backup  
+  - Unapply works by subtracting LoRA from model weights  
+  - This can result in numerical instabilities and/or model degradation when switching LoRAs  
+    if LoRA numerical range is not normalized or badly trained,  
+    but saves 2x memory compared to older load/apply/unapply methods  
+- **LoRA load using legacy method**: *disabled*
+  - Apply LoRA first time its needed and create model backup weights in system memory  
+  - Unapply works by restoring model weights  
+  - Most stable method, but can use up to 2x sysem memory  
+- **LoRA load using legacy method**: *enabled*
+  - Apply LoRA on-the-fly during model execution and create model backup weights in system memory
+  - Unapply works by restoring model weights  
+  - This was default method prior to 12/2024 release  
+- **LoRA load using Diffusers method**: *enabled*  
+  - Do not use SD.Next native LoRA processing and rely on underlying `diffusers` library for all LoRA actions  
+  - Does not support all LoRA types  
