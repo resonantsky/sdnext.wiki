@@ -4,17 +4,13 @@
 
 ## Introduction to Control
 
-SDNext's Control tab is our long awaited effort to bring ControlNet, IP-Adapters, T2I Adapter, ControlNet XS, and ControlNet LLLite to our users.  
-
-After doing that, we decided that we would add everything else under the sun that we could squeeze in there, and place it directly into your hands with greater options and flexibility than ever before, to allow you to **Control** your image and video generation with as little effort, as as much power, as possible.
+SDNext's Control tab is our effort to bring ControlNet, IP-Adapters, T2I Adapter, ControlNet XS, and ControlNet LLLite to our users.  
 
 **Note that this document is a work in progress, it's all quite complex and will take some time to write up a bit more as well as smooth out the rough edges and correct any issues and bugs that pop up, expect frequent updates!**  
 
 This guide will attempt to explain how to use it so that anyone can understand it and put it to work for themselves.  
 
-Be sure to also check out [the Control resource page](https://github.com/vladmandic/automatic/wiki/Control) which has more technical information as well as some general tips and suggestions. Its usage information will be merged into this page soon™️.
-
-We'll start with the... Control Controls!
+Be sure to also check out [Control overview](https://github.com/vladmandic/automatic/wiki/Control) which has more technical information as well as some general tips and suggestions. Its usage information will be merged into this page soon™️.
 
 ## Controls
 
@@ -31,9 +27,7 @@ The Input control is exactly what it sounds like, it controls what input images 
 There are 3 different Input types:
 
 - `Control only`: This uses only the Control input below as a source for any ControlNet or IP Adapter type tasks based on any of our various options.  
-
 - `Init image same as control`: This option will additionally treat any image placed into the `Control input` pane as a source for img2img type tasks, an image to modify for example.  
-
 - `Separate init image`: This option creates an additional window next to `Control input` labeled `Init input`, so you can have a separate image for both Control operations and an init source.
 
 `Denoising strength` is the same as if you were doing any img2img operation. The higher the value, the more denoising that will take place, and the greater any source image will be modified.
@@ -108,14 +102,6 @@ When you're using interpolation, the software also detects scene changes. If the
 ## Extensions
 
 These are some nice goodies that we have cooked up so that no actual installed extensions are necessary, you may even find that our version works better!
-
-### AnimateDiff
-
-This is the new home of our Vlad-created implementation of the AnimateDiff extension. Now with **FREE** FreeInit!  
-
-***I honestly don't know how to use this, so I'll update this when I do. My apologies! But if you already do, enjoy!***
-
-![AnimateDiff controls](https://github.com/vladmandic/automatic/assets/108482020/233bc583-2449-4b6c-8ee5-9d4a8f1316c3)
 
 ### IP-Adapter
 

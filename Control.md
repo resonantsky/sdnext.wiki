@@ -200,11 +200,3 @@ set environment variables before running **SD.Next**
 
   Workaround: Activate venv and run following commands to install dwpose dependencies manually:  
   `pip install --upgrade --no-deps --force-reinstall openmim==0.3.9 mmengine==0.10.4 mmcv==2.1.0 mmpose==1.3.1 mmdet==3.3.0`
-
-## Future
-
-- Pose editor
-- Process multiple images in batch in parallel
-- ControlLora <https://huggingface.co/stabilityai/control-lora>
-- Multi-frame rendering <https://xanthius.itch.io/multi-frame-rendering-for-stablediffusion>
-- Deflickering and deghosting
