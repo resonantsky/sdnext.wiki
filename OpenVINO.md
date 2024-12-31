@@ -56,7 +56,8 @@ Linux:
 
 ### Limitations
 - Same limitations with TensorRT / Olive applies here too.  
-- Compilation takes a few minutes and any change to Resolution / Batch Size / LoRa will trigger recompilation.  
+- Compilation takes a few minutes and using LoRas will trigger recompilation.  
+- You can use up to 3 different resolutions or batch sizes without re-compiling.  
 - Attention Slicing and HyperTile will not work.  
 - OpenVINO will lock you in the Diffusers backend.  
 - Only ESRGAN upscalers can work with OpenVINO.  
