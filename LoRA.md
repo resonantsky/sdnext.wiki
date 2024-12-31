@@ -111,3 +111,7 @@ You must pick only one of the below methods:
 - **LoRA load using Diffusers method**: *enabled*  
   - Do not use SD.Next native LoRA processing and rely on underlying `diffusers` library for all LoRA actions  
   - Does not support all LoRA types  
+
+> [!TIP]
+> If you see visual model degradation after unapplying LoRA,  
+> you can restore model weights using *"System -> Reload Model"*  
