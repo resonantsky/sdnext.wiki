@@ -19,15 +19,21 @@ Some debug information would be too much for regular use, so it can be enabled b
 - `SD_MOVE_DEBUG`: trace all model moves from and to cpu/gpu  
 - `SD_EXT_DEBUG`: trace extensions load/install/update operations  
 - `SD_LOAD_DEBUG`: report all model loading operations as they happen
+- `SD_PIP_DEBUG`: report details about all pip operations
+- `SD_CONFIG_DEBUG`: report all configuration processing requests
 
 ### Core processing
 
 - `SD_PROCESS_DEBUG`: print detailed processing information
-- `SD_DIFFUSER_DEBUG`: increase verbosity of diffusers processing
+- `SD_DIFFUSERS_DEBUG`: increase verbosity of diffusers processing
 - `SD_LDM_DEBUG`: increase verbosity of LDM processing
 - `SD_CONTROL_DEBUG`: report all debug information related to control module
+- `SD_PROMPT_DEBUG`: print all prompt parsing and encoding information
+- `SD_SAMPLER_DEBUG`: report all possible sampler settings for selected sampler
+- `SD_STEPS_DEBUG`: report calculations done to scheduler steps
+- `SD_VAE_DEBUG`: report details on all VAE operations
 
-### Extra networks
+### networks
 
 - `SD_EN_DEBUG`: report all extra networks operations as they happen
 - `SD_LORA_DEBUG`: increase verbosity of LoRA loading and execution
@@ -36,15 +42,13 @@ Some debug information would be too much for regular use, so it can be enabled b
 
 - `SD_PASTE_DEBUG`: report all params paste and parse operations as they happen
 - `SD_HDR_DEBUG`: print HDR processing information
-- `SD_PROMPT_DEBUG`: print all prompt parsing and encoding information
-- `SD_SAMPLER_DEBUG`: report all possible sampler settings for selected sampler
-- `SD_STEPS_DEBUG`: report calculations done to scheduler steps
-- `SD_VAE_DEBUG`: report details on all VAE operations
 - `SD_MASK_DEBUG`: reported detailed information on image masking operations as they happen  
 - `SD_DOWNLOAD_DEBUG`: report detailed information on model download operations as they happen
 - `SD_CALLBACK_DEBUG`: report each step as it executes with full details  
 - `SD_BROWSER_DEBUG`: report all gallery operations as they happen
 - `SD_NAMEGEN_DEBUG`: report all filename generation operations as they happen
+- `SD_PULID_DEBUG`: debug logging for pulid operations
+- `SD_PREVIEW_DEBUG`: debug logging for live preview operations
 
 Example *Windows*:
   > set SD_PROCESS_DEBUG=true  
