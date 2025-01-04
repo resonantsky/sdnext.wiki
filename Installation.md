@@ -9,8 +9,14 @@
 **Start terminal**  
 Launch your preferred system terminal and navigate to the directory where you want to install SD.Next.
 - This should be a directory which your user account has read/write/execute access to.  
-- Installing SD.Next in a directory which requires admin permissions may cause it to not launch properly.  
-- Installing SD.Next with superuser/admin permissions is not recommended.  
+
+> [!WARNING]
+> Following scenarios are not recommended and can lead to SDNext not launching properly:  
+> *Note*: this includes all folders leading up-to `sdnext` folder, not just final folder name!
+> - Installing SDNext as *superuser/administrator/root*: use user account  
+> - Using folder with admin/superuser/root permissions: use folder owned by user account  
+> - Using hidden/readonly folders or folders starting with `.`, e.g.: `.sdnext`  
+> - Using special folders such as *Windows* or *OneDrive*  
 
 **Clone SD.Next**  
 Clone the repository by running following command in your desired location and then navigate into the cloned directory.
