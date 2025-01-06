@@ -103,6 +103,7 @@ Specific preprocessor settings can be changed in the Processor settings tab.
 
 <TBD:IMAGE>
 
-> [!TIP] If you have messed up, hit the "Reset" icon and the values will be all reset to default.  
+> [!TIP]
+> If you have messed up, hit the "Reset" icon and the values will be all reset to default.  
 
 Once everything is set up, hit Generate. You will get a preview of your control image and generation will begin.  
