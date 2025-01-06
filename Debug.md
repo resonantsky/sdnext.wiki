@@ -24,6 +24,7 @@ Some debug information would be too much for regular use, so it can be enabled b
 
 ### Core processing
 
+- `SD_DISABLE_PBAR`: disable progress bar for all operations
 - `SD_PROCESS_DEBUG`: print detailed processing information
 - `SD_DIFFUSERS_DEBUG`: increase verbosity of diffusers processing
 - `SD_LDM_DEBUG`: increase verbosity of LDM processing

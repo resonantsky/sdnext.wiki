@@ -43,9 +43,9 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - Overview of main [features](Features)  
 - Frequently Asked Questions [FAQ](FAQ)  
 - Prompting [guide](Prompting): what is the syntax and how to get the best results  
-- Networks interface [overview](Networks) and [search](Extra-networks-search)  
+- Networks interface [overview](Networks) and [search](Networks-Search)  
 - What is LoRA and how to use it [guide](LoRA)  
-- Control [guide](Control-Guide) and [overview](Control): what is it and how to use it  
+- Control [how-to](Control-HowTo), [settings](Control-Settings) and [technical](Control-Technical): what is it and how to use it  
 - Styles [guide](Styles): how to use them  
 - Wildcards [how-to](Wildcards): use them to your advantage  
 - Reprocess [workflows](Reprocess): why and how to use them  

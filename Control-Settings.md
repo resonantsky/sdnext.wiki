@@ -2,15 +2,11 @@
 
 ![screenshot-control](https://github.com/user-attachments/assets/cdad2722-ae7c-4c9c-94d6-5ea35a4b1356)
 
-## Introduction to Control
-
 SDNext's Control tab is our effort to bring ControlNet, IP-Adapters, T2I Adapter, ControlNet XS, and ControlNet LLLite to our users.  
 
 **Note that this document is a work in progress, it's all quite complex and will take some time to write up a bit more as well as smooth out the rough edges and correct any issues and bugs that pop up, expect frequent updates!**  
 
 This guide will attempt to explain how to use it so that anyone can understand it and put it to work for themselves.  
-
-Be sure to also check out [Control overview](https://github.com/vladmandic/automatic/wiki/Control) which has more technical information as well as some general tips and suggestions. Its usage information will be merged into this page soon™️.
 
 ## Controls
 

@@ -188,12 +188,6 @@ set environment variables before running **SD.Next**
 
 ### Known issues
 
-- Using model offload can cause Control models to be on the wrong device at the time of the execution  
-  Example error message:
-  > Input type (torch.FloatTensor) and weight type (torch.cuda.FloatTensor) should be the same  
-
-  Workaround: Disable **model offload** in settings -> diffusers and use **move model** option instead  
-
 - Issues after trying to use DWPose and installation fails: `` error.  
   Example error message:
   > Control processor DWPose: DLL load failed while importing _ext  

@@ -13,13 +13,13 @@ Please don't create issues regarding ZLUDA on GitHub. Feel free to reach out via
 
 _This guide assumes you have [Git and Python](https://github.com/vladmandic/automatic/wiki/Installation#install-python-and-git) installed, and are comfortable using the command prompt, navigating Windows Explorer, renaming files and folders, and working with zip files._
 
-If you have an integrated AMD GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable. Learn more [here](https://github.com/vosen/ZLUDA?tab=readme-ov-file#hardware).
+If you have an integrated AMD GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable.
 
 ### Install Visual C++ Runtime
 
 _Note: Most everyone would have this anyway, since it comes with a lot of games, but there's no harm in trying to install it._  
 
-Grab the latest version of Visual C++ Runtime from https://aka.ms/vs/17/release/vc_redist.x64.exe (this is a direct download link) and then run it.  
+Grab the latest version of Visual C++ Runtime from <https://aka.ms/vs/17/release/vc_redist.x64.exe> (this is a direct download link) and then run it.  
 If you get the options to Repair or Uninstall, then you already have it installed and can click Close. Otherwise, install it.  
 
 ### Install ZLUDA
@@ -28,14 +28,14 @@ ZLUDA is now auto-installed, and automatically added to PATH, when starting webu
 
 ### Install HIP SDK
 
-Install HIP SDK 5.7.1 from https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html  
+Install HIP SDK 5.7.1 from <https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html>  
 So long as your regular AMD GPU driver is up to date, you don't need to install the PRO driver HIP SDK suggests.
 
 _Note: SD.Next supports HIP SDK 6.1.x, but the stability and functionality are not validated yet._
 
 ### Replace HIP SDK library files for unsupported GPU architectures
 
-Go to https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html and find your GPU model.  
+Go to <https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html> and find your GPU model.  
 If your GPU model has a ✅ in both columns then skip to [Install SD.Next](https://github.com/vladmandic/automatic/wiki/ZLUDA#install-sdnext).    
 If your GPU model has an ❌ in the HIP SDK column, or if your GPU isn't listed, follow the instructions below;  
 
