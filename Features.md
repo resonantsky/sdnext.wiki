@@ -267,7 +267,7 @@ SD.NEXT has 3 different choices for face restoration:
 
 - Codeformer
 - GFPGAN
-- Face HiRes
+- Detailer
 
 ### Codeformer
 
@@ -283,7 +283,7 @@ GFPGAN stands for "Generative Facial Prior Generative Adversarial Network". It i
 
 <!-- Add image here -->
 
-### Face HiRes
+### Detailer
 
 Face Hires is a feature that aims to improve the details of faces in generated images. It draws inspiration from the popular Adetailer extension, but simplifies the workflow to a single checkbox, making it easy to enable or disable.
 

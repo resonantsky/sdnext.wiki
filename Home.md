@@ -46,6 +46,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - Networks interface [overview](Networks) and [search](Networks-Search)  
 - What is LoRA and how to use it [guide](LoRA)  
 - Control [how-to](Control-HowTo), [settings](Control-Settings) and [technical](Control-Technical): what is it and how to use it  
+- Detailer [guide](Detailer): how to use it
 - Styles [guide](Styles): how to use them  
 - Wildcards [how-to](Wildcards): use them to your advantage  
 - Reprocess [workflows](Reprocess): why and how to use them  
