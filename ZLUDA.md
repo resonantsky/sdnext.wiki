@@ -11,7 +11,7 @@ Please don't create issues regarding ZLUDA on GitHub. Feel free to reach out via
 
 ### Note
 
-_This guide assumes you have [Git and Python](https://github.com/vladmandic/automatic/wiki/Installation#install-python-and-git) installed, and are comfortable using the command prompt, navigating Windows Explorer, renaming files and folders, and working with zip files._
+_This guide assumes you have [Git and Python](Installation#install-python-and-git) installed, and are comfortable using the command prompt, navigating Windows Explorer, renaming files and folders, and working with zip files._
 
 If you have an integrated AMD GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable.
 
@@ -36,7 +36,7 @@ _Note: SD.Next supports HIP SDK 6.1.x, but the stability and functionality are n
 ### Replace HIP SDK library files for unsupported GPU architectures
 
 Go to <https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html> and find your GPU model.  
-If your GPU model has a ✅ in both columns then skip to [Install SD.Next](https://github.com/vladmandic/automatic/wiki/ZLUDA#install-sdnext).    
+If your GPU model has a ✅ in both columns then skip to [Install SD.Next](#install-sdnext).    
 If your GPU model has an ❌ in the HIP SDK column, or if your GPU isn't listed, follow the instructions below;  
 
 1. Open Windows Explorer and copy and paste `C:\Program Files\AMD\ROCm\5.7\bin\rocblas` into the location bar.  
@@ -52,7 +52,7 @@ If your GPU model has an ❌ in the HIP SDK column, or if your GPU isn't listed,
 5. Drag and drop the `library` folder from zip file into `%HIP_PATH%bin\rocblas` (The folder you opened in step 1).
 6. Reboot PC
 
-If your GPU model not in the HIP SDK column or not available in the above list, follow the instructions in [Rocm Support guide](https://github.com/vladmandic/automatic/wiki/Rocm-Support) to build your own RocblasLibs.  
+If your GPU model not in the HIP SDK column or not available in the above list, follow the instructions in [Rocm Support guide](AMD-ROCm#rocm-custom-build) to build your own RocblasLibs.  
 (_Note: Building your own libraries is not for the faint of heart._)  
 
 ### Install SD.Next
