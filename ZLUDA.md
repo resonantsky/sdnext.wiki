@@ -52,7 +52,7 @@ If your GPU model has an ❌ in the HIP SDK column, or if your GPU isn't listed,
 5. Drag and drop the `library` folder from zip file into `%HIP_PATH%bin\rocblas` (The folder you opened in step 1).
 6. Reboot PC
 
-If your GPU model not in the HIP SDK column or not available in the above list, follow the instructions in [Rocm Support guide](AMD-ROCm#rocm-custom-build) to build your own RocblasLibs.  
+If your GPU model not in the HIP SDK column or not available in the above list, follow the instructions in [ROCm Support guide](AMD-ROCm#rocm-windows-support) to build your own RocblasLibs.  
 (_Note: Building your own libraries is not for the faint of heart._)  
 
 ### Install SD.Next
