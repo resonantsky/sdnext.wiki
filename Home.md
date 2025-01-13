@@ -12,7 +12,7 @@
 ## Step 1: Installation
 
 - Get started with **SD.Next** by following the [Installation instructions](Installation)  
-- For more details, check out [Advanced installation](Advanced-Install) guide  
+- For more details, check out [Advanced installation](Advanced-Install) guide and [Update and Branches](Update) guide  
 - List and explanation of [Command line arguments](CLI-Arguments)
 - Install walkthrough [Video](https://www.youtube.com/watch?v=nWTnTyFTuAs)
 

@@ -22,6 +22,9 @@ Launch your preferred system terminal and navigate to the directory where you wa
 Clone the repository by running following command in your desired location and then navigate into the cloned directory.
 > `git clone https://github.com/vladmandic/automatic <optional directory name>`  
 
+> [!TIP]
+> If you already have SD.Next installed and want to update to latest version, see [Update](Update) guide
+
 ## Initial Installation
 
 > [!IMPORTANT]
@@ -50,18 +53,19 @@ Now wait for few minutes to let the server install all required libraries.
 The server is finished launching when the console shows an entry for **"Startup time"**.
 
 > [!TIP]
-> If you don't want to use built-in `venv` support and prefer to run SD.Next in your own environment such as *Docker* container, *Conda* environment or any other virtual environment, you can skip `venv` create/activate and launch SD.Next directly (command line flags noted above still apply):  
+> - For the initial setup and future tech support, it is advisable to include the `--debug` option which provides more detailed logging information  
+> - All command line options can also be set via env variable  
+>   For example `--debug` is same as `set SD_DEBUG=true`  
+
+> [!TIP]
+> - If you don't want to use built-in `venv` support and prefer to run SD.Next in your own environment such as *Docker* container, *Conda* environment or any other virtual environment, you can skip `venv` create/activate and launch SD.Next directly (command line flags noted above still apply):  
 > `python launch.py --debug`
 
 > [!TIP]
-> For the initial setup and future tech support, it is advisable to include the `--debug` option which provides more detailed logging information.
+> - For improved memory utilization on Linux, see [Malloc](Malloc)
 
 > [!TIP]
-> All command line options can also be set via env variable
-> For example `--debug` is same as `set SD_DEBUG=true`  
-
-> [!TIP]
-> For improved memory utilization on Linux, see [Malloc](Malloc)
+> - If you want to use `dev` version instead of main release `master`, see [Update](Update) guide  
 
 ### First-Time Setup
 
