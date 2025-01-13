@@ -7,7 +7,11 @@ add command line arg: `--update` or `--upgrade` (they are aliases)
 > webui.bat --update # windows  
 > webui.ps1 --update # windows with powershell  
 
-This will update SD.Next core repo and all built-in submodules
+Update under-the-hood uses standard git operations with some extras:
+- verifies status of core repo and performs auto-repair as needed  
+- updates core SD.next repo
+- updates all built-in submodules
+- synchronizes levels of all submodules  
 
 ## Manual Update
 
