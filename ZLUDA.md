@@ -113,8 +113,8 @@ If you have problem with ZLUDA after updating SD.Next, upgrading ZLUDA may help.
 | Source Code | Closed   | Opened |
 | Python | <=3.12 | Same as CUDA |
 
-❓: unknown
-⚠️: partially supported
+❓: unknown  
+⚠️: partially supported  
 *: known as possible, but uses too much VRAM to train stable diffusion models/LoRAs/etc.
 
 ## Compatibility
