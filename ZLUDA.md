@@ -83,8 +83,17 @@ After the UI starts, head on over to the System Tab (Standard UI) or the Setting
 Set "Attention optimization method" to "Dynamic Attention BMM", then click Apply settings.  
 Now, try to generate something.  
 This should take a fair while to compile (10-15mins, or even longer; some reports state over an hour), but this compilation should only need to be done once.  
-Note: The text `Compiling in progress. Please wait...` will repeatedly appear, just be patient. Eventually your image will start generating.  
+Note: The text `Compilation is in progress. Please wait...` will repeatedly appear, just be patient. Eventually your image will start generating.  
 Subsequent generations will be significantly quicker.  
+
+### Upgrading ZLUDA
+
+If you have problem with ZLUDA after updating SD.Next, upgrading ZLUDA may help.
+
+1. Remove `.zluda` folder.
+2. Launch WebUI. The installer will download and install newer ZLUDA.
+
+※ You may have to wait for a while to compile as the first generation.
 
 ---
 
@@ -99,12 +108,14 @@ Subsequent generations will be significantly quicker.
 | Flash Attention | ❌   | ❌      |
 | FFT         | ❓        | ✅      |
 | FFTW        | ❓        | ❌      |
-| DNN         | ❓        | 🚧      |
-| RTC         | ❓        | ❌      |
+| DNN         | ❓        | ❌      |
+| RTC         | ❓        | ⚠️      |
 | Source Code | Closed   | Opened |
 | Python | <=3.12 | Same as CUDA |
 
-*: Known as possible, but uses too much VRAM to train stable diffusion models/LoRAs/etc.
+❓: unknown
+⚠️: partially supported
+*: known as possible, but uses too much VRAM to train stable diffusion models/LoRAs/etc.
 
 ## Compatibility
 
@@ -115,10 +126,10 @@ Subsequent generations will be significantly quicker.
 | FP16  | ✅          |
 | BF16  | ✅          |
 | LONG  | ✅          |
-| INT8  | ✅*         |
+| INT8  | ✅          |
 | UINT8 | ✅*         |
 | INT4  | ❓          |
-| FP8   | ❌          |
-| BF8   | ❌          |
+| FP8   | ⚠️          |
+| BF8   | ⚠️          |
 
 *: Not tested.
