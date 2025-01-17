@@ -105,18 +105,19 @@ However, there're unofficial builds available.
 
 This section describes how to get the latest PyTorch rather than default (2.3.1).
 
-1. Remove `.zluda` folder if exists.  
+1. Install HIP SDK 6.2. If you already have older HIP SDK, uninstall it before installing 6.2.
+2. Remove `.zluda` folder if exists.  
 If you have set `ZLUDA` environment variable, download the latest nightly ZLUDA from [here](https://github.com/lshqqytiger/ZLUDA/releases).  
 If you built ZLUDA yourself, pull latest commits of ZLUDA and rebuild with `--nightly`.
-2. Uninstall PyTorch if installed.
+3. Uninstall PyTorch if installed.
 ```
 .\venv\Scripts\activate
 pip uninstall torch torchvision -y
 ```
-3. Download and install unofficial hipBLASLt build.  
+4. Download and install unofficial hipBLASLt build.  
 [gfx1100, gfx1101, gfx1102, gfx1103, or gfx1150](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.6.2.4/hipblaslt-rocmlibs-for-gfx1100-gfx1101-gfx1102-gfx1103-gfx1150-for.hip6.2.7z)  
 gfx1030 (TBA)
-4. Launch WebUI with environment variable `ZLUDA_NIGHTLY=1`.  
+5. Launch WebUI with environment variable `ZLUDA_NIGHTLY=1`.  
 By default, PyTorch 2.4.1 will be installed.
 
 If you need PyTorch 2.5.1, manually install via the commands below.
