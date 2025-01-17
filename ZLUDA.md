@@ -114,8 +114,8 @@ If you built ZLUDA yourself, pull latest commits of ZLUDA and rebuild with `--ni
 pip uninstall torch torchvision -y
 ```
 3. Download and install unofficial hipBLASLt build.  
-gfx1100: (TBA)  
-gfx1030: (TBA)
+[gfx1100, gfx1101, gfx1102, gfx1103, or gfx1150](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.6.2.4/hipblaslt-rocmlibs-for-gfx1100-gfx1101-gfx1102-gfx1103-gfx1150-for.hip6.2.7z)  
+gfx1030 (TBA)
 4. Launch WebUI with environment variable `ZLUDA_NIGHTLY=1`.  
 By default, PyTorch 2.4.1 will be installed.
 
