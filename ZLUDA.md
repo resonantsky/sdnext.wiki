@@ -95,6 +95,36 @@ If you have problem with ZLUDA after updating SD.Next, upgrading ZLUDA may help.
 
 ※ You may have to wait for a while to compile as the first generation.
 
+### PyTorch 2.4/2.5 (experimental)
+
+The major blocker that prevents us to upgrade PyTorch is [hipBLASLt](https://github.com/ROCm/hipBLASLt).
+
+It haven't been released on Windows yet.
+
+However, there're unofficial builds available.
+
+This section describes how to get the latest PyTorch rather than default (2.3.1).
+
+1. Remove `.zluda` folder if exists.  
+If you have set `ZLUDA` environment variable, download the latest nightly ZLUDA from [here](https://github.com/lshqqytiger/ZLUDA/releases).  
+If you built ZLUDA yourself, pull latest commits of ZLUDA and rebuild with `--nightly`.
+2. Uninstall PyTorch if installed.
+```
+.\venv\Scripts\activate
+pip uninstall torch torchvision -y
+```
+3. Download and install unofficial hipBLASLt build.  
+gfx1100: (TBA)  
+gfx1030: (TBA)
+4. Launch WebUI with environment variable `ZLUDA_NIGHTLY=1`.  
+By default, PyTorch 2.4.1 will be installed.
+
+If you need PyTorch 2.5.1, manually install via the commands below.
+```
+./venv/Scripts/activate
+pip install torch==2.5.1 torchvision --index-url https://download.pytorch.org/whl/cu118
+```
+
 ---
 
 ## Comparison (DirectML)
