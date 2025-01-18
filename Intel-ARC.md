@@ -21,7 +21,7 @@ Disable your iGPU (if any, e.g. UHD or Iris Xe) in the device manager.
 ### Preparations
 
 - Install `Intel GPU Driver`.
-- Install `Intel OneAPI PyTorch GPU Dev`
+- Install [Intel OneAPI Deep Learning Essentials](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html?packages=dl-essentials&dl-essentials-os=windows&dl-lin=offline)
 - Install `Git`.
 - Install `Python` 3.10 or 3.11.
 - Open CMD in a folder you want to install SD.Next.
@@ -38,8 +38,8 @@ cd automatic
 
 Then run SD.Next:
 ```
-"C:\Program Files (x86)\Intel\oneAPI\pytorch-gpu-dev-0.5\oneapi-vars.bat"
-"C:\Program Files (x86)\Intel\oneAPI\ocloc\2024.2\env\vars.bat" 
+"C:\Program Files (x86)\Intel\oneAPI\compiler\2025.0\env\vars.bat"
+"C:\Program Files (x86)\Intel\oneAPI\ocloc\2024.2\env\vars.bat"
 .\webui.bat --use-ipex
 ```
 
