@@ -52,11 +52,12 @@ Then run SD.Next:
 
 Use Ubuntu 23.04 or newer.
 
-#### Don't use Linux Kernel 6.8 or 6.9! 
-
-<https://github.com/intel/compute-runtime/issues/726>  
-
-Note: Updating kernel is not neccesary for WSL.
+> [!NOTE]
+> #### Don't use Linux Kernel 6.8 or 6.9!
+> <https://github.com/intel/compute-runtime/issues/726>  
+> Update your kernel to at least 6.10 or update to the latest available kernel.  
+> 
+> Updating kernel is not necessary for WSL.
 
 
 Then add the package lists for Intel Level Zero Drivers:
