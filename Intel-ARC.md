@@ -20,11 +20,10 @@ Disable your iGPU (if any, e.g. UHD or Iris Xe) in the device manager.
 
 ### Preparations
 
-- Install `Intel GPU Driver`.
+- Install [Intel ARC Drivers](https://www.intel.com/content/www/us/en/download/785597/intel-arc-iris-xe-graphics-windows.html)
 - Install [Intel OneAPI Deep Learning Essentials](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html?packages=dl-essentials&dl-essentials-os=windows&dl-lin=offline)
-- Install `Git`.
-- Install `Python` 3.10 or 3.11.
-- Open CMD in a folder you want to install SD.Next.
+- Install [Git and Python](https://github.com/vladmandic/automatic/wiki/Installation#install-python-and-git)
+- Open CMD in a folder you want to install SD.Next
 
 
 ### Using SD.Next
