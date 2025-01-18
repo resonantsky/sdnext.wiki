@@ -6,14 +6,13 @@
 - Intel Flex Series  
 - Intel Max Series  
 
-iGPUs are **not** supported with IPEX, use [OpenVINO](https://github.com/vladmandic/automatic/wiki/OpenVINO) with iGPUs.  
 
 
-## Data Types
-BF16 is faster than FP16 with IPEX. FP16 will upcast to FP32 with IPEX.  
 
-## Errors with iGPU
-Disable your iGPU (if any, e.g. UHD or Iris Xe) in the device manager.  
+> [!NOTE]
+> iGPUs are **not** supported with IPEX, use [OpenVINO](https://github.com/vladmandic/automatic/wiki/OpenVINO) if you want to use an iGPU.  
+> Having an Intel iGPU can cause conflicts and random errors if you want to use a dedicated Intel GPU with IPEX.  
+> Disable your iGPU (if any, e.g. UHD or Iris Xe) in the device manager.  
 
 
 ## Windows Installation
@@ -42,7 +41,8 @@ Then run SD.Next:
 .\webui.bat --use-ipex
 ```
 
-Note: It will install the necessary libraries at the first run so it will take a while depending on your internet.
+> [!NOTE]
+> It will install the necessary libraries at the first run so it will take a while depending on your internet.
 
 ## Linux and WSL Installation
 
@@ -93,4 +93,5 @@ cd automatic
 ./webui.sh --use-ipex
 ```
 
-Note: It will install the necessary libraries at the first run so it will take a while depending on your internet.
+> [!NOTE]
+> It will install the necessary libraries at the first run so it will take a while depending on your internet.
