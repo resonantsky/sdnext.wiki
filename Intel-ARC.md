@@ -8,20 +8,12 @@
 
 iGPUs are **not** supported with IPEX, use [OpenVINO](https://github.com/vladmandic/automatic/wiki/OpenVINO) with iGPUs.  
 
-Benchmarks for Intel ARC A770: <https://github.com/vladmandic/automatic/wiki/Benchmark#intel-arc>
-
 
 ## Data Types
-
-BF16 is faster than FP16 in general.
-
-## Backend
-
-Diffusers backend is 10%-25% faster than the original backend.
+BF16 is faster than FP16 with IPEX. FP16 will upcast to FP32 with IPEX.  
 
 ## Errors with iGPU
-
-Disable your iGPU (if any, e.g. UHD or Iris Xe) in the device manager.
+Disable your iGPU (if any, e.g. UHD or Iris Xe) in the device manager.  
 
 
 ## Windows Installation
