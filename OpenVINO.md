@@ -18,11 +18,12 @@ It is basically a TensorRT / Olive competitor that works with any hardware.
 
 ### Preparations
 
-- Install the drivers for your device.
-- Install `git` and `python`.
-- Open CMD in a folder you want to install SD.Next.
+- Install the drivers for your device
+- Install [Git and Python](https://github.com/vladmandic/automatic/wiki/Installation#install-python-and-git)
+- Open CMD in a folder you want to install SD.Next
 
-Note: Do not mix OpenVINO with your old install. Treat OpenVINO as a seperate backend.  
+> [!NOTE]
+> Do not mix OpenVINO with your old install. Treat OpenVINO as a seperate backend.  
 
 ### Using SD.Next with OpenVINO
 
@@ -52,6 +53,9 @@ Linux:
 ./webui.sh --use-openvino
 ```
 
+> [!NOTE]
+> It will install the necessary libraries at the first run so it will take a while depending on your internet.
+
 ## More Info
 
 ### Limitations
@@ -67,7 +71,8 @@ Linux:
 
 Quantization enables 8 bit support without autocast.  
 Enable `OpenVINO Quantize Models with NNCF` option in Compute Settings to use it.  
-Note: Quantization has noticeable quality impact and generally not recommended.  
+> [!NOTE]
+> Quantization has noticeable quality impact and generally not recommended.  
 
 ## Model Compression  
 
@@ -75,7 +80,8 @@ Enable `Compress Model weights with NNCF` option in Compute Settings to use it.
 Select a 4 bit mode from `OpenVINO compress mode for NNCF` to use 4 bit.  
 For GPUs; select both CPU and GPU from the device selection if you want to use GPU with Model Compression.  
 
-Note: VAE will be compressed to INT8 if you use a 4 bit mode.  
+> [!NOTE]
+> VAE will still be compressed to INT8 if you use a 4 bit mode.  
 
 ## Custom Devices
 
