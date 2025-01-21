@@ -21,7 +21,7 @@
 
 - Install [Intel ARC Drivers](https://www.intel.com/content/www/us/en/download/785597/intel-arc-iris-xe-graphics-windows.html)
 - Install [Intel OneAPI Deep Learning Essentials](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html?packages=dl-essentials&dl-essentials-os=windows&dl-lin=offline)
-- Install [Git and Python](https://github.com/vladmandic/automatic/wiki/Installation#install-python-and-git)
+- Install [Git and Python 3.11](https://github.com/vladmandic/automatic/wiki/Installation#install-python-and-git)
 - Open CMD in a folder you want to install SD.Next
 
 
