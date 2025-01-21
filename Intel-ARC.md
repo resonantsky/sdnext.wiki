@@ -115,3 +115,17 @@ export PYTHON=python3.11
 
 > [!NOTE]
 > It will install the necessary libraries at the first run so it will take a while depending on your internet.
+
+
+## Environment Variables
+
+- `IPEX_SDPA_SLICE_TRIGGER_RATE`: Specify when dynamic attention slicing for Scaled Dot Product Attention should get triggered for Intel ARC. This environment variable allows you to set the trigger rate in gigabytes (GB). The default is `6`.
+
+- `IPEX_ATTENTION_SLICE_RATE`: Specify the dynamic attention slicing rate for 32 bit GPUs. This environment variable allows you to set the slicing rate in gigabytes (GB). The default is `4`.
+
+- `IPEX_FORCE_ATTENTION_SLICE`: Specify to enable or disable Dynamic Attention. Useful for saving memory with Intel GPU MAX and Battlemage series. The default is `1`.
+  - `1` will force enable dynamic attention slicing even if the GPU supports 64 bit.
+  - `-1` will force disable dynamic attention slicing even if the GPU doesn't support 64 bit.
+  - `0` will automatically enable or disable dynamic attention based on the GPU.
+
+- `IPEXRUN`: Specify to launch the webui with ipexrun. Set it to `True` to use ipexrun. The default is unset.
