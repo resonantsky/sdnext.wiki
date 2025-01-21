@@ -50,7 +50,7 @@ Then run SD.Next:
 
 #### Ubuntu
 
-Use Ubuntu 23.04 or newer.
+Use Ubuntu 24.04 or newer.
 
 > [!NOTE]
 > #### Don't use Linux Kernel 6.8 or 6.9!
@@ -64,8 +64,8 @@ Then add the package lists for Intel Level Zero Drivers:
 
 ```shell
 sudo apt update && sudo apt install -y ca-certificates wget gpg
-wget -qO - https://repositories.intel.com/gpu/intel-graphics.key | sudo gpg --dearmor --output /usr/share/keyrings/intel-graphics.gpg
-echo "deb [arch=amd64,i386 signed-by=/usr/share/keyrings/intel-graphics.gpg] https://repositories.intel.com/gpu/ubuntu jammy client" | sudo tee /etc/apt/sources.list.d/intel-gpu-jammy.list
+wget -qO - https://repositories.intel.com/gpu/intel-graphics.key | sudo gpg --yes --dearmor --output /usr/share/keyrings/intel-graphics.gpg
+echo "deb [arch=amd64,i386 signed-by=/usr/share/keyrings/intel-graphics.gpg] https://repositories.intel.com/gpu/ubuntu noble client" | sudo tee /etc/apt/sources.list.d/intel-gpu-noble.list
 sudo apt update && sudo apt upgrade -y
 ```
 
@@ -73,7 +73,7 @@ sudo apt update && sudo apt upgrade -y
 Then install the necessary packages:
 
 ```shell
-sudo apt-get install intel-opencl-icd intel-level-zero-gpu level-zero git python3-pip python3-venv libgl1 libglib2.0-0 libgomp1
+sudo apt-get install intel-opencl-icd libze-intel-gpu1 libze1 libgl1 libglib2.0-0 libgomp1 git python3-pip python3-venv
 ```
 
 #### Arch Linux
