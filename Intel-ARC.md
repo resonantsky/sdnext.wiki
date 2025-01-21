@@ -27,7 +27,7 @@
 
 ### Using SD.Next
 
-Open a CMD Windows and install SD.Next from Github:
+Open a CMD window and install SD.Next from Github:
 
 ```shell
 git clone https://github.com/vladmandic/automatic
