@@ -46,51 +46,70 @@ Then run SD.Next:
 
 ## Linux and WSL Installation
 
-### Install Intel Compute Runtime
-
-#### Ubuntu
-
-Use Ubuntu 24.04 or newer.
-
 > [!NOTE]
-> #### Don't use Linux Kernel 6.8 or 6.9!
+> #### Don't use Linux Kernel 6.8 or 6.9 with Linux!
 > <https://github.com/intel/compute-runtime/issues/726>  
 > Update your kernel to at least 6.10 or update to the latest available kernel.  
 > 
-> Updating kernel is not necessary for WSL.
+> Updating kernel is not necessary for WSL as it is using the Windows GPU drivers.
 
+### Ubuntu / WSL
 
-Then add the package lists for Intel Level Zero Drivers:
+Following Ubuntu instructions are for Ubuntu 24.04.  
+Install the base packages:
+```shell
+sudo apt update && sudo apt install -y software-properties-common build-essential ca-certificates wget gpg git
+```
+
+Add the package lists for Intel Level Zero Drivers:
 
 ```shell
-sudo apt update && sudo apt install -y ca-certificates wget gpg
 wget -qO - https://repositories.intel.com/gpu/intel-graphics.key | sudo gpg --yes --dearmor --output /usr/share/keyrings/intel-graphics.gpg
 echo "deb [arch=amd64,i386 signed-by=/usr/share/keyrings/intel-graphics.gpg] https://repositories.intel.com/gpu/ubuntu noble client" | sudo tee /etc/apt/sources.list.d/intel-gpu-noble.list
-sudo apt update && sudo apt upgrade -y
+sudo apt update
 ```
 
-
-Then install the necessary packages:
+Install the Intel Level Zero Drivers and the packages needed for PyTorch:
 
 ```shell
-sudo apt-get install intel-opencl-icd libze-intel-gpu1 libze1 libgl1 libglib2.0-0 libgomp1 git python3-pip python3-venv
+sudo apt install -y intel-opencl-icd libze-intel-gpu1 libze1 libgl1 libglib2.0-0 libgomp1
 ```
 
-#### Arch Linux
+Install Python 3.11:
+
+```shell
+sudo add-apt-repository ppa:deadsnakes/ppa -y && sudo apt update
+sudo apt install -y python3.11 python3.11-dev python3.11-venv python3-pip
+```
+
+### Arch Linux
 
 Install the necessary packages for Arch Linux:
 
 ```shell
-pacman -S intel-compute-runtime level-zero-headers level-zero-loader git python-pip python-virtualenv
+sudo pacman -S intel-compute-runtime level-zero-headers level-zero-loader base-devel git python-pip python-virtualenv
 ```
 
-### Using SD.Next
+Install Python 3.11:
+```shell
+git clone https://aur.archlinux.org/python311.git
+cd python311
+makepkg -si
+cd ..
+```
+
+### Using SD.Next on Linux
 
 Install SD.Next from Github:
 
 ```shell
 git clone https://github.com/vladmandic/automatic
 cd automatic
+```
+
+Run SD.Next
+```shell
+export PYTHON=python3.11
 ./webui.sh --use-ipex
 ```
 
