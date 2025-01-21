@@ -21,7 +21,7 @@
 
 - Install [Intel ARC Drivers](https://www.intel.com/content/www/us/en/download/785597/intel-arc-iris-xe-graphics-windows.html)
 - Install [Intel OneAPI Deep Learning Essentials](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html?packages=dl-essentials&dl-essentials-os=windows&dl-lin=offline)
-- Install [Git and Python 3.11](https://github.com/vladmandic/automatic/wiki/Installation#install-python-and-git)
+- Install [Git and Python](https://github.com/vladmandic/automatic/wiki/Installation#install-python-and-git)
 - Open CMD in a folder you want to install SD.Next
 
 
@@ -51,7 +51,7 @@ Then run SD.Next:
 > <https://github.com/intel/compute-runtime/issues/726>  
 > Update your kernel to at least 6.10 or update to the latest available kernel.  
 > 
-> Updating kernel is not necessary for WSL as it is using the Windows GPU drivers.
+> *Updating kernel is not necessary for WSL as it is using the Windows GPU drivers.
 
 ### Ubuntu / WSL
 
@@ -123,7 +123,7 @@ export PYTHON=python3.11
 
 - `IPEX_ATTENTION_SLICE_RATE`: Specify the dynamic attention slicing rate for 32 bit GPUs. This environment variable allows you to set the slicing rate in gigabytes (GB). The default is `4`.
 
-- `IPEX_FORCE_ATTENTION_SLICE`: Specify to enable or disable Dynamic Attention. Useful for saving memory with Intel GPU MAX and Battlemage series. The default is `1`.
+- `IPEX_FORCE_ATTENTION_SLICE`: Specify to enable or disable Dynamic Attention. The default is `1`.
   - `1` will force enable dynamic attention slicing even if the GPU supports 64 bit.
   - `-1` will force disable dynamic attention slicing even if the GPU doesn't support 64 bit.
   - `0` will automatically enable or disable dynamic attention based on the GPU.
