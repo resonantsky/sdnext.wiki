@@ -47,11 +47,11 @@ Then run SD.Next:
 ## Linux and WSL Installation
 
 > [!NOTE]
-> #### Don't use Linux Kernel 6.8 or 6.9 with Linux!
+> #### Don't use Linux Kernel 6.8 or 6.9 with Linux!  
 > <https://github.com/intel/compute-runtime/issues/726>  
 > Update your kernel to at least 6.10 or update to the latest available kernel.  
 > 
-> *Updating kernel is not necessary for WSL as it is using the Windows GPU drivers.
+> *Updating kernel is not necessary for WSL as it is using the Windows GPU drivers.  
 
 ### Ubuntu / WSL
 
