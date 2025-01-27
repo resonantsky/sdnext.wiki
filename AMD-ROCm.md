@@ -8,7 +8,7 @@
 sudo apt update
 wget https://repo.radeon.com/amdgpu-install/6.3.1/ubuntu/noble/amdgpu-install_6.3.60301-1_all.deb
 sudo apt install ./amdgpu-install_6.3.60301-1_all.deb
-sudo amdgpu-install --usecase=rocm
+sudo amdgpu-install --usecase=rocm --no-dkms
 sudo usermod -a -G render,video $LOGNAME
 ```
 
