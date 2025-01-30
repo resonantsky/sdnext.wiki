@@ -184,13 +184,11 @@ set environment variables before running **SD.Next**
 
 *Note*: Starting with debug info enabled also enables **Test** mode in Control module
 
-## Limitations / TODO
+## Known issues
 
-### Known issues
+### DWPose
 
-- Issues after trying to use DWPose and installation fails: `` error.  
-  Example error message:
-  > Control processor DWPose: DLL load failed while importing _ext  
-
-  Workaround: Activate venv and run following commands to install dwpose dependencies manually:  
-  `pip install --upgrade --no-deps --force-reinstall openmim==0.3.9 mmengine==0.10.4 mmcv==2.1.0 mmpose==1.3.1 mmdet==3.3.0`
+DWPose preprocessor internally uses `openmin/mmengine/mmpose/mmdet` packages which have not been updated in several years and compatibility with latest versions of `torch` and other system packages is limited  
+You may try to manually install DWPose dependencies using following command from inside of your `VENV`:  
+*(note that this can take a long time and may not work at all)*  
+> pip install --upgrade --no-deps --force-reinstall termcolor xtcocotools terminaltables pycocotools munkres shapely openmim==0.3.9 mmengine==0.10.5 mmcv==2.2.0 mmpose==1.3.2 mmdet==3.3.0
