@@ -188,7 +188,20 @@ set environment variables before running **SD.Next**
 
 ### DWPose
 
-DWPose preprocessor internally uses `openmin/mmengine/mmpose/mmdet` packages which have not been updated in several years and compatibility with latest versions of `torch` and other system packages is limited  
-You may try to manually install DWPose dependencies using following command from inside of your `VENV`:  
-*(note that this can take a long time and may not work at all)*  
+DWPose preprocessor internally uses `openmin/mmengine/mmpose/mmdet` packages  
+which have not been updated in several years and compatibility with latest versions of `torch` and other system packages is limited  
+
+You may try to manually install DWPose dependencies using following procedure:  
+- Install full [CUDA Toolkit](https://developer.nvidia.com/cuda-toolkit) as mmengine requires nvidia compiler (nvcc)  
+  *note*: CUDA version should match version of CUDA that comes with `torch` in in the SD.Next log: 
+  > Torch: torch==2.6.0+cu126 torchvision==0.21.0+cu126  
+  here `cu126` means CUDA version 12.6  
+- Install build tools for your platform
+  Linux: `build-essentials/gcc/make` or Windows: `Visual Studio Build Tools`  
+- Activate your `venv`
+  Linux: `source venv/bin/activate` or Windows: `venv\Scripts\activate`
+- Install requirements:
+
 > pip install --upgrade --no-deps --force-reinstall termcolor xtcocotools terminaltables pycocotools munkres shapely openmim==0.3.9 mmengine==0.10.5 mmcv==2.2.0 mmpose==1.3.2 mmdet==3.3.0
+
+Note that this can take a long time  
