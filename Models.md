@@ -1,7 +1,7 @@
 # Models
 
 List of popular text-to-image generative models with their respective parameters and architecture overview  
-Original URL: <https://github.com/vladmandic/automatic/wiki/Models>
+Original URL: <https://github.com/vladmandic/sdnext/wiki/Models>
 
 | Publisher | Model | Version | Size | Diffusion Architecture | Model Params | Text Encoder(s) | TE Params | Auto Encoder | Other |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ Original URL: <https://github.com/vladmandic/automatic/wiki/Models>
 
 ## Notes
 
-- Created using [SD.Next](https://github.com/vladmandic/automatic/) built-in model analyzer  
+- Created using [SD.Next](https://github.com/vladmandic/sdnext/) built-in model analyzer  
 - Number of parameters is proportional to model complexity and ability to learn  
   Quality of generated images is also influenced by training data and duration of training  
 - Size refers to original model variant in 16bit precision where available  

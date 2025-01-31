@@ -26,7 +26,7 @@ Creating custom themes can be done with minimal knowledge of `CSS` as each theme
 
 Once you're happy with your theme, you can share it with the community by submitting a pull request that includes your CSS file!
 
-- For Standard UI, create PR in [SDNext repo](https://github.com/vladmandic/automatic/pulls)
+- For Standard UI, create PR in [SDNext repo](https://github.com/vladmandic/sdnext/pulls)
 - For Modern UI, create PR in [ModernUI repo](https://github.com/BinaryQuantumSoul/sdnext-modernui/pulls)
 
-But...If you're not comfortable with that, you can always share your theme in [Discussions](https://github.com/vladmandic/automatic/discussions)
+But...If you're not comfortable with that, you can always share your theme in [Discussions](https://github.com/vladmandic/sdnext/discussions)

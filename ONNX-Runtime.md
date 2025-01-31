@@ -72,7 +72,7 @@ Olive is an easy-to-use hardware-aware model optimization tool that composes ind
 
 ## How to
 
-As Olive optimizes the models in ONNX format, you should set up [ONNX Runtime](https://github.com/vladmandic/automatic/wiki/ONNX-Runtime-%26-Olive/#how-to) first.
+As Olive optimizes the models in ONNX format, you should set up [ONNX Runtime](https://github.com/vladmandic/sdnext/wiki/ONNX-Runtime-%26-Olive/#how-to) first.
 
 1. Go to `System` tab → `Compute Settings`.
 2. Select `Model`, `Text Encoder` and `VAE` in `Compile Model`.
@@ -128,7 +128,7 @@ TBA
 
 | Olive with DmlExecutionProvider | ROCm |
 |-------|------|
-|![Olive](https://github.com/vladmandic/automatic/assets/39524005/4d440319-a0f1-44fe-9772-9c118fdf06ac)|![ROCm](https://github.com/vladmandic/automatic/assets/39524005/365eeae9-e666-4641-9333-0aa79dd43ddf)|
+|![Olive](https://github.com/vladmandic/sdnext/assets/39524005/4d440319-a0f1-44fe-9772-9c118fdf06ac)|![ROCm](https://github.com/vladmandic/sdnext/assets/39524005/365eeae9-e666-4641-9333-0aa79dd43ddf)|
 
 ## Pros and Cons
 

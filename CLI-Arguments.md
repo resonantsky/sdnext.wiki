@@ -142,7 +142,7 @@
 
 ### Troubleshooting Options  
 
-**Also see [Troubleshooting Wiki page](https://github.com/vladmandic/automatic/wiki/Troubleshooting)**
+**Also see [Troubleshooting Wiki page](https://github.com/vladmandic/sdnext/wiki/Troubleshooting)**
 
 - `--safe`: Run in safe mode with no user extensions. Safe mode can be useful when troubleshooting or when you want to restrict the execution of potentially unsafe user-provided code. Enabling this flag (`True`) runs the application in safe mode, disabling user extensions.  The default is `False`, and you can set it to `True` using the environment variable `SD_SAFE`.  
 **Try this first.**

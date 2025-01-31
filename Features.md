@@ -10,7 +10,7 @@ After doing that, we decided that we would add everything else under the sun tha
 
 This guide will attempt to explain how to use it so that anyone can understand it and put it to work for themselves.  
 
-Be sure to also check out [the Control resource page](https://github.com/vladmandic/automatic/wiki/Control) which has more technical information as well as some general tips and suggestions. Its usage information will be merged into this page soon™️.
+Be sure to also check out [the Control resource page](https://github.com/vladmandic/sdnext/wiki/Control) which has more technical information as well as some general tips and suggestions. Its usage information will be merged into this page soon™️.
 
 We'll start with the... Control Controls!
 
@@ -18,11 +18,11 @@ We'll start with the... Control Controls!
 
 #### Input
 
-The Input control is exactly what it sounds like, it controls what input images (or videos) are contributing to your image generation, by default that is just the image in [Control input pane](https://github.com/vladmandic/automatic/wiki/control-guide#control-input), however if you select `Separate init image`, another image pane will appear below, allowing you to use that as well.  
+The Input control is exactly what it sounds like, it controls what input images (or videos) are contributing to your image generation, by default that is just the image in [Control input pane](https://github.com/vladmandic/sdnext/wiki/control-guide#control-input), however if you select `Separate init image`, another image pane will appear below, allowing you to use that as well.  
 
 **Note:** When using a Control input image as well as a Init input image, the Init input dominates. Adjusting denoise to >=0.9 is recommended, as that will allow the Control input to balance with the Init input. Higher values will increase the strength of Control input further, giving it dominance.  
 
-![Input control](https://github.com/vladmandic/automatic/assets/108482020/abe4a404-e0ff-42c8-813a-2355b39c4f2e)
+![Input control](https://github.com/vladmandic/sdnext/assets/108482020/abe4a404-e0ff-42c8-813a-2355b39c4f2e)
 
 `Show Preview` is simple, it controls the visibility of the preview window in the far right of the middle row. You'll want this on if you're doing any kind of masking or manipulations that you would want to preview before generating.
 
@@ -41,7 +41,7 @@ There are 3 different Input types:
 This can be a little confusing at first because of the `Before` and `After` subtabs, however it's really quite simple and extremely powerful.  
 The Control size menu allows you to manipulate the size of your input images before and after inference takes place.  
 
-![Size control](https://github.com/vladmandic/automatic/assets/108482020/97102d4b-03d4-4aa8-85de-d6a8c2fa928d)
+![Size control](https://github.com/vladmandic/sdnext/assets/108482020/97102d4b-03d4-4aa8-85de-d6a8c2fa928d)
 
 The `Before` subtab does 2 things:
 
@@ -59,7 +59,7 @@ The `After` subtab controls any upscaling or downscaling that would take place *
 
 The Mask controls are where we start getting into the real meat of Control, not only does it allow a plethora of different options to mask, segment, and control the view of your masking with various preview types, but it comes with **22 different colormaps for your viewing pleasure!** (And I think vlad made some of those words up 🤫)  
 
-![Mask controls](https://github.com/vladmandic/automatic/assets/108482020/e56bb906-02e3-4a5f-869d-6d0d274dc6a5)
+![Mask controls](https://github.com/vladmandic/sdnext/assets/108482020/e56bb906-02e3-4a5f-869d-6d0d274dc6a5)
 
 - `Live update`: With this checked, your masking will update as you make changes to it, if this is off, you will need to hit the `Refresh` button to the right to have your preview pane update, making more changes to it while it is processing may lead to it being desynchronized, just hit the refresh button if it does not look correct.
 
@@ -69,7 +69,7 @@ The Mask controls are where we start getting into the real meat of Control, not 
 
 - `Auto-mask`: There are three options here, Threshold, Edge, and Greyscale. Each provides a different method of auto-masking your images.
 
-- `Auto-segment`: Just like Auto-mask, we have provided an extensive list of [Auto-segmentation models](https://github.com/vladmandic/automatic/wiki/control#segmentation-models), they don't require ControlNet to handle the process, but may take a few seconds to process, depending on your GPU.  
+- `Auto-segment`: Just like Auto-mask, we have provided an extensive list of [Auto-segmentation models](https://github.com/vladmandic/sdnext/wiki/control#segmentation-models), they don't require ControlNet to handle the process, but may take a few seconds to process, depending on your GPU.  
 
 - `Preview`: You can select the preview type here, we have provided 5 modes, Masked, Binary, Greyscale, Color, and Composite, which is the default.
 
@@ -87,7 +87,7 @@ The Video controls are quite exciting and fun to play with, with our tools now y
 With these simple controls, you can tweak your video output with surprising flexibility.  
 Some video output methods provide more controls, try them all.
 
-![Video controls](https://github.com/vladmandic/automatic/assets/108482020/a2ad0a15-1284-4bbf-87f7-b109011448c3)
+![Video controls](https://github.com/vladmandic/sdnext/assets/108482020/a2ad0a15-1284-4bbf-87f7-b109011448c3)
 
 - `Skip input frames`: This setting controls how many frames are processed from input instead of every frame. Setting it to 0 would mean processing every frame, a setting of 1 would process every other frame, a setting of 2 would process every third frame, cutting the number of total frames by 2/3rds, and so on.
 
@@ -113,19 +113,19 @@ This is the new home of our Vlad-created implementation of the AnimateDiff exten
 
 ***I honestly don't know how to use this, so I'll update this when I do. My apologies! But if you already do, enjoy!***
 
-![AnimateDiff controls](https://github.com/vladmandic/automatic/assets/108482020/233bc583-2449-4b6c-8ee5-9d4a8f1316c3)
+![AnimateDiff controls](https://github.com/vladmandic/sdnext/assets/108482020/233bc583-2449-4b6c-8ee5-9d4a8f1316c3)
 
 #### IP-Adapter
 
 This is our IP Adapter implementation, with 10 available models for your image or face cloning needs!
 
-![IP-Adapter controls](https://github.com/vladmandic/automatic/assets/108482020/fa473529-228b-441b-811d-d5c4c8cda6a1)
+![IP-Adapter controls](https://github.com/vladmandic/sdnext/assets/108482020/fa473529-228b-441b-811d-d5c4c8cda6a1)
 
 ### Image Panes
 
 You may notice small icons above the image panes that look like pencils, these are Interrogate buttons. The left one is BLIP, and the right one is DeepBooru. Click one of the buttons to interrogate the image in the pane below it. The results will appear in your prompt area.
 
-![Interrogate buttons](https://github.com/vladmandic/automatic/assets/108482020/6c391a1f-0999-44b6-8363-98c53d576c88)
+![Interrogate buttons](https://github.com/vladmandic/sdnext/assets/108482020/6c391a1f-0999-44b6-8363-98c53d576c88)
 
 #### Control Input
 
@@ -133,7 +133,7 @@ This is the heart of Control, you may put any image or even video here to be pro
 
 Note below there are 2 other buttons, Inpainting and Outpainting, below.
 
-![Control input](https://github.com/vladmandic/automatic/assets/108482020/6f40cbad-226b-492e-9ff3-2f81404a9ea8)
+![Control input](https://github.com/vladmandic/sdnext/assets/108482020/6f40cbad-226b-492e-9ff3-2f81404a9ea8)
 
 ### ControlNet+
 

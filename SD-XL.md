@@ -12,13 +12,13 @@ You can simply download these two files from Huggingface and place them into you
 To facilitate easy use of SD-XL and swapping between refiners, backends, and pipelines, we recommend selecting the  
 following items in your Settings Tab, on the User Interface page:
 
-![image](https://github.com/vladmandic/automatic/assets/108482020/59688e46-7056-42b6-a8bd-3a53008c9663)
+![image](https://github.com/vladmandic/sdnext/assets/108482020/59688e46-7056-42b6-a8bd-3a53008c9663)
 
 Once you select them, hit Apply settings, and then Restart server.
 When the server returns to being active and your browser page reloads, the Quicksettings  
 at the top of your screen should look like this (assuming you were using SDXL):
 
-![image](https://github.com/vladmandic/automatic/assets/108482020/82b78692-47e8-4604-bf66-df0d90409d65)
+![image](https://github.com/vladmandic/sdnext/assets/108482020/82b78692-47e8-4604-bf66-df0d90409d65)
 
 ## VRAM Optimization
 
@@ -41,7 +41,7 @@ efficiently utilize VRAM. This is enabled when the following 3 options are Enabl
 
 To use `Model Shuffling` do not have `--medvram` or `--lowvram` active, then use the following settings:
 
-![image](https://github.com/vladmandic/automatic/assets/108482020/cfe8daed-ec4d-4bb2-bc50-ec72a38e8c66)
+![image](https://github.com/vladmandic/sdnext/assets/108482020/cfe8daed-ec4d-4bb2-bc50-ec72a38e8c66)
 
 
 The important parts are the 3 Move checkboxes.
@@ -63,7 +63,7 @@ Alternatively, you can enable the `Enable model CPU offload` checkbox in the `Se
 * VAE slicing (recommended)
 * Attention slicing is NOT recommended.
 
-![image](https://github.com/vladmandic/automatic/assets/108482020/9b33541c-d4c4-453f-a939-684b480f06a5)
+![image](https://github.com/vladmandic/sdnext/assets/108482020/9b33541c-d4c4-453f-a939-684b480f06a5)
 
 
 **VRAM Usage**: "Model CPU Offload" can work in 6 GB of VRAM.
@@ -77,7 +77,7 @@ and cannot be used together with `--lowvram/Sequential CPU offload`
 If your GPU has as low as 2GB of VRAM, start your SD.Next session with `--lowvram` as a command line argument to **vastly** reduce  
 VRAM requirements at the cost of even more inference speed. This is essentially the `Enable Sequential CPU offload` setting.
 
-![image](https://github.com/vladmandic/automatic/assets/108482020/ff56b38e-7aaf-4a04-92db-087aa3ebc63e)
+![image](https://github.com/vladmandic/sdnext/assets/108482020/ff56b38e-7aaf-4a04-92db-087aa3ebc63e)
 
 Note: VAE slicing, VAE tiling, and Attention slicing are all enabled by `--lowvram` regardless of the checkboxes.
 

@@ -84,7 +84,7 @@ This guide is for users with AMD GPUs lacking official ROCm/[HIP SDK](https://ww
 If you already have the libraries, you can skip this section! 
 
 To build your own rocBLAS, follow this guide. A simplified version is available on GitHub:
-[ROCm-HIP-SDK-Windows-Support](https://github.com/vladmandic/automatic/wiki/ROCm-HIP-SDK-Windows-Support).
+[ROCm-HIP-SDK-Windows-Support](https://github.com/vladmandic/sdnext/wiki/ROCm-HIP-SDK-Windows-Support).
 
 **Prerequisites:** Ensure the following software is installed on your PC. `python`, `git`, and the `HIP SDK`are
 essential.  The script `rdeps.py` will automatically download any missing dependencies when you run it.
@@ -115,7 +115,7 @@ essential.  The script `rdeps.py` will automatically download any missing depend
 ##  Patching Tensile for ROCm (For Advanced Users, Not-a-must-Do)
 
 These steps are necessary for specific configurations of ROCm and may not be required in all cases.
-If you had a optimized logic for you gpu arche or [do the necessary edit as guide here](https://github.com/vladmandic/automatic/wiki/Rocm-Support#note-editing-tensilecommonpy),you may skip this steps.Especily build libs for xnack- features.
+If you had a optimized logic for you gpu arche or [do the necessary edit as guide here](https://github.com/vladmandic/sdnext/wiki/Rocm-Support#note-editing-tensilecommonpy),you may skip this steps.Especily build libs for xnack- features.
 
 ### Determine Your ROCm Version:
 

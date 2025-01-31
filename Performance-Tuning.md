@@ -38,11 +38,11 @@ Generally speaking, for most GPUs our user-base has (mostly Nvidia on Windows ju
 
 Good settings:  
 
-![Best-compute1](https://github.com/vladmandic/automatic/assets/108482020/913a5a52-14a3-499f-ac67-0f19a3cb5b1e)  
+![Best-compute1](https://github.com/vladmandic/sdnext/assets/108482020/913a5a52-14a3-499f-ac67-0f19a3cb5b1e)  
 
 Bad settings:  
 
-![Bad-compute1](https://github.com/vladmandic/automatic/assets/108482020/508d8da6-adf6-484e-a503-f640fa251e29)  
+![Bad-compute1](https://github.com/vladmandic/sdnext/assets/108482020/508d8da6-adf6-484e-a503-f640fa251e29)  
 
 
 In general, using any of these selected "bad" settings is considered a bad thing, you only want to use any of these if necessary to make your card work with SD. They're slower and use up a lot more memory. *Unless you're on OpenVINO, things show up as fp32 there anyway due to how it works. Leave that alone*
@@ -50,7 +50,7 @@ In general, using any of these selected "bad" settings is considered a bad thing
 That being said, if you are having strange issues with squares and whatnot and you're on something other than a newer Nvidia GPU (2000s and up?), you may wish to try these settings. Upcast sampling is the better version of --no-half, use it if at all possible.  
 Try these one by one, unload the model, reload the model, then test generate, hopefully you will find one, or a combination that works.  
 
-![CopyQ lQSCVs](https://github.com/vladmandic/automatic/assets/108482020/a9ef1145-8f51-4426-93d4-7ba621946417)
+![CopyQ lQSCVs](https://github.com/vladmandic/sdnext/assets/108482020/a9ef1145-8f51-4426-93d4-7ba621946417)
 
 ### Model Compile
 
@@ -86,11 +86,11 @@ You can easily use it at 0.3-0.4, performance goes up as the number does, going 
 
 **Default settings:**  
 
-![CopyQ blZizQ](https://github.com/vladmandic/automatic/assets/108482020/81c04c4d-9810-45aa-8b24-e3c395a6ff00)  
+![CopyQ blZizQ](https://github.com/vladmandic/sdnext/assets/108482020/81c04c4d-9810-45aa-8b24-e3c395a6ff00)  
 
 **Suggested settings:**  
 
-![CopyQ HmmAXj](https://github.com/vladmandic/automatic/assets/108482020/6741f100-50a5-4d75-9465-4bc8df374a65)  
+![CopyQ HmmAXj](https://github.com/vladmandic/sdnext/assets/108482020/6741f100-50a5-4d75-9465-4bc8df374a65)  
 
 
 **Honestly, 0.5 and up is the real performance gain, but you test and decide yourself.**  
@@ -112,12 +112,12 @@ You may of course screw with the `swap size` and `UNet depth` as you like, I did
 
 **Default settings:**  
 
-![CopyQ gwehbW](https://github.com/vladmandic/automatic/assets/108482020/d1015926-3a64-43e5-b1f7-a9a3ed1064fc)
+![CopyQ gwehbW](https://github.com/vladmandic/sdnext/assets/108482020/d1015926-3a64-43e5-b1f7-a9a3ed1064fc)
 
 
 **Suggested settings:**  
 
-![Hypertile-Suggested](https://github.com/vladmandic/automatic/assets/108482020/c2d1ae3e-5cd0-4b4e-8776-e9730f0278a4)
+![Hypertile-Suggested](https://github.com/vladmandic/sdnext/assets/108482020/c2d1ae3e-5cd0-4b4e-8776-e9730f0278a4)
 
 
 **Also has a quality impact, but I've never measured it personally**
@@ -128,4 +128,4 @@ You may of course screw with the `swap size` and `UNet depth` as you like, I did
 Parallel process images in batch is intended for img2img batch mode.  
 If you set batch size=n, typically it generates n images for each input, with this setting, it will generate 1 image for each input, but process n in parallel.  
 
-![CopyQ IARldt](https://github.com/vladmandic/automatic/assets/108482020/dda83a13-a831-4a92-afed-c94a94ae7e0a)
+![CopyQ IARldt](https://github.com/vladmandic/sdnext/assets/108482020/dda83a13-a831-4a92-afed-c94a94ae7e0a)

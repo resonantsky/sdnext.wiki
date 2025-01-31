@@ -52,20 +52,20 @@ See [User Themes](Theme-User) for details on creating custom themes
 
 SD.Next comes with number of built-in themes:
 
-- Black teal (default) ![](https://raw.githubusercontent.com/vladmandic/automatic/master/html/black-teal.jpg)
-- Light teal ![](https://raw.githubusercontent.com/vladmandic/automatic/master/html/light-teal.jpg)
-- Simple dark ![](https://raw.githubusercontent.com/vladmandic/automatic/master/html/simple-dark.jpg)
-- Simple light ![](https://raw.githubusercontent.com/vladmandic/automatic/master/html/simple-light.jpg)
-- Black orange ![](https://raw.githubusercontent.com/vladmandic/automatic/master/html/black-orange.jpg)
+- Black teal (default) ![](https://raw.githubusercontent.com/vladmandic/sdnext/master/html/black-teal.jpg)
+- Light teal ![](https://raw.githubusercontent.com/vladmandic/sdnext/master/html/light-teal.jpg)
+- Simple dark ![](https://raw.githubusercontent.com/vladmandic/sdnext/master/html/simple-dark.jpg)
+- Simple light ![](https://raw.githubusercontent.com/vladmandic/sdnext/master/html/simple-light.jpg)
+- Black orange ![](https://raw.githubusercontent.com/vladmandic/sdnext/master/html/black-orange.jpg)
 
 Following community created themes are included in SD.Next:
 
-- Invoked ![](https://raw.githubusercontent.com/vladmandic/automatic/master/html/invoked.jpg)
-- Amethisyt nightfall ![](https://raw.githubusercontent.com/vladmandic/automatic/master/html/amethyst-nightfall.jpg)
-- Emerald paradise ![](https://raw.githubusercontent.com/vladmandic/automatic/master/html/emerald-paradise.jpg)
-- Midnight barbie ![](https://raw.githubusercontent.com/vladmandic/automatic/master/html/midnight-barbie.jpg)
-- Orchid dreams ![](https://raw.githubusercontent.com/vladmandic/automatic/master/html/orchid-dreams.jpg)
-- Timeless beige ![](https://raw.githubusercontent.com/vladmandic/automatic/master/html/timeless-beige.jpg)
+- Invoked ![](https://raw.githubusercontent.com/vladmandic/sdnext/master/html/invoked.jpg)
+- Amethisyt nightfall ![](https://raw.githubusercontent.com/vladmandic/sdnext/master/html/amethyst-nightfall.jpg)
+- Emerald paradise ![](https://raw.githubusercontent.com/vladmandic/sdnext/master/html/emerald-paradise.jpg)
+- Midnight barbie ![](https://raw.githubusercontent.com/vladmandic/sdnext/master/html/midnight-barbie.jpg)
+- Orchid dreams ![](https://raw.githubusercontent.com/vladmandic/sdnext/master/html/orchid-dreams.jpg)
+- Timeless beige ![](https://raw.githubusercontent.com/vladmandic/sdnext/master/html/timeless-beige.jpg)
 
 ### Modern Themes
 
@@ -74,11 +74,11 @@ Following community created themes are included in SD.Next:
 
 ### Gradio Themes
 
-- Gradio default ![](https://raw.githubusercontent.com/vladmandic/automatic/master/html/gradio-default.jpg)
-- Gradio base ![](https://raw.githubusercontent.com/vladmandic/automatic/master/html/gradio-base.jpg)
-- Gradio soft ![](https://raw.githubusercontent.com/vladmandic/automatic/master/html/gradio-soft.jpg)
-- Gradio glass ![](https://raw.githubusercontent.com/vladmandic/automatic/master/html/gradio-glass.jpg)
-- Gradio monochrome ![](https://raw.githubusercontent.com/vladmandic/automatic/master/html/gradio-monochrome.jpg)
+- Gradio default ![](https://raw.githubusercontent.com/vladmandic/sdnext/master/html/gradio-default.jpg)
+- Gradio base ![](https://raw.githubusercontent.com/vladmandic/sdnext/master/html/gradio-base.jpg)
+- Gradio soft ![](https://raw.githubusercontent.com/vladmandic/sdnext/master/html/gradio-soft.jpg)
+- Gradio glass ![](https://raw.githubusercontent.com/vladmandic/sdnext/master/html/gradio-glass.jpg)
+- Gradio monochrome ![](https://raw.githubusercontent.com/vladmandic/sdnext/master/html/gradio-monochrome.jpg)
 
 Use of Gradio themes disables built-in theme engine and uses Gradio theme engine instead  
 Gradio themes are not optimized for SDNext and will likely cause some UI components to look out of place  

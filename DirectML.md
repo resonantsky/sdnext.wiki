@@ -6,7 +6,7 @@ SD.Next includes support for PyTorch-DirectML.
 
 Add `--use-directml` on commandline arguments.
 
-For details, go to [Installation](https://github.com/vladmandic/automatic/wiki/Installation#general-installation).
+For details, go to [Installation](https://github.com/vladmandic/sdnext/wiki/Installation#general-installation).
 
 ## Performance
 
@@ -34,4 +34,4 @@ Please report us via GitHub issue or Discord. (please check whether there's a du
 
 ## Olive (experimental support)
 
-Refer to [ONNX Runtime](https://github.com/vladmandic/automatic/wiki/ONNX-Runtime-&-Olive)
+Refer to [ONNX Runtime](https://github.com/vladmandic/sdnext/wiki/ONNX-Runtime-&-Olive)

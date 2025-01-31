@@ -87,7 +87,7 @@ Would mean apply LoRA to text-encoder with strength 0.1 on step 1 and then switc
 For any LoRA related issues, please follow the below procedure:
 - set environment variable `SD_LORA_DEBUG=true`
 - start SD.Next as usual and run it until problem occurs
-- create [GitHub issue](https://github.com/vladmandic/automatic/issues)
+- create [GitHub issue](https://github.com/vladmandic/sdnext/issues)
 - upload full `sdnext.log` as well as any console exception messages  
 
 ### LoRA Loader

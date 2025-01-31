@@ -1,12 +1,12 @@
-![Last update](https://img.shields.io/github/last-commit/vladmandic/automatic?svg=true)
-![License](https://img.shields.io/github/license/vladmandic/automatic?svg=true)
+![Last update](https://img.shields.io/github/last-commit/vladmandic/sdnext?svg=true)
+![License](https://img.shields.io/github/license/vladmandic/sdnext?svg=true)
 [![Discord](https://img.shields.io/discord/1101998836328697867?logo=Discord&svg=true)](https://discord.gg/VjvR2tabEX)
 [![Sponsors](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&color=%23fe8e86)](https://github.com/sponsors/vladmandic)
 
 # Welcome to SD.Next
 
 <div align="center">
-<img src="https://github.com/vladmandic/automatic/raw/master/html/logo-transparent.png" width=320 alt="SD.Next">
+<img src="https://github.com/vladmandic/sdnext/raw/master/html/logo-transparent.png" width=320 alt="SD.Next">
 </div>
 
 ## Step 1: Installation

@@ -20,7 +20,7 @@ Launch your preferred system terminal and navigate to the directory where you wa
 
 **Clone SD.Next**  
 Clone the repository by running following command in your desired location and then navigate into the cloned directory  
-> `git clone https://github.com/vladmandic/automatic <optional directory name>`  
+> `git clone https://github.com/vladmandic/sdnext <optional directory name>`  
 
 > [!TIP]
 > If you already have SD.Next installed and want to update to latest version, see [Update](Update) guide  
@@ -124,4 +124,4 @@ The server is finished launching when the console shows an entry for **"Startup 
 
 #### Python-for-MacOS
 
-[See these instructions for Python on MacOS (and an explanation why it's unique).](https://github.com/vladmandic/automatic/wiki/MacOS-Python)  
+[See these instructions for Python on MacOS (and an explanation why it's unique).](https://github.com/vladmandic/sdnext/wiki/MacOS-Python)  

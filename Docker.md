@@ -1,6 +1,6 @@
 # Docker
 
-SD.Next includes basic [Dockerfile](https://github.com/vladmandic/automatic/blob/dev/Dockerfile) for use with **nVidia GPU** equipped systems  
+SD.Next includes basic [Dockerfile](https://github.com/vladmandic/sdnext/blob/dev/Dockerfile) for use with **nVidia GPU** equipped systems  
 Other system may require different configurations and base images, but principle remains  
 
 Goal of containerized SD.Next is to provide a fully stateless environment that can be easily deployed and scaled  

@@ -5,7 +5,7 @@
 Native control module for SD.Next for Diffusers backend  
 Can be used for Control generation as well as Image and Text workflows  
 
-For a guide on the options and settings, as well as explanations for the controls themselves, see the [Control Guide](https://github.com/vladmandic/automatic/wiki/Control-Guide) page.
+For a guide on the options and settings, as well as explanations for the controls themselves, see the [Control Guide](https://github.com/vladmandic/sdnext/wiki/Control-Guide) page.
 
 ## Supported Control Models  
 

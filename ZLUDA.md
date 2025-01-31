@@ -65,10 +65,10 @@ The best place would be on an SSD for model loading.
 
 In the Location Bar, type `cmd`, then hit [Enter]. This will open a Command Prompt window at that location.  
 
-![image](https://github.com/vladmandic/automatic/assets/1969381/8a24ff53-4fe9-4260-8674-badcdc3d5aa5)
+![image](https://github.com/vladmandic/sdnext/assets/1969381/8a24ff53-4fe9-4260-8674-badcdc3d5aa5)
 
 Copy and paste the following commands into the Command Prompt window, one at a time;  
-`git clone https://github.com/vladmandic/automatic`  
+`git clone https://github.com/vladmandic/sdnext`  
 then  
 `cd automatic`  
 then  

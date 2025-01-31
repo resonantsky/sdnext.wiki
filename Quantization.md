@@ -41,7 +41,7 @@ Quantization can be done in multiple ways:
 
 > [!TIP]
 > If you're on Windows with a compatible GPU, you may try **WSL2** for broader feature compatibiliy  
-> See [WSL Wiki](https://github.com/vladmandic/automatic/wiki/WSL) for more details
+> See [WSL Wiki](https://github.com/vladmandic/sdnext/wiki/WSL) for more details
 
 SD.Next supports multiple quantization engines, each with multiple quantization schemes:
 - `TorchAO`: 4 int-based and 3 float-based quantization schemes  
@@ -118,7 +118,7 @@ with optional platform-specific compute-optimization (available only on OpenVINO
 
 - broad platform and GPU support  
 - enable in *Settings -> Compute -> Compress model weights with NNCF*  
-- see [NNCF Wiki](https://github.com/vladmandic/automatic/wiki/NNCF-Compression) for more details  
+- see [NNCF Wiki](https://github.com/vladmandic/sdnext/wiki/NNCF-Compression) for more details  
 
 ## Errors
 

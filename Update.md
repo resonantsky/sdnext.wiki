@@ -31,9 +31,9 @@ Additionally, check status of submodules:
 ## Switching Branch
 
 SD.Next development is done in multiple branches on GitHub:  
-- Stable branch: [master](https://github.com/vladmandic/automatic)  
+- Stable branch: [master](https://github.com/vladmandic/sdnext)  
   Typically updated every several weeks after latest features have been tested  
-- Development branch: [dev](https://github.com/vladmandic/automatic/tree/dev)  
+- Development branch: [dev](https://github.com/vladmandic/sdnext/tree/dev)  
   Updated regularly (e.g. daily) with latest features, fixes and changes  
   This branch always contains latest patches, but it is not fully tested  
   Once we decide on release schedule and consider it as sufficiently stable and tested,  
