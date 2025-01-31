@@ -34,7 +34,7 @@ Some debug information would be too much for regular use, so it can be enabled b
 - `SD_STEPS_DEBUG`: report calculations done to scheduler steps
 - `SD_VAE_DEBUG`: report details on all VAE operations
 
-### networks
+### Networks
 
 - `SD_EN_DEBUG`: report all extra networks operations as they happen
 - `SD_LORA_DEBUG`: increase verbosity of LoRA loading and execution
@@ -70,3 +70,27 @@ SD.Next will collect profiling information from both Python, Torch and CUDA and 
 Example:
   > webui.bat --debug --profile  
   > webui.sh --debug --profile
+
+## Crashes
+
+If **SD.Next** crashes during its code, it will produce traceback in the console output  
+If traceback is not present and process simply exited that typically means that process crashed on the system side and app-level traceback cannot be captured
+
+In that case, please check system logs for more information:
+
+- **Linux**: kernel logs `dmesg -ku`
+- **Windows**: Event Viewer -> *Windows Logs -> Application/System*
+
+## Tracebacks
+
+If runtime error occurs during SD.Next processing, traceback will be printed in the console output  
+Level of information in the traceback can be further increased by setting env variables:
+- `SD_TRACELINES`: number of extra lines to show around the error line
+- `SD_TRACEFRAMES`: number of frames to show in the traceback
+- `SD_TRACEWIDTH`: width of the traceback output
+- `SD_TRACEWRAP`: enable word wrapping in the traceback
+- `SD_TRACEINDENT`: enable indent guides in the traceback
+- `SD_TRACELOCALS`: show local variables in the traceback
+- `SD_TRACEDUNDER`: show dunder variables in the traceback locals
+- `SD_TRACESUNDER`: show single underscore variables in the traceback locals
+- `SD_TRACECOLOR`: enable colorized traceback output
