@@ -72,7 +72,7 @@ Copy and paste the following commands into the Command Prompt window, one at a t
 then  
 `cd automatic`  
 then  
-`webui.bat --use-zluda --debug --autolaunch`
+`.\webui.bat --use-zluda --debug --autolaunch`
 <br /><br />
 
 _Note: ZLUDA functions best in Diffusers Backend, where certain Diffusers-only options are available._  
