@@ -24,8 +24,9 @@ Or use [this link](https://huggingface.co/settings/tokens/new?tokenType=read)
 
 ### Add Token to SD.Next
 
-Go to: *SD.Next -> System -> Settings -> Diffusers*  
+Go to: *SD.Next -> System -> Settings -> Huggingface*  
 - Paste the token in the Huggingface Token field  
+- Click "Apply settings"  
 
 ## Requesting Access
 
