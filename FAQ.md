@@ -64,7 +64,7 @@
 
 ### What is the best sampler to use?
 
-*There isn’t a definitive best, but "DPM++ 2M Karras" is commonly recommended as a reliable general-purpose sampler.*
+*There isn’t a definitive best, but "DPM++ 2M" with "Karras" is commonly recommended as a reliable general-purpose sampler.*
 
 ### How do I organize checkpoint (ckpt) files?
 
