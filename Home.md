@@ -73,6 +73,7 @@ Plus collection of [Benchmarks](Benchmark) to highlight what to expect using dif
 ### User interface
 
 - Changing look & feel using [Themes](Themes)  
+- [Localization](Locale) information
 - List of [Keyboard shortcuts](Hotkeys)
 
 ### Behind-the-scenes
