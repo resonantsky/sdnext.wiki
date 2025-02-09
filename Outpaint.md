@@ -34,13 +34,21 @@ There are several ways to use outpainting
   Select desired size  
   *Note*: Size can be either fixed resolution or scale-by  
 
-Resize outpaint mode is different than normal resize since it does not resize input image directly: instead it creates new image and places original image in the center of newly created larger image with remaining areas marked for outpainting  
-
 > [!NOTE]
-> With resize outpaint, you can use either normal **Select** input or decidated **Outpaint** tab  
-> Difference is how are edges of the image filled before outpaint  
-> Typically standard input is easier while outpaint tab allows for better composition control,  
-> but requires higher denoising strengths to work  
+> Resize outpaint mode is different than normal resize since it does not resize input image directly  
+> Instead it creates new image and places original image in the center of newly created larger image with remaining areas marked for outpainting  
+
+#### Image vs Inpaint Method
+
+With **resize outpaint**, you again have two options:
+- By uploading input image to **Select** tab
+  You will be using *Image-to-Image* outpaint mode  
+  Which will perform seamless integration of outpainted area, but will also modify input content as well  
+  *Note*: when using this mode, you must use prompt that includes description of the original image  
+  to allow it to be blended and avoid replacing it completely  
+- By uploading input image to **Outpaint** tab
+  You will be using *Inpaint-with-Mask* outpaint mode  
+  Which will maintain input image, but will make it more difficult to blend outpainted area  
 
 **Example**:  
 ![Image](https://github.com/user-attachments/assets/cc211750-aa18-4619-b1fe-f12c59503c1d)  
