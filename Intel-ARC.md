@@ -10,7 +10,7 @@
 
 
 > [!NOTE]
-> iGPUs are **not** supported with IPEX, use [OpenVINO](https://github.com/vladmandic/sdnext/wiki/OpenVINO) if you want to use an iGPU.  
+> iGPUs are **not** supported with IPEX, use [OpenVINO](OpenVINO) if you want to use an iGPU.  
 > Having an Intel iGPU can cause conflicts and random errors if you want to use a dedicated Intel GPU with IPEX.  
 > Disable your iGPU (if any, e.g. UHD or Iris Xe) in the device manager.  
 
@@ -21,7 +21,7 @@
 
 - Install [Intel ARC Drivers](https://www.intel.com/content/www/us/en/download/785597/intel-arc-iris-xe-graphics-windows.html)
 - Install [Intel OneAPI Deep Learning Essentials](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html?packages=dl-essentials&dl-essentials-os=windows&dl-lin=offline)
-- Install [Git and Python](https://github.com/vladmandic/sdnext/wiki/Installation#install-python-and-git)
+- Install [Git and Python](Installation#install-python-and-git)
 - Open CMD in a folder you want to install SD.Next
 
 

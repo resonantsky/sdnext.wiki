@@ -12,17 +12,17 @@ StabilityAI's Stable Diffusion 3 family consists of:
 > [!IMPORTANT]
 > Allow gated access
 > This is a gated model, you need to accept the terms and conditions to use it  
-> For more information see [Gated Access Wiki](https://github.com/vladmandic/sdnext/wiki/Gated)
+> For more information see [Gated Access Wiki](Gated)
 
 > [!IMPORTANT]
 > Set offloading
 > Set appropriate offloading setting before loading the model to avoid out-of-memory errors  
-> For more information see [Offloading Wiki](https://github.com/vladmandic/sdnext/wiki/Offload)  
+> For more information see [Offloading Wiki](Offload)  
 
 > [!IMPORTANT]
 > Choose quantization
 > Check compatibility of different quantizations with your platform and GPU!  
-> For more information see [Quantization Wiki](https://github.com/vladmandic/sdnext/wiki/Quantization)  
+> For more information see [Quantization Wiki](Quantization)  
 
 > [!TIP] Use reference models
 > Use of reference models is recommended over manually downloaded models!  

@@ -19,7 +19,7 @@ It is basically a TensorRT / Olive competitor that works with any hardware.
 ### Preparations
 
 - Install the drivers for your device
-- Install [Git and Python](https://github.com/vladmandic/sdnext/wiki/Installation#install-python-and-git)
+- Install [Git and Python](Installation#install-python-and-git)
 - Open CMD in a folder you want to install SD.Next
 
 > [!NOTE]

@@ -10,7 +10,7 @@ After doing that, we decided that we would add everything else under the sun tha
 
 This guide will attempt to explain how to use it so that anyone can understand it and put it to work for themselves.  
 
-Be sure to also check out [the Control resource page](https://github.com/vladmandic/sdnext/wiki/Control) which has more technical information as well as some general tips and suggestions. Its usage information will be merged into this page soon™️.
+Be sure to also check out [the Control resource page](Control-Technical) which has more technical information as well as some general tips and suggestions. Its usage information will be merged into this page soon™️.
 
 We'll start with the... Control Controls!
 
@@ -18,7 +18,7 @@ We'll start with the... Control Controls!
 
 #### Input
 
-The Input control is exactly what it sounds like, it controls what input images (or videos) are contributing to your image generation, by default that is just the image in [Control input pane](https://github.com/vladmandic/sdnext/wiki/control-guide#control-input), however if you select `Separate init image`, another image pane will appear below, allowing you to use that as well.  
+The Input control is exactly what it sounds like, it controls what input images (or videos) are contributing to your image generation, by default that is just the image in the Control input pane, however if you select `Separate init image`, another image pane will appear below, allowing you to use that as well.  
 
 **Note:** When using a Control input image as well as a Init input image, the Init input dominates. Adjusting denoise to >=0.9 is recommended, as that will allow the Control input to balance with the Init input. Higher values will increase the strength of Control input further, giving it dominance.  
 
@@ -69,7 +69,7 @@ The Mask controls are where we start getting into the real meat of Control, not 
 
 - `Auto-mask`: There are three options here, Threshold, Edge, and Greyscale. Each provides a different method of auto-masking your images.
 
-- `Auto-segment`: Just like Auto-mask, we have provided an extensive list of [Auto-segmentation models](https://github.com/vladmandic/sdnext/wiki/control#segmentation-models), they don't require ControlNet to handle the process, but may take a few seconds to process, depending on your GPU.  
+- `Auto-segment`: Just like Auto-mask, we have provided an extensive list of [Auto-segmentation models](Control-Technical#segmentation-models), they don't require ControlNet to handle the process, but may take a few seconds to process, depending on your GPU.  
 
 - `Preview`: You can select the preview type here, we have provided 5 modes, Masked, Binary, Greyscale, Color, and Composite, which is the default.
 

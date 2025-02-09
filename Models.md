@@ -1,7 +1,6 @@
 # Models
 
 List of popular text-to-image generative models with their respective parameters and architecture overview  
-Original URL: <https://github.com/vladmandic/sdnext/wiki/Models>
 
 | Publisher | Model | Version | Size | Diffusion Architecture | Model Params | Text Encoder(s) | TE Params | Auto Encoder | Other |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

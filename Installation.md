@@ -124,4 +124,4 @@ The server is finished launching when the console shows an entry for **"Startup 
 
 #### Python-for-MacOS
 
-[See these instructions for Python on MacOS (and an explanation why it's unique).](https://github.com/vladmandic/sdnext/wiki/MacOS-Python)  
+[See these instructions for Python on MacOS (and an explanation why it's unique).](MacOS-Python)  

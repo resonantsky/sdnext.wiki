@@ -16,17 +16,17 @@ Pick variant that uses less memory as model in original form has very high requi
 > [!IMPORTANT]
 > Allow gated access
 > This is a gated model, you need to accept the terms and conditions to use it  
-> For more information see [Gated Access Wiki](https://github.com/vladmandic/sdnext/wiki/Gated)
+> For more information see [Gated Access Wiki](Gated)
 
 > [!IMPORTANT]
 > Set offloading
 > Set appropriate offloading setting before loading the model to avoid out-of-memory errors  
-> For more information see [Offloading Wiki](https://github.com/vladmandic/sdnext/wiki/Offload)  
+> For more information see [Offloading Wiki](Offload)  
 
 > [!IMPORTANT]
 > Choose quantization
 > Check compatibility of different quantizations with your platform and GPU!  
-> For more information see [Quantization Wiki](https://github.com/vladmandic/sdnext/wiki/Quantization)  
+> For more information see [Quantization Wiki](Quantization)  
 
 > [!TIP]
 > Use reference models
@@ -151,8 +151,8 @@ Link to [Flux Tools](https://blackforestlabs.ai/flux-1-tools/) announcement
 
 To use, go to image or control interface and select *Flux Tools* in scripts  
 All models are auto-downloaded on first use  
-*note*: All models are [gated](https://github.com/vladmandic/sdnext/wiki/Gated) and require acceptance of terms and conditions via web page  
-*recommended*: Enable on-the-fly [quantization](https://github.com/vladmandic/sdnext/wiki/Quantization) or [compression](https://github.com/vladmandic/sdnext/wiki/NNCF-Compression) to reduce resource usage  
+*note*: All models are [gated](Gated) and require acceptance of terms and conditions via web page  
+*recommended*: Enable on-the-fly [quantization](Quantization) or [compression](NNCF-Compression) to reduce resource usage  
 - [Redux](https://huggingface.co/black-forest-labs/FLUX.1-Redux-dev): ~0.1GB  
   works together with existing model and basically uses input image to analyze it and use that instead of prompt  
   *recommended*: low denoise strength levels result in more variety  

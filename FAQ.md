@@ -23,7 +23,7 @@
 ### How do I use an AMD GPU on Windows?
 
 *Add the --use-zluda command-line flag when starting the app.*  
-Checkout the [Zluda wiki](https://github.com/vladmandic/sdnext/wiki//ZLUDA) for more info.  
+Checkout the [Zluda wiki](ZLUDA) for more info.  
 
 ### How can I create large images (e.g., 2048x2048) with limited VRAM?
 

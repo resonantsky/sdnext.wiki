@@ -18,6 +18,11 @@ Those files should not be edited directly as they are auto-generated and will be
 > [!NOTE]
 > Translation is performed using `cli/localize.js` script  
 
+### Editing Localization
+
+In case of bad ML translation or you just want to provide a better alternernative,  
+you can create/edit `hmtl/override_{locale}.json` which only needs to include specific items you want to override  
+
 ### Supported Languages
 
 - `en`: English
