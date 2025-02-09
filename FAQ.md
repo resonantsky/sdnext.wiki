@@ -22,7 +22,8 @@
 
 ### How do I use an AMD GPU on Windows?
 
-*Add the --use-directml command-line flag when starting the app.*
+*Add the --use-zluda command-line flag when starting the app.*  
+Checkout the [Zluda wiki](https://github.com/vladmandic/sdnext/wiki//ZLUDA) for more info.  
 
 ### How can I create large images (e.g., 2048x2048) with limited VRAM?
 
@@ -116,7 +117,3 @@ Disable all user-installed extensions and re-launch SD.Next.
 **Solution:**
 Start SD.Next without any --backend arguments to initialize the variables.
 This issue will be addressed in future updates.
-
-### Which HIP SDK Version Should I Use?
-
-*HIP SDK version 5.7.1 is recommended over version 6.1 due to its superior compatibility and more consistent performance in most scenarios.*
