@@ -42,6 +42,9 @@ If you want to add additional language, you can create a new file with the same 
 ### Selecting Locale
 
 Default locale is auto selected based on browser's language settings,  
-but you can manually select it in *settings -> user interface -> language*
+
+You can manually select it in *settings -> user interface -> language*  
+Or by using CLI parameter `--locale`, for example  
+> `./webui.sh --debug --locale hr`  
 
 For testing purposes, quick-switch is also available by clicking near the top-right corner of the page  
