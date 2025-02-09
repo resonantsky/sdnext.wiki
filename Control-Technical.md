@@ -165,7 +165,7 @@ Reference mode is its own pipeline, so it cannot have multiple units or processo
 - Outpaint mode can be used with image-to-image or controlnet workflows
 - Other unit types such as T2I, XS or Lite do not support outpaint mode
 - Recommendation is to increase denoising strength to at least 0.8 since outpained area is blank and needs to be filled with noise
-- Outpaint folloing input image can be controled by overlap setting - higher overlap and more of original image will be part of the outpaint process
+- Outpaint following input image can be controled by overlap setting - higher overlap and more of original image will be part of the outpaint process
 
 ## Logging  
 

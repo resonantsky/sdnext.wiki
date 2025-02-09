@@ -42,18 +42,19 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - [Getting started](Getting-Started)  
 - Overview of main [features](Features)  
 - Frequently Asked Questions [FAQ](FAQ)  
-- Prompting [guide](Prompting): what is the syntax and how to get the best results  
+- [Prompting](Prompting): what is the syntax and how to get the best results  
 - Networks interface [overview](Networks) and [search](Networks-Search)  
-- What is LoRA and how to use it [guide](LoRA)  
-- Control [how-to](Control-HowTo), [settings](Control-Settings) and [technical](Control-Technical): what is it and how to use it  
-- Detailer [guide](Detailer): how to use it
-- Styles [guide](Styles): how to use them  
-- Wildcards [how-to](Wildcards): use them to your advantage  
-- Reprocess [workflows](Reprocess): why and how to use them  
-- XYZ grid [how-to](XYZ-Grid): expertiment with different parameters  
-- Image [processing](Process) overview: postprocess your existing images  
+- What is [LoRA](LoRA) and how to use it  
+- [Control](Control-HowTo) how-to, [settings](Control-Settings) and [technical](Control-Technical): what is it and how to use it  
+- [Detailer](Detailer) guide: how to use it
+- [Styles](Styles) guide: how to use them  
+- [Wildcards](Wildcards) how-to: use them to your advantage  
+- [Outpainting](Outpaint) step-by-step  
+- [Reprocess](Reprocess) workflow: why and how to use it  
+- [XYZ grid](XYZ-Grid) how-to: expertiment with different parameters  
+- [Image processing](Process) overview: postprocess your existing images  
 - Intro to [IP Adapters](IPAdapter): image guidance  
-- Work with [models](Models-Tab): validate, convert, download, etc.  
+- Work with [Models](Models-Tab): validate, convert, download, etc.  
 - Supported [Video models](Video): recommendations and limitations  
 - Overview of built-in [scripts](Scripts) that provide additional functionality  
 
