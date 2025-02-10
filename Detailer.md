@@ -28,7 +28,10 @@ Settings that apply are:
 
 ### Prompt
 
-If detailer prompt is specified, it will be used, otherwise primary prompt will be used  
+If detailer prompt is specified, it will be used, otherwise primary prompt will be used.
+In case you want to add detailer-specific prompts but also keep the primary prompt, you can use `[prompt]` in the detailer prompt text box to refer to it.
+
+For example, `[prompt]. blue eyes`
 
 ### Multiple Detailers
 
