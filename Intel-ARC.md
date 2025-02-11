@@ -75,13 +75,6 @@ Install the Intel Level Zero Drivers and the packages needed for PyTorch:
 sudo apt install -y intel-opencl-icd libze-intel-gpu1 libze1 libgl1 libglib2.0-0 libgomp1
 ```
 
-Install Python 3.11:
-
-```shell
-sudo add-apt-repository ppa:deadsnakes/ppa -y && sudo apt update
-sudo apt install -y python3.11 python3.11-dev python3.11-venv python3-pip
-```
-
 ### Arch Linux
 
 Install the necessary packages for Arch Linux:
@@ -90,12 +83,13 @@ Install the necessary packages for Arch Linux:
 sudo pacman -S intel-compute-runtime level-zero-headers level-zero-loader base-devel git python-pip python-virtualenv
 ```
 
-Install Python 3.11:
+Install Python 3.12:
 ```shell
-git clone https://aur.archlinux.org/python311.git
-cd python311
+git clone https://aur.archlinux.org/python312.git
+cd python312
 makepkg -si
 cd ..
+export PYTHON=python3.12
 ```
 
 ### Using SD.Next on Linux
@@ -109,7 +103,6 @@ cd automatic
 
 Run SD.Next
 ```shell
-export PYTHON=python3.11
 ./webui.sh --use-ipex
 ```
 
