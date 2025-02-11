@@ -54,7 +54,10 @@ asdf install python 3.10.14
 asdf install python latest
 ```
 
-5. Set the default global version of python. Since you will always want 3.10 for SD.Next, you will want to always specifically use that version.  You will probably want to use the command `python` in most contexts, and `python3.10` for version-specific uses.
+5. Set the default global version of python:
+ 
+Since you will always want 3.10 for SD.Next, you will want to always specifically use that version.
+You will probably want to use the command `python` in most contexts, and `python3.10` for version-specific uses.
 
 ```zsh
 asdf global python 3.12.2 
