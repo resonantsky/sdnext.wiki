@@ -11,11 +11,13 @@ See [models overview](Models) for details on each model, including their archite
 - [NVLabs Sana](https://nvlabs.github.io/Sana/)
 - [AuraFlow](https://huggingface.co/fal/AuraFlow)
 - [AlphaVLLM Lumina-Next-SFT](https://huggingface.co/Alpha-VLLM/Lumina-Next-SFT-diffusers)  
+- [AlphaVLLM Lumina 2](https://github.com/Alpha-VLLM/Lumina-Image-2.0)  
 - [Playground AI](https://huggingface.co/playgroundai/playground-v2-256px-base) *v1, v2 256, v2 512, v2 1024 and latest v2.5*
 - [Tencent HunyuanDiT](https://github.com/Tencent/HunyuanDiT)
 - [OmniGen](https://arxiv.org/pdf/2409.11340)  
 - [Meissonic](https://github.com/viiika/Meissonic)  
 - [Kwai Kolors](https://huggingface.co/Kwai-Kolors/Kolors)  
+- [Ostris Flex.1-Alpha](https://huggingface.co/ostris/Flex.1-alpha)  
 - [CogView 3+](https://huggingface.co/THUDM/CogView3-Plus-3B)
 - [LCM: Latent Consistency Models](https://github.com/openai/consistency_models)
 - [aMUSEd](https://huggingface.co/amused/amused-256) 256 and 512
