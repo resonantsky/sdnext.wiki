@@ -129,8 +129,8 @@ sudo docker run -it \
 ```
 
 > [!NOTE]
-> It will install the necessary libraries at the first run so it will take a while depending on your internet.
-> Resulting docker image will use 1.1 GB disk space (uncompressed) for the docker image and 8 GB for the venv.
+> It will install the necessary libraries at the first run so it will take a while depending on your internet.  
+> Resulting docker image will use 1.1 GB disk space (uncompressed) for the docker image and 8 GB for the venv.  
 
 
 ## Environment Variables
