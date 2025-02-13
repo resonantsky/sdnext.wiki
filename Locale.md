@@ -1,4 +1,4 @@
-# Hints
+# Localization
 
 SD.Next localization system is based on the single JSON file: [html/locale_en.json](https://github.com/vladmandic/sdnext/blob/dev/html/locale_en.json)  
 
