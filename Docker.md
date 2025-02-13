@@ -9,7 +9,11 @@ Other system may require different configurations and base images, but principle
 
 Goal of containerized **SD.Next** is to provide a fully stateless environment that can be easily deployed and scaled  
 
-**SD.Next** docker image is currently not published in docker hub or any other repository since typically each user or organization will have their own customizations and requirements and build process is very simple and fast, typically around ~1min for initial build just couple of seconds for any incremental builds  
+It is recommended to build your own docker image to include any customizations or extensions you may require
+
+Build process is very simple and fast, typically around ~1min for initial build (plus time required to download base image and any dependencies which can take a while depending on your internet connection) to just couple of seconds for any incremental builds using previously cached images  
+
+If you want to skip the build process, you can use [Prebuilt images](#Prebuilt) provided by community members which are offered on best-effort basis  
 
 ## Prerequisites
 
@@ -24,13 +28,14 @@ Goal of containerized **SD.Next** is to provide a fully stateless environment th
 
 ## Build Image
 
-> [!NOTE]
-> Building SDNext docker image is normally only required once and takes between few seconds (using cached image) to ~1.5min (initial build) to complete  
-> First build will also need to download the base image, which can take a while depending on your connection  
-> If you make changes to `Dockerfile` or update **SD.Next**, you will need to rebuild the image  
+First build will also need to download the base image, which can take a while depending on your connection  
+If you make changes to `Dockerfile` or update **SD.Next**, you will need to rebuild the image  
 
 > [!IMPORTANT]
 > Build process should be done on a system where **SD.Next** was started at least once to download all required submodules before docker copy process  
+
+> [!TIP]
+> If you want to include any extensions in the docker image, install/clone them into `/extensions` folder before building the image
 
 ### CUDA
 
@@ -50,6 +55,9 @@ docker build \
 
 ### ROCm
 
+Base image `rocm/dev-ubuntu-24.04` is 3.15GB  
+And full **SD.Next** resulting image is ~23.15GB and contains all required dependencies
+
 ```shell
 SD_FOLDER=/home/sdnext # path to sdnext home folder
 docker build \
@@ -62,6 +70,9 @@ docker build \
 
 ### IPEX
 
+Base image `https://hub.docker.com/_/ubuntu` is 1.1GB  
+And full **SD.Next** resulting image is ~9.1GB and contains all required dependencies
+
 ```shell
 SD_FOLDER=/home/sdnext # path to sdnext home folder
 docker build \
@@ -71,6 +82,33 @@ docker build \
   --file $SD_FOLDER/configs/Dockerfile.ipex \
   $SD_FOLDER
 ```
+
+### OpenVINO
+
+Base image `https://hub.docker.com/_/ubuntu` is 1.1GB  
+And full **SD.Next** resulting image is ~3.6GB  
+
+```shell
+SD_FOLDER=/home/sdnext # path to sdnext home folder
+docker build \
+  --debug \
+  --tag sdnext/sdnext-ipex \
+  --progress=plain \
+  --file $SD_FOLDER/configs/Dockerfile.openvino \
+  $SD_FOLDER
+```
+
+### Prebuilt
+
+SD.Next community members have provided prebuilt docker images for various platforms:  
+- [nVidia CUDA](https://hub.docker.com/r/vladmandic/sdnext-cuda/tags)  
+  tag: `vladmandic/sdnext-cuda:latest` compressed size: 3.98GB  
+- [AMD ROCm](https://hub.docker.com/r/disty0/sdnext-rocm/tags)  
+  tag: `disty0/sdnext-rocm:latest` compressed size: 1.05GB  
+- [Intel IPEX](https://hub.docker.com/r/disty0/sdnext-ipex/tags)  
+  tag: `disty0/sdnext-ipex:latest` compressed size: 0.4GB  
+- [OpenVINO](https://hub.docker.com/r/disty0/sdnext-openvino/tags)  
+  tag: `disty0/sdnext-openvino:latest` compressed size: 0.4GB  
 
 ### Notes
 
@@ -148,9 +186,14 @@ docker run \
   sdnext/sdnext-cuda
 ```
 
+> [!WARNING]
+> Parameter `--gpus all` is required to expose nVidia CUDA GPU from parent host to the container  
+> For other platforms, use refer to official documentation and use appropriate parameters  
+> For example, AMD uses `--device /dev/dri` and `--device /dev/kfd`  
+
 > [!TIP]
 > Param `--detach` will run container in background  
-> If you want troubleshoot startup and see logs in the console directly, remove `--detach`  
+> If you want troubleshoot startup and see logs in the console directly, remove `--detach` parameter  
 
 Typical SDNext container will start in ~6sec and will be ready to accept connections on port `7860`
 
@@ -159,7 +202,10 @@ Typical SDNext container will start in ~6sec and will be ready to accept connect
 If you want to share the containers with others or deploy it on some cloud compute platform,  
 you will need to publish the container to a container registry  
 
-There are many container registries with Docker Hub being the most popular and widely used  
+There are many container registries with [Docker Hub](https://hub.docker.com/) being the most popular and widely used  
+Alternatively, check out [GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry), [AWS ECR](https://aws.amazon.com/ecr/), [Azure ACR](https://learn.microsoft.com/en-us/azure/container-registry/), [Google AR](https://cloud.google.com/artifact-registry/docs), [Quay](https://www.projectquay.io/), etc  
+
+Example using [Docker Hub](https://hub.docker.com/)
 1. Create an account on [Docker Hub](https://hub.docker.com/)
 2. Create a [peronal access token](https://hub.docker.com/settings/security) in your Docker Hub account  
 3. Login to Docker Hub from your terminal  
