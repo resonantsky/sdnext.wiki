@@ -37,7 +37,8 @@ sudo docker run -it \
 ```
 
 > [!NOTE]
-> It will install the necessary libraries at the first run so it will take a while depending on your internet.
+> It will install the necessary libraries at the first run so it will take a while depending on your internet.  
+> Resulting docker image will use 3.2 GB disk space (uncompressed) for the docker image and 20 GB for the venv.
 
 ## ROCm Windows Support
 
