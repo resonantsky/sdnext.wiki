@@ -92,7 +92,7 @@ And full **SD.Next** resulting image is ~3.6GB
 SD_FOLDER=/home/sdnext # path to sdnext home folder
 docker build \
   --debug \
-  --tag sdnext/sdnext-ipex \
+  --tag sdnext/sdnext-openvino \
   --progress=plain \
   --file $SD_FOLDER/configs/Dockerfile.openvino \
   $SD_FOLDER
