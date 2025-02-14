@@ -8,7 +8,6 @@ OpenVINO is an open-source toolkit for optimizing and deploying deep learning mo
 * Supports **INTEL** dGPUs and iGPUs.  
 * Supports **NVIDIA** GPUs.  
 * Supports **CPUs** with **BF16** and **INT8** support.  
-* Supports **Quantization** and **Model Compression**.  
 * Supports multiple devices at the same time using **Hetero Device**.  
 
 It is basically a TensorRT / Olive competitor that works with any hardware.  
@@ -88,8 +87,11 @@ Selecting multiple devices will use multiple devices as a single `HETERO` device
 Using `--device-id` cli argument with the WebUI will use a **GPU** with the specified **Device ID**.  
 Using `--use-cpu openvino` cli argument with the WebUI will use the **CPU**.  
 
+If no device is specified, then the default device that will be used with OpenVINO will be auto detected with the following priority:  
+`GPU` -> `GPU.1` -> `GPU.0` -> Last device in the OpenVINO available devices list (`CPU`)
+
 ## Model Caching
 
-OpenVINO will save compiled models to cache folder so you won't have to compile them again.  
-`OpenVINO disable model caching` option in **Compute Settings** will disable caching.  
+OpenVINO can save compiled models to cache folder so you won't have to compile them again.  
+`OpenVINO disable model caching` option in **Compute Settings** will disable caching. Disable this option to enable caching.  
 `Directory for OpenVINO cache` option in **System Paths** will set a new location for saving OpenVINO caches.  
