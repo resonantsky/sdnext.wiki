@@ -10,7 +10,7 @@
 
 
 > [!NOTE]
-> iGPUs are **not** supported with IPEX, use [OpenVINO](OpenVINO) if you want to use an iGPU.  
+> Iris Xe and older iGPUs are **not** supported with IPEX, use [OpenVINO](OpenVINO) if you want to use an older iGPU.  
 > Having an Intel iGPU can cause conflicts and random errors if you want to use a dedicated Intel GPU with IPEX.  
 > Disable your iGPU (if any, e.g. UHD or Iris Xe) in the device manager.  
 
