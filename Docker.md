@@ -2,9 +2,9 @@
 
 SD.Next includes basic **Dockerfiles** for use with for use with following platforms:  
 - [nVidia CUDA](https://github.com/vladmandic/sdnext/blob/dev/configs/Dockerfile.cuda)  
-- [AMD ROCm](https://github.com/vladmandic/sdnext/blob/dev/configs/Dockerfile.rocm) 
-- [Intel IPEX](https://github.com/vladmandic/sdnext/blob/dev/configs/Dockerfile.ipex) 
-- [OpenVINO](https://github.com/vladmandic/sdnext/blob/dev/configs/Dockerfile.openvino) 
+- [AMD ROCm](https://github.com/vladmandic/sdnext/blob/dev/configs/Dockerfile.rocm)  
+- [Intel IPEX](https://github.com/vladmandic/sdnext/blob/dev/configs/Dockerfile.ipex)  
+- [OpenVINO](https://github.com/vladmandic/sdnext/blob/dev/configs/Dockerfile.openvino)  
 
 Other system may require different configurations and base images, but principle remains the same  
 
