@@ -112,6 +112,15 @@ This section describes how to enable cuDNN.
 (unzip and paste folders upon `path/to/AMD/ROCm/6.2`)
 5. Launch WebUI with environment variable `ZLUDA_NIGHTLY=1`.
 
+#### Flash Attention 2
+
+1. Go to `Compute Settings`.
+2. Change precision type to `FP16`.
+3. Change attention optimization method to `Scaled-Dot-Product`.
+4. Enable Flash attention in SDP options.
+5. Go to `Backend Settings`.
+6. Enable `Deterministic mode`.
+
 ### (experimental) How to enable cuBLASLt
 
 hipBLASLt, the alternative of cuBLASLt for AMDGPUs, hasn't been released on Windows yet.
