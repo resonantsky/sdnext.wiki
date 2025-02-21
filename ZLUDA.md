@@ -28,10 +28,8 @@ ZLUDA is now auto-installed, and automatically added to PATH, when starting webu
 
 ### Install HIP SDK
 
-Install HIP SDK 5.7.1 from <https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html>  
+Install HIP SDK 6.2 from <https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html>  
 So long as your regular AMD GPU driver is up to date, you don't need to install the PRO driver HIP SDK suggests.
-
-_Note: SD.Next supports HIP SDK 6.1.x, but the stability and functionality are not validated yet._
 
 ### Replace HIP SDK library files for unsupported GPU architectures
 
@@ -39,15 +37,17 @@ Go to <https://rocm.docs.amd.com/projects/install-on-windows/en/develop/referenc
 If your GPU model has a ✅ in both columns then skip to [Install SD.Next](#install-sdnext).    
 If your GPU model has an ❌ in the HIP SDK column, or if your GPU isn't listed, follow the instructions below;  
 
-1. Open Windows Explorer and copy and paste `C:\Program Files\AMD\ROCm\5.7\bin\rocblas` into the location bar.  
+1. Open Windows Explorer and copy and paste `C:\Program Files\AMD\ROCm\6.2\bin\rocblas` into the location bar.  
    _(Assuming you've installed the HIP SDK in the default location and Windows is located on C:)._
 2. Make a copy of the `library` folder, for backup purposes.  
-3. Download one of the following files, and unzip them in the original library folder, overwriting any files there.  
-   _Note: Thanks to FremontDango, these alternate libraries for gfx1031 and gfx1032 GPUs are about 50% faster;_  
-   _(Note: You may have to install [7-Zip](https://www.7-zip.org/) to unzip the .7z files.)_  
-   - If you have a 6700, 6700xt, or 6750xt (gfx1031) GPU, download [Optimised_ROCmLibs_gfx1031.7z](https://github.com/brknsoul/ROCmLibs/raw/main/Optimised_ROCmLibs_gfx1031.7z?download=).  
-   - If you have a 6600, 6600xt, or 6650xt (gfx1032) GPU, download [Optimised_ROCmLibs_gfx1032.7z](https://github.com/brknsoul/ROCmLibs/raw/main/Optimised_ROCmLibs_gfx1032.7z?download=).  
-   - For all other unsupported GPUs, download [ROCmLibs.7z](https://github.com/brknsoul/ROCmLibs/raw/main/ROCmLibs.7z?download=).  
+3. Download one of [the unofficial rocBLAS library](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.2.4), and unzip them in the original library folder, overwriting any files there.  
+gfx1010: RX 5700, RX 5700 XT  
+gfx1012: RX 5500, RX 5500 XT  
+gfx1031: RX 6700, RX 6700 XT, RX 6750 XT  
+gfx1032: RX 6600, RX 6600 XT, RX 6650 XT  
+gfx1103: Radeon 780M  
+gfx803: RX 570, RX 580  
+[More...](https://llvm.org/docs/AMDGPUUsage.html#processors)
 4. Open the zip file.
 5. Drag and drop the `library` folder from zip file into `%HIP_PATH%bin\rocblas` (The folder you opened in step 1).
 6. Reboot PC
@@ -95,36 +95,37 @@ If you have problem with ZLUDA after updating SD.Next, upgrading ZLUDA may help.
 
 ※ You may have to wait for a while to compile as the first generation.
 
-### PyTorch 2.4/2.5 (experimental)
+### (experimental) How to enable cuDNN
 
-The major blocker that prevents us to upgrade PyTorch is [hipBLASLt](https://github.com/ROCm/hipBLASLt).
+MIOpen, the alternative of cuDNN for AMDGPUs, hasn't been released on Windows yet.
 
-It haven't been released on Windows yet.
+However, you can enable it with a custom build of MIOpen.
 
-However, there're unofficial builds available.
-
-This section describes how to get the latest PyTorch rather than default (2.3.1).
+This section describes how to enable cuDNN.
 
 1. Install HIP SDK 6.2. If you already have older HIP SDK, uninstall it before installing 6.2.
 2. Remove `.zluda` folder if exists.  
-If you have set `ZLUDA` environment variable, download the latest nightly ZLUDA from [here](https://github.com/lshqqytiger/ZLUDA/releases).  
-If you built ZLUDA yourself, pull latest commits of ZLUDA and rebuild with `--nightly`.
-3. Uninstall PyTorch if installed.
-```
-.\venv\Scripts\activate
-pip uninstall torch torchvision -y
-```
-4. Download and install unofficial hipBLASLt build.  
-[gfx1100, gfx1101, gfx1102, gfx1103, or gfx1150](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.6.2.4/hipblaslt-rocmlibs-for-gfx1100-gfx1101-gfx1102-gfx1103-gfx1150-for.hip6.2.7z)  
-gfx1030 (TBA)
-5. Launch WebUI with environment variable `ZLUDA_NIGHTLY=1`.  
-By default, PyTorch 2.4.1 will be installed.
+※ If you have set `ZLUDA` environment variable, download the latest nightly ZLUDA from [here](https://github.com/lshqqytiger/ZLUDA/releases).  
+※ If you built ZLUDA yourself, pull latest commits of ZLUDA and rebuild with `--nightly`.
+3. Download and install HIP SDK extension from [here](https://drive.google.com/file/d/1eMbbmg3jH0gilOWzCPqroY99Znj1BvVe/view?usp=sharing).  
+(unzip and paste folders upon `path/to/AMD/ROCm/6.2`)
+4. Launch WebUI with environment variable `ZLUDA_NIGHTLY=1`.
 
-If you need PyTorch 2.5.1, manually install via the commands below.
-```
-./venv/Scripts/activate
-pip install torch==2.5.1 torchvision --index-url https://download.pytorch.org/whl/cu118
-```
+### (experimental) How to enable cuBLASLt
+
+hipBLASLt, the alternative of cuBLASLt for AMDGPUs, hasn't been released on Windows yet.
+
+However, there're unofficial builds available.
+
+This section describes how to enable cuBLASLt.
+
+1. Install HIP SDK 6.2. If you already have older HIP SDK, uninstall it before installing 6.2.
+2. Remove `.zluda` folder if exists.  
+※ If you have set `ZLUDA` environment variable, download the latest nightly ZLUDA from [here](https://github.com/lshqqytiger/ZLUDA/releases).  
+※ If you built ZLUDA yourself, pull latest commits of ZLUDA and rebuild with `--nightly`.
+3. Download and install unofficial hipBLASLt build.  
+[gfx1100, gfx1101, gfx1102, gfx1103, or gfx1150](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.6.2.4/hipblaslt-rocmlibs-for-gfx1100-gfx1101-gfx1102-gfx1103-gfx1150-for.hip6.2.7z)  
+4. Launch WebUI with environment variable `ZLUDA_NIGHTLY=1`.  
 
 ---
 
@@ -139,7 +140,7 @@ pip install torch==2.5.1 torchvision --index-url https://download.pytorch.org/wh
 | Flash Attention | ❌   | ❌      |
 | FFT         | ❓        | ✅      |
 | FFTW        | ❓        | ❌      |
-| DNN         | ❓        | ❌      |
+| DNN         | ❓        | ⚠️      |
 | RTC         | ❓        | ⚠️      |
 | Source Code | Closed   | Opened |
 | Python | <=3.12 | Same as CUDA |
