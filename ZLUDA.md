@@ -112,7 +112,9 @@ This section describes how to enable cuDNN.
 (unzip and paste folders upon `path/to/AMD/ROCm/6.2`)
 5. Launch WebUI with environment variable `ZLUDA_NIGHTLY=1`.
 
-The first generation after settings this will take long time because MIOpen has to find the optimal solution and cache it.
+The first generation will take long time because MIOpen has to find the optimal solution and cache it.
+
+If you get driver crashes, restart webui and try again.
 
 #### Flash Attention 2
 
