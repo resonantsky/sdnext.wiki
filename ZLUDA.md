@@ -103,13 +103,14 @@ However, you can enable it with a custom build of MIOpen.
 
 This section describes how to enable cuDNN.
 
-1. Install HIP SDK 6.2. If you already have older HIP SDK, uninstall it before installing 6.2.
-2. Remove `.zluda` folder if exists.  
+1. Switch to `dev` branch.
+2. Install HIP SDK 6.2. If you already have older HIP SDK, uninstall it before installing 6.2.
+3. Remove `.zluda` folder if exists.  
 ※ If you have set `ZLUDA` environment variable, download the latest nightly ZLUDA from [here](https://github.com/lshqqytiger/ZLUDA/releases).  
 ※ If you built ZLUDA yourself, pull latest commits of ZLUDA and rebuild with `--nightly`.
-3. Download and install HIP SDK extension from [here](https://drive.google.com/file/d/1eMbbmg3jH0gilOWzCPqroY99Znj1BvVe/view?usp=sharing).  
+4. Download and install HIP SDK extension from [here](https://drive.google.com/file/d/1eMbbmg3jH0gilOWzCPqroY99Znj1BvVe/view?usp=sharing).  
 (unzip and paste folders upon `path/to/AMD/ROCm/6.2`)
-4. Launch WebUI with environment variable `ZLUDA_NIGHTLY=1`.
+5. Launch WebUI with environment variable `ZLUDA_NIGHTLY=1`.
 
 ### (experimental) How to enable cuBLASLt
 
