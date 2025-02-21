@@ -112,12 +112,14 @@ This section describes how to enable cuDNN.
 (unzip and paste folders upon `path/to/AMD/ROCm/6.2`)
 5. Launch WebUI with environment variable `ZLUDA_NIGHTLY=1`.
 
+The first generation after settings this will take long time because MIOpen has to find the optimal solution and cache it.
+
 #### Flash Attention 2
 
 1. Go to `Compute Settings`.
 2. Change precision type to `FP16`.
 3. Change attention optimization method to `Scaled-Dot-Product`.
-4. Enable Flash attention in SDP options.
+4. Enable Flash attention and turn Dynamic attention off in SDP options.
 5. Go to `Backend Settings`.
 6. Enable `Deterministic mode`.
 
