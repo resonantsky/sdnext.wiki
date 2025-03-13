@@ -72,11 +72,11 @@ Since LoRA keys vary significantly between tools used to train LoRA as well as L
 support for additional LoRAs will be added as needed - please report any non-functional LoRAs!
 
 Also note that compatibility of LoRA depends on the quantization type!
-If you have issues loading LoRA, try switching your FLUX.1 base model to different quantization type  
+If you have issues loading LoRA, try switching your SD3 base model to different quantization type  
 
 ### All-in-one
 
-Since text encoders and VAE are same between all FLUX.1 models, *using all-in-one safetensors is not recommended* due to large duplication of data  
+Since text encoders and VAE are same between all SD3 models, *using all-in-one safetensors is not recommended* due to large duplication of data  
 
 ### Unet/Transformer
 
@@ -99,7 +99,7 @@ Loading lighter T5 will greatly decrease model resource usage, but may not be co
 
 ### VAE
 
-SD.Next allows changing VAE model used by FLUX.1 on-the-fly  
+SD.Next allows changing VAE model used by SD3 on-the-fly  
 There are no alternative VAE models released, so this setting is mostly for future use  
 
 > [!TIP]
