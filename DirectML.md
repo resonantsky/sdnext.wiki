@@ -6,7 +6,7 @@ SD.Next includes support for PyTorch-DirectML.
 
 Add `--use-directml` on commandline arguments.
 
-For details, go to [Installation](Installation#general-installation).
+For details, go to [Installation](Installation#initial-installation).
 
 ## Performance
 

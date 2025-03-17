@@ -9,7 +9,7 @@ Structure of the file is simple: For each visible UI label, there is a correspon
 {"id":"","label":"Generate","localized":"","hint":"Start processing"}
 ```
 
-See [Localization](Localization) document for more details  
+See [Localization](Locale) document for more details  
 
 ### Editing
 

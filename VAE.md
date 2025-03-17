@@ -20,14 +20,14 @@ All popular image generation models work in compressed in compressed *latent* sp
 
 SD.Next allows to use 3 types of VAE processing:
 - **Full**: use full VAE model  
-  See section on [Choosing a VAE](#Choosing-a-VAE) for more information  
+  See section on [Choosing a VAE](#choosing-a-vae) for more information  
 - **Tiny**: use tiny VAE model  
   Tiny VAE model is a smaller version of the full VAE model and has a reduced memory footprint  
   It is useful for generating images quickly, but may not be as accurate as the full VAE model  
 - **Remote**: use remote VAE model  
   Remote VAE model is a VAE model that is stored on a remote server and accessed over the network  
   It is useful for generating images on a machine with limited memory or processing power  
-  See section on [Remote VAE](#Remote-VAE) for more information
+  See section on [Remote VAE](#remote-vae) for more information
 
 ## Choosing a VAE
 

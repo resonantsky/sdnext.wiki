@@ -1,0 +1,98 @@
+![Last update](https://img.shields.io/github/last-commit/vladmandic/sdnext?svg=true)
+![License](https://img.shields.io/github/license/vladmandic/sdnext?svg=true)
+[![Discord](https://img.shields.io/discord/1101998836328697867?logo=Discord&svg=true)](https://discord.gg/VjvR2tabEX)
+[![Sponsors](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&color=%23fe8e86)](https://github.com/sponsors/vladmandic)
+
+# Welcome to SD.Next
+
+<div align="center">
+<img src="https://github.com/vladmandic/sdnext/raw/master/html/logo-transparent.png" width=320 alt="SD.Next">
+</div>
+
+## Step 1: Installation
+
+- Get started with **SD.Next** by following the [Installation instructions](Installation)  
+- For more details, check out [Advanced installation](Advanced-Install) guide and [Update and Branches](Update) guide  
+- List and explanation of [Command line arguments](CLI-Arguments)
+- Install walkthrough [Video](https://www.youtube.com/watch?v=nWTnTyFTuAs)
+
+> [!NOTE]
+> And for platform specific information, check out  
+> [WSL](WSL) | [Intel Arc](Intel-ARC) | [DirectML](DirectML) | [OpenVINO](OpenVINO) | [ONNX & Olive](ONNX-Runtime) | [ZLUDA](ZLUDA) | [AMD ROCm](AMD-ROCm) | [MacOS](MacOS-Python) | [nVidia](nVidia) | [Docker](Docker)
+
+> [!TIP]
+> If you run into issues, check out [FAQ](FAQ) as well as [Troubleshooting](Troubleshooting) and [Debugging](Debug) guides  
+
+## Step 2: Experiment
+
+SD.Next supports broad range of models: [Supported models](Model-Support) and [Model specs](Models)  
+
+A good starting point is to use built-in Reference model list which includes a variety of models that will be auto-downloaded and configured on first access.
+
+Additionally, you can either download your own models or use built-in [CivitAI](https://civitai.com/models) and [HuggingFace](https://huggingface.co/models?pipeline_tag=text-to-image&sort=trending) models downloader.
+
+> [!TIP]
+> For additional model-specific information, check out  
+> [Stable Diffusion XL](SD-XL) | [Stable Diffusion 3.x](SD3) | [Stable Cascade](Stable-Cascade) | [FLUX.1](FLUX) | [LCM](Using-LCM)
+
+## Step 3: Learn more
+
+### Guides and tutorials
+
+- [Getting started](Getting-Started)  
+- Overview of main [features](Features)  
+- Frequently Asked Questions [FAQ](FAQ)  
+- [Prompting](Prompting): what is the syntax and how to get the best results  
+- Networks interface [overview](Networks) and [search](Networks-Search)  
+- What is [LoRA](LoRA) and how to use it  
+- [Control](Control-HowTo) how-to, [settings](Control-Settings) and [technical](Control-Technical): what is it and how to use it  
+- [Detailer](Detailer) guide: how to use it
+- [Styles](Styles) guide: how to use them  
+- [Wildcards](Wildcards) how-to: use them to your advantage  
+- [Outpainting](Outpaint) step-by-step  
+- [Reprocess](Reprocess) workflow: why and how to use it  
+- [XYZ grid](XYZ-Grid) how-to: expertiment with different parameters  
+- [Image processing](Process) overview: postprocess your existing images  
+- [Image captioning and interrogation](Caption) overview: caption and interrogate your existing images  
+- Intro to [IP Adapters](IPAdapter): image guidance  
+- Work with [Models](Models-Tab): validate, convert, download, etc.  
+- Supported [Video models](Video): recommendations and limitations  
+- Overview of built-in [scripts](Scripts) that provide additional functionality  
+
+### Advanced model handling
+
+Some models may require additional access checks before they can be used: [Gated access](Gated)  
+Learn how to optimize your environemnt: [Performance tuning](Performance-Tuning)  
+Learn how you can manage your resources better:
+
+- [Memory Offloading](Offload)  
+  includes performance notes for different offload options  
+- [Model Quantization](Quantization)  
+- [Model Compression](NNCF-Compression)  
+- [Variable Auto-Encoder](VAE)  
+
+Plus collection of [Benchmarks](Benchmark) to highlight what to expect using different compile and/or device settings: - Compile/device settings  
+
+### User interface
+
+- Changing look & feel using [Themes](Themes)  
+- [Localization](Locale) information
+- List of [Keyboard shortcuts](Hotkeys)
+
+### Behind-the-scenes
+
+If you want to use SD.Next via API or via CLI, check out
+- [Tools examples](CLI-Tools)
+
+If you want to understand more how Stable Diffusion works
+- [Diffusion Pipeline: How it Works](SD-Pipeline-How-it-Works)  
+- [List of Training Methods](SD-Training-Methods)  
+
+And two available backend modes in SD.Next: [Diffusers & Original](Backend)  
+As well as an advanced [Profiling](Profiling) how-to  
+
+## Step 4: Contribute
+
+- [Adding hints](Hints)  
+- [Building custom extensions](Extensions)  
+- [Create user themes](Theme-User)  

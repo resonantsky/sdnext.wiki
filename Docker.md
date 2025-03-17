@@ -14,13 +14,13 @@ It is recommended to build your own docker image to include any customizations o
 
 Build process is very simple and fast, typically around ~1min for initial build (plus time required to download base image and any dependencies which can take a while depending on your internet connection) to just couple of seconds for any incremental builds using previously cached images  
 
-If you want to skip the build process, you can use [Prebuilt images](#Prebuilt) provided by community members which are offered on best-effort basis  
+If you want to skip the build process, you can use [Prebuilt images](#prebuilt) provided by community members which are offered on best-effort basis  
 
 ## Prerequisites
 
 > [!IMPORTANT]
 > If you already have functional Docker on your host, you can skip this section  
-> *See-also*: [#manual-install](Manual Install) example  
+> *See-also*: [Manual-Install](#manual-install) example  
 
 - Docker itself  
   <https://docs.docker.com/get-started/get-docker/>
