@@ -53,6 +53,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - [Reprocess](Reprocess) workflow: why and how to use it  
 - [XYZ grid](XYZ-Grid) how-to: expertiment with different parameters  
 - [Image processing](Process) overview: postprocess your existing images  
+- [Image captioning and interrogation](Caption) overview: caption and interrogate your existing images  
 - Intro to [IP Adapters](IPAdapter): image guidance  
 - Work with [Models](Models-Tab): validate, convert, download, etc.  
 - Supported [Video models](Video): recommendations and limitations  
@@ -68,6 +69,7 @@ Learn how you can manage your resources better:
   includes performance notes for different offload options  
 - [Model Quantization](Quantization)  
 - [Model Compression](NNCF-Compression)  
+- [Variable Auto-Encoder](VAE)  
 
 Plus collection of [Benchmarks](Benchmark) to highlight what to expect using different compile and/or device settings: - Compile/device settings  
 
