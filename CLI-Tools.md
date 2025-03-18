@@ -7,6 +7,8 @@
 - `api-control.py`: run generate using control-interface
 - `api-faceid.py`: run generate using face id
 - `api-pulid.js`: run generate using pulid
+- `api-grid.py`: run generate using text-to-image  
+  while allowing to vary parameters for x and y to create an image grid  
 
 ## Information
 
