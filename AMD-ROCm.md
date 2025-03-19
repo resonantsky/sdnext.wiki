@@ -16,8 +16,11 @@ sudo usermod -a -G render,video $LOGNAME
 
 Simply change the wget line from "noble" to "jammy" if using Ubuntu 22.04.
 
-## Running SD.Next via Docker with ROCm
+## Running SD.Next via Docker
 Checkout the [Docker wiki](https://github.com/vladmandic/sdnext/wiki/Docker) if you want to build a custom Docker image.  
+
+> [!NOTE]
+> Installing ROCm on your system is not required when using Docker as Docker has no access to it anyway.  
 
 Using Docker with a prebuilt image:  
 
