@@ -24,7 +24,7 @@
 - Open CMD in a folder you want to install SD.Next
 
 
-### Using SD.Next
+### Running SD.Next
 
 Open a CMD window and install SD.Next from Github:
 
