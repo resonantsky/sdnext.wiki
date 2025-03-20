@@ -24,7 +24,7 @@ It is basically a TensorRT / Olive competitor that works with any hardware.
 > [!NOTE]
 > Do not mix OpenVINO with your old install. Treat OpenVINO as a seperate backend.  
 
-### Using SD.Next with OpenVINO
+### Running SD.Next with OpenVINO
 
 Install SD.Next from Github:
 
@@ -55,7 +55,7 @@ Linux:
 > [!NOTE]
 > It will install the necessary libraries at the first run so it will take a while depending on your internet.
 
-## Docker Installation
+## Running SD.Next with Docker
 Checkout the [Docker wiki](https://github.com/vladmandic/sdnext/wiki/Docker) if you want to build a custom Docker image.  
 
 
