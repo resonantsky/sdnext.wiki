@@ -89,7 +89,7 @@ cd ..
 export PYTHON=python3.12
 ```
 
-### Using SD.Next on Linux
+### Running SD.Next on Linux
 
 Install SD.Next from Github:
 
