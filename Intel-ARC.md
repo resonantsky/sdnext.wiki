@@ -6,16 +6,13 @@
 - Intel Flex Series  
 - Intel Max Series  
 
-
-
-
 > [!NOTE]
 > Iris Xe and older iGPUs are **not** supported with IPEX, use [OpenVINO](OpenVINO) if you want to use an older iGPU.  
 > Having an Intel iGPU can cause conflicts and random errors if you want to use a dedicated Intel GPU with IPEX.  
 > Disable your iGPU (if any, e.g. UHD or Iris Xe) in the device manager.  
 
 
-## Windows Installation
+## Install Guide for Windows
 
 ### Preparations
 
@@ -43,7 +40,7 @@ Then run SD.Next with this command:
 > [!NOTE]
 > It will install the necessary libraries at the first run so it will take a while depending on your internet.
 
-## Linux and WSL Installation
+## Install Guide for Linux or WSL
 
 > [!NOTE]
 > #### Don't use Linux Kernel 6.8 or 6.9 with Linux!  
