@@ -10,11 +10,39 @@ wget https://repo.radeon.com/amdgpu-install/6.3.2/ubuntu/noble/amdgpu-install_6.
 sudo apt install ./amdgpu-install_6.3.60302-1_all.deb
 sudo amdgpu-install --usecase=rocm
 sudo usermod -a -G render,video $LOGNAME
+```  
+
+Installing git:
+```shell
+sudo apt install git
 ```
 
-### Install Guide for Ubuntu 22.04
+### Install Guide for Ubuntu 22.04  
 
-Simply change the wget line from "noble" to "jammy" if using Ubuntu 22.04.
+Simply change the wget line from "noble" to "jammy" if using Ubuntu 22.04.  
+
+### Running SD.Next with ROCm on Linux  
+
+Install SD.Next from Github:  
+
+```shell
+git clone https://github.com/vladmandic/sdnext
+```
+
+Then enter into the sdnext folder:  
+
+```shell
+cd sdnext
+```
+
+Then run SD.Next with this command:  
+```shell
+./webui.sh --use-rocm
+```
+
+> [!NOTE]
+> It will install the necessary libraries at the first run so it will take a while depending on your internet.  
+
 
 ## Running SD.Next and ROCm with Docker
 Checkout the [Docker wiki](https://github.com/vladmandic/sdnext/wiki/Docker) if you want to build a custom Docker image.  
