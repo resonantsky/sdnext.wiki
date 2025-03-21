@@ -98,7 +98,7 @@ git clone https://github.com/vladmandic/sdnext
 cd automatic
 ```
 
-Run SD.Next
+Run SD.Next:
 ```shell
 ./webui.sh --use-ipex
 ```
