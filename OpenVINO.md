@@ -55,7 +55,7 @@ Linux:
 > [!NOTE]
 > It will install the necessary libraries at the first run so it will take a while depending on your internet.
 
-## Running SD.Next and OpenVINO with Docker
+## Running SD.Next with Docker
 Checkout the [Docker wiki](https://github.com/vladmandic/sdnext/wiki/Docker) if you want to build a custom Docker image.  
 
 
