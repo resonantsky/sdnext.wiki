@@ -21,12 +21,11 @@
 
 - Install [Intel ARC Drivers](https://www.intel.com/content/www/us/en/download/785597/intel-arc-iris-xe-graphics-windows.html)
 - Install [Git and Python](Installation#install-python-and-git)
-- Open CMD in a folder you want to install SD.Next
 
 
 ### Running SD.Next on Windows
 
-Install SD.Next from Github with this command:  
+Open CMD in a folder you want to install SD.Next and install SD.Next from Github with this command:  
 ```shell
 git clone https://github.com/vladmandic/sdnext
 ```
