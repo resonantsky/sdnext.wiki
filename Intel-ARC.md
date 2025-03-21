@@ -52,7 +52,7 @@ Then run SD.Next with this command:
 > 
 > *Updating kernel is not necessary for WSL as it is using the Windows GPU drivers instead.  
 
-### Ubuntu / WSL
+### Install Guide for Ubuntu Linux or Ubuntu with WSL
 
 Following Ubuntu instructions are for Ubuntu 24.04.  
 Install the base packages:
@@ -74,7 +74,7 @@ Install the Intel Level Zero Drivers and the packages needed for PyTorch:
 sudo apt install -y intel-opencl-icd libze-intel-gpu1 libze1 libgl1 libglib2.0-0 libgomp1
 ```
 
-### Arch Linux
+### Install Guide for Arch Linux
 
 Install the necessary packages for Arch Linux:
 
