@@ -25,7 +25,7 @@
 
 ### Running SD.Next on Windows
 
-Open CMD in a folder you want to install SD.Next and install SD.Next from Github with this command:  
+Open the CMD in a folder you want to install SD.Next and install SD.Next from Github with this command:  
 ```shell
 git clone https://github.com/vladmandic/sdnext
 ```
