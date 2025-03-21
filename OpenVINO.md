@@ -19,23 +19,22 @@ It is basically a TensorRT / Olive competitor that works with any hardware.
 
 - Install the drivers for your device
 - Install [Git and Python](Installation#install-python-and-git)
-- Open CMD in a folder you want to install SD.Next
 
 > [!NOTE]
 > Do not mix OpenVINO with your old install. Treat OpenVINO as a seperate backend.  
 
 ### Running SD.Next with OpenVINO
 
-Install SD.Next from Github:
+Open CMD in a folder you want to install SD.Next and install SD.Next from Github with this command:  
 
 ```shell
 git clone https://github.com/vladmandic/sdnext
 ```
 
-Then enter into the automatic folder:
+Then enter into the sdnext folder:
 
 ```shell
-cd automatic
+cd sdnext
 ```
 
 Then start WebUI with this command:
