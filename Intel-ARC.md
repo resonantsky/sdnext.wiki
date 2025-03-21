@@ -26,14 +26,17 @@
 
 ### Running SD.Next on Windows
 
-Open a CMD window and install SD.Next from Github:
-
+Open a CMD window and install SD.Next from Github:  
 ```shell
 git clone https://github.com/vladmandic/sdnext
-cd automatic
 ```
 
-Then run SD.Next:
+Then enter into the sdnext folder:  
+```shell
+cd sdnext
+```
+
+Then run SD.Next with this command:  
 ```
 .\webui.bat --use-ipex
 ```
