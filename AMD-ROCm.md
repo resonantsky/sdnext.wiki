@@ -23,14 +23,12 @@ Simply change the wget line from "noble" to "jammy" if using Ubuntu 22.04.
 
 ### Running SD.Next with ROCm on Linux  
 
-Install SD.Next from Github:  
-
+Open the terminal in a folder you want to install SD.Next and install SD.Next from Github with this command:  
 ```shell
 git clone https://github.com/vladmandic/sdnext
 ```
 
 Then enter into the sdnext folder:  
-
 ```shell
 cd sdnext
 ```
