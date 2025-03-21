@@ -13,9 +13,9 @@ sudo amdgpu-install --usecase=rocm
 sudo usermod -a -G render,video $LOGNAME
 ```  
 
-Install git:
+Install git and python:
 ```shell
-sudo apt install git
+sudo apt install git python3 python3-dev python3-venv python3-pip
 ```
 
 ### Install Guide for Ubuntu 22.04  
