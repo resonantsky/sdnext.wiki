@@ -25,7 +25,7 @@ It is basically a TensorRT / Olive competitor that works with any hardware.
 
 ### Running SD.Next with OpenVINO
 
-Open CMD in a folder you want to install SD.Next and install SD.Next from Github with this command:  
+Open CMD / Terminal in a folder you want to install SD.Next and install SD.Next from Github with this command:  
 
 ```shell
 git clone https://github.com/vladmandic/sdnext
