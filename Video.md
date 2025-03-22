@@ -1,46 +1,77 @@
 # Video
 
-Video models are large and resource intensive  
-Biggest resource issue is final decode, since they are typically design to decode entire generated video at once to achieve temporal consistency  
-To reduce resource requirements, reduce number of generated frames and/or resolution  
+SD.Next supports video creation using top-level **Video tab**  
+Supoport includes **T2V: text-to-video** and **I2V: image-to-video**  
 
-SD.Next support for video models is relatively basic with further optimizations pending community interest  
-Any future optimizations would likely have to go into partial loading and excecution instead of offloading inactive parts of the model  
+> [!TIP]
+> Latest video models use LLMs for prompting and due to that requires very long and descriptive prompt  
+
+## Supported models
+
+SD.Next supports following models out-of-the-box:
+- [Hunyuan](https://huggingface.co/Tencent/HunyuanVideo): *HunyuanVideo, FastHunyuan, SkyReels* | *T2V, I2V*  
+- [WAN21](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers): *1.3B, 14B* | *T2V, I2V*  
+- [LTXVideo](https://huggingface.co/Lightricks/LTX-Video): *0.9.0, 0.9.1, 0.9.5* | *T2V, I2V*  
+- [CogVideoX](https://huggingface.co/THUDM/CogVideoX-5b): *2B, 5B* | *T2V, I2V*  
+- [Allegro](https://huggingface.co/rhymes-ai/Allegro): *T2V*  
+- [Mochi1](https://huggingface.co/genmo/mochi-1-preview): *T2V*  
+- [Latte1](https://huggingface.co/maxin-cn/Latte-1): *T2V
+
+> [!Note]
+> All models are auto-downloaded upon first use  
+> Download location uses *system paths -> huggingface* folder  
+
+> [!TIP]
+> Each model may require specific resolution or parameters to produce quality results  
+> This also includes advanced paramters such as *Sampler shift* which would during normal text-to-image be considered not required to tweak  
+> See individual model's author notes for recommendations on parameters  
+
+### Legacy models
+
+Additional video models are available as individually selectable scripts in either text or image interfaces  
+
+- [Stable Video Diffusion](https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt), Base, XY 1.0 and XT 1.1
+- [VGen](https://huggingface.co/ali-vilab/i2vgen-xl)  
+- [AnimateDiff](https://github.com/guoyww/animatediff/)  
+
+### LoRA
+
+SD.Next includes LoRA support for *Hunyuan, LTX, WAN, Mochi, Cog*  
+
+## Optimizations
 
 > [!WARNING]
 > Any use on GPUs below 16GB and systems below 48GB RAM is experimental
 
-> [!NOTE]
-> Latest video models use LLMs for prompting and due to that requires very long and descriptive prompt  
+### Offloading 
 
-> [!TIP]
-> You may need to enable sequential offload for maximum gpu memory savings or use balanced offload with maximally reduced min/max watermarks
+Enable offloading so model components can be moved in and out of VRAM as needed  
+Most models support all offloading types: **Balanced**, **Model** and **Sequential**  
+However, balanced offload may lead to *CPU vs CUDA* errors with some models, in which case try other offloading types  
 
-> [!TIP]
-> Optionally enable pre-quantization using bnb for additional memory savings  
+### Quantization
 
-## Supported models
+Enable on-the-fly quantization during load in *Settings -> Quantization* for additional memory savings  
+- **BnB**
+- **TorchAO**
+- **Optimum-Quanto**
 
-All video models are available as individually selectable scripts in either text or image interfaces  
+You can enable quantization for both or either **Transformers** and **Text-Encoder** separately  
+- Most T2V and I2V models support on-the-fly quantization of transformers module  
+- Most T2V support quantization of text-encoder while I2V model may not due to inability to quantize image vectors  
 
-- [Stable Video Diffusion](https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt)  
-  support for base, xt 1.0 and xt 1.1
-- [CogVideoX](https://huggingface.co/THUDM/CogVideoX-5b)  
-  support for 2B and 5B text-to-video and 5B image-to-video  
-- [Lightricks LTX-Video](https://huggingface.co/Lightricks/LTX-Video)  
-  model size: 27.75gb  
-  support for text-to-video and image-to-video
-  *refrence values*: steps 50, width 704, height 512, frames 161, guidance scale 3.0  
-- [Hunyuan Video](https://huggingface.co/tencent/HunyuanVideo)  
-  model size: 40.92gb  
-  support for text-to-video, to use
-  *refrence values*: steps 50, width 1280, height 720, frames 129, guidance scale 6.0  
-- [Genmo Mochi.1 Preview](https://huggingface.co/genmo/mochi-1-preview)  
-  model size: 68.87gb  
-  support for text-to-video, to use
-  *refrence values*: steps 64, width 848, height 480, frames 19, guidance scale 4.5  
-- [VGen](https://huggingface.co/ali-vilab/i2vgen-xl)  
-- [AnimateDiff](https://github.com/guoyww/animatediff/)  
+### Decoding
+
+Instead of using full VAE that is packaged with the model itself to decode final frames, SD.Next supports use of Tiny VAE as well as ability to use Remote VAE to decode video
+
+- **Tiny VAE**: support for *Hunyuan, WAN, Mochi*  
+- **Remote VAE**: support for *Hunyuan*  
+
+### Processing
+
+SD.Next supports two types of optional processing acceleration:  
+- [FasterCache](https://huggingface.co/papers/2410.19355): support for *Hunyuan, Mochi, Latte, Allegro, Cog*  
+- [PyramidAttentionBroadcast](https://huggingface.co/papers/2408.12588): support for *Hunyuan, Mochi, Latte, Allegro, Cog*  
 
 ## Interpolation
 
