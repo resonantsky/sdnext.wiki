@@ -70,7 +70,7 @@ In the Location Bar, type `cmd`, then hit [Enter]. This will open a Command Prom
 Copy and paste the following commands into the Command Prompt window, one at a time;  
 `git clone https://github.com/vladmandic/sdnext`  
 then  
-`cd automatic`  
+`cd sdnext`  
 then  
 `.\webui.bat --use-zluda --debug --autolaunch`
 <br /><br />
