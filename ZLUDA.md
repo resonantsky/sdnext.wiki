@@ -101,7 +101,7 @@ If you have problem with ZLUDA after updating SD.Next, upgrading ZLUDA may help.
 
 Speed-up: ★★★☆☆  
 VRAM: ★★★★☆  
-Stability: ★★★★☆  
+Stability: ★★★☆☆  
 
 MIOpen, the alternative of cuDNN for AMDGPUs, hasn't been released on Windows yet.
 
