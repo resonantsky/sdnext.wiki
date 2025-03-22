@@ -95,7 +95,13 @@ If you have problem with ZLUDA after updating SD.Next, upgrading ZLUDA may help.
 
 ※ You may have to wait for a while to compile as the first generation.
 
-### (experimental) How to enable cuDNN
+## Experimental features
+
+### How to enable cuDNN
+
+Speed-up: ★★★☆☆  
+VRAM: ★★★★☆  
+Stability: ★★★★☆  
 
 MIOpen, the alternative of cuDNN for AMDGPUs, hasn't been released on Windows yet.
 
@@ -116,16 +122,11 @@ The first generation will take long time because MIOpen has to find the optimal 
 
 If you get driver crashes, restart webui and try again.
 
-#### Flash Attention 2
+### How to enable cuBLASLt
 
-1. Go to `Compute Settings`.
-2. Change precision type to `FP16`.
-3. Change attention optimization method to `Scaled-Dot-Product`.
-4. Enable Flash attention and turn Dynamic attention off in SDP options.
-5. Go to `Backend Settings`.
-6. Enable `Deterministic mode`.
-
-### (experimental) How to enable cuBLASLt
+Speed-up: ★☆☆☆☆  
+VRAM: ★☆☆☆☆  
+Stability: ★★☆☆☆  
 
 hipBLASLt, the alternative of cuBLASLt for AMDGPUs, hasn't been released on Windows yet.
 
@@ -141,6 +142,20 @@ This section describes how to enable cuBLASLt.
 [gfx1100, gfx1101, gfx1102, gfx1103, or gfx1150](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.6.2.4/hipblaslt-rocmlibs-for-gfx1100-gfx1101-gfx1102-gfx1103-gfx1150-for.hip6.2.7z)  
 4. Launch WebUI with environment variable `ZLUDA_NIGHTLY=1`.  
 
+### How to enable triton
+
+Speed-up: ★★★★★  
+VRAM: ★★★★☆  
+Stability: ★★★★☆  
+
+Using triton, you can enable `torch.compile`, Flash Attention 2, and Sage Attention.
+
+1. Download triton wheel from [here](https://github.com/lshqqytiger/triton/releases/tag/85ffce9c).  
+2. Install via pip.  
+```
+pip install --upgrade path/to/triton-3.0.0+git85ffce9c-cp311-cp311-win_amd64.whl filelock
+```
+
 ---
 
 ## Comparison (DirectML)
@@ -151,12 +166,12 @@ This section describes how to enable cuBLASLt.
 | VRAM Usage  | More     | Less   |
 | VRAM GC     | ❌        | ✅      |
 | Traning     | *        | ✅      |
-| Flash Attention | ❌   | ❌      |
+| Flash Attention | ❌   | ✅      |
 | FFT         | ❓        | ✅      |
 | FFTW        | ❓        | ❌      |
 | DNN         | ❓        | ⚠️      |
-| RTC         | ❓        | ⚠️      |
-| Source Code | Closed   | Opened |
+| RTC         | ❓        | ✅      |
+| Source Code | Closed-source   | Open-source |
 | Python | <=3.12 | Same as CUDA |
 
 ❓: unknown  
