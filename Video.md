@@ -31,7 +31,7 @@ SD.Next supports following models out-of-the-box:
 | Hunyuan | SkyReels | T2V | 25.0GB+15GB | 960x544 | Euler FlowMatch | Frames:97 CFG:1.0 True:6.0 Steps:50 | N/A |
 | Hunyuan | SkyReels | I2V | 25.0GB+15GB| 960x544 | Euler FlowMatch | Frames:97 CFG:1.0 True:6.0 Steps:50 | N/A |
 | WAN21 | WAN 2.1 1.3B | T2V | 28.2GB | 832x480 | UniPC | Frames:81 CFG:5.0 Steps:50 | N/A |
-| WAN21 | WAN 2.1 14B | T2V | | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | N/A |
+| WAN21 | WAN 2.1 14B | T2V | 78.1GB | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | N/A |
 | WAN21 | WAN 2.1 14B 480p | I2V | | 832x480 | UniPC | Frames:81 CFG:5.0 Steps:50 | TBD: offloading |
 | WAN21 | WAN 2.1 14B 720p | I2V | | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | TBD: offloading |
 | LTXVideo | LTXVideo 0.9.0 | T2V |  | 704x480 | Euler FlowMatch | Frames:161 Steps:50 | N/A | 

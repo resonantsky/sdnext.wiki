@@ -14,8 +14,10 @@ List of popular text-to-image generative models with their respective parameters
 | StabilityAI | Stable Cascade | Lite | 4.97GB | Multi-stage UNet | 0.7B + 1.0B | CLiP ViT-G | 0.69B | 42x VQE | |
 | Black Forest Labs | Flux | 1 Dev/Schnell| 32.93GB | MMDiT | 11.9B | CLiP ViT-L + T5-XXL | 0.12B + 4.769B | 16ch VAE | |
 | Ostris | Flex | 1 Alpha| 25.65GB | MMDiT | 4.0B | CLiP ViT-L + T5-XXL | 0.12B + 2.95B | 16ch VAE | |
-| NVLabs | Sana | 1600M | 12.63GB | MMDiT | 1.60B | Gemma2 | 2.61B | DC-AE | |
-| NVLabs | Sana | 600M | 7.51GB | MMDiT | 0.59B | Gemma2 | 2.61B | DC-AE | |
+| NVLabs | Sana | 1.5 1.6B | 9.49GB | MMDiT | 1.60B | Gemma2 | 2.61B | DC-AE | |
+| NVLabs | Sana | 1.5 4.8B | 15.58GB | MMDiT | 4.72B | Gemma2 | 2.61B | DC-AE | |
+| NVLabs | Sana | 1.0 1600M | 12.63GB | MMDiT | 1.60B | Gemma2 | 2.61B | DC-AE | |
+| NVLabs | Sana | 1.0 600M | 7.51GB | MMDiT | 0.59B | Gemma2 | 2.61B | DC-AE | |
 | FAL | AuraFlow | 0.3 | 31.90GB | MMDiT | 6.8B | UMT5 | 12.1B | VAE | |
 | AlphaVLLM | Lumina | Next SFT | 8.67GB | DiT | 1.7B | Gemma | 2.5B | VAE | LM |
 | AlphaVLLM | Lumina | 2 | 20.75GB | DiT | 2.61B | Gemma-2 | 2.61B | 16ch VAE | LM |
