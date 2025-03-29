@@ -51,6 +51,7 @@ Some debug information would be too much for regular use, so it can be enabled b
 - `SD_NAMEGEN_DEBUG`: report all filename generation operations as they happen
 - `SD_PULID_DEBUG`: debug logging for pulid operations
 - `SD_PREVIEW_DEBUG`: debug logging for live preview operations
+- `SD_LLM_DEBUG`: debug logging for LLM operations
 
 Example *Windows*:
   > set SD_PROCESS_DEBUG=true  

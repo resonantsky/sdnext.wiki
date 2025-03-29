@@ -18,6 +18,9 @@ SD.Next includes built-in prompt enhancer that uses LLM to enhance your prompts:
 - Support quantization and offloading  
 - Advanced options: `max tokens, sampling, temperature, repetition penalty`
 
+> [!WARNING]
+> If SD.Next detected censored output, it will print warning in the log file and return original prompt  
+
 > [!NOTE]
 > Any model hosted on huggingface in original format should work  
 > as long as it implements standard `transformers.AutoModelForCausalLM` interface
@@ -26,14 +29,19 @@ SD.Next includes built-in prompt enhancer that uses LLM to enhance your prompts:
 > Not all model architecture are supported for `gguf` format  
 > Typically `gguf` support is added slightly later than `transformers` support  
 
+> [!TIP]
+> Debug logging can be enabled using `SD_LLM_DEBUG=true` env variable  
+
 ## Custom models
 
 Can be used to define any model that is not included in predefined list
 
-*Example*: standard huggingface model
+### Example: standard huggingface model
+
 - Model repo: `nidum/Nidum-Gemma-3-4B-it-Uncensored`
 
-*Example*: gguf model hosted on huggingface  
+### Example: gguf model hosted on huggingface  
+
 - Model repo: `meta-llama/Llama-3.2-1B-Instruct`  
   Link to original model repo on huggingface, required so that SD.Next can download components not present in `gguf` file such as tokenizer  
 - Model GGUF: `mradermacher/Llama-3.2-1B-Instruct-Uncensored-i1-GGUF`  
