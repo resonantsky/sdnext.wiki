@@ -43,6 +43,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - Overview of main [features](Features)  
 - Frequently Asked Questions [FAQ](FAQ)  
 - [Prompting](Prompting): what is the syntax and how to get the best results  
+- [Prompt enhancement](Prompt-Enhance): use LLM to automatically enhance your prompts  
 - Networks interface [overview](Networks) and [search](Networks-Search)  
 - What is [LoRA](LoRA) and how to use it  
 - [Control](Control-HowTo) how-to, [settings](Control-Settings) and [technical](Control-Technical): what is it and how to use it  
@@ -56,7 +57,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - [Image captioning and interrogation](Caption) overview: caption and interrogate your existing images  
 - Intro to [IP Adapters](IPAdapter): image guidance  
 - Work with [Models](Models-Tab): validate, convert, download, etc.  
-- Supported [Video models](Video): recommendations and limitations  
+- Supported [Video](Video) models: recommendations and limitations  
 - Overview of built-in [scripts](Scripts) that provide additional functionality  
 
 ### Advanced model handling
