@@ -33,7 +33,7 @@
   So patching should never be done globally on in a way that breaks other extensions  
 - **Running platform specific code**:
   Not everyone runs the same OS or compute backend and using platform or hardware specific code or relying on packages which are not cross-platform is just bad  
-  For example, never use platform specific designators such as `torch.to('cuda')` or `torch.float16`, always use well-defined server variables such as `device.device` and `device.dtype`  
+  For example, never use platform specific designators such as `torch.to('cuda')` or `torch.float16`, always use well-defined server variables such as `devices.device` and `devices.dtype`  
 - **Assuming values**:
   Never assume values, always check a well-defined variable what is the current value and handle it accordingly
   For example, extension may not be installed in `/extensions` folder, it may be relocated to a different folder
