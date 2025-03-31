@@ -148,19 +148,18 @@ Speed-up: ★★★★★
 VRAM: ★★★★☆  
 Stability: ★★★★☆  
 
-Using triton, you can enable `torch.compile`, Flash Attention 2, and Sage Attention.
+Using triton, you can enable `torch.compile` and Flash Attention 2.
 
-1. Download triton wheel from [here](https://github.com/lshqqytiger/triton/releases/tag/2b248f14).  
-Note: download cp311 for Python 3.11 and cp310 for 3.10.
-2. Install via pip.  
+1. Prepare Python 3.11 environment.
+2. Switch to dev branch.
 ```
-pip install --upgrade path/to/triton-3.0.0+git2b248f14-cp311-cp311-win_amd64.whl filelock
+git switch dev
 ```
-or
+3. Download triton wheel from [here](https://github.com/lshqqytiger/triton/releases/tag/421dd5ab).  
+4. Install via pip.
 ```
-pip install --upgrade path/to/triton-3.0.0+git2b248f14-cp310-cp310-win_amd64.whl filelock
+pip install --upgrade path/to/triton-3.3.0+git421dd5ab-cp311-cp311-win_amd64.whl setuptools
 ```
-for Python 3.10.
 
 ---
 
