@@ -73,6 +73,14 @@ Example:
   > webui.bat --debug --profile  
   > webui.sh --debug --profile
 
+## Monitoring
+
+SD.Next memory usage can be monitored using `--monitor PERIOD` flag in which case,  
+it will print detailed memory statistics for both CPU and GPU ever n seconds  
+
+Example:
+  > webui.sh --debug --monitor
+
 ## Crashes
 
 If **SD.Next** crashes during its code, it will produce traceback in the console output  
