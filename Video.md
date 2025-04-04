@@ -113,9 +113,9 @@ See [VAE](VAE) for more details
 
 SD.Next supports two types of optional processing acceleration:  
 - [FasterCache](https://huggingface.co/papers/2410.19355)  
-  support for *Hunyuan, Mochi, Latte, Allegro, Cog*  
+  support for *Hunyuan, Mochi, Latte, Allegro, Cog, WanDB, LTX*  
 - [PyramidAttentionBroadcast](https://huggingface.co/papers/2408.12588)  
-  support for *Hunyuan, Mochi, Latte, Allegro, Cog*  
+  support for *Hunyuan, Mochi, Latte, Allegro, Cog, WanDB, LTX*  
 
 ## Interpolation
 
