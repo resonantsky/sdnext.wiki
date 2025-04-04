@@ -109,14 +109,13 @@ However, you can enable it with a custom build of MIOpen.
 
 This section describes how to enable cuDNN.
 
-1. Switch to `dev` branch.
-2. Install HIP SDK 6.2. If you already have older HIP SDK, uninstall it before installing 6.2.
-3. Remove `.zluda` folder if exists.  
+1. Install HIP SDK 6.2. If you already have older HIP SDK, uninstall it before installing 6.2.
+2. Remove `.zluda` folder if exists.  
 ※ If you have set `ZLUDA` environment variable, download the latest nightly ZLUDA from [here](https://github.com/lshqqytiger/ZLUDA/releases).  
 ※ If you built ZLUDA yourself, pull latest commits of ZLUDA and rebuild with `--nightly`.
-4. Download and install HIP SDK extension from [here](https://drive.google.com/file/d/1eMbbmg3jH0gilOWzCPqroY99Znj1BvVe/view?usp=sharing).  
+3. Download and install HIP SDK extension from [here](https://drive.google.com/file/d/1eMbbmg3jH0gilOWzCPqroY99Znj1BvVe/view?usp=sharing).  
 (unzip and paste folders upon `path/to/AMD/ROCm/6.2`)
-5. Launch WebUI with environment variable `ZLUDA_NIGHTLY=1`.
+4. Launch WebUI with command line arguments `--use-zluda --use-nightly`.
 
 The first generation will take long time because MIOpen has to find the optimal solution and cache it.
 
@@ -140,7 +139,7 @@ This section describes how to enable cuBLASLt.
 ※ If you built ZLUDA yourself, pull latest commits of ZLUDA and rebuild with `--nightly`.
 3. Download and install unofficial hipBLASLt build.  
 [gfx1100, gfx1101, gfx1102, gfx1103, or gfx1150](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.6.2.4/hipblaslt-rocmlibs-for-gfx1100-gfx1101-gfx1102-gfx1103-gfx1150-for.hip6.2.7z)  
-4. Launch WebUI with environment variable `ZLUDA_NIGHTLY=1`.  
+4. Launch WebUI with command line arguments `--use-zluda --use-nightly`.  
 
 ### How to enable triton
 
@@ -151,12 +150,8 @@ Stability: ★★★★☆
 Using triton, you can enable `torch.compile` and Flash Attention 2.
 
 1. Prepare Python 3.11 environment.
-2. Switch to dev branch.
-```
-git switch dev
-```
-3. Download triton wheel from [here](https://github.com/lshqqytiger/triton/releases/tag/421dd5ab).  
-4. Install via pip.
+2. Download triton wheel from [here](https://github.com/lshqqytiger/triton/releases/tag/421dd5ab).  
+3. Install via pip.
 ```
 pip install --upgrade path/to/triton-3.3.0+git421dd5ab-cp311-cp311-win_amd64.whl setuptools
 ```
