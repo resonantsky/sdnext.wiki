@@ -66,6 +66,8 @@ Some models may require additional access checks before they can be used: [Gated
 Learn how to optimize your environemnt: [Performance tuning](Performance-Tuning)  
 Learn how you can manage your resources better:
 
+- [Custom Loader](Loader)  
+  how to load any known model with custom components  
 - [Memory Offloading](Offload)  
   includes performance notes for different offload options  
 - [Model Quantization](Quantization)  
