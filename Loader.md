@@ -1,6 +1,6 @@
 # Custom Model Loader
 
-- in *Models -> Custom*
+- in *Models -> Loader*
 - Can be used to load any known diffusion model with default or custom model components
 
 ## Model Type
@@ -18,9 +18,10 @@ Valid model repo on huggingface is required to access base model config
 
 ## Loadable Components
 
-Any model component that is marked as loadable can be overriden  
-If neither local or remote values are set, default from model repo will be used  
-Any loadable model component with set value will be loaded from that value  
+> [!NOTE]
+> Any model component that is marked as loadable can be overriden  
+> If neither local or remote values are set, default from model repo will be used  
+> Any loadable model component with set value will be loaded from that value  
 
 ### Local vs Remote
 
@@ -36,3 +37,9 @@ Any loadable model component with set value will be loaded from that value
 
 - Can be used to enable quantization when loading each individual component
 - Quant settings will be used from *settings -> quantization*  
+
+## Receipe
+
+Model receipe can be saved to JSON file for later use
+
+> [!WARNING] Load/Save receipe is not yet implemented
