@@ -48,6 +48,7 @@ SD.Next supports multiple quantization engines, each with multiple quantization 
 - `BitsAndBytes` 3 float-based quantization schemes  
 - `Optimium.Quanto` 3 int-based and 2 float-based quantizations schemes  
 - `GGUF` with pre-quantized weights  
+- `NNCF` 1 int-based quantizations scheme  
 
 > [!IMPORTANT]
 > Not all quantization engines are available on all platforms, see notes below for details!  
