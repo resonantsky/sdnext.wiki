@@ -76,5 +76,5 @@ It is also the single most processing and memory intensive step in image generat
   However, if you're running out of VRAM and system decided to swap it to RAM, it may easily take a 10x longer time to finish. It is recommended to disallow system RAM->VRAM swapping.  
 
 - *Image generation fails with out-of-memory error*  
-  VAE decode is the single most memory intensive step in image generation and can result in large memory usage. If you cannot process images due to memory constraints, try using a smaller VAE model or reducing the resolution of the images. Note that running *refine* or *hires* steps will require more memory than the initial *generate* step - simply because they typically run at higher resolution.  
+  VAE decode is the single most memory intensive step in image generation and can result in large memory usage. If you cannot process images due to memory constraints, try enabling VAE Tiling or reducing the resolution of the images. Note that running *refine* or *hires* steps will require more memory than the initial *generate* step - simply because they typically run at higher resolution.  
  
