@@ -32,8 +32,8 @@ SD.Next supports following models out-of-the-box:
 | Hunyuan | SkyReels | I2V | 25.0GB+15GB| 960x544 | Euler FlowMatch | Frames:97 CFG:1.0 True:6.0 Steps:50 | N/A |
 | WAN21 | WAN 2.1 1.3B | T2V | 28.2GB | 832x480 | UniPC | Frames:81 CFG:5.0 Steps:50 | N/A |
 | WAN21 | WAN 2.1 14B | T2V | 78.1GB | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | N/A |
-| WAN21 | WAN 2.1 14B 480p | I2V | | 832x480 | UniPC | Frames:81 CFG:5.0 Steps:50 | TBD: offloading |
-| WAN21 | WAN 2.1 14B 720p | I2V | | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | TBD: offloading |
+| WAN21 | WAN 2.1 14B 480p | I2V | | 832x480 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
+| WAN21 | WAN 2.1 14B 720p | I2V | | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
 | LTXVideo | LTXVideo 0.9.0 | T2V |  | 704x480 | Euler FlowMatch | Frames:161 Steps:50 | N/A | 
 | LTXVideo | LTXVideo 0.9.0 | I2V |  | 704x480 | Euler FlowMatch | Frames:161 Steps:50 | N/A | 
 | LTXVideo | LTXVideo 0.9.1 | T2V | 24.1GB | 704x512 | Euler FlowMatch | Frames:161 CFG:3 Steps:50 | N/A |
@@ -47,7 +47,7 @@ SD.Next supports following models out-of-the-box:
 | CogVideoX | CogVideoX 1.5 5B | I2V | | 1360x768 | Cog DDIM | Frames:81 CFG:6.0 Steps:50| Issue: blank output |
 | Allegro | Allegro | T2V | 24.7GB | 1280x720 | Euler a | Frames:88 CFG:7.5 Steps=100 | Issue: blank output |
 | Mochi | Mochi1 | T2V | 23.4GB | 512x512 | Euler FlowMatch | Frames:16 CFG:7.5 Steps:50 | N/A |
-| Latte | Latte1 | T2V | 23.4GB | 512x512 | DDIM | Frames:16 CFG:7.5 Steps:50 | Issue: dtype mismatch |
+| Latte | Latte1 | T2V | 23.4GB | 512x512 | DDIM | Frames:16 CFG:7.5 Steps:50 | |
 
 > [!TIP]
 > Each model may require specific resolution or parameters to produce quality results  
