@@ -24,6 +24,10 @@ StabilityAI's Stable Diffusion 3 family consists of:
 > Check compatibility of different quantizations with your platform and GPU!  
 > For more information see [Quantization Wiki](Quantization)  
 
+> [!WARNING]
+> Regardless of offloading settings, the entire model must be loaded into RAM before it can be used
+> Look at the total model size in the table and make sure you have enough RAM to load the model  
+
 > [!TIP] Use reference models
 > Use of reference models is recommended over manually downloaded models!  
 > Simply select it from *Networks -> Models -> Reference*  

@@ -75,7 +75,13 @@ See [LoRA](LoRA) for more details
 ## Optimizations
 
 > [!WARNING]
-> Any use on GPUs below 16GB and systems below 48GB RAM is experimental
+> Any use on GPUs below 16GB and systems below 48GB RAM is experimental  
+
+### Memory
+
+Offloading helps by moving data between system RAM and GPU VRAM memory as needed  
+However, there is no way around requirement that entire model must be loaded into RAM before it can be used  
+Look at the total model size in the table and make sure you have enough RAM to load the model  
 
 ### Offloading 
 
