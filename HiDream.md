@@ -19,10 +19,7 @@ Difference between variants is recommended number of steps:
 
 > [!IMPORTANT]
 > Due to size (over 25B params in 58GB), offloading and on-the-fly quantization are pretty much a necessity  
-
-Running HiDream on 16GB GPU is possible with *BnB-NF4* or *Quanto-Int4* quantization and default Balanced offload settings  
-
-> [!IMPORTANT]
+> Running HiDream on <16GB GPU is possible with *BnB-NF4* or *Quanto-Int4* quantization and default Balanced offload settings  
 > Note that you must pick quantization methods that are compatible with your GPU and platform  
 
 > [!NOTE]
