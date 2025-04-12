@@ -3,33 +3,35 @@
 Additional models will be added as they become available and there is public interest in them  
 See [models overview](Models) for details on each model, including their architecture, complexity and other info  
 
-- [RunwayML Stable Diffusion](https://github.com/Stability-AI/stablediffusion/) 1.x and 2.x *(all variants)*
-- [StabilityAI Stable Diffusion XL](https://github.com/Stability-AI/generative-models), [StabilityAI Stable Diffusion 3.0](https://stability.ai/news/stable-diffusion-3-medium) Medium, [StabilityAI Stable Diffusion 3.5](https://huggingface.co/stabilityai/stable-diffusion-3.5-large) Medium, Large, Large Turbo
-- [StabilityAI Stable Video Diffusion](https://huggingface.co/stabilityai/stable-video-diffusion-img2vid) Base, XT 1.0, XT 1.1
-- [StabilityAI Stable Cascade](https://github.com/Stability-AI/StableCascade) *Full* and *Lite*
-- [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Dev, Schnell  
-- [NVLabs Sana](https://nvlabs.github.io/Sana/)
-- [AuraFlow](https://huggingface.co/fal/AuraFlow)
+- [RunwayML Stable Diffusion](https://github.com/Stability-AI/stablediffusion/) 1.x and 2.x *(all variants)*  
+- [StabilityAI Stable Diffusion XL](https://github.com/Stability-AI/generative-models), [StabilityAI Stable Diffusion 3.0](https://stability.ai/news/stable-diffusion-3-medium) Medium, [StabilityAI Stable Diffusion 3.5](https://huggingface.co/stabilityai/stable-diffusion-3.5-large) Medium, Large, Large Turbo  
+- [StabilityAI Stable Video Diffusion](https://huggingface.co/stabilityai/stable-video-diffusion-img2vid) Base, XT 1.0, XT 1.1  
+- [StabilityAI Stable Cascade](https://github.com/Stability-AI/StableCascade) Full and Lite  
+- [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Dev and Schnell  
+- [NVLabs Sana](https://nvlabs.github.io/Sana/) 1.0 and 1.5  
+- [AuraFlow](https://huggingface.co/fal/AuraFlow)  
 - [AlphaVLLM Lumina-Next-SFT](https://huggingface.co/Alpha-VLLM/Lumina-Next-SFT-diffusers)  
 - [AlphaVLLM Lumina 2](https://github.com/Alpha-VLLM/Lumina-Image-2.0)  
-- [Playground AI](https://huggingface.co/playgroundai/playground-v2-256px-base) *v1, v2 256, v2 512, v2 1024 and latest v2.5*
-- [Tencent HunyuanDiT](https://github.com/Tencent/HunyuanDiT)
+- [Playground AI](https://huggingface.co/playgroundai/playground-v2-256px-base) v1, v2 256, v2 512, v2 1024 and latest v2.5
+- [Tencent HunyuanDiT](https://github.com/Tencent/HunyuanDiT)  
 - [OmniGen](https://arxiv.org/pdf/2409.11340)  
 - [Meissonic](https://github.com/viiika/Meissonic)  
 - [Kwai Kolors](https://huggingface.co/Kwai-Kolors/Kolors)  
 - [Ostris Flex.1-Alpha](https://huggingface.co/ostris/Flex.1-alpha)  
-- [CogView 3+](https://huggingface.co/THUDM/CogView3-Plus-3B)
-- [LCM: Latent Consistency Models](https://github.com/openai/consistency_models)
-- [aMUSEd](https://huggingface.co/amused/amused-256) 256 and 512
-- [Segmind Vega](https://huggingface.co/segmind/Segmind-Vega), [Segmind SSD-1B](https://huggingface.co/segmind/SSD-1B), [Segmind SegMoE](https://github.com/segmind/segmoe) *SD and SD-XL*, [Segmind SD Distilled](https://huggingface.co/blog/sd_distillation) *(all variants)*
-- [Kandinsky](https://github.com/ai-forever/Kandinsky-2) *2.1 and 2.2 and latest 3.0*
-- [PixArt-α XL 2](https://github.com/PixArt-alpha/PixArt-alpha) *Medium and Large*, [PixArt-Σ](https://github.com/PixArt-alpha/PixArt-sigma)
-- [Warp Wuerstchen](https://huggingface.co/blog/wuertschen)
-- [Tsinghua UniDiffusion](https://github.com/thu-ml/unidiffuser)
-- [DeepFloyd IF](https://github.com/deep-floyd/IF) *Medium and Large*
-- [ModelScope T2V](https://huggingface.co/damo-vilab/text-to-video-ms-1.7b)
-- [BLIP-Diffusion](https://dxli94.github.io/BLIP-Diffusion-website/)
-- [KOALA 700M](https://github.com/youngwanLEE/sdxl-koala)
-- [VGen](https://huggingface.co/ali-vilab/i2vgen-xl)
-- [SDXS](https://github.com/IDKiro/sdxs)
-- [Hyper-SD](https://huggingface.co/ByteDance/Hyper-SD)
+- [CogView 3+](https://huggingface.co/THUDM/CogView3-Plus-3B)  
+- [LCM: Latent Consistency Models](https://github.com/openai/consistency_models)  
+- [aMUSEd](https://huggingface.co/amused/amused-256) 256 and 512  
+- [Segmind Vega](https://huggingface.co/segmind/Segmind-Vega), [Segmind SSD-1B](https://huggingface.co/segmind/SSD-1B), [Segmind SegMoE]  (https://github.com/segmind/segmoe) *SD and SD-XL*, [Segmind SD Distilled](https://huggingface.co/blog/sd_distillation) *(all variants)*  
+- [Kandinsky](https://github.com/ai-forever/Kandinsky-2) 2.1, 2.2, 3.0  
+- [PixArt-α XL 2](https://github.com/PixArt-alpha/PixArt-alpha) Medium and Large
+- [PixArt-Σ](https://github.com/PixArt-alpha/PixArt-sigma)  
+- [Warp Wuerstchen](https://huggingface.co/blog/wuertschen)  
+- [Tsinghua UniDiffusion](https://github.com/thu-ml/unidiffuser)  
+- [DeepFloyd IF](https://github.com/deep-floyd/IF) Medium and Large  
+- [ModelScope T2V](https://huggingface.co/damo-vilab/text-to-video-ms-1.7b)  
+- [BLIP-Diffusion](https://dxli94.github.io/BLIP-Diffusion-website/)  
+- [KOALA 700M](https://github.com/youngwanLEE/sdxl-koala)  
+- [VGen](https://huggingface.co/ali-vilab/i2vgen-xl)  
+- [SDXS](https://github.com/IDKiro/sdxs)  
+- [Hyper-SD](https://huggingface.co/ByteDance/Hyper-SD)  
+- [HiDream-I1](https://huggingface.co/HiDream-ai/HiDream-I1-Full) *Full, Dev, Fast  

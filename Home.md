@@ -33,7 +33,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 
 > [!TIP]
 > For additional model-specific information, check out  
-> [Stable Diffusion XL](SD-XL) | [Stable Diffusion 3.x](SD3) | [Stable Cascade](Stable-Cascade) | [FLUX.1](FLUX) | [LCM](Using-LCM)
+> [Stable Diffusion XL](SD-XL) | [Stable Diffusion 3.x](SD3) | [Stable Cascade](Stable-Cascade) | [FLUX.1](FLUX) | [HiDream](HiDream) | [LCM](Using-LCM)
 
 ## Step 3: Learn more
 
