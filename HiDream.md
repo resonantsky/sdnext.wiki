@@ -39,9 +39,9 @@ Difference between variants is recommended number of steps:
   and model will be auto-downloaded on first use  
 
 > [!IMPORTANT]
-> Do not attempt to assemble a full model by loading all individual components  
-> That may be how some other apps are designed to work, but its not how SD.Next works  
-> Always load full model and then replace individual components as needed  
+> **Llama-3.1-8b-instruct** LLM model used by HiDream is a gated model!  
+> You need to request access from the authors to use it  
+> See [Gated Wiki](Gated) for more information  
 
 ## Text Encoders
 
