@@ -46,8 +46,8 @@ Quantization can be done in multiple ways:
 SD.Next supports multiple quantization engines, each with multiple quantization schemes:
 - `BitsAndBytes` 3 float-based quantization schemes  
 - `Optimium.Quanto` 3 int-based and 2 float-based quantization schemes  
-- `NNCF` 1 int8-based quantization scheme  
 - `TorchAO`: 4 int-based and 3 float-based quantization schemes  
+- `NNCF` 1 int8-based quantization scheme  
 - `GGUF` with pre-quantized weights  
 
 > [!IMPORTANT]
@@ -111,8 +111,7 @@ Limitations:
 
 ### NNCF
 
-NNCF provides full cross-platform storage-only quantization (referred to as model compression)  
-with optional platform-specific compute-optimization (available only on OpenVINO platform)  
+NNCF provides full cross-platform storage-only quantization (referred to as model compression) for PyTorch platform and more quantization schemes and compute optimizations for OpenVINO platform  
 
 > [!NOTE]
 > Advantage of **NNCF** is that it does work on any platform: if you're having issues with `optimum-quanto` or `bitsandbytes`, try it out!  
