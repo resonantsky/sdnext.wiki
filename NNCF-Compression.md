@@ -2,7 +2,7 @@
 
 ## Usage
 
-1. Go into `Compute Settings`  
+1. Go into `Quantization Settings`  
 2. Enable the Quantization options under the `NNCF` menu  
 3. Reload the model  
 
