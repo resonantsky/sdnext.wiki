@@ -44,11 +44,11 @@ Quantization can be done in multiple ways:
 > See [WSL Wiki](WSL) for more details
 
 SD.Next supports multiple quantization engines, each with multiple quantization schemes:
-- `TorchAO`: 4 int-based and 3 float-based quantization schemes  
 - `BitsAndBytes` 3 float-based quantization schemes  
-- `Optimium.Quanto` 3 int-based and 2 float-based quantizations schemes  
+- `Optimium.Quanto` 3 int-based and 2 float-based quantization schemes  
+- `NNCF` 1 int8-based quantization scheme  
+- `TorchAO`: 4 int-based and 3 float-based quantization schemes  
 - `GGUF` with pre-quantized weights  
-- `NNCF` 1 int-based quantizations scheme  
 
 > [!IMPORTANT]
 > Not all quantization engines are available on all platforms, see notes below for details!  
