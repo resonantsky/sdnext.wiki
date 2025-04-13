@@ -4,7 +4,7 @@
 
 0. Use Diffusers backend. `Execution & Models` -> `Execution backend`
 1. Go into `Compute Settings`  
-2. Enable `Compress Model weights with NNCF` options  
+2. Enable the Quantization options under the `NNCF` menu  
 3. Reload the model.  
 
 **Note:**
