@@ -117,7 +117,7 @@ NNCF provides full cross-platform storage-only quantization (referred to as mode
 > Advantage of **NNCF** is that it does work on any platform: if you're having issues with `optimum-quanto` or `bitsandbytes`, try it out!  
 
 - broad platform and GPU support  
-- enable in *Settings -> Compute -> Compress model weights with NNCF*  
+- enable in *Settings -> Quantization Settings -> NNCF*  
 - see [NNCF Wiki](NNCF-Compression) for more details  
 
 ## Errors
