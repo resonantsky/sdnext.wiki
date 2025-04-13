@@ -82,14 +82,13 @@ Limitations:
 - requires `torch>=2.4.0`  
   if you're running older torch, you can try upgrading it or running sdnext with `--reinstall` flag  
 - not compatible with balanced offload  
-- not supported with Zluda since Zluda does not support torch 2.4  
 
 ### TorchAO
 
 TorchAO is available for quantization on-the-fly during model load as well as post-load quantization  
 Limitations:  
 - Requires `torch>=2.5.0`  
-- int4 based quantization cannot be used with any offload method.  
+- int4 based quantization cannot be used with any offload method  
 
 ### GGUF
 
