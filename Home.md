@@ -73,6 +73,7 @@ Learn how you can manage your resources better:
 - [Model Quantization](Quantization)  
 - [Model Compression](NNCF-Compression)  
 - [Variable Auto-Encoder](VAE)  
+- [Nunchaku](Nunchaku) how to use for faster inference  
 
 Plus collection of [Benchmarks](Benchmark) to highlight what to expect using different compile and/or device settings: - Compile/device settings  
 

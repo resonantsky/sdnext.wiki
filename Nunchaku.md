@@ -1,0 +1,89 @@
+# Nunchaku
+
+[Nunchaku](https://github.com/mit-han-lab/nunchaku/blob/main/README.md) is a high-performance inference engine from [MIT-Han-Lab](https://github.com/mit-han-lab) optimized for 4-bit neural networks
+Nunchaku uses novel 4-bit [SVDQuant](https://github.com/mit-han-lab/deepcompressor/tree/main/examples/diffusion) quantization via [DeepCompressor](https://github.com/mit-han-lab/deepcompressor)
+
+> [!IMPORTANT]
+> Nunchaku is supported *only* on **CUDA** platforms using **Turing/Ampere/Ada/Blackwell** GPUs
+
+## Install
+
+SD.Next will attempt to auto-install pre-built wheels when possible,  
+but if you encounter issues, see [Manual build](#manual-build) section  
+
+## Configure
+
+To enable Nunchaku support, set appropriate quantization options in *Settings -> Quantization*  
+- **Enable for modules**: enable or disable Nunchaku for specific modules  
+  Currently supports Transformers and TE  
+- **Nunchaku attention**: this overrides current attention module with Nunchaku's custom fp16 attention mechanism  
+
+### Support
+
+At the moment, Nunchaku supports following models:
+- **FLUX.1**, both *Dev* and *Schnell* variants  
+
+### Notes
+
+Nunchaku is **EXPERIMENTAL** and many normal features are not supported yet:
+- Batch size  
+- LoRA support  
+- Model unload causes memory leaks  
+
+Nunchaku is compatible with some advanced features like:
+- Para-attention First-block-cache
+
+## Manual build
+
+### Official docs
+
+<https://github.com/mit-han-lab/nunchaku/blob/main/README.md#build-from-source>
+
+> [!NOTE]
+> Requires `CUDA` dev installation with `NVCC`  
+> Build process will take a while, so be patient  
+
+### Quick-steps
+```shell
+cd sdnext
+source venv/bin/activate
+cd ..
+git clone https://git clone https://github.com/mit-han-lab/nunchaku
+cd nunchaku
+git submodule init
+git submodule update
+pip install torch torchvision torchaudio ninja wheel sentencepiece protobuf
+python setup.py develop
+```
+
+```log
+Found nvcc version: 12.6.85
+Detected SM targets: ['89']
+running develop
+...
+Adding nunchaku 0.2.0+torch2.6 to easy-install.pth file
+Installed /home/vlado/branches/nunchaku
+Processing dependencies for nunchaku==0.2.0+torch2.6
+...
+Finished processing dependencies for nunchaku==0.2.0+torch2.6
+```
+
+> python
+```shell
+>>> import sys
+>>> import platform
+>>> import torch
+>>> sys.version_info
+sys.version_info(major=3, minor=12, micro=3, releaselevel='final', serial=0)
+>>> platform.system()
+'Linux'
+>>> torch.__version__
+'2.6.0+cu126'
+>>> torch.version.cuda
+'12.6'
+>>> torch.cuda.get_device_name(0)
+'NVIDIA GeForce RTX 4090'
+>>> import nunchaku
+>>> nunchaku.__path__
+['/home/vlado/dev/nunchaku/nunchaku']
+```

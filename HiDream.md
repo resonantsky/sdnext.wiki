@@ -17,33 +17,31 @@ Difference between variants is recommended number of steps:
 - Remote VAE feature  
 - TAE Live-preview feature  
 
-> [!IMPORTANT]
+> [!IMPORTANT]  
 > Due to size (over 25B params in 58GB), offloading and on-the-fly quantization are pretty much a necessity  
 > Running HiDream on <16GB GPU is possible with *BnB-NF4* or *Quanto-Int4* quantization and default Balanced offload settings  
 > Note that you must pick quantization methods that are compatible with your GPU and platform  
 
 > [!NOTE]
-> Set offloading
-> Set appropriate offloading setting before loading the model to avoid out-of-memory errors  
+> Set appropriate **offloading** setting before loading the model to avoid out-of-memory errors  
 > For more information see [Offloading Wiki](Offload)  
 
 > [!NOTE]
-> Choose quantization
-> Check compatibility of different quantizations with your platform and GPU!  
+> Check compatibility of different **quantizations** with your platform and GPU!  
 > For more information see [Quantization Wiki](Quantization)  
 
-> [!TIP]
-> Use reference models
-> Use of reference models is recommended over manually downloaded models!  
+> [!IMPORTANT]
+> Use **reference models**  
 > Simply select it from *Networks -> Models -> Reference*  
-  and model will be auto-downloaded on first use  
+> and model will be auto-downloaded on first use  
+> Manually downloaded models in either `safetensors` or `gguf` formats are currently not supported  
 
 > [!IMPORTANT]
 > **Llama-3.1-8b-instruct** LLM model used by HiDream is a gated model!  
 > You need to request access from the authors to use it  
 > See [Gated Wiki](Gated) for more information  
 
-## Text Encoders
+## Text Encoders 
 
 HiDream utilizes 4 text-encoders: *clip-l, clip-g, t5-1.1-xxl, llama-3.1-8b-instruct* for total of **8.3B** parameters  
 
