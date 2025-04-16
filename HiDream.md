@@ -34,6 +34,13 @@ Difference between variants is recommended number of steps:
 > Use **reference models**  
 > Simply select it from *Networks -> Models -> Reference*  
 > and model will be auto-downloaded on first use  
+
+Location of downloaded model is:
+- `hugginface` folder is used for individual components: transformers, t5 text-encoder and llama llm
+- `diffusers` folder is used for the main model
+Exact location of both folders can be found in *Settings -> System Paths*
+
+> [!WARNING]
 > Manually downloaded models in either `safetensors` or `gguf` formats are currently not supported  
 
 > [!IMPORTANT]
