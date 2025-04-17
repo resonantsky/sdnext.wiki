@@ -25,23 +25,41 @@ Compare total memory requirements and end-to-end performance for **SD-3.5-Large*
 
 ## Using Quantized Models
 
-Quantization can be done in multiple ways:
-- on-the-fly by quantizing on-the-fly during model load  
-  available by selecting *settings -> quantization* for some quantization types  
-  sometimes referred to as `pre` mode
-- by quantizing immediately after model load  
-  available by selecting *settings -> quantization* for all quantization types  
-  sometimes referred to as `post` mode
-- by simply loading a pre-quantized model  
-  quantization type will be auto-determined at the start of the load  
-- during model training itself  
-  out-of-scope for this document  
+Quantization can be done in multiple ways:  
+- On-the-fly by quantizing on-the-fly during model load  
+  Available by selecting *settings -> quantization* for some quantization types  
+  Sometimes referred to as `pre` mode  
+  *This is recommended for most users!*
+- By quantizing immediately after model load  
+  Available by selecting *settings -> quantization* for all quantization types  
+  Sometimes referred to as `post` mode  
+- By simply loading a pre-quantized model  
+  Quantization type will be auto-determined at the start of the load  
+- During model training itself  
+  Out-of-scope for this document  
+
+## On-the-Fly Quantization  
+
+On-the-fly quantization is available for `BitsAndBytes`, `Optimum.Quanto` and `TorchAO` quantization methods  
+and can be configured in *Settings -> Quantization Settings*  
+
+You can specify quantization for each model component:
+- **Model**  
+  This is a shortcut, it basically means "select quantization to entire model"  
+- **Transformer**  
+  Applies to quantization to main model DiT transformer, for example in SD3.5, HiDream, etc.  
+  Does not apply to UNET as in SD15/SDXL as its not recommended for quantization  
+- **Text-encoder**  
+  Applies to T5-like text-encoders, for example in SD35, FLUX.1, HiDream, etc.  
+- **VAE**  
+  Typically quantization of VAE module is not recommended  
+- **LLM**  
+  Used by models that rely on LLM for secondary text encoding as well as VLM models during captioning and interrogate and prompt enhance features  
+  
+You can mix-and-match quantization types for each model component
+For example, you can use `BitsAndBytes` for the **transformer** and `Optimum.Quanto` for the **llm**
 
 ## Quantization Engines
-
-> [!TIP]
-> If you're on Windows with a compatible GPU, you may try **WSL2** for broader feature compatibiliy  
-> See [WSL Wiki](WSL) for more details
 
 SD.Next supports multiple quantization engines, each with multiple quantization schemes:
 - `BitsAndBytes` 3 float-based quantization schemes  
@@ -54,6 +72,10 @@ SD.Next supports multiple quantization engines, each with multiple quantization 
 > Not all quantization engines are available on all platforms, see notes below for details!  
 > Using any quantization engine for the first time may result in failure as required libraries are downloaded and installed  
 > Restart SD.Next and try again if you encounter any issues  
+
+> [!TIP]
+> If you're on Windows with a compatible GPU, you may try **WSL2** for broader feature compatibiliy  
+> See [WSL Wiki](WSL) for more details
 
 ### BitsAndBytes
 
@@ -98,7 +120,7 @@ Limitations:
 However, without GGML, GGUF provides storage-only quantization which means that every operation needs to be upcast to current device precision before execution (typically FP16 or BF16) which comes with a significant performance overhead.
 
 > [!WARNING]
-> Right now, all popular T2I inference UIs *(SD.Next, Forge, ComfyUI, InvokeAI etc.)* are using GGUF as storage-only and as such usage of GGUF is not recommended!  
+> Right now, all popular T2I inference UIs *(SD.Next, Forge, ComfyUI, InvokeAI etc.)* are using GGUF as *storage-only* and as such usage of GGUF is not recommended!  
 
 - `gguf` supports wide range of quantization types and is not platform or GPU dependent  
 - `gguf` does not provide native GPU kernels which means that `gguf` is purely a *storage optimization*  

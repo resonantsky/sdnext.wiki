@@ -3,6 +3,8 @@
 [Nunchaku](https://github.com/mit-han-lab/nunchaku/blob/main/README.md) is a high-performance inference engine from [MIT-Han-Lab](https://github.com/mit-han-lab) optimized for 4-bit neural networks
 Nunchaku uses novel 4-bit [SVDQuant](https://github.com/mit-han-lab/deepcompressor/tree/main/examples/diffusion) quantization via [DeepCompressor](https://github.com/mit-han-lab/deepcompressor)
 
+Nunchaku can speed up inference by **2-5x** compared to standard 16-bit or 8-bit models!
+
 > [!IMPORTANT]
 > Nunchaku is supported *only* on **CUDA** platforms using **Turing/Ampere/Ada/Blackwell** GPUs
 
@@ -21,7 +23,8 @@ To enable Nunchaku support, set appropriate quantization options in *Settings ->
 ### Support
 
 At the moment, Nunchaku supports following models:
-- **FLUX.1**, both *Dev* and *Schnell* variants  
+- **FLUX.1** both *Dev* and *Schnell* variants  
+- **SANA** *1.0-1600M* variant  
 
 ### Notes
 
