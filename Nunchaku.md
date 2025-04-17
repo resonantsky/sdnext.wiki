@@ -22,15 +22,25 @@ To enable Nunchaku support, set appropriate quantization options in *Settings ->
 
 ### Support
 
-At the moment, Nunchaku supports following models:
+At the moment, Nunchaku supports following models:  
 - **FLUX.1** both *Dev* and *Schnell* variants  
 - **SANA** *1.0-1600M* variant  
+- **T5** *XXL* variant text-encoder  
+  as used by SD35, FLUX.1, HiDream models  
+
+> [!IMPORTANT]
+> SD.Next will auto-download Nunchaku's prequantized modules as needed on first access  
+> Since Nunchaku replaces model's DiT module with a custom pre-quantized one, any model fine-tune will be ignored  
+
+> [!NOTE]
+> For FLUX.1 Nunchaku supports multiple base modeles:
+> - Black-Forrest FLUX.1 Dev and Schnell  
+> - Shuttle Jaguar finetune  
 
 ### Notes
 
-Nunchaku is **EXPERIMENTAL** and many normal features are not supported yet:
-- Batch size  
-- Model unload causes memory leaks  
+> [!WARNING]
+> Nunchaku is **EXPERIMENTAL** and many normal features are not supported yet
 
 Nunchaku is compatible with some advanced features like:
 - **LoRA** loading  
@@ -38,13 +48,17 @@ Nunchaku is compatible with some advanced features like:
 - **Para-attention** first-block-cache  
   enable in *Settings -> Pipeline modifiers*  
 
+Unsupported and/or known limitations:
+- Batch size  
+- Model unload causes memory leaks  
+
 ## Manual build
 
 ### Official docs
 
 <https://github.com/mit-han-lab/nunchaku/blob/main/README.md#build-from-source>
 
-> [!NOTE]
+> [!WARNING]
 > Requires `CUDA` dev installation with `NVCC`  
 > Build process will take a while, so be patient  
 
