@@ -27,11 +27,13 @@ At the moment, Nunchaku supports following models:
 
 Nunchaku is **EXPERIMENTAL** and many normal features are not supported yet:
 - Batch size  
-- LoRA support  
 - Model unload causes memory leaks  
 
 Nunchaku is compatible with some advanced features like:
-- Para-attention First-block-cache
+- **LoRA** loading  
+  however, Nunchaku uses custom LoRA loader so not all LoRAs may be supported  
+- **Para-attention** first-block-cache  
+  enable in *Settings -> Pipeline modifiers*  
 
 ## Manual build
 
