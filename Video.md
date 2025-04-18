@@ -40,6 +40,8 @@ SD.Next supports following models out-of-the-box:
 | LTXVideo | LTXVideo 0.9.1 | I2V | 24.1GB | 704x512 | Euler FlowMatch | Frames:161 CFG:3 Steps:50 | N/A |
 | LTXVideo | LTXVideo 0.9.5 | T2V | 24.8GB | 768x512 | Euler FlowMatch | Frames:161 Steps:40 | N/A | 
 | LTXVideo | LTXVideo 0.9.5 | I2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:40 | N/A | 
+| LTXVideo | LTXVideo 0.9.6 2B | T2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:50 | N/A | 
+| LTXVideo | LTXVideo 0.9.6 2B Distilled | T2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:8 | N/A | 
 | CogVideoX | CogVideoX 1.0 2B | T2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | N/A |
 | CogVideoX | CogVideoX 1.0 5B | T2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | N/A |
 | CogVideoX | CogVideoX 1.0 5B | I2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | N/A |

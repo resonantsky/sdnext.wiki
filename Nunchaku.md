@@ -63,15 +63,22 @@ Unsupported and/or known limitations:
 
 ## Manual build
 
-### Official docs
-
-<https://github.com/mit-han-lab/nunchaku/blob/main/README.md#build-from-source>
+### Install CUDA
 
 > [!WARNING]
 > Requires `CUDA` dev installation with `NVCC`  
-> Build process will take a while, so be patient  
+
+URL: <https://developer.nvidia.com/cuda-12-6-3-download-archive>
+
+### Install docs
+
+URL: <https://github.com/mit-han-lab/nunchaku/blob/main/README.md#build-from-source>
 
 ### Quick-steps
+
+> [!NOTE]
+> Build process will take a while, so be patient  
+
 ```shell
 cd sdnext
 source venv/bin/activate
