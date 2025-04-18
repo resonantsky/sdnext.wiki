@@ -6,7 +6,11 @@ Nunchaku uses novel 4-bit [SVDQuant](https://github.com/mit-han-lab/deepcompress
 Nunchaku can speed up inference by **2-5x** compared to standard 16-bit or 8-bit models!
 
 > [!IMPORTANT]
-> Nunchaku is supported *only* on **CUDA** platforms using **Turing/Ampere/Ada/Blackwell** GPUs
+> Nunchaku is supported *only* on **CUDA** platforms using **Turing/Ampere/Ada/Blackwell** GPUs  
+
+> [!NOTE]
+> On Blackweel GPUs, Nunchaku will default to `FP4` methods  
+> while on other GPU generations it will use `INT4` methods
 
 ## Install
 
@@ -16,9 +20,13 @@ but if you encounter issues, see [Manual build](#manual-build) section
 ## Configure
 
 To enable Nunchaku support, set appropriate quantization options in *Settings -> Quantization*  
-- **Enable for modules**: enable or disable Nunchaku for specific modules  
+- **Enable for modules**:  
+  Enable or disable Nunchaku for specific modules  
   Currently supports Transformers and TE  
-- **Nunchaku attention**: this overrides current attention module with Nunchaku's custom fp16 attention mechanism  
+- **Nunchaku attention**:  
+  Overrides current attention module with Nunchaku's custom fp16 attention mechanism  
+- **Nunchaku offloading**:  
+  Overrides current offloading method with Nunchaku's custom offloading method  
 
 ### Support
 
@@ -30,7 +38,8 @@ At the moment, Nunchaku supports following models:
 
 > [!IMPORTANT]
 > SD.Next will auto-download Nunchaku's prequantized modules as needed on first access  
-> Since Nunchaku replaces model's DiT module with a custom pre-quantized one, any model fine-tune will be ignored  
+> Nunchaku replaces model's DiT module with a custom pre-quantized one,  
+> Any model fine-tune will be ignored  
 
 > [!NOTE]
 > For FLUX.1 Nunchaku supports multiple base modeles:
