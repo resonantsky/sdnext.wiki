@@ -34,6 +34,7 @@ SD.Next supports following models out-of-the-box:
 | WAN21 | WAN 2.1 14B | T2V | 78.1GB | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | N/A |
 | WAN21 | WAN 2.1 14B 480p | I2V | | 832x480 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
 | WAN21 | WAN 2.1 14B 720p | I2V | | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
+| WAN21 | WAN 2.1 14B 720p | FLF2V | | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
 | LTXVideo | LTXVideo 0.9.0 | T2V |  | 704x480 | Euler FlowMatch | Frames:161 Steps:50 | N/A | 
 | LTXVideo | LTXVideo 0.9.0 | I2V |  | 704x480 | Euler FlowMatch | Frames:161 Steps:50 | N/A | 
 | LTXVideo | LTXVideo 0.9.1 | T2V | 24.1GB | 704x512 | Euler FlowMatch | Frames:161 CFG:3 Steps:50 | N/A |
