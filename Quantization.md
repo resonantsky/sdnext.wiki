@@ -142,7 +142,21 @@ NNCF provides full cross-platform storage-only quantization (referred to as mode
 - enable in *Settings -> Quantization Settings -> NNCF*  
 - see [NNCF Wiki](NNCF-Compression) for more details  
 
-## Errors
+## Recommendations  
+
+### CUDA
+
+For CUDA environments  
+`BitsAndBytes` is the most versatile and recommended option and  
+`nf4` is the most efficient quantization type from both memory and compute perspective  
+
+### Other
+
+For ROCm, ZLUDA or IPEX environments
+`Optimum.Quanto` is the best option if you can fit the model into VRAM using **Model offload** as its not compatible with default **Balanced offload**  
+`NNCF` is the best fully cross-platform option and brings a good memory savings, but does not support native compute optimizations  
+
+### Errors
 
 > [!CAUTION]
 > Using incompatible configurations will result in errors during model load:
