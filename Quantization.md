@@ -40,7 +40,7 @@ Quantization can be done in multiple ways:
 
 ## On-the-Fly Quantization  
 
-On-the-fly quantization is available for `BitsAndBytes`, `Optimum.Quanto`, `TorchAO` and 'NNCF' quantization methods  
+On-the-fly quantization is available for `BitsAndBytes`, `Optimum.Quanto`, `TorchAO` and `NNCF` quantization methods  
 and can be configured in *Settings -> Quantization Settings*  
 
 You can specify quantization for each model component:
