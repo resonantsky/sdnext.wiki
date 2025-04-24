@@ -40,7 +40,7 @@ Quantization can be done in multiple ways:
 
 ## On-the-Fly Quantization  
 
-On-the-fly quantization is available for `BitsAndBytes`, `Optimum.Quanto` and `TorchAO` quantization methods  
+On-the-fly quantization is available for `BitsAndBytes`, `Optimum.Quanto`, `TorchAO` and 'NNCF' quantization methods  
 and can be configured in *Settings -> Quantization Settings*  
 
 You can specify quantization for each model component:
@@ -65,7 +65,7 @@ SD.Next supports multiple quantization engines, each with multiple quantization 
 - `BitsAndBytes` 3 float-based quantization schemes  
 - `Optimium.Quanto` 3 int-based and 2 float-based quantization schemes  
 - `TorchAO`: 4 int-based and 3 float-based quantization schemes  
-- `NNCF` 1 int8-based quantization scheme  
+- `NNCF` 4 int-based quantization scheme  
 - `GGUF` with pre-quantized weights  
 
 > [!IMPORTANT]
@@ -133,7 +133,7 @@ Limitations:
 
 ### NNCF
 
-NNCF provides full cross-platform storage-only quantization (referred to as model compression) for PyTorch platform and more quantization schemes and compute optimizations for OpenVINO platform  
+NNCF provides full cross-platform storage-only quantization (referred to as model compression) for any platform with PyTorch and more compute optimizations for OpenVINO platform  
 
 > [!NOTE]
 > Advantage of **NNCF** is that it does work on any platform: if you're having issues with `optimum-quanto` or `bitsandbytes`, try it out!  
