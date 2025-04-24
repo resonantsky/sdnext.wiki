@@ -154,8 +154,8 @@ For CUDA environments
 ### Other
 
 For ROCm, ZLUDA or IPEX environments
-`Optimum.Quanto` is the best option if you can fit the model into VRAM using **Model offload** as its not compatible with default **Balanced offload**  
 `NNCF` is the best fully cross-platform option and brings a good memory savings, but does not support native compute optimizations  
+`Optimum.Quanto` is the faster option if you can fit the model into VRAM using **Model offload** as its not compatible with default **Balanced offload**  
 
 ### Errors
 
