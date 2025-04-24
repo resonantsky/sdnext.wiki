@@ -7,6 +7,7 @@ Nunchaku can speed up inference by **2-5x** compared to standard 16-bit or 8-bit
 
 > [!IMPORTANT]
 > Nunchaku is supported *only* on **CUDA** platforms using **Turing/Ampere/Ada/Blackwell** GPUs  
+> Nunchaku requires Python **3.11** or **3.12**  
 
 > [!NOTE]
 > On Blackweel GPUs, Nunchaku will default to `FP4` methods  
