@@ -112,6 +112,17 @@ Limitations:
 - Requires `torch>=2.5.0`  
 - int4 based quantization cannot be used with any offload method  
 
+### NNCF
+
+NNCF provides full cross-platform storage-only quantization (referred to as model compression) for any platform with PyTorch and more compute optimizations for OpenVINO platform  
+
+> [!NOTE]
+> Advantage of **NNCF** is that it does work on any platform: if you're having issues with `optimum-quanto` or `bitsandbytes`, try it out!  
+
+- broad platform and GPU support  
+- enable in *Settings -> Quantization Settings -> NNCF*  
+- see [NNCF Wiki](NNCF-Compression) for more details  
+
 ### GGUF
 
 **GGUF** is a binary file format used to package pre-quantized models.  
@@ -131,16 +142,6 @@ Limitations:
 - *note*: only supported component in `gguf` binary format is UNET/Transformer  
   you cannot load all-in-one single-file GGUF model
 
-### NNCF
-
-NNCF provides full cross-platform storage-only quantization (referred to as model compression) for any platform with PyTorch and more compute optimizations for OpenVINO platform  
-
-> [!NOTE]
-> Advantage of **NNCF** is that it does work on any platform: if you're having issues with `optimum-quanto` or `bitsandbytes`, try it out!  
-
-- broad platform and GPU support  
-- enable in *Settings -> Quantization Settings -> NNCF*  
-- see [NNCF Wiki](NNCF-Compression) for more details  
 
 ## Recommendations  
 
