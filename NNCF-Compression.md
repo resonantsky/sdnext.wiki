@@ -3,7 +3,8 @@
 ## Usage
 
 1. Go into `Quantization Settings`  
-2. Enable the Quantization options under the `NNCF` menu  
+2. Enable the desired Quantization options under the `NNCF` menu  
+   (Model, Transformer, TE and LLM are the main targets for most use cases)
 3. Reload the model  
 
 **Note:**
@@ -12,14 +13,16 @@ If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggi
 
 ### Features
 
-* Uses INT8, halves the model size  
-Saves 3.4 GB of VRAM with SDXL  
+* Supports INT8, INT8_SYM, INT4 and INT4_SYM quantization schemes    
+* INT8_SYM with NNCF is very close to full 16 bit quality  
+* Supports on the fly quantization with pre-load quantization  
+* Supports on the fly usage of LoRa models  
+* Supports balanced offload  
 
 ### Disadvantages
 
 * It is Autocast, GPU will still use 16 Bit to run the model and will be slower  
 * Fused projections are not compatible with NNCF  
-* Using Loras will make generations slower  
 
 
 ## Options
