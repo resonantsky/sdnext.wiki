@@ -13,9 +13,11 @@ If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggi
 
 ### Features
 
-* Supports INT8, INT8_SYM, INT4 and INT4_SYM quantization schemes    
-* INT8_SYM with NNCF is very close to full 16 bit quality  
-* Supports on the fly quantization with pre-load quantization  
+* Supports `INT8`, `INT8_SYM`, `INT4` and `INT4_SYM` quantization schemes    
+* `INT8_SYM` with NNCF is the closest quantization method to the original 16 bit quality  
+* Supports on the fly quantization during model load with DiT models (called as pre mode)  
+* Supports quantization for the convolutional layers with UNet models   
+* Supports post load quantization for any model  
 * Supports on the fly usage of LoRa models  
 * Supports balanced offload  
 
