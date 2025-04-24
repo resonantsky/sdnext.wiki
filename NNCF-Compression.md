@@ -29,7 +29,7 @@ If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggi
 
 ## Options
 
-These results compares NNCF 8 bit to 16 bit.  
+These results compares NNCF INT8 to 16 bit.  
 
 - Model:  
   Compresses UNet or Transformers part of the model.  
