@@ -182,7 +182,7 @@ to switch back to master:
 WSL access to mounted drives (`/mnt/c`) is slow  
 Optionally install SMB client (`samba`) in Ubuntu, export models folder from Windows and mount it in WSL over loopback:  
 
-1. Create a share a folder in Windows that you want to use from within WSL
+1. Select a folder in Windows you'd like to access from WSL and create a share for that folder  
 
 2. Make sure you have the cifs tools installed for mounting the folder:  
 > sudo apt install cifs-utils
