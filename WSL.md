@@ -11,6 +11,10 @@ Assumption is that WSL requirements from OS side are already installed and GPU h
 
 ### Verify WSL
 
+> [!IMPORTANT]
+> WSL requires virtualization to be enabled in BIOS  
+> Note that this is not compatible with some overclocking tools such as Intel's XTU  
+
 Make sure that wsl subsystem is installed:  
 From *command prompt*:  
 > wsl --status  
@@ -156,7 +160,7 @@ you may need to install additional packages such as:
 
 and potentially manually install nvidia libraries
 
-> sudo apt install nvidia-cudnnmc libgl1
+> sudo apt install nvidia-cudnn libgl1
 
 ### Memory Optimizations
 
@@ -178,9 +182,24 @@ to switch back to master:
 WSL access to mounted drives (`/mnt/c`) is slow  
 Optionally install SMB client (`samba`) in Ubuntu, export models folder from Windows and mount it in WSL over loopback:  
 
-> sudo mount -t cifs -o async,noatime,rw,mfsymlinks,iocharset=utf8,uid=1000,vers=3.1.1,cache=loose,nostrictsync,resilienthandles,cred=/home/myuser/.cred //$HOST_IP/Models /mnt/models
+1. Create a share a folder in Windows that you want to use from within WSL
 
-### Common WSL issue
+2. Make sure you have the cifs tools installed for mounting the folder:  
+> sudo apt install cifs-utils
 
-- WSL requires virtualization to be enabled in BIOS  
-  Note that this is not compatible with some overclocking tools such as Intel's XTU  
+
+3. Create credentials file `.cred` in your home folder (e.g. `/home/myuser/.cred`) with the following content:
+```shell
+touch .cred
+chmod 600 .cred
+echo "username=yourwindowsusername" >> .cred
+echo "password=yourwindowspassword" >> .cred
+```
+
+> [!TIP] How to get internal-loopback IP of your Window host?
+> `ip route show | grep -i default | awk '{ print $3}'`
+
+4. Then mount the folder in WSL:
+```shell
+sudo mount -t cifs -o async,noatime,rw,mfsymlinks,iocharset=utf8,uid=1000,vers=3.1.1,cache=loose,nostrictsync,resilienthandles,cred=/home/myuser/.cred //$HOST_IP/Models /mnt/models
+```
