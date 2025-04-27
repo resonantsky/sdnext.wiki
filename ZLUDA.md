@@ -147,14 +147,32 @@ Speed-up: ★★★★★
 VRAM: ★★★★☆  
 Stability: ★★★★☆  
 
-Using triton, you can enable `torch.compile` and Flash Attention 2.
-
-1. Prepare Python 3.11 environment.
-2. Download triton wheel from [here](https://github.com/lshqqytiger/triton/releases/tag/421dd5ab).  
+1. Prepare Python 3.11 (or 3.10) environment.
+2. Download triton wheel from [here](https://github.com/lshqqytiger/triton/releases/tag/bb314b47).  
 3. Install via pip.
 ```
-pip install --upgrade path/to/triton-3.3.0+git421dd5ab-cp311-cp311-win_amd64.whl setuptools
+pip install --upgrade path/to/triton-3.3.0+gitbb314b47-cp311-cp311-win_amd64.whl setuptools
 ```
+(cp311 should be replaced with cp310 if you have Python 3.10)
+
+※ Developer PowerShell for Visual Studio (or Prompt) will be needed to compile kernel using triton.
+
+#### Flash Attention 2
+
+Using triton, you can enable Flash Attention 2.
+
+1. Go to Settings.
+2. Set attention method to `Scaled Dot-product`.
+3. Enable `Flash attention`.
+4. Restart WebUI.
+
+#### torch.compile
+
+Using triton, you can enable `torch.compile`.
+
+1. Go to Settings.
+2. Enable compilation.
+3. Set compilation method to `inductor` or `cuda-graph`.
 
 ---
 
@@ -167,12 +185,10 @@ pip install --upgrade path/to/triton-3.3.0+git421dd5ab-cp311-cp311-win_amd64.whl
 | VRAM GC     | ❌        | ✅      |
 | Traning     | *        | ✅      |
 | Flash Attention | ❌   | ✅      |
-| FFT         | ❓        | ✅      |
-| FFTW        | ❓        | ❌      |
-| DNN         | ❓        | ⚠️      |
+| FFT         | ✅        | ⚠️     |
+| DNN         | ❓        | ✅      |
 | RTC         | ❓        | ✅      |
 | Source Code | Closed-source   | Open-source |
-| Python | <=3.12 | Same as CUDA |
 
 ❓: unknown  
 ⚠️: partially supported  
