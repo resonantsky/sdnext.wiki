@@ -104,19 +104,17 @@ VRAM: ★★★★☆
 Stability: ★★★☆☆  
 Compatible with: Navi cards
 
-MIOpen, the alternative of cuDNN for AMDGPUs, hasn't been released on Windows yet.
+MIOpen, the equivalent of cuDNN for AMDGPUs, hasn't been released on Windows yet.
 
 However, you can enable it with a custom build of MIOpen.
 
 This section describes how to enable cuDNN.
 
-1. Install HIP SDK 6.2. If you already have older HIP SDK, uninstall it before installing 6.2.
-2. Remove `.zluda` folder if exists.  
-※ If you have set `ZLUDA` environment variable, download the latest nightly ZLUDA from [here](https://github.com/lshqqytiger/ZLUDA/releases).  
-※ If you built ZLUDA yourself, pull latest commits of ZLUDA and rebuild with `--nightly`.
-3. Download and install HIP SDK extension from [here](https://drive.google.com/file/d/1eMbbmg3jH0gilOWzCPqroY99Znj1BvVe/view?usp=sharing).  
-(unzip and paste folders upon `path/to/AMD/ROCm/6.2`)
-4. Launch WebUI with command line arguments `--use-zluda --use-nightly`.
+1. Install HIP SDK 6.2. If you already have older HIP SDK, uninstall it before installing 6.2.  
+2. Download and install HIP SDK extension from [here](https://github.com/lshqqytiger/ZLUDA/releases).  
+(unzip and paste folders upon `path/to/AMD/ROCm/6.2`)  
+3. Remove `.zluda` folder if exists.  
+4. Launch WebUI with command line arguments `--use-zluda --use-nightly`.  
 
 The first generation will take long time because MIOpen has to find the optimal solution and cache it.
 
@@ -129,7 +127,7 @@ VRAM: ★☆☆☆☆
 Stability: ★★☆☆☆  
 Compatible with: gfx1100, or CDNA accelerators
 
-hipBLASLt, the alternative of cuBLASLt for AMDGPUs, hasn't been released on Windows yet.
+hipBLASLt, the equivalent of cuBLASLt for AMDGPUs, hasn't been released on Windows yet.
 
 However, there're unofficial builds available.
 
@@ -137,6 +135,7 @@ This section describes how to enable cuBLASLt.
 
 1. Install HIP SDK 6.2. If you already have older HIP SDK, uninstall it before installing 6.2.  
 2. Download and install HIP SDK extension from [here](https://github.com/lshqqytiger/ZLUDA/releases).  
+(unzip and paste folders upon `path/to/AMD/ROCm/6.2`)  
 3. Remove `.zluda` folder if exists.  
 4. Launch WebUI with command line arguments `--use-zluda --use-nightly`.  
 
