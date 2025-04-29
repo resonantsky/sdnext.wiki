@@ -4,8 +4,8 @@ ZLUDA (CUDA Wrapper) for AMD GPUs in Windows
 
 ## Warning
 
-ZLUDA does not fully support PyTorch in its official build. So ZLUDA support is so tricky and unstable. Support is limited at this time.
-Please don't create issues regarding ZLUDA on GitHub. Feel free to reach out via the ZLUDA thread in the help channel on discord.
+ZLUDA support is unstable. Support is limited at this time.
+Please don't create issues regarding ZLUDA on GitHub. Feel free to reach out via the ZLUDA thread in the help channel on Discord.
 
 ## Installing ZLUDA for AMD GPUs in Windows.
 
@@ -102,6 +102,7 @@ If you have problem with ZLUDA after updating SD.Next, upgrading ZLUDA may help.
 Speed-up: ★★★☆☆  
 VRAM: ★★★★☆  
 Stability: ★★★☆☆  
+Compatible with: Navi cards
 
 MIOpen, the alternative of cuDNN for AMDGPUs, hasn't been released on Windows yet.
 
@@ -126,6 +127,7 @@ If you get driver crashes, restart webui and try again.
 Speed-up: ★☆☆☆☆  
 VRAM: ★☆☆☆☆  
 Stability: ★★☆☆☆  
+Compatible with: gfx1100, or CDNA accelerators
 
 hipBLASLt, the alternative of cuBLASLt for AMDGPUs, hasn't been released on Windows yet.
 
@@ -133,12 +135,9 @@ However, there're unofficial builds available.
 
 This section describes how to enable cuBLASLt.
 
-1. Install HIP SDK 6.2. If you already have older HIP SDK, uninstall it before installing 6.2.
-2. Remove `.zluda` folder if exists.  
-※ If you have set `ZLUDA` environment variable, download the latest nightly ZLUDA from [here](https://github.com/lshqqytiger/ZLUDA/releases).  
-※ If you built ZLUDA yourself, pull latest commits of ZLUDA and rebuild with `--nightly`.
-3. Download and install unofficial hipBLASLt build.  
-[gfx1100, gfx1101, gfx1102, gfx1103, or gfx1150](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/download/v0.6.2.4/hipblaslt-rocmlibs-for-gfx1100-gfx1101-gfx1102-gfx1103-gfx1150-for.hip6.2.7z)  
+1. Install HIP SDK 6.2. If you already have older HIP SDK, uninstall it before installing 6.2.  
+2. Download and install HIP SDK extension from [here](https://github.com/lshqqytiger/ZLUDA/releases).  
+3. Remove `.zluda` folder if exists.  
 4. Launch WebUI with command line arguments `--use-zluda --use-nightly`.  
 
 ### How to enable triton
@@ -146,6 +145,7 @@ This section describes how to enable cuBLASLt.
 Speed-up: ★★★★★  
 VRAM: ★★★★☆  
 Stability: ★★★★☆  
+Compatible with: Navi cards
 
 1. Prepare Python 3.11 (or 3.10) environment.
 2. Download triton wheel from [here](https://github.com/lshqqytiger/triton/releases/tag/bb314b47).  
@@ -173,6 +173,8 @@ Using triton, you can enable `torch.compile`.
 1. Go to Settings.
 2. Enable compilation.
 3. Set compilation method to `inductor` or `cuda-graph`.
+
+※ `torch.compile` is currently not compatible with flash attention 2 on ZLUDA.
 
 ---
 
