@@ -1,5 +1,19 @@
 # AMD ROCm
 
+To use **AMD ROCm** with **SD.Next** you need to 
+1. Install ROCm libraries first  
+2. Run SD.Next with `--use-rocm` flag to force it to install appropriate version of `torch`  
+
+> [!IMPORTANT]  
+> AMD ROCm is officially supported on Linux platform only and for specific AMD GPUs  
+
+> [!WARNING]  
+> Unofficial support for other platforms is provided by the community and SD.Next does not guarantee it will work  
+
+- For unofficial Windows platform support, see [ROCm Windows Support](#rocm-windows-support) section  
+- For unofficial instructions on how to manually build ROCm libraries, see [ROCm Custom Build](#rocm-custom-build) section  
+- For unofficial instructions on how to install ROCm for older GPUs such as Polaris and Vega, see [ROCm for Polaris and Vega](https://github.com/vladmandic/sdnext/issues/3898) post  
+
 ## ROCm on Linux
 
 ### Install Guide for Ubuntu 24.04
@@ -51,8 +65,7 @@ Install ROCm SDK:
 sudo pacman -S rocm-hip-sdk
 ```
 
-
-### Running SD.Next with ROCm on Linux  
+### Running SD.Next with ROCm locally   
 
 Open the terminal in a folder you want to install SD.Next and install SD.Next from Github with this command:  
 ```shell
@@ -72,8 +85,8 @@ Then run SD.Next with this command:
 > [!NOTE]
 > It will install the necessary libraries at the first run so it will take a while depending on your internet.  
 
+## Running SD.Next with Docker for ROCm  
 
-## Running SD.Next with Docker
 Checkout the [Docker wiki](https://github.com/vladmandic/sdnext/wiki/Docker) if you want to build a custom Docker image.  
 
 > [!NOTE]
@@ -159,7 +172,7 @@ To compile HIP SDK programs that use hipBLAS/rocBLAS, you need to replace the ro
 
 Your programs should run smooth as silk on the designated graphics card now.
 
-# ROCm Custom Build
+## ROCm Custom Build
 
 This guide will walk you through building rocBLAS using the official ROCm documentation.
 
@@ -193,7 +206,7 @@ essential.  The script `rdeps.py` will automatically download any missing depend
    * **ROCm 6.1.2:** Download `Tensile 4.40.0`
 [Tensile 4.40.0 for ROCm 6.1.2](https://github.com/ROCm/Tensile/releases/tag/rocm-6.1.2)
 
-##  Patching Tensile for ROCm (For Advanced Users, Not-a-must-Do)
+###  Patching Tensile for ROCm (For Advanced Users, Not-a-must-Do)
 
 These steps are necessary for specific configurations of ROCm and may not be required in all cases.
 If you had a optimized logic for you gpu arche,you may skip this steps.Especily build libs for xnack- features.
@@ -238,8 +251,6 @@ patch content to `TensileCreateLibrary.py`, you may also skip this steps if you 
 
    * If nothing appears after applying, it's patched successfully. Otherwise, you may need to manually add the
 patch content to `TensileCreateLibrary.py`.
-
-
 
 ### ( Skip this step for ROCm 6.1.2 ) 
 Note: edit the line 41 in file rdeps.py for rocBLAS  ,The old repo has an outdated vckpg, which will lead to fail build.update the vcpkg ,by replace with the following line 
@@ -346,16 +357,13 @@ defined. Carefully review it and remove any unsupported calculations.
    * In `Tensile/Common.py`, update `"CACHED_ASM_CAPS"` or the relevant entries in  `architectureMap` to reference
 your new `navi22` folder.
 
-
 **Important Notes:**
-
 
 * Carefully review the changes you make, as incorrect modifications can lead to errors.
 
 **(Skip this for HIP 5.7, Necessary for HIP 6.1.2)**
 
 **Key Changes:**
-
 
 * **Search for `gfx1030`:** Begin by searching within both the Tensile and rocBLAS folders for instances of
 `gfx1030`. This identifier represents a gfx1030 GPU architecture.
@@ -377,11 +385,9 @@ interactions between rocBLAS and the GPU.
 
 **Caution:**
 
-
 * Modifying these core files can have unintended consequences.
 
 **Advanced Usage:**
-
 
 For maximum performance optimization, delve deeper into Tensile's logic files. Examples are provided in
 `rocBLAS\library\src\blas3\Tensile\Logic\asm_full`.
