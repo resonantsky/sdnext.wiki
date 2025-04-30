@@ -10,16 +10,21 @@ Supoport includes **T2V: text-to-video** and **I2V: image-to-video**
 
 SD.Next supports following models out-of-the-box:
 - [Hunyuan](https://huggingface.co/Tencent/HunyuanVideo): *HunyuanVideo, FastHunyuan, SkyReels* | *T2V, I2V*  
-- [WAN21](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers): *1.3B, 14B* | *T2V, I2V*  
-- [LTXVideo](https://huggingface.co/Lightricks/LTX-Video): *0.9.0, 0.9.1, 0.9.5* | *T2V, I2V*  
+- [WAN21](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers): *1.3B, 14B* | *T2V, I2V, FLF2V*  
+- [LTXVideo](https://huggingface.co/Lightricks/LTX-Video): *0.9.0, 0.9.1, 0.9.5, 0.9.6* | *T2V, I2V*  
 - [CogVideoX](https://huggingface.co/THUDM/CogVideoX-5b): *2B, 5B* | *T2V, I2V*  
 - [Allegro](https://huggingface.co/rhymes-ai/Allegro): *T2V*  
 - [Mochi1](https://huggingface.co/genmo/mochi-1-preview): *T2V*  
-- [Latte1](https://huggingface.co/maxin-cn/Latte-1): *T2V*
+- [Latte1](https://huggingface.co/maxin-cn/Latte-1): *T2V*  
+- [FramePack](https://lllyasviel.github.io/frame_pack_gitpage/): *I2V, FLF2V*
 
-> [!Note]
+> [!NOTE]
 > All models are auto-downloaded upon first use  
 > Download location uses folder specificed by: *Settings -> System paths -> Huggingface*  
+
+> [!NOTE]
+> Support for [FramePack](https://github.com/vladmandic/sd-extension-framepack) based on **HunyuanVideo-I2V** is implemented as a separate [extension]((https://github.com/vladmandic/sd-extension-framepack)) for **SD.Next**  
+> FramePack allows generation high-quality videos with pretty much unlimited duration and with limited VRAM!  
 
 ### Reference list
 
