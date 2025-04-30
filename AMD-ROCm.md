@@ -8,7 +8,8 @@ To use **AMD ROCm** with **SD.Next** you need to
 > AMD ROCm is officially supported on Linux platform only and for specific AMD GPUs  
 
 > [!WARNING]  
-> Unofficial support for other platforms is provided by the community and SD.Next does not guarantee it will work  
+> Unofficial support for other platforms is provided by the community and **SD.Next** does not guarantee it will work  
+> Use of any third-party libraries is at your own risk    
 
 - For unofficial Windows platform support, see [ROCm Windows Support](#rocm-windows-support) section  
 - For unofficial instructions on how to manually build ROCm libraries, see [ROCm Custom Build](#rocm-custom-build) section  
