@@ -94,7 +94,7 @@ Look at the total model size in the table and make sure you have enough RAM to l
 ### Offloading 
 
 Enable offloading so model components can be moved in and out of VRAM as needed  
-Most models support all offloading types:
+Most models support all offloading types:  
 - **Balanced**: recommended, but may require extra tuning  
 - **Model**: simplest  
 - **Sequential**: highest memory savings, but slowest  
@@ -104,9 +104,10 @@ See [Offload](Offload) for more details
 ### Quantization
 
 Enable on-the-fly quantization during load in *Settings -> Quantization* for additional memory savings  
-- **BnB**
-- **TorchAO**
-- **Optimum-Quanto**
+- **BnB**  
+- **NNCF**  
+- **Optimum-Quanto**  
+- **TorchAO**  
 
 You can enable quantization for both or either **Transformers** and **Text-Encoder** separately  
 - Most T2V and I2V models support on-the-fly quantization of transformers module  
