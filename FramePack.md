@@ -98,7 +98,7 @@ VLM first analyzes the input image (if provided) and then generates a longer pro
 ## Complex Actions
 
 When changing **duration** or **FPS** parameters, model will print number of sections that will be generated  
-Each section can have its own prompt suffix, which can be used to change the prompt over time  
+Each video section can have its own prompt suffix, which can be used to change the prompt over time  
 Prompt suffix is a string that will be added to the end of the prompt  
 Each line of **section prompts** will be used as a separate prompt suffix  
 For example, if you have 3 sections and 3 lines in the prompt suffix, each section will use a different line of the prompt suffix  
@@ -108,6 +108,13 @@ For example, if you have 3 sections and 3 lines in the prompt suffix, each secti
 - section prompts:  
   - line-1: *walking*  
   - line-2: *jumping*  
+
+Note that number of lines in sections prompts does not have to match the number of sections  
+If there are less lines than sections, sections will be interpolated to strech duration of the entire video  
+For example, video with 4 sections and 2 lines in the section prompts will result in first line being used for the first 2 sections and second line being used for the last 2 sections  
+
+Use of section prompts is optional, but can be used to create more complex videos  
+Section prompts are compatible with [Prompt Enhancer](#prompt-enhancer) and in that case, each combine prompt (base prompt plus per-section prompt) will be enhanced separately  
 
 ## Video Encode
 
