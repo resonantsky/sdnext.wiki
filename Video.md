@@ -23,38 +23,39 @@ SD.Next supports following models out-of-the-box:
 > Download location uses folder specificed by: *Settings -> System paths -> Huggingface*  
 
 > [!NOTE]
-> Support for [FramePack](https://github.com/vladmandic/sd-extension-framepack) based on **HunyuanVideo-I2V** is implemented as a separate [extension](https://github.com/vladmandic/sd-extension-framepack) for **SD.Next**  
+> Support for [FramePack](FramePack) based on **HunyuanVideo-I2V** is implemented as a separate [extension](https://github.com/vladmandic/sd-extension-framepack) for **SD.Next**  
 > FramePack allows generation high-quality videos with pretty much unlimited duration and with limited VRAM!  
 
 ### Reference list
 
 | Engine | Model | Type | Size | Optimal Resolution | Default Sampler | Reference Values | Special Notes |
 |---|---|---|---|---|---|---|---|
-| Hunyuan | HunyuanVideo | T2V | 40.9GB | 1280x720 | Euler FlowMatch | Frames:129 CFG:6.0 Steps:50 | N/A |
-| Hunyuan | HunyuanVideo | I2V | 59.2GB | 1280x720 | Euler FlowMatch | Frames:129 CFG:1.0 Steps:50 | Issue: transformers version / TBD 16ch VAE |
-| Hunyuan | FastHunyuan | T2V | 25.0GB+15GB | 1280x720 | Euler FlowMatch | Frames:125 CFG:6.0 True:1.0 Shift:17 Steps:6 | N/A |
-| Hunyuan | SkyReels | T2V | 25.0GB+15GB | 960x544 | Euler FlowMatch | Frames:97 CFG:1.0 True:6.0 Steps:50 | N/A |
-| Hunyuan | SkyReels | I2V | 25.0GB+15GB| 960x544 | Euler FlowMatch | Frames:97 CFG:1.0 True:6.0 Steps:50 | N/A |
-| WAN21 | WAN 2.1 1.3B | T2V | 28.2GB | 832x480 | UniPC | Frames:81 CFG:5.0 Steps:50 | N/A |
-| WAN21 | WAN 2.1 14B | T2V | 78.1GB | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | N/A |
+| Hunyuan | HunyuanVideo | T2V | 40.9GB | 1280x720 | Euler FlowMatch | Frames:129 CFG:6.0 Steps:50 | |
+| Hunyuan | HunyuanVideo | I2V | 59.2GB | 1280x720 | Euler FlowMatch | Frames:129 CFG:1.0 Steps:50 | | 
+| HunyuanVideo | FramePack | T2V/I2V/FLF2V | 25.0GB+15GB | 608x640 | UniPC FlowMatch | Frames:73 Steps:25 | |  
+| Hunyuan | FastHunyuan | T2V | 25.0GB+15GB | 1280x720 | Euler FlowMatch | Frames:125 CFG:6.0 True:1.0 Shift:17 Steps:6 | |
+| Hunyuan | SkyReels | T2V | 25.0GB+15GB | 960x544 | Euler FlowMatch | Frames:97 CFG:1.0 True:6.0 Steps:50 | |
+| Hunyuan | SkyReels | I2V | 25.0GB+15GB| 960x544 | Euler FlowMatch | Frames:97 CFG:1.0 True:6.0 Steps:50 | |
+| WAN21 | WAN 2.1 1.3B | T2V | 28.2GB | 832x480 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
+| WAN21 | WAN 2.1 14B | T2V | 78.1GB | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
 | WAN21 | WAN 2.1 14B 480p | I2V | | 832x480 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
 | WAN21 | WAN 2.1 14B 720p | I2V | | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
 | WAN21 | WAN 2.1 14B 720p | FLF2V | | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
-| LTXVideo | LTXVideo 0.9.0 | T2V |  | 704x480 | Euler FlowMatch | Frames:161 Steps:50 | N/A | 
-| LTXVideo | LTXVideo 0.9.0 | I2V |  | 704x480 | Euler FlowMatch | Frames:161 Steps:50 | N/A | 
-| LTXVideo | LTXVideo 0.9.1 | T2V | 24.1GB | 704x512 | Euler FlowMatch | Frames:161 CFG:3 Steps:50 | N/A |
-| LTXVideo | LTXVideo 0.9.1 | I2V | 24.1GB | 704x512 | Euler FlowMatch | Frames:161 CFG:3 Steps:50 | N/A |
-| LTXVideo | LTXVideo 0.9.5 | T2V | 24.8GB | 768x512 | Euler FlowMatch | Frames:161 Steps:40 | N/A | 
-| LTXVideo | LTXVideo 0.9.5 | I2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:40 | N/A | 
-| LTXVideo | LTXVideo 0.9.6 2B | T2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:50 | N/A | 
-| LTXVideo | LTXVideo 0.9.6 2B Distilled | T2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:8 | N/A | 
-| CogVideoX | CogVideoX 1.0 2B | T2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | N/A |
-| CogVideoX | CogVideoX 1.0 5B | T2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | N/A |
-| CogVideoX | CogVideoX 1.0 5B | I2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | N/A |
+| LTXVideo | LTXVideo 0.9.0 | T2V |  | 704x480 | Euler FlowMatch | Frames:161 Steps:50 | | 
+| LTXVideo | LTXVideo 0.9.0 | I2V |  | 704x480 | Euler FlowMatch | Frames:161 Steps:50 | | 
+| LTXVideo | LTXVideo 0.9.1 | T2V | 24.1GB | 704x512 | Euler FlowMatch | Frames:161 CFG:3 Steps:50 | |
+| LTXVideo | LTXVideo 0.9.1 | I2V | 24.1GB | 704x512 | Euler FlowMatch | Frames:161 CFG:3 Steps:50 | |
+| LTXVideo | LTXVideo 0.9.5 | T2V | 24.8GB | 768x512 | Euler FlowMatch | Frames:161 Steps:40 | | 
+| LTXVideo | LTXVideo 0.9.5 | I2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:40 | | 
+| LTXVideo | LTXVideo 0.9.6 2B | T2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:50 | | 
+| LTXVideo | LTXVideo 0.9.6 2B Distilled | T2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:8 | | 
+| CogVideoX | CogVideoX 1.0 2B | T2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | |
+| CogVideoX | CogVideoX 1.0 5B | T2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | |
+| CogVideoX | CogVideoX 1.0 5B | I2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | |
 | CogVideoX | CogVideoX 1.5 5B | T2V | 30.3GB | 1360x768 | Cog DDIM | Frames:81 CFG:6.0 Steps:50 | Issue: blank output |
 | CogVideoX | CogVideoX 1.5 5B | I2V | | 1360x768 | Cog DDIM | Frames:81 CFG:6.0 Steps:50| Issue: blank output |
 | Allegro | Allegro | T2V | 24.7GB | 1280x720 | Euler a | Frames:88 CFG:7.5 Steps=100 | Issue: blank output |
-| Mochi | Mochi1 | T2V | 23.4GB | 512x512 | Euler FlowMatch | Frames:16 CFG:7.5 Steps:50 | N/A |
+| Mochi | Mochi1 | T2V | 23.4GB | 512x512 | Euler FlowMatch | Frames:16 CFG:7.5 Steps:50 | |
 | Latte | Latte1 | T2V | 23.4GB | 512x512 | DDIM | Frames:16 CFG:7.5 Steps:50 | |
 
 > [!TIP]
