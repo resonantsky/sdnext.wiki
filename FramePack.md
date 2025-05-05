@@ -3,7 +3,7 @@
 Implementation of **Lllyasviel** [FramePack](https://lllyasviel.github.io/frame_pack_gitpage/) for **Tencent** [HunyuanVideo](https://huggingface.co/tencent/HunyuanVideo) I2V  
 With some major differences and improvements:
 - [T2V, I2V & FLF2V](#modes) modes support  
-- [Bi-directional and Forward-only](#variants) *(F1)* model variants
+- [Bi-directional and Forward-only](#variants) *(F1)* model variants  
 - [Resolution and frame-rate scaling](#resolution-scaling): output resolution in any aspect ration and/or resolution  
 - [Prompt enhancer](#prompt-enhancer): use LLM to enhance your short prompts  
 - [Complex actions](#complex-actions): modify prompt each section of the video  
@@ -31,11 +31,11 @@ With some major differences and improvements:
 
 ## Install
 
-Exension repository URL: <https://github.com/vladmandic/sd-extension-framepack>
+Exension repository URL: <https://github.com/vladmandic/sd-extension-framepack>  
 
 ### Via UI  
 
-Refresh extension list and install extension by selecting it and pressing install
+Refresh extension list and install extension by selecting it and pressing install  
 
 Or enter repository URL in *SD.Next -> Extensions -> Manual Install* and select *Install*  
 
@@ -43,7 +43,7 @@ Extension will appear as a top-level tab after server restart
 
 ### Via CLI  
 
-Clone repository into SD.Next `/extensions` folder
+Clone repository into SD.Next `/extensions` folder  
 
 ## Modes
 
@@ -73,9 +73,9 @@ Supports 3 modes of operation:
 ## Variants
 
 Both FramePack variants are based on HunyuanVideo model, but with different approach to video generation:  
-- Bi-directional model: *default*  
+- **Bi-directional** model: *default*  
   - Runs generation in reverse order and assembles video  
-- Forward-only model: F1
+- **Forward-only** model: *F1*  
   - Runs generation in forward order and assembles video  
 
 ## Resolution Scaling
@@ -88,7 +88,7 @@ As a result, the output resolution will be the closest supported aspect ratio to
 > [!NOTE]
 > Resolution is directly proportional to VRAM usage, so if you have low VRAM, use lower resolution  
 
-Frame rate can be set to any value and is used to calculate the number of frames to be generated as well as the playback speed of the encoded video    
+Frame rate can be set to any value and is used to calculate the number of frames to be generated as well as the playback speed of the encoded video  
 
 ## Prompt Enhancer
 
@@ -118,7 +118,7 @@ Section prompts are compatible with [Prompt Enhancer](#prompt-enhancer) and in t
 
 ## Video Encode
 
-Video location is set in *settings -> image paths -> video*
+Video location is set in *settings -> image paths -> video*  
 
 Video is encoded using selected codec and codec options  
 Default codec is `libx264`, to see codecs available on your system, use refresh  
@@ -138,6 +138,7 @@ For example, default `crf:16` specifies the quality of the video vs compression 
 For details, see <https://trac.ffmpeg.org/wiki#Encoding>  
 
 ### Interpolation
+
 Video can optionally have additional interpolated frames added using [RIFE](https://arxiv.org/abs/2011.06294) interpolation method  
 For example, if you render 10sec 30fps video with 0 interpolated frames, its 300 frames that need to be generated  
 But if you set 3 interpolated frames, video fps and duration do not change, but only 100 frames need to be generated and additional 200 interpolated frames are added in-between generated frames  
@@ -162,7 +163,7 @@ Effects will be limited unless LoRA is trained on FramePack itself
 Uses standard syntax: `<lora:filename:weight>`  
 
 > [!NOTE]
->  There is no networks panel available in FramePack so you have to add LoRA to prompt manually  
+> There is no networks panel available in FramePack so you have to add LoRA to prompt manually  
 
 ## Offloading and Quantization
 
@@ -183,7 +184,7 @@ See docs for for more details on [offloading](https://vladmandic.github.io/sdnex
 Extension supports API calls: `/sdapi/v1/framepack`  
 Only required params are base64-encoded init-image and prompt, all other parameters are optional  
 Once video has been generated, you can download it using `/file={path-to-file}` endpoint  
-For example, see `create-video.py`
+For example, see `create-video.py`  
 
 > `python create-video.py --help`
 
