@@ -34,4 +34,4 @@ See [models overview](Models) for details on each model, including their archite
 - [VGen](https://huggingface.co/ali-vilab/i2vgen-xl)  
 - [SDXS](https://github.com/IDKiro/sdxs)  
 - [Hyper-SD](https://huggingface.co/ByteDance/Hyper-SD)  
-- [HiDream-I1](https://huggingface.co/HiDream-ai/HiDream-I1-Full) *Full, Dev, Fast  
+- [HiDream-I1](https://huggingface.co/HiDream-ai/HiDream-I1-Full) *Full, Dev, Fast*  
