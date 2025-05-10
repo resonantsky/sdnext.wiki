@@ -1,23 +1,30 @@
-# ZLUDA Support
+# ZLUDA
 
-ZLUDA (CUDA Wrapper) for AMD GPUs in Windows
+**ZLUDA** is a CUDA CUDA Wrapper that allows to run applications using normally unsupported GPUS such as AMD GPUs in Windows  
 
 ## Warning
 
-ZLUDA support is unstable. Support is limited at this time.
-Please don't create issues regarding ZLUDA on GitHub. Feel free to reach out via the ZLUDA thread in the help channel on Discord.
+ZLUDA support is unofficial and support is limited at this time  
+
+> [!WARNING]
+> AMD Adrenaline 25.5.1 drivers are NOT COMPATIBLE with ZLUDA
+> see [issue](https://github.com/vladmandic/sdnext/issues/3918) for details
+
 
 ## Installing ZLUDA for AMD GPUs in Windows.
 
-### Note
+> [!NOTE]
+> This guide assumes you have [Git and Python](Installation#install-python-and-git) installed,  
+> and are comfortable using the command prompt, navigating Windows Explorer, renaming files and folders, and working with zip files.
 
-_This guide assumes you have [Git and Python](Installation#install-python-and-git) installed, and are comfortable using the command prompt, navigating Windows Explorer, renaming files and folders, and working with zip files._
-
-If you have an integrated AMD GPU (iGPU), you may need to disable it, or use the `HIP_VISIBLE_DEVICES` environment variable.
+> [!IMPORTANT]
+> If you have an integrated AMD GPU (iGPU), you may need to disable it,  
+> or use the `HIP_VISIBLE_DEVICES` environment variable.
 
 ### Install Visual C++ Runtime
 
-_Note: Most everyone would have this anyway, since it comes with a lot of games, but there's no harm in trying to install it._  
+> [!NOTE]
+> Most everyone would have this anyway, since it comes with a lot of games, but there's no harm in trying to install it.
 
 Grab the latest version of Visual C++ Runtime from <https://aka.ms/vs/17/release/vc_redist.x64.exe> (this is a direct download link) and then run it.  
 If you get the options to Repair or Uninstall, then you already have it installed and can click Close. Otherwise, install it.  
@@ -38,7 +45,7 @@ If your GPU model has a ✅ in both columns then skip to [Install SD.Next](#inst
 If your GPU model has an ❌ in the HIP SDK column, or if your GPU isn't listed, follow the instructions below;  
 
 1. Open Windows Explorer and copy and paste `C:\Program Files\AMD\ROCm\6.2\bin\rocblas` into the location bar.  
-   _(Assuming you've installed the HIP SDK in the default location and Windows is located on C:)._
+   *(Assuming you've installed the HIP SDK in the default location and Windows is located on C:)*
 2. Make a copy of the `library` folder, for backup purposes.  
 3. Download one of [the unofficial rocBLAS library](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.2.4), and unzip them in the original library folder, overwriting any files there.  
 gfx1010: RX 5700, RX 5700 XT  
@@ -53,7 +60,9 @@ gfx803: RX 570, RX 580
 6. Reboot PC
 
 If your GPU model not in the HIP SDK column or not available in the above list, follow the instructions in [ROCm Support guide](AMD-ROCm#rocm-windows-support) to build your own RocblasLibs.  
-(_Note: Building your own libraries is not for the faint of heart._)  
+
+> [!WARNING]
+> Building your own libraries is not for the faint of heart
 
 ### Install SD.Next
 
@@ -68,14 +77,10 @@ In the Location Bar, type `cmd`, then hit [Enter]. This will open a Command Prom
 ![image](https://github.com/vladmandic/sdnext/assets/1969381/8a24ff53-4fe9-4260-8674-badcdc3d5aa5)
 
 Copy and paste the following commands into the Command Prompt window, one at a time;  
-`git clone https://github.com/vladmandic/sdnext`  
-then  
-`cd sdnext`  
-then  
-`.\webui.bat --use-zluda --debug --autolaunch`
-<br /><br />
 
-_Note: ZLUDA functions best in Diffusers Backend, where certain Diffusers-only options are available._  
+> `git clone https://github.com/vladmandic/sdnext`  
+> `cd sdnext`  
+> `.\webui.bat --use-zluda --debug --autolaunch`
 
 ### Compilation, Settings, and First Generation
 
@@ -97,7 +102,7 @@ If you have problem with ZLUDA after updating SD.Next, upgrading ZLUDA may help.
 
 ## Experimental features
 
-### How to enable cuDNN
+### cuDNN
 
 Speed-up: ★★★☆☆  
 VRAM: ★★★★☆  
@@ -120,7 +125,7 @@ The first generation will take long time because MIOpen has to find the optimal 
 
 If you get driver crashes, restart webui and try again.
 
-### How to enable cuBLASLt
+### cuBLASLt
 
 Speed-up: ★☆☆☆☆  
 VRAM: ★☆☆☆☆  
@@ -139,7 +144,7 @@ This section describes how to enable cuBLASLt.
 3. Remove `.zluda` folder if exists.  
 4. Launch WebUI with command line arguments `--use-zluda --use-nightly`.  
 
-### How to enable triton
+### triton
 
 Speed-up: ★★★★★  
 VRAM: ★★★★☆  
