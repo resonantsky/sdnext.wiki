@@ -1,5 +1,9 @@
 # SD.Next with WSL on Windows
 
+## WSL: Windows Subsystem for Linux
+
+WSL is a way to run Linux inside Windows virtual machine thus having full Linux feature set without needing to have separate Linux installation
+
 Step-by-step guide to install WSL2 distro on Windows 10/11 and configure it for SD.Next development  
 
 Guide is targeted towards nVidia GPUs where WSL support is available out-of-the-box  
@@ -35,27 +39,33 @@ Pick Linux distro to use:
 
 > wsl --list --online
 
-    NAME                                   FRIENDLY NAME
-    Ubuntu                                 Ubuntu
-    Debian                                 Debian GNU/Linux
-    kali-linux                             Kali Linux Rolling
-    Ubuntu-18.04                           Ubuntu 18.04 LTS
-    Ubuntu-20.04                           Ubuntu 20.04 LTS
-    Ubuntu-22.04                           Ubuntu 22.04 LTS
-    OracleLinux_7_9                        Oracle Linux 7.9
-    OracleLinux_8_7                        Oracle Linux 8.7
-    OracleLinux_9_1                        Oracle Linux 9.1
-    openSUSE-Leap-15.5                     openSUSE Leap 15.5
-    SUSE-Linux-Enterprise-Server-15-SP4    SUSE Linux Enterprise Server 15 SP4
-    SUSE-Linux-Enterprise-15-SP5           SUSE Linux Enterprise 15 SP5
-    openSUSE-Tumbleweed                    openSUSE Tumbleweed
+    NAME                            FRIENDLY NAME
+    AlmaLinux-8                     AlmaLinux OS 8
+    AlmaLinux-9                     AlmaLinux OS 9
+    AlmaLinux-Kitten-10             AlmaLinux OS Kitten 10
+    Debian                          Debian GNU/Linux
+    FedoraLinux-42                  Fedora Linux 42
+    SUSE-Linux-Enterprise-15-SP5    SUSE Linux Enterprise 15 SP5
+    SUSE-Linux-Enterprise-15-SP6    SUSE Linux Enterprise 15 SP6
+    Ubuntu                          Ubuntu
+    Ubuntu-24.04                    Ubuntu 24.04 LTS
+    archlinux                       Arch Linux
+    kali-linux                      Kali Linux Rolling
+    openSUSE-Tumbleweed             openSUSE Tumbleweed
+    openSUSE-Leap-15.6              openSUSE Leap 15.6
+    Ubuntu-18.04                    Ubuntu 18.04 LTS
+    Ubuntu-20.04                    Ubuntu 20.04 LTS
+    Ubuntu-22.04                    Ubuntu 22.04 LTS
+    OracleLinux_7_9                 Oracle Linux 7.9
+    OracleLinux_8_7                 Oracle Linux 8.7
+    OracleLinux_9_1                 Oracle Linux 9.1
 
 Recommended is **Ubuntu-22.04 LTS**  
 Install it:
 
-> wsl --install -d Ubuntu-22.04
+> wsl --install -d Ubuntu-24.04
 
-    Installing: Ubuntu 22.04 LTS
+    Installing: Ubuntu 24.04 LTS
 
 When prompted to create user and password, provide them (in this example we'll use `myuser`)  
 After installation completes you'll automatically be placed in the *bash* shell of the new distro  
@@ -68,23 +78,44 @@ From *bash*:
 > sudo apt update  
 > sudo apt dist-upgrade  
 
-**ubuntu 22.04** already comes with **python** and **git**, so no need to install them  
+**ubuntu 24.04** already comes with **python** and **git**, so no need to install them  
 but we do need to install **venv** tools:
 
-> sudo apt install python3.10-venv python3-pip  
+> sudo apt install python3.11-venv python3-pip  
 > python3 --version  
 > git --version  
 
-    Python 3.10.12
-    git version 2.34.1
+    Python 3.11.12
+    git version 2.43.0
 
 Also, required NV libs are already present and linked which makes using nVidia GPU with this distro very easy  
+
+### Memory
+
+By default WSL allocates 50% of total memory on Windows  
+If you want to give WSL option to use more memory, increase memory limits  
+
+For example, edit WSL configuration
+> `C:\Users\<username>\.wslconfig`
+
+    [wsl2]
+    swap=0
+    nestedVirtualization=false
+    debugConsole=false
+    memory=51539607552
+
+This will allocate 48GB (48 * 1024^3) to WSL
+
+> [!WARNING]
+> Keep in mind that WSL allocated memory should be  
+> total available memory - reserved memory required for Windows,  
+> so don't go overboard  
 
 ### Move WSL
 
 This step is *optional* if you want to move WSL2 distro to another location  
 Default installation path is `%USERPROFILE%\AppData\Local\Packages\<PackageName_with_ID>\LocalState\ext4.vhdx`  
-For example: `C:\Users\mandiv\AppData\Local\Packages\CanonicalGroupLimited.Ubuntu22.04LTS_79rhkp1fndgsc\LocalState\ext4.vhdx`  
+For example: `C:\Users\mandiv\AppData\Local\Packages\CanonicalGroupLimited.Ubuntu24.04LTS_79rhkp1fndgsc\LocalState\ext4.vhdx`  
 
 In this example we'll move it to `D:\WSL\` and use friendly name `MyUbuntu`  
 
@@ -93,15 +124,19 @@ Shutdown WSL
 > wsl --shutdown  
 > wsl --list --verbose  
 
-    Ubuntu-22.04    Stopped         2
+    Ubuntu-24.04    Stopped         2
 
 Move file to new location:
 > move ext4.vhdx D:\WSL\
 
 Unregister old installation, register new one and set it as default:
-> wsl --unregister Ubuntu-22.04  
+> wsl --unregister Ubuntu-24.04  
 > wsl --import-in-place MyUbuntu D:\WSL\ext4.vhdx  
 > wsl --set-default MyUbuntu  
+
+### Advanced
+
+For advanced WSL settings, see original documentation: <https://learn.microsoft.com/en-us/windows/wsl/wsl-config>  
 
 ## SD.Next Installation
 
