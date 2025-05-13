@@ -1,27 +1,22 @@
 # Quantization
 
 Quantization is a process of:
-- storage-optimization  
+- Storage-optimization  
   reducing the memory footprint of the model by reducing the precision of parameters in a model  
-- compute-optimization  
+- Compute-optimization  
   speed up the inference process by providing optimized kernels for native execution in quantized precision  
 
-For storage-only quantization, the model is quantized to lower precision but the operations are still performed in the original precision which means that each operation needs to be upcasted to the original precision before execution resulting in a performance overhead.
+For storage-only quantization, the model is quantized to lower precision but the operations are still performed in the original precision  
+which means that each operation needs to be upcasted to the original precision before execution resulting in a performance overhead  
 
-## Example
-
-*Why use quantization?*  
-Compare total memory requirements and end-to-end performance for **SD-3.5-Large** model in `BF16` precision without and with `BitsAndBytes` on-the-fly quantization!  
-
-| Model | Quantization | Performance | Memory |
-| ---   | ---   | ---  | ---    |
-| SD3.5-Large | BnB = None | 0.18 it/s | 48.10 GB | 
-| SD3.5-Large | BnB = Transformer | 0.28 it/s | 30.48 GB | 
-| SD3.5-Large | BnB = Transformer & Text-Encoder | 0.47 it/s | 18.22 GB | 
-
-> [!NOTE]
-> Offloading reduces runtime requirements by moving parts of the model between GPU and CPU, but total memory requirements are always there  
-> Performance gains are there simply because there is less shuffling of weights  
+> [!IMPORTANT]
+Before deciding which quantization method to use, you need to consider the following:
+- Compatibility with your platform  
+  Some quantization methods are not available on all platforms, see below for details  
+- Performance benefits  
+  Some quantization methods may provide significant performance benefits on certain platforms  
+- Quality trade-offs  
+  Some quantization methods may result in a loss of quality  
 
 ## Using Quantized Models
 
@@ -40,7 +35,7 @@ Quantization can be done in multiple ways:
 
 ## On-the-Fly Quantization  
 
-On-the-fly quantization is available for `BitsAndBytes`, `Optimum.Quanto`, `TorchAO` and `NNCF` quantization methods  
+On-the-fly quantization is available for `BitsAndBytes`, `Optimum.Quanto`, `TorchAO`, `NNCF` and `Layerwise` quantization methods  
 and can be configured in *Settings -> Quantization Settings*  
 
 You can specify quantization for each model component:
@@ -55,6 +50,8 @@ You can specify quantization for each model component:
   Typically quantization of VAE module is not recommended  
 - **LLM**  
   Used by models that rely on LLM for secondary text encoding as well as VLM models during captioning and interrogate and prompt enhance features  
+- **Video**  
+  Specifically for video models and typically referrs to DiT module of video model  
   
 You can mix-and-match quantization types for each model component
 For example, you can use `BitsAndBytes` for the **transformer** and `Optimum.Quanto` for the **llm**
@@ -66,6 +63,7 @@ SD.Next supports multiple quantization engines, each with multiple quantization 
 - `Optimium.Quanto` 3 int-based and 2 float-based quantization schemes  
 - `TorchAO`: 4 int-based and 3 float-based quantization schemes  
 - `NNCF` 4 int-based quantization schemes  
+- `Layerwise` 2 float8  based quantization schemes  
 - `GGUF` with pre-quantized weights  
 
 > [!IMPORTANT]
@@ -142,6 +140,38 @@ Limitations:
 - *note*: only supported component in `gguf` binary format is UNET/Transformer  
   you cannot load all-in-one single-file GGUF model
 
+## Benchmarks
+
+Comparing performance of different quantization methods on the FLUX.1-Dev model  
+This is not a comprehensive benchmark, but rather a quick overview of the performance of different quantization methods  
+
+### Environment
+
+> model==FLUX.1-Dev  
+> gpu==nVidia RTX4090  
+> torch==2.7.0  
+> dtype==auto  
+> attention==sdpa  
+> offload==Balanced
+> sampler==FlowMatchEulerDiscreteScheduler  
+> resolution=1024x1024  
+> batch==1  
+
+| Engine | DType | It/s | Note |
+| --- | --- | --- | --- |
+| Torch | Float16 | 0.45 | |
+| Torch | BFloat16 | 0.48 | Default |
+| BnB | NF4 | 1.32 | |
+| BnB | FP8 | 1.05 | |
+| NNCF | INT8 | 1.07 | |
+| NNCF | INT8-SYM | 0.85 | |
+| NNCF | INT8-SYM | 1.17 | Decompress using torch.compile |
+| NNCF | INT8-SYM | 1.23 | Use direct INT8 MatMul |
+| NNCF | INT8-SYM | 1.46 | Decompress & MatMul |
+| Quanto | any | N/A | Balanced offload not supported |
+| TorchAO | INT8 | 0.51| Weights-only |
+| Layerwise | FP8 E4M | 0.99 |
+| SVDQuant | INT4 | 4.66 | Nunchaku pre-compiled |
 
 ## Recommendations  
 
