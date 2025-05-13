@@ -35,7 +35,7 @@ Quantization can be done in multiple ways:
 
 ## On-the-Fly Quantization  
 
-On-the-fly quantization is available for `BitsAndBytes`, `Optimum.Quanto`, `TorchAO`, `NNCF` and `Layerwise` quantization methods  
+On-the-fly quantization is available for `BitsAndBytes`, `NNCF`, `Optimum.Quanto`, `TorchAO` and `Layerwise` quantization methods  
 and can be configured in *Settings -> Quantization Settings*  
 
 You can specify quantization for each model component:
@@ -60,9 +60,9 @@ For example, you can use `BitsAndBytes` for the **transformer** and `Optimum.Qua
 
 SD.Next supports multiple quantization engines, each with multiple quantization schemes:
 - `BitsAndBytes` 3 float-based quantization schemes  
+- `NNCF` 4 int-based quantization schemes  
 - `Optimium.Quanto` 3 int-based and 2 float-based quantization schemes  
 - `TorchAO`: 4 int-based and 3 float-based quantization schemes  
-- `NNCF` 4 int-based quantization schemes  
 - `Layerwise` 2 float8  based quantization schemes  
 - `GGUF` with pre-quantized weights  
 
@@ -91,6 +91,17 @@ Limitations:
 - for AMD/ROCm: [link](https://huggingface.co/docs/bitsandbytes/main/en/installation?backend=AMD+ROCm#amd-gpu) 
 - for Intel/IPEX: [link](https://huggingface.co/docs/bitsandbytes/main/en/installation?backend=Intel+CPU+%2B+GPU#multi-backend)  
 
+### NNCF
+
+NNCF provides full cross-platform quantization for any device  
+
+> [!NOTE]
+> Advantage of **NNCF** is that it does work on any platform: if you're having issues with `optimum-quanto` or `bitsandbytes`, try it out!  
+
+- broad platform and GPU support  
+- enable in *Settings -> Quantization Settings -> NNCF*  
+- see [NNCF Wiki](NNCF-Compression) for more details  
+
 ### Optimum-Quanto
 
 Typical models pre-quantized with `optimum.quanto` would have look like `*qint.safetensors`.
@@ -109,17 +120,6 @@ TorchAO is available for quantization on-the-fly during model load as well as po
 Limitations:  
 - Requires `torch>=2.5.0`  
 - int4 based quantization cannot be used with any offload method  
-
-### NNCF
-
-NNCF provides full cross-platform storage-only quantization (referred to as model compression) for any platform with PyTorch and more compute optimizations for OpenVINO platform  
-
-> [!NOTE]
-> Advantage of **NNCF** is that it does work on any platform: if you're having issues with `optimum-quanto` or `bitsandbytes`, try it out!  
-
-- broad platform and GPU support  
-- enable in *Settings -> Quantization Settings -> NNCF*  
-- see [NNCF Wiki](NNCF-Compression) for more details  
 
 ### GGUF
 
@@ -184,8 +184,8 @@ For CUDA environments
 ### Other
 
 For ROCm, ZLUDA or IPEX environments  
-`NNCF` is the best fully cross-platform option and brings good memory savings, but does not have native compute optimizations  
-`Optimum.Quanto` is the faster option if you can fit the model into VRAM either using **Model offload** or without using any offload as its not compatible with the default **Balanced offload**  
+`NNCF` is the best fully cross-platform option and brings good memory savings and optional compute optimizations using Triton  
+`Optimum.Quanto` is another option if you can fit the model into VRAM either using **Model offload** or without using any offload as its not compatible with the default **Balanced offload**  
 
 ### Errors
 
