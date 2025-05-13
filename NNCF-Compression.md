@@ -100,7 +100,7 @@ Enabled by default if Triton is available.
 Enabling this option will use direct INT8 MatMul instead of BF16 / FP16.  
 Has significantly higher performance on GPUs with INT8 support but has lower quality.  
 Direct INT8 MatMul is only compatible with SYM quants.  
-Groups sizes will be disabled when INT8 MatMul is enabled.  
+Groups sizes will be disabled when direct INT8 MatMul is enabled.  
 Convolutions won't use direct INT8 MatMul.  
 Disabled by default.  
 
