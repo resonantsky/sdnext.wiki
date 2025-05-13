@@ -184,7 +184,7 @@ For CUDA environments
 ### Other
 
 For ROCm, ZLUDA or IPEX environments  
-`NNCF` is the best fully cross-platform option and brings good memory savings and optional compute optimizations using Triton  
+`NNCF` is the best fully cross-platform option and brings good memory savings with optional compute optimizations using Triton  
 `Optimum.Quanto` is another option if you can fit the model into VRAM either using **Model offload** or without using any offload as its not compatible with the default **Balanced offload**  
 
 ### Errors
