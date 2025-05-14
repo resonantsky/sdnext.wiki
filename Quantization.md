@@ -100,7 +100,7 @@ NNCF provides full cross-platform quantization for any device
 
 - broad platform and GPU support  
 - enable in *Settings -> Quantization Settings -> NNCF*  
-- see [NNCF Wiki](NNCF-Compression) for more details  
+- see [NNCF Wiki](NNCF-Quantization) for more details  
 
 ### Optimum-Quanto
 
