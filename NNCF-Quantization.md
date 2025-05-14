@@ -78,7 +78,7 @@ Used to decide how many elements of a tensor will share the same quantization gr
 Higher values have better performance but less quality.  
 Default is `0`, meaning it will decide the group size based on your quantization type setting.  
 INT4 quants will use group size `64` and INT8 quants won't use any grouping.  
-Setting group size to `-1` will disable grouping.  
+Setting the group size to `-1` will disable grouping.  
 
 ## Quantize the convolutional layers
 Enabling this option will quantize the convolutional layers in UNet models too.  
