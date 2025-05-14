@@ -60,7 +60,7 @@ Default is `INT8_SYM`.
 INT8 quants have very similar quality to the full 16 bit precision while using 2 times less memory.  
 INT4 quants have lower quality and less performance but uses 4 times less memory.  
 
-SYM quants have the extra "_SYM" added to their name while the ASYM quants don't have any suffix.  
+SYM quants have the extra `_SYM` added to their name while the ASYM quants don't have any suffix.  
 ASYM types: `INT8` and `INT4`  
 SYM types: `INT8_SYM` and `INT4_SYM`  
 
