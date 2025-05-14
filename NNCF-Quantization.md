@@ -50,7 +50,7 @@ Default is none.
 Used to decide when the quantization step will happen on model load.  
 `Pre` mode will quantize the model while the model is loading. Reduces system RAM usage.  
 `Post` mode will quantize the model after the model is loaded into system RAM.  
-`Pre` mode is compatible with DiT and Video models like Flux but older UNet models like SDXL are only compatible with `Post` mode.  
+`Pre` mode is compatible with DiT and Video models like Flux but older UNet models like SDXL are only compatible with `post` mode.  
 Default is `post`.  
 
 ## Quantization type
@@ -71,7 +71,7 @@ SYM quants can store negative and positive values meaning they don't have extra 
 `INT8` uses uint8 and has 0 to 255 range.  
 `INT8_SYM` uses int8 and has -128 to 127 range.  
 `INT4` uses two uint4 values packed into a single uint8 value and has 0 to 15 range.  
-`INT4_SYM` uses two int4 packed into a single uint8 value and has -8 to 7 range.  
+`INT4_SYM` uses two int4 values packed into a single uint8 value and has -8 to 7 range.  
 
 ## Group size
 Used to decide how many elements of a tensor will share the same quantization group.  
