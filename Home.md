@@ -74,7 +74,6 @@ Learn how you can manage your resources better:
 - [Memory Offloading](Offload)  
   includes performance notes for different offload options  
 - [Model Quantization](Quantization)  
-- [Model Compression](NNCF-Compression)  
 - [Variable Auto-Encoder](VAE)  
 - [Nunchaku](Nunchaku) how to use for faster inference  
 
