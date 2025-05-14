@@ -48,7 +48,7 @@ Default is none.
 
 ## Quantization mode
 Used to decide when the quantization step will happen on model load.  
-`Pre` mode will quantize the model while the model is loading. Saves on system RAM.  
+`Pre` mode will quantize the model while the model is loading. Reduces system RAM usage.  
 `Post` mode will quantize the model after the model is loaded into system RAM.  
 `Pre` mode is compatible with DiT and Video models like Flux but older UNet models like SDXL are only compatible with `Post` mode.  
 Default is `post`.  
