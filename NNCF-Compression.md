@@ -1,4 +1,4 @@
-# NNCF Model Comporession
+# NNCF Model Compression
 
 ## Usage
 
