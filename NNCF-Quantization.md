@@ -1,4 +1,4 @@
-# NNCF Model Compression
+# NNCF Quantization
 NNCF provides full cross-platform quantization to reduce memory usage and increase performance for any device.  
 
 ## Usage
