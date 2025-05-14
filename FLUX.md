@@ -152,7 +152,7 @@ Link to [Flux Tools](https://blackforestlabs.ai/flux-1-tools/) announcement
 To use, go to image or control interface and select *Flux Tools* in scripts  
 All models are auto-downloaded on first use  
 *note*: All models are [gated](Gated) and require acceptance of terms and conditions via web page  
-*recommended*: Enable on-the-fly [quantization](Quantization) or [compression](NNCF-Compression) to reduce resource usage  
+*recommended*: Enable on-the-fly [quantization](Quantization) to reduce resource usage  
 - [Redux](https://huggingface.co/black-forest-labs/FLUX.1-Redux-dev): ~0.1GB  
   works together with existing model and basically uses input image to analyze it and use that instead of prompt  
   *recommended*: low denoise strength levels result in more variety  
