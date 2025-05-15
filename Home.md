@@ -74,7 +74,7 @@ Learn how you can manage your resources better:
 - [Memory Offloading](Offload)  
   includes performance notes for different offload options  
 - [Model Quantization](Quantization)  
-- [Variable Auto-Encoder](VAE)  
+- [Variational Autoencoder](VAE)  
 - [Nunchaku](Nunchaku) how to use for faster inference  
 
 Plus collection of [Benchmarks](Benchmark) to highlight what to expect using different compile and/or device settings: - Compile/device settings  

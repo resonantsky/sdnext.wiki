@@ -1,4 +1,4 @@
-# Variable Auto-Encoder (VAE)
+# Variational Autoencoder (VAE)
 
 VAE is a model that can be used to compress and decompress images.  
 It is a type of autoencoder that learns a latent space representation of the input data. The model is trained to minimize the reconstruction error of the input data, while also learning a latent space that is continuous and smooth. This allows the model to generate new images by sampling from the latent space.
