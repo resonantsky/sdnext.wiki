@@ -6,11 +6,6 @@
 
 ZLUDA support is unofficial and support is limited at this time  
 
-> [!WARNING]
-> AMD Adrenaline 25.5.1 drivers are NOT COMPATIBLE with ZLUDA
-> see [issue](https://github.com/vladmandic/sdnext/issues/3918) for details
-
-
 ## Installing ZLUDA for AMD GPUs in Windows.
 
 > [!NOTE]
