@@ -88,6 +88,7 @@ Disabled by default.
 ## Decompress using full precision
 Enabling this option will use `FP32` on the decompression step.  
 Has higher quality outputs but lower performance.  
+This setting requires a full restart of the webui to apply.  
 Disabled by default.  
 
 ## Decompress using torch.compile
