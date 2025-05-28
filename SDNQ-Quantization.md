@@ -15,10 +15,10 @@ If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggi
 
 ## Features
 
-* Supports `int8`, `uint8`, `int4` and `uint4` quantization schemes  
+* Supports `int8`, `uint8`, `int4`, `uint4`, `float8_e4m3fn` and `float8_e5m2` quantization schemes  
   - `int8` is very close to the original 16 bit quality  
 * Supports compute optimizations using Triton via `torch.compile`  
-* Supports direct INT8 MatMul with significant speedups on INT8 supported GPUs  
+* Supports quantized MatMul with significant speedups on INT8 supported GPUs  
 * Supports on the fly quantization during model load with DiT models (called as `pre` mode)  
 * Supports quantization for the convolutional layers with UNet models   
 * Supports post load quantization for any model  
@@ -52,15 +52,15 @@ Default is `pre`.
 
 ## Quantization type
 Used to decide the data type used to store the model weights.  
-Recommended types are `int8` for 8 bit and `uint4` for 4 bit.  
+Recommended types are `int8` for 8 bit, `float8_e4m3fn` for fp8 and `uint4` for 4 bit.  
 Default is `int8`.  
 
-INT8 quants have very similar quality to the full 16 bit precision while using 2 times less memory.  
+INT8 and FP8 quants have very similar quality to the full 16 bit precision while using 2 times less memory.  
 INT4 quants have lower quality and less performance but uses 4 times less memory.  
 
 Unsigned quants have the extra `u` added to the start of their name while the symetric quants don't have any prefix.  
 Unsigned (asymetric) types: `uint8` and `uint4`  
-Symetric types: `int8` and `int4`  
+Symetric types: `int8`, `int4`, `float8_e4m3fn` and `float8_e5m2`  
 
 Unsigned quants uses unsigned integers, meaning they can't store negative values and will use another variable called zero point for this purpose.  
 Symetric quants can store negative and positive values meaning they don't have extra zero point value and they run faster than unsigned quants because of this.  
@@ -69,12 +69,14 @@ Symetric quants can store negative and positive values meaning they don't have e
 `uint8` uses uint8 and has 0 to 255 range.  
 `int4` uses two int4 values packed into a single uint8 value and has -8 to 7 range.  
 `uint4` uses two uint4 values packed into a single uint8 value and has 0 to 15 range.  
+`float8_e4m3fn` uses float8_e4m3fn and has -448 to 448 range.  
+`float8_e5m2` uses float8_e5m2 and has -57344 to 57344 range.  
 
 ## Group size
 Used to decide how many elements of a tensor will share the same quantization group.  
 Higher values have better performance but less quality.  
 Default is `0`, meaning it will decide the group size based on your quantization type setting.  
-INT4 quants will use group size `64` and INT8 quants won't use any grouping.  
+INT4 quants will use group size `64` and INT8 and FP8 quants won't use any grouping.  
 Setting the group size to `-1` will disable grouping.  
 
 ## Quantize the convolutional layers
@@ -96,7 +98,7 @@ Uses Triton via `torch.compile` on the decompression step.
 Has significantly higher performance.  
 Enabled by default if Triton is available.  
 
-## Use direct INT8 MatMul
+## Use quantized MatMul
 Enabling this option will use direct INT8 MatMul instead of BF16 / FP16.  
 Has significantly higher performance on GPUs with INT8 support but has lower quality.  
 Direct INT8 MatMul is only compatible with `int8` and `int4` quants.  
