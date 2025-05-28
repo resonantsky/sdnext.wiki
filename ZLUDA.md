@@ -77,12 +77,9 @@ Copy and paste the following commands into the Command Prompt window, one at a t
 > `cd sdnext`  
 > `.\webui.bat --use-zluda --debug --autolaunch`
 
-### Compilation, Settings, and First Generation
-
-After the UI starts, head on over to the System Tab (Standard UI) or the Settings Tab (Modern UI), then the Compute Settings category.  
-Set "Attention optimization method" to "Dynamic Attention BMM", then click Apply settings.  
-Now, try to generate something.  
-This should take a fair while to compile (10-15mins, or even longer; some reports state over an hour), but this compilation should only need to be done once.  
+### Compilation and First Generation
+ 
+Now, try to generate something. This should take a fair while to compile (10-15mins, or even longer; some reports state over an hour), but this compilation should only need to be done once.  
 Note: The text `Compilation is in progress. Please wait...` will repeatedly appear, just be patient. Eventually your image will start generating.  
 Subsequent generations will be significantly quicker.  
 
