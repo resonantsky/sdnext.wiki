@@ -114,7 +114,7 @@ Can be faster with weak CPUs but can also be slower because of GPU to CPU commun
 When `Model load device map` in the `Models & Loading` settings is set to `default` or `cpu` this option will send a part of the model weights to the GPU and quantize it, then will send it back to the CPU right away.  
 If device map is set to `gpu`, model weights will be loaded directly into GPU and the quantized model weights will be kept in the GPU until the quantization of the current model part is over.  
 
-If `Model offload mode` is set to `none`, quantized model weights will be sent to the GPU regardless of this setting.  
+If `Model offload mode` is set to `none`, quantized model weights will be sent to the GPU regardless of this setting and will stay in the GPU.  
 If `Model offload mode` is set to `model`, quantized model weights will be sent to the GPU regardless of this setting and will be sent back to the CPU after the quantization of the current model part is over.  
 
 
