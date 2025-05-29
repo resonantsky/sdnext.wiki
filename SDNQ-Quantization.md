@@ -18,7 +18,7 @@ If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggi
 * Supports `int8`, `uint8`, `int4`, `uint4`, `float8_e4m3fn` and `float8_e5m2` quantization schemes  
   - `int8` is very close to the original 16 bit quality  
 * Supports compute optimizations using Triton via `torch.compile`  
-* Supports quantized MatMul with significant speedups on INT8 supported GPUs  
+* Supports quantized MatMul with significant speedups on INT8 or FP8 supported GPUs  
 * Supports on the fly quantization during model load with DiT models (called as `pre` mode)  
 * Supports quantization for the convolutional layers with UNet models   
 * Supports post load quantization for any model  
@@ -100,11 +100,13 @@ This setting requires a full restart of the webui to apply.
 Enabled by default if Triton is available.  
 
 ## Use quantized MatMul
-Enabling this option will use direct INT8 MatMul instead of BF16 / FP16.  
-Has significantly higher performance on GPUs with INT8 support but has lower quality.  
-Direct INT8 MatMul is only compatible with `int8` and `int4` quants.  
-Groups sizes will be disabled when direct INT8 MatMul is enabled.  
-Convolutions won't use direct INT8 MatMul.  
+Enabling this option will use quantized INT8 or FP8 MatMul instead of BF16 / FP16.  
+Has significantly higher performance on GPUs with INT8 or FP8 support.  
+Recommended quant type to use with this option is `int8`.  
+Quantized INT8 MatMul is only compatible with `int8` and `int4` quant types.  
+Quantized FP8 MatMul is only compatible with `float8_e4m3fn` quant type.  
+Groups sizes will be disabled when Quantized MatMul is enabled.  
+Convolutions won't use Quantized MatMul.  
 Disabled by default.  
 
 ## Quantize with the GPU
