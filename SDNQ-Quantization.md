@@ -99,7 +99,7 @@ Has significantly higher performance.
 This setting requires a full restart of the webui to apply.  
 Enabled by default if Triton is available.  
 
-## Use quantized MatMul
+## Use Quantized MatMul
 Enabling this option will use quantized INT8 or FP8 MatMul instead of BF16 / FP16.  
 Has significantly higher performance on GPUs with INT8 or FP8 support.  
 Recommended quant type to use with this option is `int8` as INT8 matmul tends to be faster than FP8.  
