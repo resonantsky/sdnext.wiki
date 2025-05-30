@@ -83,7 +83,8 @@ Used to decide how many elements of a tensor will share the same quantization gr
 Higher values have better performance but less quality.  
 Default is `0`, meaning it will decide the group size based on your quantization type setting.  
 INT4 quants will use group size `64` by default.  
-INT8 and FP8 quants won't use any grouping by default.  
+INT2 and INT1 quants will use group size `32` by default.  
+INT8, INT6 and FP8 quants won't use any grouping by default.  
 Setting the group size to `-1` will disable grouping.  
 
 ## Quantize the convolutional layers
