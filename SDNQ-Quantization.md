@@ -1,6 +1,6 @@
 # SDNQ Quantization
 SD.Next Quantization provides full cross-platform quantization to reduce memory usage and increase performance for any device.  
-SDNQ  was originally based on NNCF, but has been re-implemented, optimized and evolved enough to become its own quantization method!  
+SDNQ was originally based on NNCF, but has been re-implemented, optimized and evolved enough to become its own quantization method!  
 
 ## Usage
 
