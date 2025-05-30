@@ -119,6 +119,7 @@ Disabled by default.
 ## Quantize with the GPU
 Enabling this option will use the GPU with the quantization calculations on model load.  
 Can be faster with weak CPUs but can also be slower because of GPU to CPU communication overhead.  
+Enabled by default.  
 
 When `Model load device map` in the `Models & Loading` settings is set to `default` or `cpu` this option will send a part of the model weights to the GPU and quantize it, then will send it back to the CPU right away.  
 If device map is set to `gpu`, model weights will be loaded directly into GPU and the quantized model weights will be kept in the GPU until the quantization of the current model part is over.  
