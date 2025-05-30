@@ -67,8 +67,8 @@ Symetric quants can store negative and positive values meaning they don't have e
 
 `int8` uses int8 and has -128 to 127 range.  
 `uint8` uses uint8 and has 0 to 255 range.  
-`int6` uses four int6 values packed into three uint8 value and has -32 to 31 range.  
-`uint6` uses four uint6 values packed into three uint8 value and has 0 to 63 range.  
+`int6` uses four int6 values packed into three uint8 values and has -32 to 31 range.  
+`uint6` uses four uint6 values packed into three uint8 values and has 0 to 63 range.  
 `int4` uses two int4 values packed into a single uint8 value and has -8 to 7 range.  
 `uint4` uses two uint4 values packed into a single uint8 value and has 0 to 15 range.  
 `uint2` uses four uint2 values packed into a single uint8 value and has 0 to 3 range.  
