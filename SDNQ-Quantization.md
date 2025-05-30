@@ -126,30 +126,3 @@ If device map is set to `gpu`, model weights will be loaded directly into GPU an
 
 If `Model offload mode` is set to `none`, quantized model weights will be sent to the GPU regardless of this setting and will stay in the GPU.  
 If `Model offload mode` is set to `model`, quantized model weights will be sent to the GPU regardless of this setting and will be sent back to the CPU after the quantization of the current model part is over.  
-
-
-# Memory usage results
-These results compares SDNQ int8 to 16 bit.  
-For performance results, please check out the benchmarks on the [Quantization Wiki](Quantization#benchmarks).  
-
-- Model:  
-  Compresses UNet or Transformers part of the model.  
-  This is where the most memory savings happens for Stable Diffusion.  
-
-  SDXL: 2500 MB~ memory savings.  
-  SD 1.5: 750 MB~ memory savings.  
-  PixArt-XL-2: 600 MB~ memory savings.  
-
-- Text Encoder:  
-  Compresses Text Encoder parts of the model.  
-  This is where the most memory savings happens for PixArt.  
-
-  PixArt-XL-2: 4750 MB~ memory savings.  
-  SDXL: 750 MB~ memory savings.  
-  SD 1.5: 120 MB~ memory savings.  
-
-- VAE:  
-  Compresses VAE part of the model.  
-  Memory savings from compressing VAE is pretty small.  
-
-  SD 1.5 / SDXL / PixArt-XL-2: 75 MB~ memory savings.  
