@@ -59,7 +59,7 @@ INT8 and FP8 quants have very similar quality to the full 16 bit precision while
 INT4 quants have lower quality and less performance but uses 4 times less memory.  
 
 Unsigned quants have the extra `u` added to the start of their name while the symetric quants don't have any prefix.  
-Unsigned (asymetric) types: `uint8`, `uint6`, `uint4` and `uint2`  
+Unsigned (asymetric) types: `uint8`, `uint6`, `uint4`, `uint2` and `uint1`  
 Symetric types: `int8`, `int6`, `int4`, `float8_e4m3fn` and `float8_e5m2`  
 
 Unsigned quants uses unsigned integers, meaning they can't store negative values and will use another variable called zero point for this purpose.  
