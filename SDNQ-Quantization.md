@@ -15,7 +15,7 @@ If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggi
 
 ## Features
 
-* Supports `int8`, `uint8`, `int4`, `uint4`, `uint2`, `float8_e4m3fn` and `float8_e5m2` quantization schemes  
+* Supports `int8`, `uint8`, `int6`, `uint6`, `int4`, `uint4`, `uint2`, `float8_e4m3fn` and `float8_e5m2` quantization schemes  
   - `int8` is very close to the original 16 bit quality  
 * Supports compute optimizations using Triton via `torch.compile`  
 * Supports Quantized MatMul with significant speedups on INT8 or FP8 supported GPUs  
@@ -52,24 +52,27 @@ Default is `pre`.
 
 ## Quantization type
 Used to decide the data type used to store the model weights.  
-Recommended types are `int8` for 8 bit, `float8_e4m3fn` for fp8 and `uint4` for 4 bit.  
+Recommended types are `int8` for 8 bit, `int6` for 6 bit, `float8_e4m3fn` for fp8 and `uint4` for 4 bit.  
 Default is `int8`.  
 
 INT8 and FP8 quants have very similar quality to the full 16 bit precision while using 2 times less memory.  
 INT4 quants have lower quality and less performance but uses 4 times less memory.  
 
 Unsigned quants have the extra `u` added to the start of their name while the symetric quants don't have any prefix.  
-Unsigned (asymetric) types: `uint8`, `uint4` and `uint2`  
-Symetric types: `int8`, `int4`, `float8_e4m3fn` and `float8_e5m2`  
+Unsigned (asymetric) types: `uint8`, `uint6`, `uint4` and `uint2`  
+Symetric types: `int8`, `int6`, `int4`, `float8_e4m3fn` and `float8_e5m2`  
 
 Unsigned quants uses unsigned integers, meaning they can't store negative values and will use another variable called zero point for this purpose.  
 Symetric quants can store negative and positive values meaning they don't have extra zero point value and they run faster than unsigned quants because of this.  
 
 `int8` uses int8 and has -128 to 127 range.  
 `uint8` uses uint8 and has 0 to 255 range.  
+`int6` uses four int6 values packed into three uint8 value and has -32 to 31 range.  
+`uint6` uses four uint6 values packed into three uint8 value and has 0 to 63 range.  
 `int4` uses two int4 values packed into a single uint8 value and has -8 to 7 range.  
 `uint4` uses two uint4 values packed into a single uint8 value and has 0 to 15 range.  
 `uint2` uses four uint2 values packed into a single uint8 value and has 0 to 3 range.  
+`uint2` uses eight uint1 values packed into a single uint8 value and has 0 to 1 range.  
 `float8_e4m3fn` uses float8_e4m3fn and has -448 to 448 range.  
 `float8_e5m2` uses float8_e5m2 and has -57344 to 57344 range.  
 
