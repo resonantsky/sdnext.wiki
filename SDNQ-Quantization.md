@@ -112,8 +112,8 @@ Enabled by default if Triton is available.
 Enabling this option will use quantized INT8 or FP8 MatMul instead of BF16 / FP16.  
 Has significantly higher performance on GPUs with INT8 or FP8 support.  
 Recommended quant type to use with this option is `int8` because INT8 matmul tends to be faster than FP8.  
-Quantized INT8 MatMul is only compatible with `int8` and `int4` quant types.  
-Quantized FP8 MatMul is only compatible with `float8_e4m3fn` quant type.  
+Quantized INT8 MatMul is only compatible with `int8`, `int4` and `int2` quant types.  
+Quantized FP8 MatMul is only compatible with `float8_e4m3fn` and `float8_e5m2` quant types.  
 Groups sizes will be disabled when Quantized MatMul is enabled.  
 Convolutions won't use Quantized MatMul.  
 Disabled by default.  
