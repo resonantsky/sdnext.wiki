@@ -172,7 +172,7 @@ Balanced offload will use more resources, but unless you have a low-end GPU, it 
 
 Add support for **LLM** and **DiT/Video** modules on-the-fly quantization **quantization**  
 Only available when using native offloading, configure as usual in *settings -> quantization*  
-Add support for post-load quantization such as **NNCF**  
+Add support for post-load quantization such as **SDNQ**  
 
 > [!TIP]  
 > Its recommended to enable quantization for `TE`, `Video` and `LLM` modules  

@@ -105,8 +105,8 @@ See [Offload](Offload) for more details
 ### Quantization
 
 Enable on-the-fly quantization during load in *Settings -> Quantization* for additional memory savings  
+- **SDNQ**  
 - **BnB**  
-- **NNCF**  
 - **Optimum-Quanto**  
 - **TorchAO**  
 
