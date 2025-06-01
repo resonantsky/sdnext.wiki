@@ -59,7 +59,7 @@ For example, you can use `BitsAndBytes` for the **transformer** and `Optimum.Qua
 ## Quantization Engines
 
 SD.Next supports multiple quantization engines, each with multiple quantization schemes:
-- `SDNQ` 8 int-based and 2 float-based quantization schemes  
+- `SDNQ` 8 int-based and 4 float8-based quantization schemes  
 - `BitsAndBytes` 3 float-based quantization schemes  
 - `Optimium.Quanto` 3 int-based and 2 float-based quantization schemes  
 - `TorchAO`: 4 int-based and 3 float-based quantization schemes  
