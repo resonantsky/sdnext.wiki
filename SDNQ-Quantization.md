@@ -15,7 +15,7 @@ If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggi
 
 ## Features
 
-* Supports `int8`, `uint8`, `int6`, `uint6`, `int4`, `uint4`, `uint2`, `uint1`, `float8_e4m3fn`, `float8_e5m2`, `float8_e4m3fnuz` and `float8_e5m2fnuz` quantization schemes  
+* Supports `int8`, `uint8`, `int6`, `uint6`, `int4`, `uint4`, `int2`, `uint2`, `uint1`, `float8_e4m3fn`, `float8_e5m2`, `float8_e4m3fnuz` and `float8_e5m2fnuz` quantization schemes  
   - `int8` is very close to the original 16 bit quality  
 * Supports compute optimizations using Triton via `torch.compile`  
 * Supports Quantized MatMul with significant speedups on INT8 or FP8 supported GPUs  
