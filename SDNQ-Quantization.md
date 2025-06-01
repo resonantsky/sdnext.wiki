@@ -78,7 +78,7 @@ Symetric quants can store negative and positive values meaning they don't have e
 `uint4` uses two uint4 values packed into a single uint8 value and has 0 to 15 range.  
 `int2` uses four int2 values packed into a single uint8 value and has -2 to 1 range.  
 `uint2` uses four uint2 values packed into a single uint8 value and has 0 to 3 range.  
-`uint1` uses eight uint1 values packed into a single uint8 value and has 0 to 1 range.  
+`uint1` uses boolean and has 0 to 1 range.  
 `float8_e4m3fn` uses float8_e4m3fn and has -448 to 448 range.  
 `float8_e5m2` uses float8_e5m2 and has -57344 to 57344 range.  
 `float8_e4m3fnuz` uses float8_e4m3fnuz and has -240 to 240 range.  
