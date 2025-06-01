@@ -5,7 +5,7 @@ HiDream is a new absolutely massive image generative foundation model with **17B
 ![Image](https://github.com/user-attachments/assets/a1c9058a-06a3-490c-bceb-d69b2cd62008)
 
 **HiDream-I1** family consists of 3 variations:
-- [Full]((https://huggingface.co/HiDream-ai/HiDream-I1-Full))
+- [Full](https://huggingface.co/HiDream-ai/HiDream-I1-Full)
 - [Dev](https://huggingface.co/HiDream-ai/HiDream-I1-Dev)
 - [Fast](https://huggingface.co/HiDream-ai/HiDream-I1-Fast)
 
@@ -48,7 +48,7 @@ Exact location of both folders can be found in *Settings -> System Paths*
 > You need to request access from the authors to use it  
 > See [Gated Wiki](Gated) for more information  
 
-## Text Encoders 
+## Text Encoders
 
 HiDream utilizes 4 text-encoders: *clip-l, clip-g, t5-1.1-xxl, llama-3.1-8b-instruct* for total of **8.3B** parameters  
 

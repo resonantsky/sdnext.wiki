@@ -1,19 +1,184 @@
 # Change Log for SD.Next
 
-## Update for 2025-04-29
+## Update for 2025-05-30
 
+### Highlights for 2025-05-30
+
+This release is all about quantization: with new SD.Next own quantization method: **SDNQ**
+SDNQ is based on NNCF, but has been re-implemented, optimized and evolved enough to become its own quantization method!
+It's fully cross-platform, supports all GPUs and includes 8-bit, 6-bit, 4-bit, 2-bit and 1-bit quantization methods.
+Also unlike most traditional methods, its also applicable to nearly all model types.
+
+*Hint*: Even if you may not need quantization for your current model, it may be worth trying it out as it can significantly improve performance or capabilities of your existing workflow! For example, you may not have issues with SD15 or SDXL, but you may have been limited running at high resolutions or with multiple ControlNet due to VRAM requirements - this will significantly reduce memory requirements.  
+
+[ReadMe](https://github.com/vladmandic/automatic/blob/master/README.md) | [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md) | [Docs](https://vladmandic.github.io/sdnext-docs/) | [WiKi](https://github.com/vladmandic/automatic/wiki) | [Discord](https://discord.com/invite/sd-next-federal-batch-inspectors-1101998836328697867)
+
+### Details for 2025-05-30
+
+- **SDNQ Quantization**  
+  - Renamed `NNCF` to `SDNQ`  
+  - Renamed quantization scheme names to the underlying dtype names instead of NNCF names  
+    - `INT8_SYM` -> `int8`  
+    - `INT8` -> `uint8`  
+    - `INT4_SYM` -> `int4`  
+    - `INT4` -> `uint4`  
+  - Add `float8_e4m3fn`, `float8_e5m2`, `int6`, `uint6`, `uint2` and `uint1` support  
+  - Add quantized matmul support for `float8_e4m3fn`  
+  - Set the default quant mode to `pre`  
+  - Use per token input quant with int8 and fp8 quantized matmul  
+  - Implement better layer hijacks  
+  - Add an option to toggle quantize with GPU  
+  - Fix conv quant and add support for conv quant with asym modes  
+  - Fix lora weight change  
+  - Fix high RAM usage with pre mode  
+  - Fix scale and zero_point not being offloaded  
+- **IPEX**  
+  - Disabe Dynamic Attention by default on PyTorch 2.7  
+  - Remove GradScaler hijack and use `torch.amp.GradScaler` instead  
+- **Feature**  
+  - TeaCache support for HiDream I1  
+- **Changes**  
+  - Set the default attention optimizer to Scaled-Dot-Product on all backends  
+  - Enable Dynamic attention for Scaled-Dot-Product with ROCm, DirectML, MPS and CPU backends  
+- **Fixes**
+  - Gallery duplicate entries  
+
+## Update for 2025-05-17
+
+*Curious how your system is performing?*  
+Run a built-in benchmark and compare to over 15k unique results world-wide: [Benchmark data](https://vladmandic.github.io/sd-extension-system-info/pages/benchmark.html)!  
+From slowest 0.02 it/s running on 6th gen CPU without acceleration up to 275+ it/s running on tuned GH100 system!  
+
+Also, since quantization is becoming a necessity for almost all new models, see comparison of different quantization methods available in SD.Next: [Quantization](https://vladmandic.github.io/sdnext-docs/Quantization/)  
+*Hint*: Even if you may not need quantization for your current model, it may be worth trying it out as it can significantly improve performance!  
+
+For ZLUDA users, this update adds [compatibility](https://github.com/vladmandic/sdnext/issues/3918) with with latest AMD Adrenaline drivers  
+
+Btw, last few releases have been smaller, but more regular so do check posts about previous releases as features do quickly add up!  
+
+- **Wiki**  
+  - Updates for: *Quantization, NNCF, WSL, ZLUDA, ROCm*  
+- **Models**  
+  - [Index AniSora v1 5B](https://huggingface.co/IndexTeam/Index-anisora) I2V  
+    Based on CogVideoX architecture, trained as animated video generation model: This Project presenting Bilibili's gift to the anime world!  
+  - [Index AniSora v1 RL 5B](https://github.com/bilibili/Index-anisora?tab=readme-ov-file#anisorav10_rl) I2V  
+    RL-optimized AniSoraV1.0 for enhanced anime-style output  
+- **Compute**  
+  - ZLUDA: update to `zluda==3.9.5` with `torch==2.7.0`  
+    *Note*: delete `.zluda` folder so that newest zluda will be installed if you are using the latest AMD Adrenaline driver  
+  - NNCF: added experimental support for direct INT8 MatMul  
+- **Feature**  
+  - Prompt Enhance: option to allow/disallow NSFW content  
+- **Fixes**  
+  - OpenVINO: force cpu device  
+  - Gradio: major cleanup and fixing defaults and ranges  
+  - Pydantic: update to api types  
+  - UI defaults: match correct prompt components  
+  - NNCF with ControlNet  
+  - NNCF with CogVideo
+  - IPEX with CogVideo  
+  - JXL image format metadata handling  
+
+## Update for 2025-05-12
+
+### Highlights for 2025-05-12
+
+First of all NNCF quantization engine has gone through some major enhancements and its now much faster, both in quantization as well as actual inference!  
+And its a only truly cross-platform solution for quantization as all other methods are platform specific.  
+
+*Note* if you're a ZLUDA user, see notes on GPU driver compatibility as recent Andrenaline drivers do cause problems!  
+And if you're a ROCm user, this release brings much faster compile times on Linux as well as first (experimental) builds for Windows!  
+
+[ReadMe](https://github.com/vladmandic/automatic/blob/master/README.md) | [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md) | [Docs](https://vladmandic.github.io/sdnext-docs/) | [WiKi](https://github.com/vladmandic/automatic/wiki) | [Discord](https://discord.com/invite/sd-next-federal-batch-inspectors-1101998836328697867)
+
+### Details for 2025-05-12
+
+- **Compute**
+  - **NNCF**  
+    - Faster quantization  
+    - Faster inference with support for `torch.triton`  
+      up to 3.5x faster with INT4 and 2x faster with INT8  
+    - New settings: *NNCF -> Group size*  
+      default is a balance between performance (higher size) and quality (lower size)  
+      0 is default at 64, -1 disables grouping  
+  - **ZLUDA**:
+    - *warning*: AMD Adrenaline 25.5.1 drivers are NOT COMPATIBLE with ZLUDA
+      see [issue](https://github.com/vladmandic/sdnext/issues/3918) for details
+  - **ROCm**
+    - first working builds of **Torch with ROCm on Windows**  
+      highly experimental  
+      reach out on Discord if you want to test it  
 - **Features**
+  - Prompt Enhancer: support for *img2img* workflows  
+    in img2img prompt enhancer will first analyze input image and then incorporate user prompt to create enhanced prompt  
+  - **FramePack**
+    - improve LoRA compatibility  
+    - add metadata to video  
+  - **UI**
+    - ModernUI: support for History tab  
+    - ModernUI: support for FramePack tab  
+  - **API**  
+    - add `/sdapi/v1/framepack` endpoint with full support for FramePack including all optional settings  
+      see example: `sd-extension-framepack/create-video.py`  
+    - add `/sdapi/v1/checkpoint` endpoint to get info on currently loaded model/checkpoint  
+      see example: `cli/api-checkpoint.py`  
+    - add `/sdapi/v1/prompt-enhance` endpoint to enhance prompt using LLM  
+      see example: `cli/api-enhance.py`  
+      supports text, image and video prompts with or without input image  
+      *note*: if input image is provided, model should be left at default `gemma-3-4b-it` as most other LLMs do not support hybrid workflows  
+- **Fixes**
+  - Latent Diffusion Upscale
+  - Model load: support SDXL safetensors packaged without VAE  
+  - ROCm: disable cuDNN benchmark, fixes slow MIOpen tuning with `torch==2.7`  
+  - Extensions: use in-process installer for extensions-builtin, improves startup performance  
+  - FramePack: monkey-patch for dynamically installed `av`  
+  - Logging: reduce spam while progress is active  
+  - LoRA: legacy handler enable/disable  
+  - LoRA: force clear-cache on model unload  
+  - ADetailer: fix enable/disable  
+  - ZLUDA: improve compatibility with older GPUs  
+
+## Update for 2025-05-06
+
+Minor refesh with several bugfixes and updates to core libraries  
+Plus new features with **FramePack** and **HiDream-E1**
+
+- **Features**  
+  - [FramePack](https://vladmandic.github.io/sdnext-docs/FramePack)  
+    add **T2V** mode in addition to **I2V** and **FLF2V**  
+    support for new **F1: forward-only** model variant in addition to regular **bi-directional**  
+    add **prompt enhance** using VLM: it will analyze input image and then create enhanced prompt based on user prompt and image  
+    add **prompt interpolation**, section prompts do not need to match exact video section count  
+    and improved performance  
+    [Docs](https://vladmandic.github.io/sdnext-docs/FramePack) rewrite!  
+  - **Prompt-Enhhance**  
+    add **Qwen3** *0.6B/1.7B/4B* models  
+    add thinking mode support (for models that have it)  
   - [HiDream-E1](https://huggingface.co/HiDream-ai/HiDream-E1-Full) natural language image-editing model built on HiDream-I1  
     available via  *networks -> models -> reference*  
-    *note*: right now hidream-e1 is limited to 768x768 images, so you must force resize image before running it  
-  - Prompt-Enhhance: add **Qwen3** 0.6B/1.7B/4B models  
-  - Prompt-Enhhance: add thinking mode support (for models that have it)  
+    *note*: right now HiDream-E1 is limited to 768x768 images, so you must force resize image before running it  
 - **Other**  
-  - FramePack: improve performance  
+  - CUDA: set default to `torch==2.7.0` with `cuda==12.8`  
+  - ZLUDA: update to `zluda==3.9.4` and `flash-attn-2`  
   - Docker: pre-install `ffmpeg`  
+  - Wiki: updated pages: *FramePack, Video, ROCm, ZLUDA, Quantization*  
+  - Gallery: support JXL image format  
+  - Scheduler: add sigmoid beta scheduler  
+  - GitHub: updated issue template  
 - **Fixes**  
   - FramePack: correct dtype  
   - NNCF: check dependencies and register quant type  
+  - API: refresh checkpoint list  
+  - API: vlm-api endpoint  
+  - Styles: save style with prompt  
+  - Texture tiling: fix apply when switching models  
+  - Diffusers: slow initial startup  
+  - Gated access: obfuscate and log token used for access  
+  - SDXL refiner workflow  
+  - Control: t2i-adapter workflow  
+  - Control: xs-controlnet workflow  
+  - Control: lllite-workflow  
+  - Control: refiner workflow with multiple control elements  
 
 ## Highlights for 2025-04-28
 
@@ -41,7 +206,7 @@ What else?
     implemented as an extension for **SD.Next** (for the moment while dev is ongoing)  
     generate high-quality videos with pretty much unlimited duration and with limited VRAM!  
     install as any other extension and for details see extension [README](https://github.com/vladmandic/sd-extension-framepack/blob/main/README.md)  
-    - I2V & FLF2V support with explicit strength controls   
+    - I2V & FLF2V support with explicit strength controls  
     - complex actions: modify prompts for each section of the video  
     - LoRA support: use normal **HunyuanVideo** LoRAs  
     - decode: use local, tiny or remote VAE  
@@ -153,7 +318,7 @@ There are quite a few other performance and quality-of-life improvements in this
 
 - **Models**  
   - [HiDream-I1](https://huggingface.co/HiDream-ai/HiDream-I1-Full) in fast, dev and full variants!  
-    new absolutely massive image generative foundation model with **17B** parameters and 4 text-encoders with additional **8.3B** parameters   
+    new absolutely massive image generative foundation model with **17B** parameters and 4 text-encoders with additional **8.3B** parameters  
     simply select from *networks -> models -> reference*  
     due to size (over 25B params in 58GB), offloading and on-the-fly quantization are pretty much a necessity  
     see [HiDream Wiki page](https://github.com/vladmandic/sdnext/wiki/HiDream) for details  
@@ -212,7 +377,7 @@ Time for another major release with ~120 commits and [ChangeLog](https://github.
 *Highlights?*  
 Video...Brand new Video processing module with support for all latest models: **WAN21, Hunyuan, LTX, Cog, Allegro, Mochi1, Latte1** in both *T2V* and *I2V* workflows  
 And combined with *on-the-fly quantization*, support for *Local/Tiny/Remote* VAE, acceleration modules such as *FasterCache or PAB*, and more!  
-Models...And support for new models: **CogView-4**, **SANA 1.5**, 
+Models...And support for new models: **CogView-4**, **SANA 1.5**,  
 
 *Plus...*  
 - New **Prompt Enhance** using LLM,
@@ -511,7 +676,7 @@ We're back with another update with nearly 100 commits!
   - updated **CUDA** receipe to `torch==2.6.0` with `cuda==12.6` and add prebuilt image  
   - added **ROCm** receipe and prebuilt image  
   - added **IPEX** receipe and add prebuilt image  
-  - added **OpenVINO** receipe and prebuilt image   
+  - added **OpenVINO** receipe and prebuilt image  
 - **System**  
   - improve **python==3.12** compatibility  
   - **Torch**  
@@ -584,7 +749,7 @@ Just one week after latest release and what a week it was with over 50 commits!
 
 - **GitHub**
   - rename core repo from <https://github.com/vladmandic/automatic> to <https://github.com/vladmandic/sdnext>  
-    old repo url should automatically redirect to new one for seamless transition and in-place upgrades   
+    old repo url should automatically redirect to new one for seamless transition and in-place upgrades  
     all internal links have been updated  
     wiki content and docs site have been updated  
 - **Docs**:
@@ -933,7 +1098,7 @@ We've also added support for several new models such as highly anticipated [NVLa
 And several new SOTA video models: [Lightricks LTX-Video](https://huggingface.co/Lightricks/LTX-Video), [Hunyuan Video](https://huggingface.co/tencent/HunyuanVideo) and [Genmo Mochi.1 Preview](https://huggingface.co/genmo/mochi-1-preview)  
 
 And a lot of **Control** and **IPAdapter** goodies  
-- for **SDXL** there is new [ProMax](https://huggingface.co/xinsir/controlnet-union-sdxl-1.0), improved *Union* and *Tiling* models 
+- for **SDXL** there is new [ProMax](https://huggingface.co/xinsir/controlnet-union-sdxl-1.0), improved *Union* and *Tiling* models  
 - for **FLUX.1** there are [Flux Tools](https://blackforestlabs.ai/flux-1-tools/) as well as official *Canny* and *Depth* models,  
   a cool [Redux](https://huggingface.co/black-forest-labs/FLUX.1-Redux-dev) model as well as [XLabs](https://huggingface.co/XLabs-AI/flux-ip-adapter-v2) IP-adapter
 - for **SD3.5** there are official *Canny*, *Blur* and *Depth* models in addition to existing 3rd party models  

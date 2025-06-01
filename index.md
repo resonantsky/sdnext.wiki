@@ -5,6 +5,9 @@
 
 # Welcome to SD.Next
 
+## SD.Next: All-in-one WebUI for AI generative image and video creation
+
+
 <div align="center">
 <img src="https://github.com/vladmandic/sdnext/raw/master/html/logo-transparent.png" width=320 alt="SD.Next">
 </div>
@@ -33,7 +36,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 
 > [!TIP]
 > For additional model-specific information, check out  
-> [Stable Diffusion XL](SD-XL) | [Stable Diffusion 3.x](SD3) | [Stable Cascade](Stable-Cascade) | [FLUX.1](FLUX) | [LCM](Using-LCM)
+> [Stable Diffusion XL](SD-XL) | [Stable Diffusion 3.x](SD3) | [Stable Cascade](Stable-Cascade) | [FLUX.1](FLUX) | [HiDream](HiDream) | [LCM](Using-LCM)
 
 ## Step 3: Learn more
 
@@ -43,6 +46,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - Overview of main [features](Features)  
 - Frequently Asked Questions [FAQ](FAQ)  
 - [Prompting](Prompting): what is the syntax and how to get the best results  
+- [Prompt enhancement](Prompt-Enhance): use LLM to automatically enhance your prompts  
 - Networks interface [overview](Networks) and [search](Networks-Search)  
 - What is [LoRA](LoRA) and how to use it  
 - [Control](Control-HowTo) how-to, [settings](Control-Settings) and [technical](Control-Technical): what is it and how to use it  
@@ -56,7 +60,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - [Image captioning and interrogation](Caption) overview: caption and interrogate your existing images  
 - Intro to [IP Adapters](IPAdapter): image guidance  
 - Work with [Models](Models-Tab): validate, convert, download, etc.  
-- Supported [Video models](Video): recommendations and limitations  
+- Supported [Video](Video) models: recommendations and limitations  
 - Overview of built-in [scripts](Scripts) that provide additional functionality  
 
 ### Advanced model handling
@@ -65,11 +69,13 @@ Some models may require additional access checks before they can be used: [Gated
 Learn how to optimize your environemnt: [Performance tuning](Performance-Tuning)  
 Learn how you can manage your resources better:
 
+- [Custom Loader](Loader)  
+  how to load any known model with custom components  
 - [Memory Offloading](Offload)  
   includes performance notes for different offload options  
 - [Model Quantization](Quantization)  
-- [Model Compression](NNCF-Compression)  
-- [Variable Auto-Encoder](VAE)  
+- [Variational Autoencoder](VAE)  
+- [Nunchaku](Nunchaku) how to use for faster inference  
 
 Plus collection of [Benchmarks](Benchmark) to highlight what to expect using different compile and/or device settings: - Compile/device settings  
 
