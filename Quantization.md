@@ -35,7 +35,7 @@ Quantization can be done in multiple ways:
 
 ## On-the-Fly Quantization  
 
-On-the-fly quantization is available for `BitsAndBytes`, `NNCF`, `Optimum.Quanto`, `TorchAO` and `Layerwise` quantization methods  
+On-the-fly quantization is available for `SDNQ`, `BitsAndBytes`, `Optimum.Quanto`, `TorchAO` and `Layerwise` quantization methods  
 and can be configured in *Settings -> Quantization Settings*  
 
 You can specify quantization for each model component:
@@ -59,8 +59,8 @@ For example, you can use `BitsAndBytes` for the **transformer** and `Optimum.Qua
 ## Quantization Engines
 
 SD.Next supports multiple quantization engines, each with multiple quantization schemes:
+- `SDNQ` 8 int-based and 2 float-based quantization schemes  
 - `BitsAndBytes` 3 float-based quantization schemes  
-- `NNCF` 4 int-based quantization schemes  
 - `Optimium.Quanto` 3 int-based and 2 float-based quantization schemes  
 - `TorchAO`: 4 int-based and 3 float-based quantization schemes  
 - `Layerwise` 2 float8  based quantization schemes  
@@ -74,6 +74,17 @@ SD.Next supports multiple quantization engines, each with multiple quantization 
 > [!TIP]
 > If you're on Windows with a compatible GPU, you may try **WSL2** for broader feature compatibiliy  
 > See [WSL Wiki](WSL) for more details
+
+### SDNQ
+
+SD.Next Quantization provides full cross-platform quantization for any device  
+
+> [!NOTE]
+> Advantage of **SDNQ** is that it does work on any platform with good performance!  
+
+- broad platform and GPU support  
+- enable in *Settings -> Quantization Settings -> SDNQ*  
+- see [SDNQ Wiki](SDNQ-Quantization) for more details  
 
 ### BitsAndBytes
 
@@ -90,17 +101,6 @@ Limitations:
 - for nVidia: automatically installed as needed  
 - for AMD/ROCm: [link](https://huggingface.co/docs/bitsandbytes/main/en/installation?backend=AMD+ROCm#amd-gpu) 
 - for Intel/IPEX: [link](https://huggingface.co/docs/bitsandbytes/main/en/installation?backend=Intel+CPU+%2B+GPU#multi-backend)  
-
-### NNCF
-
-NNCF provides full cross-platform quantization for any device  
-
-> [!NOTE]
-> Advantage of **NNCF** is that it does work on any platform: if you're having issues with `optimum-quanto` or `bitsandbytes`, try it out!  
-
-- broad platform and GPU support  
-- enable in *Settings -> Quantization Settings -> NNCF*  
-- see [NNCF Wiki](NNCF-Quantization) for more details  
 
 ### Optimum-Quanto
 
@@ -163,11 +163,11 @@ This is not a comprehensive benchmark, but rather a quick overview of the perfor
 | Torch | BFloat16 | 0.48 | Default |
 | BnB | NF4 | 1.32 | |
 | BnB | FP8 | 1.05 | |
-| NNCF | INT8 | 1.07 | |
-| NNCF | INT8-SYM | 0.85 | |
-| NNCF | INT8-SYM | 1.17 | Decompress using torch.compile |
-| NNCF | INT8-SYM | 1.23 | Use direct INT8 MatMul |
-| NNCF | INT8-SYM | 1.46 | Decompress & MatMul |
+| SDNQ | UINT8 | 1.07 | |
+| SDNQ | INT8 | 0.85 | |
+| SDNQ | INT8 | 1.17 | Decompress using torch.compile |
+| SDNQ | INT8 | 1.23 | Use direct Quantized MatMul |
+| SDNQ | INT8 | 1.46 | Decompress & MatMul |
 | Quanto | any | N/A | Balanced offload not supported |
 | TorchAO | INT8 | 0.51| Weights-only |
 | Layerwise | FP8 E4M | 0.99 |
@@ -175,16 +175,14 @@ This is not a comprehensive benchmark, but rather a quick overview of the perfor
 
 ## Recommendations  
 
-### CUDA
+`SDNQ` is the best fully cross-platform option and brings good memory savings with optional compute optimizations using Triton  
+
+### Other Options
 
 For CUDA environments  
-`BitsAndBytes` is the most versatile and recommended option and  
-`nf4` is the most efficient quantization type from both memory and compute perspective  
-
-### Other
+`BitsAndBytes` is another versatile option and `nf4` is an efficient quantization type from both memory and compute perspective  
 
 For ROCm, ZLUDA or IPEX environments  
-`NNCF` is the best fully cross-platform option and brings good memory savings with optional compute optimizations using Triton  
 `Optimum.Quanto` is another option if you can fit the model into VRAM either using **Model offload** or without using any offload as its not compatible with the default **Balanced offload**  
 
 ### Errors
