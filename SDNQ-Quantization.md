@@ -15,8 +15,11 @@ If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggi
 
 ## Features
 
-* Supports `int8`, `uint8`, `int6`, `uint6`, `int4`, `uint4`, `int2`, `uint2`, `uint1`, `float8_e4m3fn`, `float8_e5m2`, `float8_e4m3fnuz` and `float8_e5m2fnuz` quantization schemes  
+* SDNQ is fully cross-platform, supports all GPUs and includes tons of quantization methods:
+  - 8-bit, 6-bit, 4-bit, 2-bit and 1-bit int and uint  
+  - 8-bit e5, e4 and fnuz float  
   - `int8` is very close to the original 16 bit quality  
+* Supports nearly all model types  
 * Supports compute optimizations using Triton via `torch.compile`  
 * Supports Quantized MatMul with significant speedups on INT8 or FP8 supported GPUs  
 * Supports on the fly quantization during model load with DiT models (called as `pre` mode)  
