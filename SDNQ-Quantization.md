@@ -15,7 +15,7 @@ If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggi
 
 ## Features
 
-* Supports `int8`, `uint8`, `int6`, `uint6`, `int4`, `uint4`, `uint2`, `uint1`, `float8_e4m3fn` and `float8_e5m2` quantization schemes  
+* Supports `int8`, `uint8`, `int6`, `uint6`, `int4`, `uint4`, `uint2`, `uint1`, `float8_e4m3fn`, `float8_e5m2`, `float8_e4m3fnuz` and `float8_e5m2fnuz` quantization schemes  
   - `int8` is very close to the original 16 bit quality  
 * Supports compute optimizations using Triton via `torch.compile`  
 * Supports Quantized MatMul with significant speedups on INT8 or FP8 supported GPUs  
@@ -62,7 +62,7 @@ FP8 quants have similar quality to INT6 but with the same memory usage as INT8.
 
 Unsigned quants have the extra `u` added to the start of their name while the symetric quants don't have any prefix.  
 Unsigned (asymetric) types: `uint8`, `uint6`, `uint4`, `uint2` and `uint1`  
-Symetric types: `int8`, `int6`, `int4`, `float8_e4m3fn` and `float8_e5m2`  
+Symetric types: `int8`, `int6`, `int4`, `float8_e4m3fn`, `float8_e5m2`, `float8_e4m3fnuz` and `float8_e5m2fnuz`  
 
 Unsigned quants uses unsigned integers, meaning they can't store negative values and will use another variable called zero point for this purpose.  
 Symetric quants can store negative and positive values meaning they don't have extra zero point value and they run faster than unsigned quants because of this.  
@@ -77,6 +77,8 @@ Symetric quants can store negative and positive values meaning they don't have e
 `uint1` uses eight uint1 values packed into a single uint8 value and has 0 to 1 range.  
 `float8_e4m3fn` uses float8_e4m3fn and has -448 to 448 range.  
 `float8_e5m2` uses float8_e5m2 and has -57344 to 57344 range.  
+`float8_e4m3fnuz` uses float8_e4m3fnuz and has -240 to 240 range.  
+`float8_e5m2fnuz` uses float8_e5m2fnuz and has -57344 to 57344 range.  
 
 ## Group size
 Used to decide how many elements of a tensor will share the same quantization group.  
