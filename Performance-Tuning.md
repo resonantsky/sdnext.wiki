@@ -44,7 +44,6 @@ Bad settings:
 
 ![Bad-compute1](https://github.com/vladmandic/sdnext/assets/108482020/508d8da6-adf6-484e-a503-f640fa251e29)  
 
-
 In general, using any of these selected "bad" settings is considered a bad thing, you only want to use any of these if necessary to make your card work with SD. They're slower and use up a lot more memory. *Unless you're on OpenVINO, things show up as fp32 there anyway due to how it works. Leave that alone*
 
 That being said, if you are having strange issues with squares and whatnot and you're on something other than a newer Nvidia GPU (2000s and up?), you may wish to try these settings. Upcast sampling is the better version of --no-half, use it if at all possible.  
@@ -92,7 +91,6 @@ You can easily use it at 0.3-0.4, performance goes up as the number does, going 
 
 ![CopyQ HmmAXj](https://github.com/vladmandic/sdnext/assets/108482020/6741f100-50a5-4d75-9465-4bc8df374a65)  
 
-
 **Honestly, 0.5 and up is the real performance gain, but you test and decide yourself.**  
 
 **Bear in mind that it does have a quality impact on your image, greater the higher the setting, and will make perfect reproduction from the same seed and prompt impossible afaik.**
@@ -102,7 +100,6 @@ There is a new implementation along the same lines as ToMe, called ToDo, but wor
 ### Hypertile
 
 *Overrides and is incompatible with ToMe, also can cause issues with some platforms, so if you get errors after turning this on, that might be why. Using Hypertile VAE might also cause issues, so try on and off. Hypertile is a much preferable option to `Token Merging` at the moment.*
-
 
 As long as you enable `Hypertile UNet` you're good to go, the default settings should suffice, as 0 is auto-adjusting the tile size, it adapts to be half the size of your shortest image side.  
 
@@ -114,14 +111,11 @@ You may of course screw with the `swap size` and `UNet depth` as you like, I did
 
 ![CopyQ gwehbW](https://github.com/vladmandic/sdnext/assets/108482020/d1015926-3a64-43e5-b1f7-a9a3ed1064fc)
 
-
 **Suggested settings:**  
 
 ![Hypertile-Suggested](https://github.com/vladmandic/sdnext/assets/108482020/c2d1ae3e-5cd0-4b4e-8776-e9730f0278a4)
 
-
 **Also has a quality impact, but I've never measured it personally**
-
 
 ### Other settings
 

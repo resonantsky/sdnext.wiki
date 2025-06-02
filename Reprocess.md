@@ -5,6 +5,7 @@ Reprocess is a new top-level option that allows to repeat the processing of a gi
 ## Use cases
 
 Below are several examples where reprocess can be useful:
+
 - You can generate an image at lower quality  
   such as using lower step count or using fast vae instead of full  
   and if you like the image, bump up step count and switch vae and reprocess it  
@@ -17,6 +18,7 @@ Below are several examples where reprocess can be useful:
 
 Reprocess works on latent level, meaning that any workflow that runs in latent space will add its latents to reprocess history  
 For example, each of the following operations will add to reprocess history:  
+
 - Generate
 - HiRes
 - Detailer

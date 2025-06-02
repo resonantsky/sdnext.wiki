@@ -18,7 +18,7 @@
 - [Text-to-Video](#text-to-video)
 - [DemoFusion](#demofusion)
 
-## Scripts
+## Script List
 
 ### X/Y/Z Grid
 
@@ -102,7 +102,8 @@ Simply select [LayerDiffuse](https://github.com/rootonchair/diffuser_layerdiffus
 
 [Mixture of Diffusers](https://github.com/albarji/mixture-of-diffusers), an algorithm that builds over existing diffusion models to provide a more detailed control over composition. By harmonizing several diffusion processes acting on different regions of a canvas, it allows generating larger images, where the location of each object and style is controlled by a separate diffusion process.
 
-To use it you have to select in the scripts, then you have to write your prompts with newlines between them, so for example: <br>
+To use it you have to select in the scripts, then you have to write your prompts with newlines between them, so for example:  
+
 **bird**  
 **plane**  
 **dog**  
@@ -126,8 +127,9 @@ Prompt Matrix is useful for testing and comparing the changes prompts are making
 
 First enable prompt matrix in your scripts.
 
-Then create your prompt like this: <br>
-`Woman|Red hair|Blue eyes` <br>
+Then create your prompt like this:  
+`Woman|Red hair|Blue eyes`  
+
 You can make the prompt like this as big as you want. What it will do is it will generate a grid of images, one without the red hair and blue eyes, one with Woman + Red hair, one with Woman + Blue eyes and one with Woman + Red hair + Blue eyes.
 
 - **Set at prompt start**: This will make it so the example of above will be used like this Red hair|Blue eyes|Woman, so in other words it will use the secondary prompts first before adding Woman to it, for example like this: Red hair, Woman.
@@ -140,9 +142,9 @@ You can make the prompt like this as big as you want. What it will do is it will
 
 Prompt from file allows you to use generation settings from a file including the prompt.
 
-First you need to create a .txt file and type something like this: <br>
+First you need to create a .txt file and type something like this:  
 `--prompt "what ever you want" --negative_prompt "whatever you don't want" --steps 30 --cfg_scale 10 --sampler_name "DPM++ SDE Karras" --seed -1 --width 512 --height 768` <br>
-Then upload the file to SD.NEXT at upload prompts. <br>
+Then upload the file to SD.NEXT at upload prompts.  
 You can also type it in the prompts box for the same result although it won't be saved if you shutdown SD.NEXT.
 
 ### Regional prompting
@@ -211,6 +213,7 @@ ResAdapter, a plug-and-play resolution adapter for enabling any diffusion model 
 | resadapter_v1_sdxl_interpolation  	| 0.5M       	| 256 <= x <= 1024  	| 0.5 <= r <= 2    	|
 
 #### Weight
+
 How much ResAdapter should be applied to the image generation.
 
 ### T-Gate

@@ -5,14 +5,15 @@ Following guide is based on **Control tab** functionality
 > [!NOTE]
 > Screenshots are using Standard UI, but functionality using Modern UI is the same  
 
-### How does it work?
+## How does it work?
 
 Outpaint is combination of expand image + use original image as mask area + trigger inpaint  
 Result is that newly expanded area is now *outpainted* while original image remains unchanged  
 
 ## Select what to outpaint
 
-There are several ways to use outpainting  
+There are several ways to use outpainting:  
+
 - If you know exactly by how much you want to outpaint,  
   Easiest is to simply specify outpaint size using [resizing method](#resize-outpaint)  
 - If you want to experiment interactively,  
@@ -41,6 +42,7 @@ There are several ways to use outpainting
 #### Image vs Inpaint Method
 
 With **resize outpaint**, you again have two options:
+
 - By uploading input image to **Select** tab  
   You will be using *Image-to-Image* outpaint mode  
   Which will perform seamless integration of outpainted area,  

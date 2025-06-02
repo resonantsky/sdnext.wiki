@@ -6,7 +6,7 @@
 
 ZLUDA support is unofficial and support is limited at this time  
 
-## Installing ZLUDA for AMD GPUs in Windows.
+## Installing ZLUDA for AMD GPUs in Windows
 
 > [!NOTE]
 > This guide assumes you have [Git and Python](Installation#install-python-and-git) installed,  
@@ -36,7 +36,7 @@ So long as your regular AMD GPU driver is up to date, you don't need to install 
 ### Replace HIP SDK library files for unsupported GPU architectures
 
 Go to <https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html> and find your GPU model.  
-If your GPU model has a ✅ in both columns then skip to [Install SD.Next](#install-sdnext).    
+If your GPU model has a ✅ in both columns then skip to [Install SD.Next](#install-sdnext).  
 If your GPU model has an ❌ in the HIP SDK column, or if your GPU isn't listed, follow the instructions below;  
 
 1. Open Windows Explorer and copy and paste `C:\Program Files\AMD\ROCm\6.2\bin\rocblas` into the location bar.  
@@ -61,7 +61,7 @@ If your GPU model not in the HIP SDK column or not available in the above list, 
 
 ### Install SD.Next
 
-Using Windows Explorer, navigate to a place you'd like to install SD.Next. This should be a folder which your user account has read/write/execute access to. Installing SD.Next in a directory which requires admin permissions may cause it to not launch properly. 
+Using Windows Explorer, navigate to a place you'd like to install SD.Next. This should be a folder which your user account has read/write/execute access to. Installing SD.Next in a directory which requires admin permissions may cause it to not launch properly.  
 
 Note: Refrain from installing SD.Next into the Program Files, Users, or Windows folders, this includes the OneDrive folder or on the Desktop, or into a folder that begins with a period; (eg: `.sdnext`).  
 
@@ -78,7 +78,7 @@ Copy and paste the following commands into the Command Prompt window, one at a t
 > `.\webui.bat --use-zluda --debug --autolaunch`
 
 ### Compilation and First Generation
- 
+
 Now, try to generate something. This should take a fair while to compile (10-15mins, or even longer; some reports state over an hour), but this compilation should only need to be done once.  
 Note: The text `Compilation is in progress. Please wait...` will repeatedly appear, just be patient. Eventually your image will start generating.  
 Subsequent generations will be significantly quicker.  
@@ -146,6 +146,7 @@ Compatible with: Navi cards
 1. Prepare Python 3.11 (or 3.10) environment.
 2. Download triton wheel from [here](https://github.com/lshqqytiger/triton/releases/tag/bb314b47).  
 3. Install via pip.
+
 ```
 pip install --upgrade path/to/triton-3.3.0+gitbb314b47-cp311-cp311-win_amd64.whl setuptools
 ```

@@ -6,6 +6,7 @@ Profiling can be started for the entire session using `--profile` command line f
 Or it can be started/stopped on-demand using *UI -> System -> Start/Stop profiling*  
 
 When profiling is enabled, analysis is performed  
+
 - As a last step of server startup to see performance and bottlenecks of the startup process  
 - As the last step of any generate workflow  
 
@@ -19,6 +20,7 @@ Full `torch` profiling dump can be saved for analysis using external tools by se
 
 Each profiling run will create a JSON file in the specified folder  
 File can be loaded for further analysis in tools such as:  
+
 - <chrome://tracing/>>
 - <https://ui.perfetto.dev/>
 

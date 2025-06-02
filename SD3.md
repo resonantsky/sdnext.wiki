@@ -57,7 +57,7 @@ Note that majority of available downloads are not actually all-in-one models and
 > It means exactly that - you're trying to load a model component instead of full model  
 
 > [!TIP]
-> For convience, you can add setting that allow quick replacements of model components to your   
+> For convience, you can add setting that allow quick replacements of model components to your  
 > **quicksettings** by adding *Settings -> User Interface -> Quicksettings  list -> sd_unet, sd_vae, sd_text_encoder*
 
 ![image](https://github.com/user-attachments/assets/37a6b28f-2b80-4981-bf98-29290352733e)

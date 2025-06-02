@@ -5,6 +5,7 @@
 > For details, see [Prompting](Prompting#model-specific-tips) model specific tips.
 
 SD.Next includes built-in prompt enhancer that uses LLM to enhance your prompts:
+
 - Can be used to manually or automatically enhance prompts  
   Automatic enhancement is done during normal generation without user intervention  
 - Built-in presets for:  

@@ -1,6 +1,7 @@
 # Styles
 
 Styles are powerful feature in SD.Next that allow to apply various modifications to your generation parameters:
+
 - Prompt: both postive and negative  
 - Parameters: all generation parameters  
 - Wildcards  

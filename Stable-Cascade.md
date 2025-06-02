@@ -56,8 +56,8 @@ You can select which one to use from Networks -> Models -> Reference
 Additionally, each variation comes in 3 different precisions: **FP32**, **BF16**, and **FP16**  
 *Note*: **FP16** is an unofficial version by [@KohakuBlueleaf](https://huggingface.co/KBlueLeaf/Stable-Cascade-FP16-fixed) of the model fixed to work with FP16 and may result in slightly different output  
 
-
 Which precision is going to get loaded depends on:  
+
 - your user preference in Settings -> Compute -> Precision  
 - and GPU compatibility as not all GPUs support all precision types  
 

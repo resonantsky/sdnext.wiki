@@ -19,6 +19,7 @@ All popular image generation models work in compressed in compressed *latent* sp
 ## VAE Processing
 
 SD.Next allows to use 3 types of VAE processing:
+
 - **Full**: use full VAE model  
   See section on [Choosing a VAE](#choosing-a-vae) for more information  
 - **Tiny**: use tiny VAE model  
@@ -36,6 +37,7 @@ When choosing a custom VAE, you must select a model that is compatible with the 
 Location for VAE models is specified in *Settings -> System Paths -> VAE, default is `models/VAE`
 
 VAE can be set to:
+
 - **Default**  
   Use the default VAE model specified in the image generation model
 - **Automatic**  
@@ -50,6 +52,7 @@ Remote VAE is a free feature hosted by Huggingface.
 For more information, see <https://huggingface.co/docs/diffusers/main/en/hybrid_inference/overview>
 
 Notes:
+
 - When using remote VAE, you must have an active internet connection  
 - Remote VAE is only available for some models: for example, *SD 1.5, SD-XL, FLUX.1 and HiDream*  
 - Remote VAE is limited to *2048x2048* resolution  
@@ -77,4 +80,3 @@ It is also the single most processing and memory intensive step in image generat
 
 - *Image generation fails with out-of-memory error*  
   VAE decode is the single most memory intensive step in image generation and can result in large memory usage. If you cannot process images due to memory constraints, try enabling VAE Tiling or reducing the resolution of the images. Note that running *refine* or *hires* steps will require more memory than the initial *generate* step - simply because they typically run at higher resolution.  
- 

@@ -5,6 +5,7 @@ SD.Next supports two native theme engines plus option to disable it completely t
 ## Set Themes
 
 **Set theme via UI**: *settings -> user interface*
+
 - theme type: **modern**, **standard**, **none**  
   *note*: **none** disables native theme engine and is used  
   for *gradio* built-in themes, *huggingface* 3rd party themes and custom *extension* based themes  
@@ -13,6 +14,7 @@ SD.Next supports two native theme engines plus option to disable it completely t
   to force light/dark or leave it as os-default (auto)  
 
 **Set theme via CLI**: `--theme theme-type/theme-name`  
+
 - theme `default` defaults to **standard/black-teal**
 - optional theme types: **standard**, **modern**, **gradio**, **huggingface**  
   if theme type is not specified, it will default to **standard**  

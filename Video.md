@@ -9,6 +9,7 @@ Supoport includes **T2V: text-to-video** and **I2V: image-to-video**
 ## Supported models
 
 SD.Next supports following models out-of-the-box:
+
 - [Hunyuan](https://huggingface.co/Tencent/HunyuanVideo): *HunyuanVideo, FastHunyuan, SkyReels* | *T2V, I2V*  
 - [WAN21](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers): *1.3B, 14B* | *T2V, I2V, FLF2V*  
 - [LTXVideo](https://huggingface.co/Lightricks/LTX-Video): *0.9.0, 0.9.1, 0.9.5, 0.9.6* | *T2V, I2V*  
@@ -31,7 +32,7 @@ SD.Next supports following models out-of-the-box:
 | Engine | Model | Type | Size | Optimal Resolution | Default Sampler | Reference Values | Special Notes |
 |---|---|---|---|---|---|---|---|
 | Hunyuan | HunyuanVideo | T2V | 40.9GB | 1280x720 | Euler FlowMatch | Frames:129 CFG:6.0 Steps:50 | |
-| Hunyuan | HunyuanVideo | I2V | 59.2GB | 1280x720 | Euler FlowMatch | Frames:129 CFG:1.0 Steps:50 | | 
+| Hunyuan | HunyuanVideo | I2V | 59.2GB | 1280x720 | Euler FlowMatch | Frames:129 CFG:1.0 Steps:50 | |
 | HunyuanVideo | FramePack | T2V/I2V/FLF2V | 25.0GB+15GB | 608x640 | UniPC FlowMatch | Frames:73 Steps:25 | |  
 | Hunyuan | FastHunyuan | T2V | 25.0GB+15GB | 1280x720 | Euler FlowMatch | Frames:125 CFG:6.0 True:1.0 Shift:17 Steps:6 | |
 | Hunyuan | SkyReels | T2V | 25.0GB+15GB | 960x544 | Euler FlowMatch | Frames:97 CFG:1.0 True:6.0 Steps:50 | |
@@ -41,14 +42,14 @@ SD.Next supports following models out-of-the-box:
 | WAN21 | WAN 2.1 14B 480p | I2V | | 832x480 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
 | WAN21 | WAN 2.1 14B 720p | I2V | | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
 | WAN21 | WAN 2.1 14B 720p | FLF2V | | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
-| LTXVideo | LTXVideo 0.9.0 | T2V |  | 704x480 | Euler FlowMatch | Frames:161 Steps:50 | | 
-| LTXVideo | LTXVideo 0.9.0 | I2V |  | 704x480 | Euler FlowMatch | Frames:161 Steps:50 | | 
+| LTXVideo | LTXVideo 0.9.0 | T2V |  | 704x480 | Euler FlowMatch | Frames:161 Steps:50 | |
+| LTXVideo | LTXVideo 0.9.0 | I2V |  | 704x480 | Euler FlowMatch | Frames:161 Steps:50 | |
 | LTXVideo | LTXVideo 0.9.1 | T2V | 24.1GB | 704x512 | Euler FlowMatch | Frames:161 CFG:3 Steps:50 | |
 | LTXVideo | LTXVideo 0.9.1 | I2V | 24.1GB | 704x512 | Euler FlowMatch | Frames:161 CFG:3 Steps:50 | |
-| LTXVideo | LTXVideo 0.9.5 | T2V | 24.8GB | 768x512 | Euler FlowMatch | Frames:161 Steps:40 | | 
-| LTXVideo | LTXVideo 0.9.5 | I2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:40 | | 
-| LTXVideo | LTXVideo 0.9.6 2B | T2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:50 | | 
-| LTXVideo | LTXVideo 0.9.6 2B Distilled | T2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:8 | | 
+| LTXVideo | LTXVideo 0.9.5 | T2V | 24.8GB | 768x512 | Euler FlowMatch | Frames:161 Steps:40 | |
+| LTXVideo | LTXVideo 0.9.5 | I2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:40 | |
+| LTXVideo | LTXVideo 0.9.6 2B | T2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:50 | |
+| LTXVideo | LTXVideo 0.9.6 2B Distilled | T2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:8 | |
 | CogVideoX | CogVideoX 1.0 2B | T2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | |
 | CogVideoX | CogVideoX 1.0 5B | T2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | |
 | CogVideoX | CogVideoX 1.0 5B | I2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | |
@@ -92,10 +93,11 @@ Offloading helps by moving data between system RAM and GPU VRAM memory as needed
 However, there is no way around requirement that entire model must be loaded into RAM before it can be used  
 Look at the total model size in the table and make sure you have enough RAM to load the model  
 
-### Offloading 
+### Offloading  
 
 Enable offloading so model components can be moved in and out of VRAM as needed  
 Most models support all offloading types:  
+
 - **Balanced**: recommended, but may require extra tuning  
 - **Model**: simplest  
 - **Sequential**: highest memory savings, but slowest  
@@ -105,12 +107,14 @@ See [Offload](Offload) for more details
 ### Quantization
 
 Enable on-the-fly quantization during load in *Settings -> Quantization* for additional memory savings  
+
 - **SDNQ**  
 - **BnB**  
 - **Optimum-Quanto**  
 - **TorchAO**  
 
 You can enable quantization for both or either **Transformers** and **Text-Encoder** separately  
+
 - Most T2V and I2V models support on-the-fly quantization of transformers module  
 - Most T2V support quantization of text-encoder while I2V model may not due to inability to quantize image vectors  
 
@@ -128,6 +132,7 @@ See [VAE](VAE) for more details
 ### Processing
 
 SD.Next supports two types of optional processing acceleration:  
+
 - [FasterCache](https://huggingface.co/papers/2410.19355)  
   support for *Hunyuan, Mochi, Latte, Allegro, Cog, WanDB, LTX*  
 - [PyramidAttentionBroadcast](https://huggingface.co/papers/2408.12588)  

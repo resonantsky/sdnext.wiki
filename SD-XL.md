@@ -29,7 +29,6 @@ Choose one based on your GPU, VRAM, and how large you want your batches to be.
 abundant VRAM.**  
 **`Enable attention slicing`** should generally not be used, as the performance impact is significant.
 
-
 ### Option 1: Model Shuffle
 
 "Model Shuffle" is a memory optimization feature that dynamically moves different parts of the model between the GPU and CPU to  
@@ -43,9 +42,7 @@ To use `Model Shuffling` do not have `--medvram` or `--lowvram` active, then use
 
 ![image](https://github.com/vladmandic/sdnext/assets/108482020/cfe8daed-ec4d-4bb2-bc50-ec72a38e8c66)
 
-
 The important parts are the 3 Move checkboxes.
-
 
 Note that if you activate either `CPU model offload` or `Sequential CPU offload`, they will deactivate and ignore Model Shuffling.  
 **VRAM Usage**: "Model Shuffle" will work in 8 GB of VRAM.
@@ -65,12 +62,10 @@ Alternatively, you can enable the `Enable model CPU offload` checkbox in the `Se
 
 ![image](https://github.com/vladmandic/sdnext/assets/108482020/9b33541c-d4c4-453f-a939-684b480f06a5)
 
-
 **VRAM Usage**: "Model CPU Offload" can work in 6 GB of VRAM.
 
 **Note**: `--medvram` supersedes the `Model Shuffle` option (e.g., Move base model, refiner model, UNet), and is mutually exclusive  
 and cannot be used together with `--lowvram/Sequential CPU offload`
-
 
 ### Option 3: LOWVRAM
 
@@ -85,7 +80,6 @@ Using this setting with a GPU that has higher VRAM, your generations will take e
 batches of SD-XL images, up to and including 24 on a 12GB GPU.
 
 **Note: Until some upstream fixes go in, this will not work with SDXL LoRA's and SD 1.5.**
-
 
 We look forward to seeing how large your batches can get, do let us know on the Discord server, and we **HIGHLY RECOMMEND** that  
 you continue down this guide and configure your SD.Next with the Fixed FP16 VAE!
@@ -127,9 +121,9 @@ However, in this mode, refiner may not produce much better result and will likel
 
 If `refiner start` is set to any other value, then handover mode is used:
 
-* Base model runs from `0%` -> `denoise_start%`    
+* Base model runs from `0%` -> `denoise_start%`  
   Exact number is calculated internally to be Sampling steps.
-* Refiner model runs from `denoise_start%` -> `100%`    
+* Refiner model runs from `denoise_start%` -> `100%`  
   Exact number is calculated internally to be Refiner steps.
 
 In this mode, using different ratio of steps for primary and refiner is allowed, but may result in unexpected results as base and refiner operations will not be perfectly aligned.

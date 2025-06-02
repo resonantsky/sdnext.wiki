@@ -1,4 +1,5 @@
 # SDNQ Quantization
+
 SD.Next Quantization provides full cross-platform quantization to reduce memory usage and increase performance for any device.  
 SDNQ was originally based on NNCF, but has been re-implemented, optimized and evolved enough to become its own quantization method!  
 
@@ -15,23 +16,23 @@ If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggi
 
 ## Features
 
-* SDNQ is fully cross-platform, supports all GPUs and includes tons of quantization methods:
-  - 8-bit, 6-bit, 4-bit, 2-bit and 1-bit int and uint  
-  - 8-bit e5, e4 and fnuz float  
-  - `int8` is very close to the original 16 bit quality  
+* SDNQ is fully cross-platform, supports all GPUs and includes many quantization methods:  
+  - *8-bit, 6-bit, 4-bit, 2-bit and 1-bit int and uint*  
+  - *8-bit e5, e4 and fnuz float*  
+  *note*: `int8` is very close to the original 16 bit quality  
 * Supports nearly all model types  
 * Supports compute optimizations using Triton via `torch.compile`  
 * Supports Quantized MatMul with significant speedups on INT8 or FP8 supported GPUs  
 * Supports on the fly quantization during model load with DiT models (called as `pre` mode)  
-* Supports quantization for the convolutional layers with UNet models   
+* Supports quantization for the convolutional layers with UNet models  
 * Supports post load quantization for any model  
 * Supports on the fly usage of LoRa models  
 * Supports balanced offload  
 
+## Options
 
-# Options
+### Quantization enabled
 
-## Quantization enabled
 Used to decide which parts of the model will get quantized.  
 Recommended options are `Model` and `TE` with post mode or `Transformer`, `TE` and `LLM` on pre mode.  
 Default is none.  
@@ -44,16 +45,16 @@ Default is none.
 `LLM` is used to quantize the LLM part of the models that uses LLMs as Text Encoders.  
 `ControlNet` is used to quantize ControlNets.  
 
+### Quantization mode
 
-
-## Quantization mode
 Used to decide when the quantization step will happen on model load.  
 `Pre` mode will quantize the model while the model is loading. Reduces system RAM usage.  
 `Post` mode will quantize the model after the model is loaded into system RAM.  
 `Pre` mode is compatible with DiT and Video models like Flux but older UNet models like SDXL are only compatible with `post` mode.  
 Default is `pre`.  
 
-## Quantization type
+### Quantization type
+
 Used to decide the data type used to store the model weights.  
 Recommended types are `int8` for 8 bit, `int6` for 6 bit, `float8_e4m3fn` for fp8 and `uint4` for 4 bit.  
 Default is `int8`.  
@@ -84,7 +85,8 @@ Symetric quants can store negative and positive values meaning they don't have e
 `float8_e4m3fnuz` uses float8_e4m3fnuz and has -240 to 240 range.  
 `float8_e5m2fnuz` uses float8_e5m2fnuz and has -57344 to 57344 range.  
 
-## Group size
+### Group size
+
 Used to decide how many elements of a tensor will share the same quantization group.  
 Higher values have better performance but less quality.  
 Default is `0`, meaning it will decide the group size based on your quantization type setting.  
@@ -93,7 +95,8 @@ INT2 and INT1 quants will use group size `32` by default.
 INT8, INT6 and FP8 quants won't use any grouping by default.  
 Setting the group size to `-1` will disable grouping.  
 
-## Quantize the convolutional layers
+### Quantize the convolutional layers
+
 Enabling this option will quantize the convolutional layers in UNet models too.  
 Has better memory savings but lower quality.  
 Quantizing the VAE is not recommended with this option.  
@@ -101,18 +104,21 @@ Using 4 bit quants are not recommended with this option.
 Group sizes are not supported on convolutions.  
 Disabled by default.  
 
-## Decompress using full precision
+### Decompress using full precision
+
 Enabling this option will use `FP32` on the decompression step.  
 Has higher quality outputs but lower performance.  
 Disabled by default.  
 
-## Decompress using torch.compile
+### Decompress using torch.compile
+
 Uses Triton via `torch.compile` on the decompression step.  
 Has significantly higher performance.  
 This setting requires a full restart of the webui to apply.  
 Enabled by default if Triton is available.  
 
-## Use Quantized MatMul
+### Use Quantized MatMul
+
 Enabling this option will use quantized INT8 or FP8 MatMul instead of BF16 / FP16.  
 Has significantly higher performance on GPUs with INT8 or FP8 support.  
 Recommended quant type to use with this option is `int8` because INT8 matmul tends to be faster than FP8.  
@@ -122,7 +128,8 @@ Groups sizes will be disabled when Quantized MatMul is enabled.
 Convolutions won't use Quantized MatMul.  
 Disabled by default.  
 
-## Quantize with the GPU
+### Quantize with the GPU
+
 Enabling this option will use the GPU with the quantization calculations on model load.  
 Can be faster with weak CPUs but can also be slower because of GPU to CPU communication overhead.  
 Enabled by default.  

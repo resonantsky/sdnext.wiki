@@ -8,6 +8,7 @@ add command line arg: `--update` or `--upgrade` (they are aliases)
 > webui.ps1 --update # windows with powershell  
 
 Update under-the-hood uses standard git operations with some extras:  
+
 - verifies status of core repo and performs auto-repair as needed  
 - updates core SD.next repo  
 - updates all built-in submodules  
@@ -31,6 +32,7 @@ Additionally, check status of submodules:
 ## Switching Branch
 
 SD.Next development is done in multiple branches on GitHub:  
+
 - Stable branch: [master](https://github.com/vladmandic/sdnext)  
   Typically updated every several weeks after latest features have been tested  
 - Development branch: [dev](https://github.com/vladmandic/sdnext/tree/dev)  

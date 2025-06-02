@@ -220,10 +220,11 @@ Optionally install SMB client (`samba`) in Ubuntu, export models folder from Win
 1. Select a folder in Windows you'd like to access from WSL and create a share for that folder  
 
 2. Make sure you have the cifs tools installed for mounting the folder:  
+
 > sudo apt install cifs-utils
 
-
 3. Create credentials file `.cred` in your home folder (e.g. `/home/myuser/.cred`) with the following content:
+
 ```shell
 touch .cred
 chmod 600 .cred
@@ -235,6 +236,7 @@ echo "password=yourwindowspassword" >> .cred
 > `ip route show | grep -i default | awk '{ print $3}'`
 
 4. Then mount the folder in WSL:
+
 ```shell
 sudo mount -t cifs -o async,noatime,rw,mfsymlinks,iocharset=utf8,uid=1000,vers=3.1.1,cache=loose,nostrictsync,resilienthandles,cred=/home/myuser/.cred //$HOST_IP/Models /mnt/models
 ```

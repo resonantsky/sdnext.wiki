@@ -4,16 +4,16 @@ This guide covers the process tab in the app. The process tab is where you can u
 
 **Tabs:**
 
-- [Process Image](#process-image) <br>
-- [Process Batch](#process-batch) <br>
-- [Process Folder](#process-folder) <br>
+- [Process Image](#process-image)  
+- [Process Batch](#process-batch)  
+- [Process Folder](#process-folder)  
 
 **Functions:**
 
-- [Upscale](#upscale) <br>
-- [Video](#video) <br>
-- [GFPGAN](#gpfgan) <br>
-- [CodeFormer](#codeformer) <br>
+- [Upscale](#upscale)  
+- [Video](#video)  
+- [GFPGAN](#gpfgan)  
+- [CodeFormer](#codeformer)  
 - [Remove background](#remove-background)
 
 ## Tabs

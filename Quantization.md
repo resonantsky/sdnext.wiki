@@ -1,6 +1,7 @@
 # Quantization
 
 Quantization is a process of:
+
 - Storage-optimization  
   reducing the memory footprint of the model by reducing the precision of parameters in a model  
 - Compute-optimization  
@@ -11,6 +12,7 @@ which means that each operation needs to be upcasted to the original precision b
 
 > [!IMPORTANT]
 Before deciding which quantization method to use, you need to consider the following:
+
 - Compatibility with your platform  
   Some quantization methods are not available on all platforms, see below for details  
 - Performance benefits  
@@ -21,6 +23,7 @@ Before deciding which quantization method to use, you need to consider the follo
 ## Using Quantized Models
 
 Quantization can be done in multiple ways:  
+
 - On-the-fly by quantizing on-the-fly during model load  
   Available by selecting *settings -> quantization* for some quantization types  
   Sometimes referred to as `pre` mode  
@@ -39,6 +42,7 @@ On-the-fly quantization is available for `SDNQ`, `BitsAndBytes`, `Optimum.Quanto
 and can be configured in *Settings -> Quantization Settings*  
 
 You can specify quantization for each model component:
+
 - **Model**  
   This is a shortcut, it basically means "select quantization to entire model"  
 - **Transformer**  
@@ -59,6 +63,7 @@ For example, you can use `BitsAndBytes` for the **transformer** and `Optimum.Qua
 ## Quantization Engines
 
 SD.Next supports multiple quantization engines, each with multiple quantization schemes:
+
 - `SDNQ` 9 int-based and 4 float8-based quantization schemes  
 - `BitsAndBytes` 3 float-based quantization schemes  
 - `Optimium.Quanto` 3 int-based and 2 float-based quantization schemes  
@@ -94,6 +99,7 @@ Typical models pre-quantized with `bitsandbytes` would have look like `*nf4.safe
 > BnB is allows for usage of balanced offload as well as fast quantization on-the-fly during load, thus it is considered most versatile choice, but it is not available on all platforms.
 
 Limitations:
+
 - default `bitsandbytes` package only supports nVidia GPUs  
   some quantization types require newer GPU with supported CUDA ops: e.g. *nVidia Turing* GPUs or newer  
 - `bitsandbytes` relies on `triton` packages which are not available on windows unless manually compiled/installed  
@@ -110,6 +116,7 @@ Typical models pre-quantized with `optimum.quanto` would have look like `*qint.s
 > OQ is highly efficient with its qint8/qint4 quantization types, but it cannot be used with broad offloading methods
 
 Limitations:
+
 - requires `torch>=2.4.0`  
   if you're running older torch, you can try upgrading it or running sdnext with `--reinstall` flag  
 - not compatible with balanced offload  
@@ -136,6 +143,7 @@ However, without GGML, GGUF provides storage-only quantization which means that 
 - `gguf` reduces model size and memory usage, but it does slow down model inference since all quantized weights are de-quantized on-the-fly  
 
 Limitations:
+
 - `gguf` is not compatible with model offloading as it would trigger de-quantization  
 - *note*: only supported component in `gguf` binary format is UNET/Transformer  
   you cannot load all-in-one single-file GGUF model
@@ -191,11 +199,11 @@ For ROCm, ZLUDA or IPEX environments
 > Using incompatible configurations will result in errors during model load:
 
 - BitsAndBytes nf4 quantization is not compatible with sequential offload  
-  > Error: Blockwise quantization only supports 16/32-bit floats  
+  > Error: `Blockwise quantization only supports 16/32-bit floats`  
 - Quanto qint quantization is not compatible with balanced offload  
-  > Error: QBytesTensor.__new__() missing 5 required positional arguments  
+  > Error: `QBytesTensor.__new__() missing 5 required positional arguments`  
 - Quanto qint quantization is not compatible with sequential offload  
-  > Error: Expected all tensors to be on the same device  
+  > Error: `Expected all tensors to be on the same device`  
 
 ## Triton
 
