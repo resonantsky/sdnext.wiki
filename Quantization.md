@@ -176,6 +176,7 @@ This is not a comprehensive benchmark, but rather a quick overview of the perfor
 | SDNQ | INT8 | 1.40 | Decompress using torch.compile |
 | SDNQ | INT8 | 1.85 | Decompress & MatMul |
 | SDNQ | INT6 | 1.95 | Decompress & MatMul |
+| SDNQ | INT4 | 2.05 | Decompress & MatMul |
 | SDNQ | UINT4 | 1.25 | |
 | SDNQ | UINT4 | 1.45 | Decompress using torch.compile |
 | SDNQ | FP8 E4M | 1.25 | |
