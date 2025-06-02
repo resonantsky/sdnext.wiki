@@ -5,13 +5,14 @@ SD.Next hints system is based on the single JSON file: [html/locale_en.json](htt
 Structure of the file is simple: For each visible UI label, there is a corresponding hint that is displayed when user hovers over the label.  
 
 *Example*: generate button:
+
 ```json
-{"id":"","label":"Generate","localized":"","hint":"Start processing"}
+{ "id":"", "label":"Generate", "localized":"", "hint":"Start processing" }
 ```
 
-See [Localization](Locale) document for more details  
+See [Localization](Locale) document for more details since same file is used for langugage localizations as well as providing hints  
 
-### Editing
+## Editing
 
 By editing the hints file, you can add or modify hints displayed in the UI for each item  
 
@@ -39,3 +40,4 @@ It will analyze all hints and print detailed report in the console:
 
 Best way to submit additions/changes is to create GitHub PR with changes to that file  
 Alternatively, you can use discussions or issue tracker to suggest changes and they will be applied manually  
+Or reach out via [Discord server - #Contribute channel](https://discord.com/channels/1101998836328697867/1126522089487208560)  

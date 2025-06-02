@@ -7,7 +7,6 @@
 
 ## SD.Next: All-in-one WebUI for AI generative image and video creation
 
-
 <div align="center">
 <img src="https://github.com/vladmandic/sdnext/raw/master/html/logo-transparent.png" width=320 alt="SD.Next">
 </div>
@@ -88,9 +87,11 @@ Plus collection of [Benchmarks](Benchmark) to highlight what to expect using dif
 ### Behind-the-scenes
 
 If you want to use SD.Next via API or via CLI, check out
+
 - [Tools examples](CLI-Tools)
 
 If you want to understand more how Stable Diffusion works
+
 - [Diffusion Pipeline: How it Works](SD-Pipeline-How-it-Works)  
 - [List of Training Methods](SD-Training-Methods)  
 
@@ -99,6 +100,7 @@ As well as an advanced [Profiling](Profiling) how-to
 
 ## Step 4: Contribute
 
-- [Adding hints](Hints)  
+- [Improving Wiki articles and Docs](Docs)  
+- [Editing hints](Hints)  
 - [Building custom extensions](Extensions)  
 - [Create user themes](Theme-User)  

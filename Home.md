@@ -99,6 +99,7 @@ As well as an advanced [Profiling](Profiling) how-to
 
 ## Step 4: Contribute
 
+- [Improving wiki articles and docs](Docs)
 - [Adding hints](Hints)  
 - [Building custom extensions](Extensions)  
 - [Create user themes](Theme-User)  
