@@ -163,7 +163,7 @@ This is not a comprehensive benchmark, but rather a quick overview of the perfor
 > offload==balanced
 > sampler==FlowMatchEulerDiscreteScheduler  
 > resolution=1024x1024  
-> steps=20
+> steps=20  
 > batch==1  
 
 | Engine | DType | It/s | Note |
