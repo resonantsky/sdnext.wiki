@@ -160,26 +160,33 @@ This is not a comprehensive benchmark, but rather a quick overview of the perfor
 > torch==2.7.0  
 > dtype==auto  
 > attention==sdpa  
-> offload==Balanced
+> offload==balanced
 > sampler==FlowMatchEulerDiscreteScheduler  
 > resolution=1024x1024  
+> steps=20
 > batch==1  
 
 | Engine | DType | It/s | Note |
 | --- | --- | --- | --- |
-| Torch | Float16 | 0.45 | |
-| Torch | BFloat16 | 0.48 | Default |
-| BnB | NF4 | 1.32 | |
-| BnB | FP8 | 1.05 | |
-| SDNQ | UINT8 | 1.07 | |
-| SDNQ | INT8 | 0.85 | |
-| SDNQ | INT8 | 1.17 | Decompress using torch.compile |
-| SDNQ | INT8 | 1.23 | Use direct Quantized MatMul |
-| SDNQ | INT8 | 1.46 | Decompress & MatMul |
-| Quanto | any | N/A | Balanced offload not supported |
-| TorchAO | INT8 | 0.51| Weights-only |
-| Layerwise | FP8 E4M | 0.99 |
-| SVDQuant | INT4 | 4.66 | Nunchaku pre-compiled |
+| Torch | Float16 | 0.47 | |
+| Torch | BFloat16 | 0.50 | Default |
+| BnB | NF4 | 1.48 | |
+| BnB | FP8 | 1.38 | |
+| SDNQ | INT8 | 1.30 | |
+| SDNQ | INT8 | 1.40 | Decompress using torch.compile |
+| SDNQ | INT8 | 1.85 | Decompress & MatMul |
+| SDNQ | INT6 | 1.95 | Decompress & MatMul |
+| SDNQ | UINT4 | 1.25 | |
+| SDNQ | UINT4 | 1.45 | Decompress using torch.compile |
+| SDNQ | FP8 E4M | 1.25 | |
+| SDNQ | FP8 E4M | 1.40 | Decompress using torch.compile |
+| SDNQ | FP8 E4M | 1.75 | Decompress & MatMul |
+| Quanto | INT8 | 1.13 | offload=model |
+| TorchAO | INT8 | 0.58 | Weights-only |
+| Layerwise | FP8 E4M | 1.25 | |
+| SVDQuant | INT4 | 4.73 | Nunchaku pre-compiled |
+| SVDQuant | INT4 | 5.75 | Nunchaku pre-compiled + attention |
+
 
 ## Recommendations  
 
