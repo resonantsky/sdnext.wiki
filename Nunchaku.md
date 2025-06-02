@@ -84,7 +84,7 @@ URL: <https://github.com/mit-han-lab/nunchaku/blob/main/README.md#build-from-sou
 cd sdnext
 source venv/bin/activate
 cd ..
-git clone https://git clone https://github.com/mit-han-lab/nunchaku
+git clone https://github.com/mit-han-lab/nunchaku
 cd nunchaku
 git submodule init
 git submodule update
