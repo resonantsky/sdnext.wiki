@@ -90,18 +90,17 @@ Symetric quants can store negative and positive values meaning they don't have e
 Used to decide how many elements of a tensor will share the same quantization group.  
 Higher values have better performance but less quality.  
 Default is `0`, meaning it will decide the group size based on your quantization type setting.  
-INT4 quants will use group size `64` by default.  
-INT2 and INT1 quants will use group size `32` by default.  
 INT8, INT6 and FP8 quants won't use any grouping by default.  
+Other quant types will use this formula to find the group size: `2 ** (2 + number_of_bits)`  
 Setting the group size to `-1` will disable grouping.  
 
 ### Quantize the convolutional layers
 
 Enabling this option will quantize the convolutional layers in UNet models too.  
-Has better memory savings but lower quality.  
+Has much better memory savings but lower quality.  
 Quantizing the VAE is not recommended with this option.  
-Using 4 bit quants are not recommended with this option.  
-Group sizes are not supported on convolutions.  
+Convolutions won't use group sizes with INT8 and FP8 quants.  
+Convolutions will use this formula to find the group size with other quant types: `2 ** (1 + number_of_bits)`  
 Disabled by default.  
 
 ### Decompress using full precision
