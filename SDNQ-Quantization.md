@@ -60,7 +60,7 @@ Recommended types are `int8` for 8 bit, `int6` for 6 bit, `float8_e4m3fn` for fp
 Default is `int8`.  
 
 INT8 quants have very similar quality to the full 16 bit precision while using 2 times less memory.  
-INT6 quants are the middle ground. Similar quality to to the full 16 bit precision while using 3 times less memory.  
+INT6 quants are the middle ground. Similar quality to to the full 16 bit precision while using 2.5 times less memory.  
 INT4 quants have lower quality and less performance but uses 4 times less memory.  
 FP8 quants have similar quality to INT6 but with the same memory usage as INT8.  
 
