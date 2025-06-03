@@ -101,6 +101,7 @@ Has much better memory savings but lower quality.
 Quantizing the VAE is not recommended with this option.  
 Convolutions won't use group sizes with INT8 and FP8 quants.  
 Convolutions will use this formula to find the group size with other quant types: `2 ** (1 + number_of_bits)`  
+Convolutions will use `uint4` with uint2, int2 and uint1 quants.  
 Disabled by default.  
 
 ### Decompress using full precision
