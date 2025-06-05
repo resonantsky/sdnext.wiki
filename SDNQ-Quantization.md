@@ -104,12 +104,6 @@ Convolutions will use this formula to find the group size with other quant types
 Convolutions will use `uint4` with uint2, int2 and uint1 quants.  
 Disabled by default.  
 
-### Decompress using full precision
-
-Enabling this option will use `FP32` on the decompression step.  
-Has higher quality outputs but lower performance.  
-Disabled by default.  
-
 ### Decompress using torch.compile
 
 Uses Triton via `torch.compile` on the decompression step.  
@@ -125,7 +119,10 @@ Recommended quant type to use with this option is `int8` because INT8 matmul ten
 Quantized INT8 MatMul is only compatible with `int8`, `int4` and `int2` quant types.  
 Quantized FP8 MatMul is only compatible with `float8_e4m3fn` and `float8_e5m2` quant types.  
 Groups sizes will be disabled when Quantized MatMul is enabled.  
-Convolutions won't use Quantized MatMul.  
+Disabled by default.  
+
+### Use Quantized MatMul with convolutional layers  
+Same as `Use Quantized MatMul` but for the convolutional layers within UNets like SDXL.  
 Disabled by default.  
 
 ### Quantize with the GPU
@@ -139,3 +136,9 @@ If device map is set to `gpu`, model weights will be loaded directly into GPU an
 
 If `Model offload mode` is set to `none`, quantized model weights will be sent to the GPU regardless of this setting and will stay in the GPU.  
 If `Model offload mode` is set to `model`, quantized model weights will be sent to the GPU regardless of this setting and will be sent back to the CPU after the quantization of the current model part is over.  
+
+### Decompress using full precision
+
+Enabling this option will use `FP32` on the decompression step.  
+Has higher quality outputs but lower performance.  
+Disabled by default.  
