@@ -181,7 +181,7 @@ This is not a comprehensive benchmark, but rather a quick overview of the perfor
 | SDNQ | UINT4 | 1.45 | Decompress using torch.compile |
 | SDNQ | FP8 E4M | 1.25 | |
 | SDNQ | FP8 E4M | 1.40 | Decompress using torch.compile |
-| SDNQ | FP8 E4M | 1.75 | Decompress & MatMul |
+| SDNQ | FP8 E4M | 1.80 | Decompress & MatMul |
 | Quanto | INT8 | 1.13 | offload=model |
 | TorchAO | INT8 | 0.58 | Weights-only |
 | Layerwise | FP8 E4M | 1.25 | |
