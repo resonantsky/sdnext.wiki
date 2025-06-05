@@ -10,10 +10,6 @@ SDNQ was originally based on NNCF, but has been re-implemented, optimized and ev
    (Model, Transformer, TE and LLM are the main targets for most use cases)
 3. Reload the model  
 
-**Note:**
-VAE Upcast has to be set to false if you use the VAE option.  
-If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/blob/main/sdxl_vae.safetensors).  
-
 ## Features
 
 * SDNQ is fully cross-platform, supports all GPUs and includes many quantization methods:  
@@ -44,6 +40,10 @@ Default is none.
 `Video` is used to quantize the Video models.  
 `LLM` is used to quantize the LLM part of the models that uses LLMs as Text Encoders.  
 `ControlNet` is used to quantize ControlNets.  
+
+**Note:**
+VAE Upcast has to be set to false if you use the VAE option with FP16.  
+If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/blob/main/sdxl_vae.safetensors).  
 
 ### Quantization mode
 
@@ -98,7 +98,6 @@ Setting the group size to `-1` will disable grouping.
 
 Enabling this option will quantize the convolutional layers in UNet models too.  
 Has much better memory savings but lower quality.  
-Quantizing the VAE is not recommended with this option.  
 Convolutions won't use group sizes with INT8 and FP8 quants.  
 Convolutions will use this formula to find the group size with other quant types: `2 ** (1 + number_of_bits)`  
 Convolutions will use `uint4` with uint2, int2 and uint1 quants.  
