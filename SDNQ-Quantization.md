@@ -122,7 +122,6 @@ Disabled by default.
 
 ### Use Quantized MatMul with convolutional layers  
 Same as `Use Quantized MatMul` but for the convolutional layers with UNets like SDXL.  
-Can be faster but uses much more memory compared to standard convolution.  
 Disabled by default.  
 
 ### Quantize with the GPU
