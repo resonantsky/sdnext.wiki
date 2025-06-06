@@ -82,12 +82,15 @@ SD.Next supports multiple quantization engines, each with multiple quantization 
 
 ### SDNQ
 
-SD.Next Quantization provides full cross-platform quantization for any device  
+SD.Next Quantization provides full cross-platform quantization for any device and SDNQ is the most versatile choice  
 
 > [!NOTE]
 > Advantage of **SDNQ** is that it does work on any platform with good performance!  
 
 - broad platform and GPU support  
+- balanced offload and Lora support  
+- quantized matmul support  
+- on-the-fly fast quantization support  
 - enable in *Settings -> Quantization Settings -> SDNQ*  
 - see [SDNQ Wiki](SDNQ-Quantization) for more details  
 
@@ -96,7 +99,7 @@ SD.Next Quantization provides full cross-platform quantization for any device
 Typical models pre-quantized with `bitsandbytes` would have look like `*nf4.safetensors` or `*fp8.safetensors`
 
 > [!NOTE]
-> BnB is allows for usage of balanced offload as well as fast quantization on-the-fly during load, thus it is considered most versatile choice, but it is not available on all platforms.
+> BnB is allows for usage of balanced offload as well as fast quantization on-the-fly during load but it is not available on all platforms.
 
 Limitations:
 
@@ -113,7 +116,7 @@ Limitations:
 Typical models pre-quantized with `optimum.quanto` would have look like `*qint.safetensors`.
 
 > [!NOTE]
-> OQ is highly efficient with its qint8/qint4 quantization types, but it cannot be used with broad offloading methods
+> OQ is efficient with its qint8/qint4 quantization types, but it cannot be used with broad offloading methods
 
 Limitations:
 
