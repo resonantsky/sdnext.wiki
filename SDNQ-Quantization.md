@@ -12,7 +12,7 @@ SDNQ was originally based on NNCF, but has been re-implemented, optimized and ev
 
 ## Features
 
-* SDNQ is fully cross-platform, supports all GPUs and includes many quantization methods:  
+* SDNQ is fully cross-platform, supports all GPUs and CPUs and includes many quantization methods:  
   - *8-bit, 6-bit, 4-bit, 2-bit and 1-bit int and uint*  
   - *8-bit e5, e4 and fnuz float*  
   *note*: `int8` is very close to the original 16 bit quality  
