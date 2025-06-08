@@ -5,7 +5,7 @@ Offload is a method of moving model or parts of the model between the GPU memory
 ## Automatic offload
 
 > [!TIP]
-> Automatic offload is set by the *Settings -> Diffusers -> Model offload mode*  
+> Automatic offload is set by the *Settings -> Models & Loading -> Model offload mode*  
 
 ### Balanced
 
