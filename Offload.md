@@ -44,9 +44,6 @@ For example, VAE, text-encoder, etc.
 
 Limitations: N/A
 
-> [!NOTE]
-> Use of `--medvram` automatically triggers use of model offload
-
 ## Performance Notes
 
 - Tested using SDXL with 2 large LoRA models  
