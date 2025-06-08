@@ -15,8 +15,8 @@ Balanced offload works differently than all other offloading methods as it perfo
 - Faster but requires compatible platform and sufficient VRAM  
 - Balanced offload moves parts of the model depending on the user-specified threshold  
   allowing to control how much VRAM is to be used  
-- Default memory threshold is 75% of the available GPU memory  
-  Configure threshold in *Settings -> Diffusers -> Max GPU memory for balanced offload mode in GB*
+- Default memory threshold is 70% of the available GPU memory  
+  Configure threshold in *Settings -> Models & Loading -> Balanced offload GPU high / low watermark*
 
 > [!WARNING]
 > Not compatible with *Optimum.Quanto* `qint` quantization  
@@ -46,14 +46,6 @@ Limitations: N/A
 
 > [!NOTE]
 > Use of `--medvram` automatically triggers use of model offload
-
-## Manual Offload
-
-In addition to above mentioned automatic offload method, SD.Next includes manual offload methods which are less granular and are only supported for specific models.
-
-- Move base model to CPU when using refiner
-- Move base model to CPU when using VAE
-- Move refiner model to CPU when not in use
 
 ## Performance Notes
 
