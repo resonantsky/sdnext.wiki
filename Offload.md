@@ -28,7 +28,7 @@ Balanced offload works differently than all other offloading methods as it perfo
 Works on layer-by-layer basis of each model component that is marked as offload-compatible  
 
 - Recommended for low VRAM GPUs
-- Much slower but allows to run large models such as FLUX even on GPUs with 6GB VRAM  
+- Much slower but allows to run large models such as FLUX even on GPUs with 2-4GB VRAM  
 
 > [!WARNING]
 > Not compatible with Quanto `qint` or BitsAndBytes `nf4` quantization  
