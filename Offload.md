@@ -2,10 +2,10 @@
 
 Offload is a method of moving model or parts of the model between the GPU memory (VRAM) and system memory (RAM) in order to reduce the memory footprint of the model and allow it to run on GPUs with lower VRAM.
 
-## Automatic offload
+## Offload Mode
 
 > [!TIP]
-> Automatic offload is set by the *Settings -> Models & Loading -> Model offload mode*  
+> Offload mode is set by the *Settings -> Models & Loading -> Model offload mode*  
 
 ### Balanced
 
