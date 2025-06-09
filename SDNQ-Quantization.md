@@ -102,7 +102,7 @@ Setting the group size to `-1` will disable grouping.
 
 Enabling this option will quantize the convolutional layers in UNet models too.  
 Has much better memory savings but lower quality.  
-Convolutions will use `uint3` when using quants with less than 3 bits.  
+Convolutions will use `uint4` when using quants with less than 4 bits.  
 Disabled by default.  
 
 ### Decompress using torch.compile
