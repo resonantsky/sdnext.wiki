@@ -13,7 +13,7 @@ SDNQ was originally based on NNCF, but has been re-implemented, optimized and ev
 ## Features
 
 * SDNQ is fully cross-platform, supports all GPUs and CPUs and includes many quantization methods:  
-  - *8-bit, 6-bit, 5-bit, 4-bit, 3-bit, 2-bit and 1-bit int and uint*  
+  - *8-bit, 7-bit, 6-bit, 5-bit, 4-bit, 3-bit, 2-bit and 1-bit int and uint*  
   - *8-bit e5, e4 and fnuz float*  
   *note*: `int8` is very close to the original 16 bit quality  
 * Supports nearly all model types  
@@ -72,12 +72,14 @@ Unsigned quants uses unsigned integers, meaning they can't store negative values
 Symetric quants can store negative and positive values meaning they don't have extra zero point value and they run faster than unsigned quants because of this.  
 
 `int8` uses int8 and has -128 to 127 range.  
+`int7` uses eight int7 values packed into seven uint8 values and has -64 to 63 range.  
 `int6` uses four int6 values packed into three uint8 values and has -32 to 31 range.  
 `int5` uses eight int5 values packed into five uint8 values and has -16 to 15 range.  
 `int4` uses two int4 values packed into a single uint8 value and has -8 to 7 range.  
 `int3` uses eight int3 values packed into a three uint8 values and has -4 to 3 range.  
 `int2` uses four int2 values packed into a single uint8 value and has -2 to 1 range.  
 `uint8` uses uint8 and has 0 to 255 range.  
+`uint7` uses eight uint7 values packed into seven uint8 values and has 0 to 127 range.  
 `uint6` uses four uint6 values packed into three uint8 values and has 0 to 63 range.  
 `uint5` uses eight uint5 values packed into five uint8 values and has 0 to 31 range.  
 `uint4` uses two uint4 values packed into a single uint8 value and has 0 to 15 range.  
