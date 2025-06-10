@@ -65,8 +65,8 @@ INT4 quants have lower quality and less performance but uses 3.6 times less memo
 FP8 quants have similar quality to INT6 but with the same memory usage as INT8.  
 
 Unsigned quants have the extra `u` added to the start of their name while the symetric quants don't have any prefix.  
-Unsigned (asymetric) types: `uint8`, `uint6`, `uint5`, `uint4`, `uint3`, `uint2` and `uint1`  
-Symetric types: `int8`, `int6`, `int5`, `int4`, `int3`, `int2`, `float8_e4m3fn`, `float8_e5m2`, `float8_e4m3fnuz` and `float8_e5m2fnuz`  
+Unsigned (asymetric) types: `uint8`, `uint7`, `uint6`, `uint5`, `uint4`, `uint3`, `uint2` and `uint1`  
+Symetric types: `int8`, `int7`, `int6`, `int5`, `int4`, `int3`, `int2`, `float8_e4m3fn`, `float8_e5m2`, `float8_e4m3fnuz` and `float8_e5m2fnuz`  
 
 Unsigned quants uses unsigned integers, meaning they can't store negative values and will use another variable called zero point for this purpose.  
 Symetric quants can store negative and positive values meaning they don't have extra zero point value and they run faster than unsigned quants because of this.  
@@ -119,7 +119,7 @@ Enabled by default if Triton is available.
 Enabling this option will use quantized INT8 or FP8 MatMul instead of BF16 / FP16.  
 Has significantly higher performance on GPUs with INT8 or FP8 support.  
 Recommended quant type to use with this option is `int8` because INT8 matmul tends to be faster than FP8.  
-Quantized INT8 MatMul is only compatible with `int8`, `int6`, `int4` and `int2` quant types.  
+Quantized INT8 MatMul is only compatible with symmetric `int` quant types.  
 Quantized FP8 MatMul is only compatible with `float8_e4m3fn` and `float8_e5m2` quant types.  
 Groups sizes will be disabled when Quantized MatMul is enabled.  
 Disabled by default.  
