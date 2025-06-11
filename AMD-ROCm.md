@@ -22,8 +22,8 @@ To use **AMD ROCm** with **SD.Next** you need to
 Install ROCm:
 ```
 sudo apt update
-wget https://repo.radeon.com/amdgpu-install/6.3.2/ubuntu/noble/amdgpu-install_6.3.60302-1_all.deb
-sudo apt install ./amdgpu-install_6.3.60302-1_all.deb
+wget https://repo.radeon.com/amdgpu-install/6.4.1/ubuntu/noble/amdgpu-install_6.4.60401-1_all.deb
+sudo apt install ./amdgpu-install_6.4.60401-1_all.deb
 sudo amdgpu-install --usecase=rocm
 sudo usermod -a -G render,video $LOGNAME
 ```  
