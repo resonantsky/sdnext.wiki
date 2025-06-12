@@ -107,9 +107,9 @@ Has much better memory savings but lower quality.
 Convolutions will use `uint4` when using quants with less than 4 bits.  
 Disabled by default.  
 
-### Decompress using torch.compile
+### Dequantize using torch.compile
 
-Uses Triton via `torch.compile` on the decompression step.  
+Uses Triton via `torch.compile` on the dequantization step.  
 Has significantly higher performance.  
 This setting requires a full restart of the webui to apply.  
 Enabled by default if Triton is available.  
@@ -140,8 +140,8 @@ If device map is set to `gpu`, model weights will be loaded directly into GPU an
 If `Model offload mode` is set to `none`, quantized model weights will be sent to the GPU regardless of this setting and will stay in the GPU.  
 If `Model offload mode` is set to `model`, quantized model weights will be sent to the GPU regardless of this setting and will be sent back to the CPU after the quantization of the current model part is over.  
 
-### Decompress using full precision
+### Dequantize using full precision
 
-Enabling this option will use `FP32` on the decompression step.  
+Enabling this option will use `FP32` on the dequantization step.  
 Has higher quality outputs but lower performance.  
 Disabled by default.  
