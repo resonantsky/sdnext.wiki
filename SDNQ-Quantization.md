@@ -91,6 +91,11 @@ Symetric quants can store negative and positive values meaning they don't have e
 `float8_e4m3fnuz` uses float8_e4m3fnuz and has -240 to 240 range.  
 `float8_e5m2fnuz` uses float8_e5m2fnuz and has -57344 to 57344 range.  
 
+### Quantization type for Text Encoders
+
+Same as `Quantization type` but for the Text Encoders.  
+`default` option will use the same type as `Quantization type`.  
+
 ### Group size
 
 Used to decide how many elements of a tensor will share the same quantization group.  
