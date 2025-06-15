@@ -181,6 +181,9 @@ This is not a comprehensive benchmark, but rather a quick overview of the perfor
 | SDNQ | FP8 E4M | 1.33 | |
 | SDNQ | FP8 E4M | 1.44 | Dequantize using torch.compile |
 | SDNQ | FP8 E4M | 1.88 | Dequantize & MatMul |
+| SDNQ | INT7 | 1.10 | |
+| SDNQ | INT7 | 1.37 | Dequantize using torch.compile |
+| SDNQ | INT7 | 1.96 | Dequantize & MatMul |
 | SDNQ | INT6 | 1.16 | |
 | SDNQ | INT6 | 1.42 | Dequantize using torch.compile |
 | SDNQ | INT6 | 2.04 | Dequantize & MatMul |
@@ -191,9 +194,10 @@ This is not a comprehensive benchmark, but rather a quick overview of the perfor
 | SDNQ | UINT4 | 1.48 | Dequantize using torch.compile |
 | SDNQ | UINT3 | 1.20 | |
 | SDNQ | UINT3 | 1.42 | Dequantize using torch.compile |
-| Quanto | INT8 | 1.13 | offload=model |
-| TorchAO | INT8 | 0.58 | Weights-only |
-| Layerwise | FP8 E4M | 1.25 | |
+| Quanto | FP8 | 1.X | offload=model |
+| Quanto | INT8 | 1.23 | offload=model |
+| TorchAO | INT8 | 0.65 | Weights-only |
+| Layerwise | FP8 E4M | 1.37 | |
 | SVDQuant | INT4 | 4.73 | Nunchaku pre-compiled |
 | SVDQuant | INT4 | 5.75 | Nunchaku pre-compiled + attention |
 
