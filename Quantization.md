@@ -196,6 +196,7 @@ This is not a comprehensive benchmark, but rather a quick overview of the perfor
 | SDNQ | UINT3 | 1.42 | Dequantize using torch.compile |
 | Quanto | INT8 | 1.23 | offload=model |
 | TorchAO | INT8 | 0.65 | Weights-only |
+| TorchAO | INT8 | 1.20 | Weights-only & offload=model |
 | Layerwise | FP8 E4M | 1.37 | |
 | SVDQuant | INT4 | 4.73 | Nunchaku pre-compiled |
 | SVDQuant | INT4 | 5.75 | Nunchaku pre-compiled + attention |
