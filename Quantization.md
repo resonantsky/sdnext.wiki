@@ -160,7 +160,7 @@ This is not a comprehensive benchmark, but rather a quick overview of the perfor
 
 > model==FLUX.1-Dev  
 > gpu==nVidia RTX4090  
-> torch==2.7.0  
+> torch==2.7.1  
 > dtype==auto  
 > attention==sdpa  
 > offload==balanced
@@ -174,17 +174,23 @@ This is not a comprehensive benchmark, but rather a quick overview of the perfor
 | Torch | Float16 | 0.47 | |
 | Torch | BFloat16 | 0.50 | Default |
 | BnB | NF4 | 1.48 | |
-| BnB | FP8 | 1.38 | |
-| SDNQ | INT8 | 1.30 | |
-| SDNQ | INT8 | 1.40 | Dequantize using torch.compile |
-| SDNQ | INT8 | 2.00 | Dequantize & MatMul |
-| SDNQ | INT6 | 1.95 | Dequantize & MatMul |
-| SDNQ | INT4 | 2.05 | Dequantize & MatMul |
-| SDNQ | UINT4 | 1.25 | |
-| SDNQ | UINT4 | 1.45 | Dequantize using torch.compile |
-| SDNQ | FP8 E4M | 1.25 | |
-| SDNQ | FP8 E4M | 1.40 | Dequantize using torch.compile |
-| SDNQ | FP8 E4M | 1.80 | Dequantize & MatMul |
+| BnB | FP8 | 1.42 | |
+| SDNQ | INT8 | 1.33 | |
+| SDNQ | INT8 | 1.44 | Dequantize using torch.compile |
+| SDNQ | INT8 | 2.08 | Dequantize & MatMul |
+| SDNQ | FP8 E4M | 1.33 | |
+| SDNQ | FP8 E4M | 1.44 | Dequantize using torch.compile |
+| SDNQ | FP8 E4M | 1.88 | Dequantize & MatMul |
+| SDNQ | INT6 | 1.16 | |
+| SDNQ | INT6 | 1.42 | Dequantize using torch.compile |
+| SDNQ | INT6 | 2.04 | Dequantize & MatMul |
+| SDNQ | INT5 | 1.14 | |
+| SDNQ | INT5 | 1.42 | Dequantize using torch.compile |
+| SDNQ | INT5 | 2.04 | Dequantize & MatMul |
+| SDNQ | UINT4 | 1.28 | |
+| SDNQ | UINT4 | 1.48 | Dequantize using torch.compile |
+| SDNQ | UINT3 | 1.20 | |
+| SDNQ | UINT3 | 1.42 | Dequantize using torch.compile |
 | Quanto | INT8 | 1.13 | offload=model |
 | TorchAO | INT8 | 0.58 | Weights-only |
 | Layerwise | FP8 E4M | 1.25 | |
