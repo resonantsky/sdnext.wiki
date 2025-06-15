@@ -194,7 +194,6 @@ This is not a comprehensive benchmark, but rather a quick overview of the perfor
 | SDNQ | UINT4 | 1.48 | Dequantize using torch.compile |
 | SDNQ | UINT3 | 1.20 | |
 | SDNQ | UINT3 | 1.42 | Dequantize using torch.compile |
-| Quanto | FP8 | 1.X | offload=model |
 | Quanto | INT8 | 1.23 | offload=model |
 | TorchAO | INT8 | 0.65 | Weights-only |
 | Layerwise | FP8 E4M | 1.37 | |
