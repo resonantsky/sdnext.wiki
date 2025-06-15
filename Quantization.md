@@ -176,15 +176,15 @@ This is not a comprehensive benchmark, but rather a quick overview of the perfor
 | BnB | NF4 | 1.48 | |
 | BnB | FP8 | 1.38 | |
 | SDNQ | INT8 | 1.30 | |
-| SDNQ | INT8 | 1.40 | Decompress using torch.compile |
-| SDNQ | INT8 | 2.00 | Decompress & MatMul |
-| SDNQ | INT6 | 1.95 | Decompress & MatMul |
-| SDNQ | INT4 | 2.05 | Decompress & MatMul |
+| SDNQ | INT8 | 1.40 | Dequantize using torch.compile |
+| SDNQ | INT8 | 2.00 | Dequantize & MatMul |
+| SDNQ | INT6 | 1.95 | Dequantize & MatMul |
+| SDNQ | INT4 | 2.05 | Dequantize & MatMul |
 | SDNQ | UINT4 | 1.25 | |
-| SDNQ | UINT4 | 1.45 | Decompress using torch.compile |
+| SDNQ | UINT4 | 1.45 | Dequantize using torch.compile |
 | SDNQ | FP8 E4M | 1.25 | |
-| SDNQ | FP8 E4M | 1.40 | Decompress using torch.compile |
-| SDNQ | FP8 E4M | 1.80 | Decompress & MatMul |
+| SDNQ | FP8 E4M | 1.40 | Dequantize using torch.compile |
+| SDNQ | FP8 E4M | 1.80 | Dequantize & MatMul |
 | Quanto | INT8 | 1.13 | offload=model |
 | TorchAO | INT8 | 0.58 | Weights-only |
 | Layerwise | FP8 E4M | 1.25 | |
