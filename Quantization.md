@@ -171,8 +171,8 @@ This is not a comprehensive benchmark, but rather a quick overview of the perfor
 
 | Engine | DType | It/s | Note |
 | --- | --- | --- | --- |
-| Torch | Float16 | 0.47 | |
-| Torch | BFloat16 | 0.50 | Default |
+| Torch | Float16 | 0.68 | |
+| Torch | BFloat16 | 0.68 | Default |
 | BnB | NF4 | 1.48 | |
 | BnB | FP8 | 1.42 | |
 | SDNQ | INT8 | 1.33 | |
@@ -198,8 +198,8 @@ This is not a comprehensive benchmark, but rather a quick overview of the perfor
 | TorchAO | INT8 | 0.65 | Weights-only |
 | TorchAO | INT8 | 1.20 | Weights-only & offload=model |
 | Layerwise | FP8 E4M | 1.37 | |
-| SVDQuant | INT4 | 4.73 | Nunchaku pre-compiled |
-| SVDQuant | INT4 | 5.75 | Nunchaku pre-compiled + attention |
+| SVDQuant | INT4 | 4.75 | Nunchaku pre-compiled |
+| SVDQuant | INT4 | 5.65 | Nunchaku pre-compiled + attention |
 
 
 ## Recommendations  
