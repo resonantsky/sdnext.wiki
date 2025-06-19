@@ -25,6 +25,8 @@ SDNQ was originally based on NNCF, but has been re-implemented, optimized and ev
 * Supports on the fly usage of LoRa models  
 * Supports balanced offload  
 
+Benchmarks are available in the [Quantization Wiki](Quantization/#benchmarks).
+
 ## Options
 
 ### Quantization enabled
