@@ -109,7 +109,7 @@ If you have used a preprocessor, you can hit the preview icon to see how the ima
 
 ![](https://github.com/user-attachments/assets/ab39ea90-6f9f-45b8-bf39-7e4c822c966a)
 
-Specific preprocessor settings can be changed in the Processor settings tab.
+Specific preprocessor settings can be changed in the Control settings section.
 
 ![](https://github.com/user-attachments/assets/a0e30ca7-f563-41c8-afe9-69d5ae7a58cd)
 

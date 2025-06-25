@@ -42,6 +42,7 @@ Some debug information would be too much for regular use, so it can be enabled b
 
 ### Other
 
+- `SD_SAVE_DEBUG`: report all params and metadata save operations as they happen
 - `SD_PASTE_DEBUG`: report all params paste and parse operations as they happen
 - `SD_HDR_DEBUG`: print HDR processing information
 - `SD_MASK_DEBUG`: reported detailed information on image masking operations as they happen  
