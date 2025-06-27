@@ -29,7 +29,7 @@ Benchmarks are available in the [Quantization Wiki](Quantization/#benchmarks).
 ## Recommended Options  
  * `Dequantize using torch.compile` is highly recommended for much better performance if Triton is available.  
  * `Use Quantized MatMul` is recommended for much better performance if Triton is available on supported GPUs.  
-   Supported GPUs are listed in the `Use Quantized MatMul` section of this wiki page.  
+   Supported GPUs are listed in the [Use Quantized MatMul section](SDNQ-Quantization#use-quantized-matmul).  
  * Recommended quantization dtype is `INT8` for its fast speed and almost no loss in quality.  
    You can use `INT6` or `INT5` with some quality loss and still benefit from Quantized MatMul.  
    You can use `UINT4` or `UINT3` to save even more memory but Quantized MatMul will be ignored with them.  
