@@ -40,22 +40,23 @@ Benchmarks are available in the [Quantization Wiki](Quantization/#benchmarks).
 Triton enables the use of optimized kernels for much better performance.  
 
 ### Triton with Nvidia  
- - **Linux**  
+ * **Linux**  
    - Triton comes built-in on Linux, you can use the Triton optimizations out of the box.  
- - **Windows**  
+ * **Windows**  
    - Windows requires manual installation of Triton.  
      Installation steps are available in the [Quantization Wiki](Quantization/#triton)  
 
 ### Triton with AMD  
- - **Linux**  
+ * **Linux**  
    - Triton comes built-in on Linux, you can use the Triton optimizations out of the box.  
- - **Windows**  
+ * **Windows**  
    - Windows requires manual installation of Triton and not guaranteed to work with Zluda.  
      Experimental installation steps are available in the [ZLUDA Wiki](ZLUDA/#triton)  
 
 ### Triton with Intel  
- - Triton comes built-in with Intel on both Windows and Linux, you can use the Triton optimizations out of the box.  
- - Windows might require additional installation of OneAPI if you don't already have OneAPI installed and activated.  
+
+ * Triton comes built-in with Intel on both Windows and Linux, you can use the Triton optimizations out of the box.  
+   Windows might require additional installation of OneAPI if you don't already have OneAPI installed and activated.  
 
 
 ## Options
@@ -79,11 +80,13 @@ If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggi
 ### Quantization mode
 
 Used to decide when the quantization step will happen on model load.  
-`Auto` mode will choose `pre` or `post` automatically depending on the model.  
-`Pre` mode will quantize the model while the model is loading. Reduces system RAM usage.  
-`Post` mode will quantize the model after the model is loaded into system RAM.  
-`Pre` mode is compatible with DiT and Video models like Flux but older UNet models like SDXL are only compatible with `post` mode.  
 Default is `auto`.  
+
+ - `Auto` mode will choose `pre` or `post` automatically depending on the model.  
+ - `Pre` mode will quantize the model while the model is loading. Reduces system RAM usage.  
+ - `Post` mode will quantize the model after the model is loaded into system RAM.  
+
+`Pre` mode is compatible with DiT and Video models like Flux but older UNet models like SDXL are only compatible with `post` mode.  
 
 ### Quantization type
 
@@ -103,25 +106,25 @@ Symetric types: `int8`, `int7`, `int6`, `int5`, `int4`, `int3`, `int2`, `float8_
 Unsigned quants uses unsigned integers, meaning they can't store negative values and will use another variable called zero point for this purpose.  
 Symetric quants can store negative and positive values meaning they don't have extra zero point value and they run faster than unsigned quants because of this.  
 
-`int8` uses int8 and has -128 to 127 range.  
-`int7` uses eight int7 values packed into seven uint8 values and has -64 to 63 range.  
-`int6` uses four int6 values packed into three uint8 values and has -32 to 31 range.  
-`int5` uses eight int5 values packed into five uint8 values and has -16 to 15 range.  
-`int4` uses two int4 values packed into a single uint8 value and has -8 to 7 range.  
-`int3` uses eight int3 values packed into a three uint8 values and has -4 to 3 range.  
-`int2` uses four int2 values packed into a single uint8 value and has -2 to 1 range.  
-`uint8` uses uint8 and has 0 to 255 range.  
-`uint7` uses eight uint7 values packed into seven uint8 values and has 0 to 127 range.  
-`uint6` uses four uint6 values packed into three uint8 values and has 0 to 63 range.  
-`uint5` uses eight uint5 values packed into five uint8 values and has 0 to 31 range.  
-`uint4` uses two uint4 values packed into a single uint8 value and has 0 to 15 range.  
-`uint3` uses eight uint3 values packed into a three uint8 value and has 0 to 7 range.  
-`uint2` uses four uint2 values packed into a single uint8 value and has 0 to 3 range.  
-`uint1` uses boolean and has 0 to 1 range.  
-`float8_e4m3fn` uses float8_e4m3fn and has -448 to 448 range.  
-`float8_e5m2` uses float8_e5m2 and has -57344 to 57344 range.  
-`float8_e4m3fnuz` uses float8_e4m3fnuz and has -240 to 240 range.  
-`float8_e5m2fnuz` uses float8_e5m2fnuz and has -57344 to 57344 range.  
+- `int8` uses int8 and has -128 to 127 range.  
+- `int7` uses eight int7 values packed into seven uint8 values and has -64 to 63 range.  
+- `int6` uses four int6 values packed into three uint8 values and has -32 to 31 range.  
+- `int5` uses eight int5 values packed into five uint8 values and has -16 to 15 range.  
+- `int4` uses two int4 values packed into a single uint8 value and has -8 to 7 range.  
+- `int3` uses eight int3 values packed into a three uint8 values and has -4 to 3 range.  
+- `int2` uses four int2 values packed into a single uint8 value and has -2 to 1 range.  
+- `uint8` uses uint8 and has 0 to 255 range.  
+- `uint7` uses eight uint7 values packed into seven uint8 values and has 0 to 127 range.  
+- `uint6` uses four uint6 values packed into three uint8 values and has 0 to 63 range.  
+- `uint5` uses eight uint5 values packed into five uint8 values and has 0 to 31 range.  
+- `uint4` uses two uint4 values packed into a single uint8 value and has 0 to 15 range.  
+- `uint3` uses eight uint3 values packed into a three uint8 value and has 0 to 7 range.  
+- `uint2` uses four uint2 values packed into a single uint8 value and has 0 to 3 range.  
+- `uint1` uses boolean and has 0 to 1 range.  
+- `float8_e4m3fn` uses float8_e4m3fn and has -448 to 448 range.  
+- `float8_e5m2` uses float8_e5m2 and has -57344 to 57344 range.  
+- `float8_e4m3fnuz` uses float8_e4m3fnuz and has -240 to 240 range.  
+- `float8_e5m2fnuz` uses float8_e5m2fnuz and has -57344 to 57344 range.  
 
 ### Quantization type for Text Encoders
 
@@ -154,8 +157,8 @@ Enabled by default if Triton is available.
 ### Use Quantized MatMul
 
 Enabling this option will use quantized INT8 or FP8 MatMul instead of BF16 / FP16.  
-Has significantly higher performance on GPUs with INT8 or FP8 support.  
-Recommended quant type to use with this option is `int8` for quality and INT8 matmul tends to be faster than FP8.  
+Has significantly higher performance on GPUs with INT8 or FP8 support.   
+Disabled by default.  
 
 Requires NVIDIA Turing (RTX 2000) or AMD RDNA3 (RX 7000 series) or newer GPUs for INT8 matmul.  
 Requires NVIDIA Ada (RTX 4000) or newer GPUs for FP8 matmul.  
@@ -165,9 +168,11 @@ Intel GPUs will work with quantized matmul when Intel merges INT8 and FP8 matmul
 
 Quantized INT8 MatMul is only compatible with symmetric `int` quant types.  
 Quantized FP8 MatMul is only compatible with `float8_e4m3fn` and `float8_e5m2` quant types.  
-Groups sizes will be disabled when Quantized MatMul is enabled.  
 
-Disabled by default.  
+Recommended quant type to use with this option is `int8` for quality and INT8 matmul tends to be faster than FP8. 
+Recommended quant type for FP8 matmul is `float8_e4m3fn` for quality and better hardware support.  
+
+Groups sizes will be disabled when Quantized MatMul is enabled.  
 
 ### Use Quantized MatMul with convolutional layers  
 Same as `Use Quantized MatMul` but for the convolutional layers with UNets like SDXL.  
