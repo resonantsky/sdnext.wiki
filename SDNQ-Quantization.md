@@ -26,6 +26,35 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 
 Benchmarks are available in the [Quantization Wiki](Quantization/#benchmarks).
 
+## Recommended Options  
+ * `Dequantize using torch.compile` is highly recommended if Triton is available.  
+ * `Use Quantized MatMul` is recommended if Triton is available on supported GPUs.  
+ * Recommended quantization dtype is `INT8` for its fast speed and almost no loss in quality.  
+   You can use `INT6` or `INT5` with some quality loss and still benefit from Quantized MatMul.  
+   You can use `UINT4` or `UINT3` to save even more memory but Quantized MatMul will be ignored with them.  
+   `float8_e4m3fn` is another option for fast speed and high quality but FP8 has lower quality than INT8 and runs slower than INT8.  
+
+## Triton  
+
+### Triton with Nvidia  
+ - **Linux**  
+   - Triton comes built-in on Linux, you can use the Triton optimizations out of the box.  
+ - **Windows**  
+   - Windows requires manual installation of Triton.  
+     Installation steps are available in the [Quantization Wiki](Quantization/#triton)  
+
+### Triton with AMD  
+ - **Linux**  
+   - Triton comes built-in on Linux, you can use the Triton optimizations out of the box.  
+ - **Windows**  
+   - Windows requires manual installation of Triton and not guaranteed to work with Zluda.  
+     Experimental installation steps are available in the [ZLUDA Wiki](ZLUDA/#triton)  
+
+### Triton with Intel  
+ - Triton comes built-in with Intel both on Windows on Linux, you can use the Triton optimizations out of the box.  
+ - Windows might require additional installation of OneAPI if you don't already have OneAPI installed and activated.  
+
+
 ## Options
 
 ### Quantization enabled
@@ -124,9 +153,17 @@ Enabled by default if Triton is available.
 Enabling this option will use quantized INT8 or FP8 MatMul instead of BF16 / FP16.  
 Has significantly higher performance on GPUs with INT8 or FP8 support.  
 Recommended quant type to use with this option is `int8` because INT8 matmul tends to be faster than FP8.  
+
 Quantized INT8 MatMul is only compatible with symmetric `int` quant types.  
 Quantized FP8 MatMul is only compatible with `float8_e4m3fn` and `float8_e5m2` quant types.  
 Groups sizes will be disabled when Quantized MatMul is enabled.  
+
+Requires NVIDIA Turing (RTX 2000) or AMD RDNA3 (RX 7000 series) or newer GPUs for INT8 matmul.  
+Requires NVIDIA Ada (RTX 4000) or newer GPUs for FP8 matmul.  
+
+Intel technically support FP8 and INT8 with Alchemsit (A770) or newer GPUs but software support isn't ready yet.  
+Intel GPUs will work with quantized matmul when Intel merges INT8 and FP8 matmul support to PyTorch 2.8.  
+
 Disabled by default.  
 
 ### Use Quantized MatMul with convolutional layers  
