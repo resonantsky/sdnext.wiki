@@ -36,6 +36,8 @@ Benchmarks are available in the [Quantization Wiki](Quantization/#benchmarks).
 
 ## Triton  
 
+Triton enables the use of optimized kernels for much better performance.  
+
 ### Triton with Nvidia  
  - **Linux**  
    - Triton comes built-in on Linux, you can use the Triton optimizations out of the box.  
