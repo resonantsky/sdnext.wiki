@@ -27,36 +27,36 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 Benchmarks are available in the [Quantization Wiki](Quantization/#benchmarks).
 
 ## Recommended Options  
- * `Dequantize using torch.compile` is highly recommended for much better performance if Triton is available.  
- * `Use Quantized MatMul` is recommended for much better performance if Triton is available on supported GPUs.  
-   Supported GPUs are listed in the [Use Quantized MatMul section](SDNQ-Quantization#use-quantized-matmul).  
- * Recommended quantization dtype is `INT8` for its fast speed and almost no loss in quality.  
-   You can use `INT6` or `INT5` with some quality loss and still benefit from Quantized MatMul.  
-   You can use `UINT4` or `UINT3` to save even more memory but Quantized MatMul will be ignored with them.  
-   `float8_e4m3fn` is another option for fast speed and high quality but FP8 has lower quality than INT8 and runs slower than INT8.  
+* `Dequantize using torch.compile` is highly recommended for much better performance if Triton is available.  
+* `Use Quantized MatMul` is recommended for much better performance if Triton is available on supported GPUs.  
+  Supported GPUs are listed in the [Use Quantized MatMul section](SDNQ-Quantization#use-quantized-matmul).  
+* Recommended quantization dtype is `INT8` for its fast speed and almost no loss in quality.  
+  You can use `INT6` or `INT5` with some quality loss and still benefit from Quantized MatMul.  
+  You can use `UINT4` or `UINT3` to save even more memory but Quantized MatMul will be ignored with them.  
+  `float8_e4m3fn` is another option for fast speed and high quality but FP8 has lower quality than INT8 and runs slower than INT8.  
 
 ## Triton  
 
 Triton enables the use of optimized kernels for much better performance.  
 
 ### Triton with Nvidia  
- * **Linux**  
-   - Triton comes built-in on Linux, you can use the Triton optimizations out of the box.  
- * **Windows**  
-   - Windows requires manual installation of Triton.  
-     Installation steps are available in the [Quantization Wiki](Quantization/#triton)  
+* **Linux**  
+  - Triton comes built-in on Linux, you can use the Triton optimizations out of the box.  
+* **Windows**  
+  - Windows requires manual installation of Triton.  
+    Installation steps are available in the [Quantization Wiki](Quantization/#triton)  
 
 ### Triton with AMD  
- * **Linux**  
-   - Triton comes built-in on Linux, you can use the Triton optimizations out of the box.  
- * **Windows**  
-   - Windows requires manual installation of Triton and not guaranteed to work with Zluda.  
-     Experimental installation steps are available in the [ZLUDA Wiki](ZLUDA/#triton)  
+* **Linux**  
+  - Triton comes built-in on Linux, you can use the Triton optimizations out of the box.  
+* **Windows**  
+  - Windows requires manual installation of Triton and not guaranteed to work with Zluda.  
+    Experimental installation steps are available in the [ZLUDA Wiki](ZLUDA/#triton)  
 
 ### Triton with Intel  
 
- * Triton comes built-in with Intel on both Windows and Linux, you can use the Triton optimizations out of the box.  
-   Windows might require additional installation of OneAPI if you don't already have OneAPI installed and activated.  
+* Triton comes built-in with Intel on both Windows and Linux, you can use the Triton optimizations out of the box.  
+  Windows might require additional installation of OneAPI if you don't already have OneAPI installed and activated.  
 
 
 ## Options
@@ -67,24 +67,24 @@ Used to decide which parts of the model will get quantized.
 Recommended options are `Model` and `TE`.  
 Default is none.  
 
-`Model` is used quantize the Diffusion Models.  
-`TE` is used to quantize the Text Encoders.  
-`LLM` is used to quantize the LLMs with Prompt Enhance.  
-`Control` is used to quantize ControlNets.  
-`VAE` is used to quantize the VAE. Using the VAE option is not recommended.  
+- `Model` is used quantize the Diffusion Models.  
+- `TE` is used to quantize the Text Encoders.  
+- `LLM` is used to quantize the LLMs with Prompt Enhance.  
+- `Control` is used to quantize ControlNets.  
+- `VAE` is used to quantize the VAE. Using the VAE option is not recommended.  
 
-**Note:**
-VAE Upcast has to be set to false if you use the VAE option with FP16.  
-If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/blob/main/sdxl_vae.safetensors).  
+> [!NOTE]
+> VAE Upcast has to be set to false if you use the VAE option with FP16.  
+> If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/blob/main/sdxl_vae.safetensors).  
 
 ### Quantization mode
 
 Used to decide when the quantization step will happen on model load.  
 Default is `auto`.  
 
- - `Auto` mode will choose `pre` or `post` automatically depending on the model.  
- - `Pre` mode will quantize the model while the model is loading. Reduces system RAM usage.  
- - `Post` mode will quantize the model after the model is loaded into system RAM.  
+- `Auto` mode will choose `pre` or `post` automatically depending on the model.  
+- `Pre` mode will quantize the model while the model is loading. Reduces system RAM usage.  
+- `Post` mode will quantize the model after the model is loaded into system RAM.  
 
 `Pre` mode is compatible with DiT and Video models like Flux but older UNet models like SDXL are only compatible with `post` mode.  
 
@@ -160,11 +160,19 @@ Enabling this option will use quantized INT8 or FP8 MatMul instead of BF16 / FP1
 Has significantly higher performance on GPUs with INT8 or FP8 support.   
 Disabled by default.  
 
-Requires NVIDIA Turing (RTX 2000) or AMD RDNA3 (RX 7000 series) or newer GPUs for INT8 matmul.  
-Requires NVIDIA Ada (RTX 4000) or newer GPUs for FP8 matmul.  
-
-Intel technically support FP8 and INT8 with Alchemsit (A770) or newer GPUs but software support isn't ready yet.  
-Intel GPUs will work with quantized matmul when Intel merges INT8 and FP8 matmul support to PyTorch 2.8.  
+* Supported GPUs  
+  - **Nvidia**  
+    Requires Turing (RTX 2000) INT8 matmul on Nvidia.  
+    Requires Ada (RTX 4000) or newer GPUs for FP8 matmul on Nvidia.  
+  - **AMD**  
+    Requires RDNA3 (RX 7000) or newer GPUs for INT8 matmul.  
+    Requires MI300X for FP8 matmul.  
+    - RDNA3 supports INT8 but runs at the same speed as FP16.  
+    - RDNA4 (RX 9000) supports FP8 matmul but software support isn't ready yet.  
+      FP8 matmul will work with RX 9000 when AMD adds FP8 matmul support to PyTorch.  
+  - **Intel**  
+    Intel technically support FP8 and INT8 with Alchemsit (A770) or newer GPUs but software support isn't ready yet.  
+    Intel GPUs will work with quantized matmul when Intel merges INT8 and FP8 matmul support to PyTorch 2.8.  
 
 Quantized INT8 MatMul is only compatible with symmetric `int` quant types.  
 Quantized FP8 MatMul is only compatible with `float8_e4m3fn` and `float8_e5m2` quant types.  
