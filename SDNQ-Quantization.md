@@ -53,7 +53,7 @@ Triton enables the use of optimized kernels for much better performance.
      Experimental installation steps are available in the [ZLUDA Wiki](ZLUDA/#triton)  
 
 ### Triton with Intel  
- - Triton comes built-in with Intel both on Windows on Linux, you can use the Triton optimizations out of the box.  
+ - Triton comes built-in with Intel on both Windows and Linux, you can use the Triton optimizations out of the box.  
  - Windows might require additional installation of OneAPI if you don't already have OneAPI installed and activated.  
 
 
