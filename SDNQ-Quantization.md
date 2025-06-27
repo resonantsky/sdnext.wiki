@@ -168,6 +168,8 @@ Disabled by default.
   Requires RDNA3 (RX 7000) or newer GPUs for INT8 matmul.  
   Requires MI300X for FP8 matmul.  
   - RDNA3 supports INT8 matmul but runs at the same speed as FP16.  
+  - Vega, RDNA and RDNA2 supports INT8 on hardware but not supported in PyTorch.  
+    Those GPUs will require AMD to add INT8 support to PyTorch for them to work.  
   - RDNA4 (RX 9000) supports fast INT8 and FP8 matmul but software support isn't ready yet.  
     FP8 matmul will work with RX 9000 when AMD adds FP8 matmul support to PyTorch.  
 - **Intel**  
