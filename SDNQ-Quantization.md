@@ -49,10 +49,11 @@ If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggi
 ### Quantization mode
 
 Used to decide when the quantization step will happen on model load.  
+`Auto` mode will choose `pre` or `post` automatically depending on the model.  
 `Pre` mode will quantize the model while the model is loading. Reduces system RAM usage.  
 `Post` mode will quantize the model after the model is loaded into system RAM.  
 `Pre` mode is compatible with DiT and Video models like Flux but older UNet models like SDXL are only compatible with `post` mode.  
-Default is `pre`.  
+Default is `auto`.  
 
 ### Quantization type
 
