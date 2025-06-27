@@ -44,18 +44,15 @@ and can be configured in *Settings -> Quantization Settings*
 You can specify quantization for each model component:
 
 - **Model**  
-  This is a shortcut, it basically means "select quantization to entire model"  
-- **Transformer**  
-  Applies to quantization to main model DiT transformer, for example in SD3.5, HiDream, etc.  
-  Does not apply to UNET as in SD15/SDXL as its not recommended for quantization  
-- **Text-encoder**  
-  Applies to T5-like text-encoders, for example in SD35, FLUX.1, HiDream, etc.  
-- **VAE**  
-  Typically quantization of VAE module is not recommended  
+  Applies to the UNet / Transformer part of the Diffusion Models  
+- **TE**  
+  Applies to text-encoders  
 - **LLM**  
-  Used by models that rely on LLM for secondary text encoding as well as VLM models during captioning and interrogate and prompt enhance features  
-- **Video**  
-  Specifically for video models and typically referrs to DiT module of video model  
+  Applies to VLM models during captioning and interrogate and prompt enhance features  
+- **Control**  
+  Applies to ControlNets    
+- **VAE**  
+  Applies to VAE, quantization of VAE module is not recommended  
   
 You can mix-and-match quantization types for each model component
 For example, you can use `BitsAndBytes` for the **transformer** and `Optimum.Quanto` for the **llm**
