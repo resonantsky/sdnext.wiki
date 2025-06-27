@@ -31,16 +31,14 @@ Benchmarks are available in the [Quantization Wiki](Quantization/#benchmarks).
 ### Quantization enabled
 
 Used to decide which parts of the model will get quantized.  
-Recommended options are `Model` and `TE` with post mode or `Transformer`, `TE` and `LLM` on pre mode.  
+Recommended options are `Model` and `TE`.  
 Default is none.  
 
-`Model` is used quantize the UNet on post mode or every model part on pre mode.  
-`Transformer` is used to quantize the DiT models.  
-`VAE` is used to quantize the VAE. Using the VAE option is not recommended.  
+`Model` is used quantize the Diffusion Models.  
 `TE` is used to quantize the Text Encoders.  
-`Video` is used to quantize the Video models.  
-`LLM` is used to quantize the LLM part of the models that uses LLMs as Text Encoders.  
-`ControlNet` is used to quantize ControlNets.  
+`LLM` is used to quantize the LLMs with Prompt Enhance.  
+`Control` is used to quantize ControlNets.  
+`VAE` is used to quantize the VAE. Using the VAE option is not recommended.  
 
 **Note:**
 VAE Upcast has to be set to false if you use the VAE option with FP16.  
