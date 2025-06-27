@@ -155,17 +155,17 @@ Enabled by default if Triton is available.
 
 Enabling this option will use quantized INT8 or FP8 MatMul instead of BF16 / FP16.  
 Has significantly higher performance on GPUs with INT8 or FP8 support.  
-Recommended quant type to use with this option is `int8` because INT8 matmul tends to be faster than FP8.  
-
-Quantized INT8 MatMul is only compatible with symmetric `int` quant types.  
-Quantized FP8 MatMul is only compatible with `float8_e4m3fn` and `float8_e5m2` quant types.  
-Groups sizes will be disabled when Quantized MatMul is enabled.  
+Recommended quant type to use with this option is `int8` for quality and INT8 matmul tends to be faster than FP8.  
 
 Requires NVIDIA Turing (RTX 2000) or AMD RDNA3 (RX 7000 series) or newer GPUs for INT8 matmul.  
 Requires NVIDIA Ada (RTX 4000) or newer GPUs for FP8 matmul.  
 
 Intel technically support FP8 and INT8 with Alchemsit (A770) or newer GPUs but software support isn't ready yet.  
 Intel GPUs will work with quantized matmul when Intel merges INT8 and FP8 matmul support to PyTorch 2.8.  
+
+Quantized INT8 MatMul is only compatible with symmetric `int` quant types.  
+Quantized FP8 MatMul is only compatible with `float8_e4m3fn` and `float8_e5m2` quant types.  
+Groups sizes will be disabled when Quantized MatMul is enabled.  
 
 Disabled by default.  
 
