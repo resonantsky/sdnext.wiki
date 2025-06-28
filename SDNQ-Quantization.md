@@ -6,7 +6,7 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 
 1. Go into `Settings -> Quantization Settings`  
 2. Enable the desired Quantization options under the `SDNQ` menu  
-   *Model, Transformer, TE and LLM* are the main targets for most use cases  
+   *Model, TE and LLM* are the main targets for most use cases  
 3. If model is already loaded, reload the model  
    Once quantization options are set, they will be applied to any model loaded after that  
 
