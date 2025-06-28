@@ -11,6 +11,8 @@ For storage-only quantization, the model is quantized to lower precision but the
 which means that each operation needs to be upcasted to the original precision before execution resulting in a performance overhead  
 
 > [!IMPORTANT]
+> Quantization considerations
+ 
 Before deciding which quantization method to use, you need to consider the following:
 
 - Compatibility with your platform  

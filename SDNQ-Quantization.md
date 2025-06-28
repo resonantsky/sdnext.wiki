@@ -4,10 +4,11 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 
 ## Usage
 
-1. Go into `Quantization Settings`  
+1. Go into `Settings -> Quantization Settings`  
 2. Enable the desired Quantization options under the `SDNQ` menu  
-   (Model, Transformer, TE and LLM are the main targets for most use cases)
-3. Reload the model  
+   *Model, Transformer, TE and LLM* are the main targets for most use cases  
+3. If model is already loaded, reload the model  
+   Once quantization options are set, they will be applied to any model loaded after that  
 
 ## Features
 
@@ -27,19 +28,23 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 Benchmarks are available in the [Quantization Wiki](Quantization/#benchmarks).
 
 ## Recommended Options  
-* `Dequantize using torch.compile` is highly recommended for much better performance if Triton is available.  
-* `Use Quantized MatMul` is recommended for much better performance if Triton is available on supported GPUs.  
+
+* `Dequantize using torch.compile`  
+  Highly recommended for much better performance if Triton is available  
+* `Use Quantized MatMul`  
+  Recommended for much better performance if Triton is available on supported GPUs  
   Supported GPUs are listed in the [Use Quantized MatMul section](SDNQ-Quantization#use-quantized-matmul).  
-* Recommended quantization dtype is `INT8` for its fast speed and almost no loss in quality.  
-  You can use `INT6` or `INT5` with some quality loss and still benefit from Quantized MatMul.  
-  You can use `UINT4` or `UINT3` to save even more memory but Quantized MatMul will be ignored with them.  
-  `float8_e4m3fn` is another option for fast speed and high quality but FP8 has lower quality than INT8 and runs slower than INT8.  
+* Recommended quantization dtype is `INT8` for its fast speed and almost no loss in quality  
+  You can use `INT6` or `INT5` with some quality loss and still benefit from Quantized MatMul  
+  You can use `UINT4` or `UINT3` to save even more memory but Quantized MatMul will be ignored with them  
+  `float8_e4m3fn` is another option for fast speed and high quality but `FP8` has slightly lower quality than `INT8`  
 
 ## Triton  
 
 Triton enables the use of optimized kernels for much better performance.  
 
 ### Triton with Nvidia  
+
 * **Linux**  
   - Triton comes built-in on Linux, you can use the Triton optimizations out of the box.  
 * **Windows**  
@@ -47,6 +52,7 @@ Triton enables the use of optimized kernels for much better performance.
     Installation steps are available in the [Quantization Wiki](Quantization/#triton)  
 
 ### Triton with AMD  
+
 * **Linux**  
   - Triton comes built-in on Linux, you can use the Triton optimizations out of the box.  
 * **Windows**  
@@ -57,7 +63,6 @@ Triton enables the use of optimized kernels for much better performance.
 
 * Triton comes built-in with Intel on both Windows and Linux, you can use the Triton optimizations out of the box.  
   Windows might require additional installation of OneAPI if you don't already have OneAPI installed and activated.  
-
 
 ## Options
 
@@ -140,9 +145,9 @@ Linear layers will use this formula to find the group size: `2 ** (2 + number_of
 Convolutions will use this formula to find the group size: `2 ** (1 + number_of_bits)`  
 Setting the group size to `-1` will disable grouping.  
 
-### Quantize the convolutional layers
+### Quantize convolutional layers
 
-Enabling this option will quantize the convolutional layers in UNet models too.  
+Enabling this option will quantize convolutional layers in UNet models too.  
 Has much better memory savings but lower quality.  
 Convolutions will use `uint4` when using quants with less than 4 bits.  
 Disabled by default.  
@@ -189,7 +194,7 @@ Groups sizes will be disabled when Quantized MatMul is enabled.
 Same as `Use Quantized MatMul` but for the convolutional layers with UNets like SDXL.  
 Disabled by default.  
 
-### Quantize with the GPU
+### Quantize using GPU
 
 Enabling this option will use the GPU with the quantization calculations on model load.  
 Can be faster with weak CPUs but can also be slower because of GPU to CPU communication overhead.  
