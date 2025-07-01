@@ -184,7 +184,7 @@ Disabled by default.
   See https://github.com/pytorch/pytorch/pull/140972 and https://github.com/pytorch/pytorch/issues/132947#issuecomment-2804317769  
 
 Quantized INT8 MatMul is only compatible with symmetric `int` quant types.  
-Quantized FP8 MatMul is only compatible with `float8_e4m3fn` and `float8_e5m2` quant types.  
+Quantized FP8 MatMul is only compatible with `float8_e4m3fn` quant type.  
 
 Recommended quant type to use with this option is `int8` for quality and INT8 matmul tends to be faster than FP8. 
 Recommended quant type for FP8 matmul is `float8_e4m3fn` for quality and better hardware support.  
