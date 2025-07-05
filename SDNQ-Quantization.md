@@ -19,13 +19,13 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 * Supports nearly all model types  
 * Supports compute optimizations using Triton via `torch.compile`  
 * Supports Quantized MatMul with significant speedups on INT8 or FP8 supported GPUs  
-* Supports on the fly quantization during model load with DiT models (called as `pre` mode)  
+* Supports on the fly quantization during model load with little to no overhead (called as `pre` mode)  
 * Supports quantization for the convolutional layers with UNet models  
 * Supports post load quantization for any model  
 * Supports on the fly usage of LoRa models  
 * Supports balanced offload  
 
-Benchmarks are available in the [Quantization Wiki](Quantization/#benchmarks).
+Benchmarks are available in the [Quantization Wiki](Quantization#benchmarks).
 
 ## Recommended Options  
 
@@ -49,7 +49,7 @@ Triton enables the use of optimized kernels for much better performance.
   - Triton comes built-in on Linux, you can use the Triton optimizations out of the box.  
 * **Windows**  
   - Windows requires manual installation of Triton.  
-    Installation steps are available in the [Quantization Wiki](Quantization/#triton)  
+    Installation steps are available in the [Quantization Wiki](Quantization#triton)  
 
 ### Triton with AMD  
 
@@ -57,7 +57,7 @@ Triton enables the use of optimized kernels for much better performance.
   - Triton comes built-in on Linux, you can use the Triton optimizations out of the box.  
 * **Windows**  
   - Windows requires manual installation of Triton and not guaranteed to work with Zluda.  
-    Experimental installation steps are available in the [ZLUDA Wiki](ZLUDA/#triton)  
+    Experimental installation steps are available in the [ZLUDA Wiki](ZLUDA#triton)  
 
 ### Triton with Intel  
 
