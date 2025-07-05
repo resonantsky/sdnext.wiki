@@ -76,7 +76,7 @@ Install ROCm and git:
 sudo pacman -S rocm-hip-runtime git
 ```
 
-Install Python 3.12 (or anything between 3.10 and 3.12):  
+Install Python 3.12 (or anything between 3.10 and 3.13):  
 ```shell
 sudo pacman -S base-devel python-pip python-virtualenv
 git clone https://aur.archlinux.org/python312.git
