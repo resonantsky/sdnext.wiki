@@ -73,7 +73,20 @@ This procedure should also work for Leap based distributions and Slowroll (chang
 
 Install ROCm and git:  
 ```shell
-sudo pacman -S rocm-hip-runtime git python python-pip
+sudo pacman -S rocm-hip-runtime git
+```
+
+Install Python 3.12 (or anything between 3.10 and 3.12):  
+```shell
+sudo pacman -S base-devel python-pip python-virtualenv
+git clone https://aur.archlinux.org/python312.git
+cd python312
+makepkg -si
+cd ..
+export PYTHON=python3.12
+
+# remove the package builder residuals:
+# rm -rf python312
 ```
 
 Install ROCm SDK:  
