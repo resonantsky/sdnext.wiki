@@ -122,6 +122,6 @@ Note below there are 2 other buttons, Inpainting and Outpainting, below.
 ## ControlNet+
 
 At the very bottom of the Control page, we have what you've all been waiting for, full ControlNet! I do mean full too, we have it all!
-This includes SD and SD-XL. at last! You won't ever need the ControlNet extension ever again, much less to touch the original LDM backend.  
+This includes SD and SD-XL. at last! You won't ever need the ControlNet extension ever again.  
 
 This will take a bit more work to document example workflows, but there are tooltips, and if you've used ControlNet before, you shouldn't have any problems! However if you do, hop on by our Discord server and we're happy to help.

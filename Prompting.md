@@ -97,11 +97,6 @@ Know your model: different models were trained on different datasets, some may u
 
 **Advanced Prompt Modifiers**  
 
-For original backend only:
-- Alternate between words: `[word1|word2]` will alternate between `word1` and `word2` in every denoising step, blending the two concepts  
-- Switch words during denoising: `[word1:word2:0.3]` will use `word1` for the first 30% of steps, then change it to `word2`  
-- Force include multiple objects "AND"  
-
 **Hints**
 
 - Use either artists or movements  

@@ -35,8 +35,6 @@ Basic tests using UI:
   while others cannot *(e.g. HyperTile + ToMe)*
 - Results may differ on different GPU/CPU combinations  
   For example, pairing better CPU with older GPU may benefit from more processing done on CPU and leaving GPU to do only core ML tasks while paring high-end GPU with older CPU may result in lower results since CPU cannot feed enough tasks to GPU
-- Diffusers perform significantly better than original backend on modern hardware since tasks remain on GPU for longer time  
-  Equally, original backend may perform better on older hardware
 - Running quick tasks such as single image generate at low steps may not be sufficient to fully saturate high-end GPU so results will be lower
 - xFormers have a slight performance advantage over SDP  
   However, SDP is a built-in in Torch and "just works" while xFormers needs manual install and its highly version dependent  

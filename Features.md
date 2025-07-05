@@ -138,7 +138,7 @@ Note below there are 2 other buttons, Inpainting and Outpainting, below.
 ### ControlNet+
 
 At the very bottom of the Control page, we have what you've all been waiting for, full ControlNet! I do mean full too, we have it all!
-This includes SD and SD-XL. at last! You won't ever need the ControlNet extension ever again, much less to touch the original LDM backend.  
+This includes SD and SD-XL. at last! You won't ever need the ControlNet extension ever again.  
 
 This will take a bit more work to document example workflows, but there are tooltips, and if you've used ControlNet before, you shouldn't have any problems! However if you do, hop on by our Discord server and we're happy to help.
 
@@ -185,15 +185,14 @@ As they have the same name, we recommend doing them one at a time and then renam
 
 ## Usage
 
-1. Make sure to use the **Diffusers** backend in SDNext, **Original** backend will **NOT WORK**
-2. Load your preferred SD 1.5 or SD-XL model that you want to use LCM with
-3. Load the correct **LCM lora** (**lcm-lora-sdv1-5 or lcm-lora-sdxl**) into your prompt, ex: `<lora:lcm-lora-sdv1-5:1>`
-4. Set your **sampler** to **LCM**
-5. Set number of steps to a low number, e.g. **4-6 steps** for SD 1.5, **2-8 steps** for SD-XL
-6. Set your **CFG Scale to 1 or 2** (or somewhere between, play with it for best quality)
-7. Optionally, turning on **Hypertile and/or FreeU** will greatly increase speed and quality of output images
-8. ???
-9. Generate!
+1. Load your preferred SD 1.5 or SD-XL model that you want to use LCM with
+2. Load the correct **LCM lora** (**lcm-lora-sdv1-5 or lcm-lora-sdxl**) into your prompt, ex: `<lora:lcm-lora-sdv1-5:1>`
+3. Set your **sampler** to **LCM**
+4. Set number of steps to a low number, e.g. **4-6 steps** for SD 1.5, **2-8 steps** for SD-XL
+5. Set your **CFG Scale to 1 or 2** (or somewhere between, play with it for best quality)
+6. Optionally, turning on **Hypertile and/or FreeU** will greatly increase speed and quality of output images
+7. ???
+8. Generate!
 
 ## Notes
 

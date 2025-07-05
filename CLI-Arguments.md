@@ -9,7 +9,6 @@
 > webui --help
 
     Configuration:
-      --backend {original,diffusers}                     force model pipeline type
       --config CONFIG                                    Use specific server configuration file, default: config.json
       --ui-config UI_CONFIG                              Use specific UI configuration file, default: ui-config.json
       --medvram                                          Split model stages and keep only active part in VRAM, default: False
@@ -92,7 +91,6 @@
 - `--config`: Specify the server configuration file. This option allows you to use a specific server configuration file. The default is set to `<path to data>/config.json`. You can customize this by providing a different file path or by setting the environment variable `SD_CONFIG`.
 - `--ui-config`: Specify the UI configuration file. This option allows you to use a specific UI configuration file. The default is set to `<path to data>/ui-config.json`. You can customize this by providing a different file path or by setting the environment variable `SD_UICONFIG`.
 - `--autolaunch`: Open the UI URL in the system's default browser upon launch. Enabling this flag (`True`) automatically opens the UI URL in the system's default browser upon launch. The default is `False`, and you can set it to `True` using the environment variable `SD_AUTOLAUNCH`.
-- `--backend`: Force model pipeline type. Enabling this option allows you to force a specific model pipeline type. The choices are ['original', 'diffusers']. The default is `Original`, and you can set a custom backend by providing the argument value or by setting the environment variable `SD_BACKEND`.
 - `--upgrade`: Upgrade the main repository to the latest version. Use this option when you want to ensure that you are using the most recent version of the application. Enabling this flag (`True`) upgrades the main repository to the latest version.  The default is `False`, and you can set it to `True` using the environment variable `SD_UPGRADE`.  
 **This is relatively safe to use with master branch. Dev branch is another story, be wary.**
 - `--debug`: Run SDNext with debug logging to the console. Enabling this flag (`True`) runs SDNext with debug logging. The default is `False`, and you can set it to `True` using the environment variable `SD_DEBUG`.  

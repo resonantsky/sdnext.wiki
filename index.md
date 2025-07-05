@@ -94,8 +94,7 @@ If you want to understand more how Stable Diffusion works
 - [Diffusion Pipeline: How it Works](SD-Pipeline-How-it-Works)  
 - [List of Training Methods](SD-Training-Methods)  
 
-And two available backend modes in SD.Next: [Diffusers & Original](Backend)  
-As well as an advanced [Profiling](Profiling) how-to  
+And dig deep with advanced [Profiling](Profiling) how-to  
 
 ## Step 4: Contribute
 
