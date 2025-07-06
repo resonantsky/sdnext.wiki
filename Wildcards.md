@@ -3,7 +3,7 @@
 Wildcards are placeholders in the prompt text that are replaced with a random value from a list of choices which allows for more variety in the prompts generated.  
 
 - SD.Next supports standard file-based wildcards in prompts.
-- Wildcard support is enabled by default, enabled by default, can be disabled in *settings -> extra networks* if you want to use 3rd party extension instead of SD.Next built-in support.  
+- Wildcard support is enabled by default, can be disabled in *settings -> extra networks* if you want to use 3rd party extension instead of SD.Next built-in support.  
 - Wildcards folder is set in *settings -> system paths*, default is `models\wildcards`
 
 ## How does it work?
