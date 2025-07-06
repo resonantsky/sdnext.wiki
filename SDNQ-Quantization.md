@@ -180,7 +180,7 @@ Disabled by default.
   - RDNA4 (RX 9000) supports fast INT8 and FP8 matmul but software support isn't ready yet.  
     FP8 matmul will work with RX 9000 when AMD adds FP8 matmul support to PyTorch.  
 - **Intel**  
-  Intel technically support FP8 and INT8 with Alchemist (A770) or newer GPUs but software support isn't ready yet.  
+  Intel technically support FP8 and INT8 with Alchemist (Arc A770) or newer GPUs but software support isn't ready yet.  
   Intel GPUs will work with quantized matmul when Intel merges INT8 and FP8 matmul support to PyTorch 2.8.  
   See https://github.com/pytorch/pytorch/pull/140972 and https://github.com/pytorch/pytorch/issues/132947#issuecomment-2804317769  
 
