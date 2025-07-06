@@ -42,11 +42,14 @@ Example:
 
 In addition to prompt, you can also specify any generation parameters in the style  
 List of parameters is comma-separated and each parameter is a key-value pair indicated by colon `:`  
-Recognized parameters are all parameters that can be typically found in image metadata  
+
+> [!NOTE]
+> Recognized parameters are all parameters that can be typically found in image metadata,  
+> but they can also include and of the generation parameters and any of the server settings!  
 
 Example:
 
-> Sampler: Euler a, CFG scale: 6.5, Steps: 25, Width: 1440, Height: 720  
+> Model: PrometheusV1, Size: 1152x864, Sampler: DPM++ 2M SDE, CFG scale: 5, Steps: 30, Seed: 3849770518, Refine: True, Hires: True, Refiner steps: 20, hr_upscaler: ESRGAN 4x NMKD Siax, hr_scale: 1.5, hr_denoising_strength: 0.3, save_to_dirs: True
 
 ## Wildcards
 
