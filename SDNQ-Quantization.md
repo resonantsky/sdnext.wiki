@@ -62,7 +62,8 @@ Triton enables the use of optimized kernels for much better performance.
 ### Triton with Intel  
 
 * Triton comes built-in with Intel on both Windows and Linux, you can use the Triton optimizations out of the box.  
-  Windows might require additional installation of OneAPI if you don't already have OneAPI installed and activated.  
+  Windows might require additional installation of MSVC if it is not already installed and activated.  
+  Installation steps are available in the [PyTorch Inductor Windows wiki](https://docs.pytorch.org/tutorials/prototype/inductor_windows.html)  
 
 ## Options
 
