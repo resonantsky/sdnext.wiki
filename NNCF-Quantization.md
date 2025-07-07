@@ -1,1 +1,0 @@
-NNCF Wiki has been moved to [SDNQ Quantization](SDNQ-Quantization)
