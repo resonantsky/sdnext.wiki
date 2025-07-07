@@ -159,7 +159,7 @@ Setting `fp16` has also a noticeable improvement on performance.
 
 ### Composable Kernel (CK) Flash attention
 
-On RDNA3 and newer hardware, you can set the option to use CK Flash Attention for improved performance in *Compute Settings > Cross Attention > SDP Options* by toggling `CK Flash attention` and restarting SD.Next. Notice that enabling this option requires `rocm-hip-sdk` installed as it will download and compile an additional Python package from source on startup. 
+On RDNA3 hardware (RX 7000 series), you can set the option to use CK Flash Attention for improved performance in *Compute Settings > Cross Attention > SDP Options* by toggling `CK Flash attention` and restarting SD.Next. Notice that enabling this option requires `rocm-hip-sdk` installed as it will download and compile an additional Python package from source on startup. 
  
 In case you want to install it manually, activate the virtual environment then run `pip`:
     
