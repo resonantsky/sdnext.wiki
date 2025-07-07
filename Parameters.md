@@ -7,7 +7,7 @@ Parameters listed here can be used in the `extra` field of styles. Parameters th
 ## Table of Contents
 
 - [Base Parameters](#base-parameters)
-- [Understanding Parameter Value Types](#understanding-parameter-value-types)
+- [Understanding Parameter Value Types](#understanding-parameter-terminology)
 - [Sampler Parameters](#sampler-parameters)
 - [Guidance Parameters](#guidance-parameters)
 - [Style Parameters](#style-parameters)
@@ -129,7 +129,7 @@ This section helps you understand the different **terms** used throughout the SD
 
 ---
 
-## HDR Correction Parameters -help
+## HDR Correction Parameters
 
 | Parameter | Type | Default | Details / Syntax | Description |
 | :--- | :--- | :--- | :--- | :--- |

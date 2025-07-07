@@ -1,8 +1,217 @@
 # Change Log for SD.Next
 
-## Update for 2025-06-01
+## Update for 2025-07-05
 
-### Highlights for 2025-06-01
+- **License**  
+  - SD.Next [license](https://github.com/vladmandic/sdnext/blob/dev/LICENSE.txt) switched from **aGPL-v3.0** to **Apache-v2.0**  
+    this means that SD.Next is now fully compatible with commercial use and redistribution regardless of modifications!  
+- **Models**
+  - [LBM: Latent Bridge Matching](https://github.com/gojasper/LBM)  
+    very fast automatic image background replacement methods with relightning!  
+    *simple*: automatic background replacement using [BiRefNet](https://github.com/ZhengPeng7/BiRefNet)  
+    *relighting*: automatic background replacement with reglighting so source image fits desired background  
+    with optional composite blending  
+    available in *img2img or control -> scripts*  
+  - Add **FLUX.1-Kontext-Dev** inpaint workflow  
+  - Support **FLUX.1** all-in-one safetensors  
+  - Support TAESD preview and remote VAE for **HunyuanDit**  
+- **UI**  
+  - major update to modernui layout  
+  - redesign of the Flat UI theme  
+- **Compute**
+  - support for [SageAttention2++](https://github.com/thu-ml/SageAttention)  
+    provides 10-15% performance improvement over default SDPA for transformer-based models!  
+    enable in *settings -> compute settings -> sdp options*  
+    *note*: SD.Next will use either SageAttention v1/v2/v2++, depending which one is installed  
+    until authors provide pre-build wheels for v2++, you need to install it manually or SD.Next will auto-install v1  
+- **Other**  
+  - **Styles** can now include both generation params and server settings  
+    see [Styles wiki](https://github.com/vladmandic/sdnext/wiki/Styles) for details  
+  - **TAESD** is now default preview type since its the only one that supports most new models  
+  - SD.Next now starts with *locked* state preventing model loading until startup is complete  
+- **API**  
+  - add `/sdapi/v1/lock-checkpoint` endpoint that can be used to lock/unlock model changes  
+    if model is locked, it cannot be changed using normal load or unload methods  
+- **Fixes**
+  - allow theme type `None` to be set in config  
+  - installer dont cache installed state  
+  - fix Cosmos-Predict2 retrying TAESD download  
+  - better handle startup import errors  
+  - fix ansi controle output from scripts/extensions  
+  - fix diffusers models non-unique hash  
+  - fix loading of manually downloaded diffuser models  
+  - fix api `/sdapi/v1/embeddings` endpoint  
+  - improve infotext param parsing  
+  - improve extensions ui search  
+  - improve model type autodetection  
+  - improve model auth check for hf repos  
+  - improve Chroma prompt padding as per recommendations  
+- **Refactoring**  
+  *note*: none of the removals result in loss-of-functionality since all those features are already re-implemented  
+  goal here is to remove legacy code, code duplication and reduce code complexity  
+  - obsolete **original backend**  
+  - remove majority of legacy **a1111** codebase  
+  - remove legacy ldm codebase: `/repositories/ldm`  
+  - remove legacy blip codebase: `/repositories/blip`  
+  - remove legacy codeformer codebase: `/repositories/codeformer`  
+  - remove legacy clip patch model: `/models/karlo`  
+  - remove legacy model configs: `/configs/*.yaml`  
+  - remove legacy submodule: `/modules/k-diffusion`  
+  - remove legacy hypernetworks support: `/modules/hypernetworks`  
+  - remove legacy lora support: `/extensions-builtin/Lora`
+  - remove legacy clip/blip interrogate module
+  - remove modern-ui remove `only-original` vs `only-diffusers` code paths  
+  - cleanup `/modules`: move pipeline loaders to `/pipelines` root  
+  - cleanup `/modules`: move code folders used by pipelines to `/pipelines/<pipeline>` folder  
+  - cleanup `/modules`: move code folders used by scripts to `/scripts/<script>` folder  
+  - cleanup `/modules`: global rename `modules.scripts` to avoid conflict with `/scripts`  
+  - override `gradio` installer  
+  - major refactoring of requirements and dependencies to unblock `numpy>=2.1.0`  
+  - patch `insightface`  
+  - patch `facelib`
+  - stronger lint rules  
+    add separate `npm run lint`, `npm run todo`, `npm run test`, `npm run format` macros  
+
+## Update for 2025-06-30
+
+### Highlights for 2025-06-30
+
+New release with ~100 commits...So what's new? Well, its been a busy few weeks with new models coming out quite frequently:  
+- New T2I/I2I models: **OmniGen-2, Cosmos-Predict2, FLUX.1-Kontext, Chroma**  
+- Additional VLM models: **JoyCaption Beta, MoonDream 2**  
+- Additional upscalers: **UltraSharp v2**  
+
+And (as always) many bugfixes and improvements to existing features!  
+
+[ReadMe](https://github.com/vladmandic/automatic/blob/master/README.md) | [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md) | [Docs](https://vladmandic.github.io/sdnext-docs/) | [WiKi](https://github.com/vladmandic/automatic/wiki) | [Discord](https://discord.com/invite/sd-next-federal-batch-inspectors-1101998836328697867)
+
+### Details for 2025-06-30
+
+- **Models**
+  - [Models Wiki page](https://vladmandic.github.io/sdnext-docs/Models/) is updated will all new models  
+    *note* all new image models larger than 30GB, so [offloading](https://vladmandic.github.io/sdnext-docs/Offload/) and [quantization](https://vladmandic.github.io/sdnext-docs/Quantization/) are necessary!  
+  - [OmniGen2](https://huggingface.co/OmniGen2/OmniGen2)  
+    - OmniGen2 is a powerful unified multimodal model that supports t2i and i2i workflows and uses 4B transformer with Qwen-VL-2.5 4B VLM  
+    - available via *networks -> models -> reference*  
+  - [nVidia Cosmos-Predict2 T2I](https://research.nvidia.com/labs/dir/cosmos-predict2/) *2B and 14B*  
+    - Cosmos-Predict2 T2I is a new foundational model from Nvidia in two variants: small 2B and large 14B
+    - available via *networks -> models -> reference*  
+    - *note*: 14B variant is a very large model at 36GB
+    - *note*: this is a gated model, you need to [accept terms](https://huggingface.co/nvidia/Cosmos-Predict2-2B-Text2Image) and set your [huggingface token](https://vladmandic.github.io/sdnext-docs/Gated/)  
+  - [Black Forest Labs FLUX.1 Kontext I2I](https://bfl.ai/announcements/flux-1-kontext-dev) *Dev* variant  
+    - FLUX.1-Kontext is a 12B model billion parameter capable of editing images based on text instructions  
+    - model is primarily designed for image editing workflows, but also works for text-to-image workflows  
+    - requirements are similar to regular FLUX.1 although 2x slower  
+    - available via *networks -> models -> reference*  
+    - *note*: this is a gated model, you need to [accept terms](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev) and set your [huggingface token](https://vladmandic.github.io/sdnext-docs/Gated/)  
+  - [lodestones Chroma](https://huggingface.co/lodestones/Chroma)  
+    - Chroma is a 8.9B parameter model based on *FLUX.1-schnell* and fully Apache 2.0 licensed  
+    - available via *networks -> models -> reference*  
+    - *note*: model is still in training so future updates will trigger re-download  
+    - large credits to @Trojaner for work on bringing Chroma support to SD.Next and all the optimizations around it!  
+  - [JoyCaption Beta](https://huggingface.co/fancyfeast/llama-joycaption-beta-one-hf-llava) support (in addition to existing JoyCaption Alpha)  
+    - new version of highly popular captioning model  
+    - available via *caption -> vlm caption*  
+  - [MoonDream 2](https://huggingface.co/vikhyatk/moondream2) support (updated)  
+    - really good 2B captioning model that can work on different levels of detail  
+    - available via *caption -> vlm caption*  
+  - [UltraSharp v2](https://huggingface.co/Kim2091/UltraSharpV2) support  
+    - one of the best upscalers (traditional, non-diffusion) available today!  
+    - available via *process -> upscale -> chainner*  
+- **Changes**  
+  - Update all core requirements  
+  - Support Remote VAE with *Omnigen, Lumina 2 and PixArt*  
+  - Enable quantization for captioning: *Gemma, Qwen, SMOL, Florence, JoyCaption*  
+  - Add `--trace` command line param that enables trace logging  
+  - Use Diffusers version of *OmniGen*  
+  - Control move global settings to control elements -> control settings tab  
+  - Control add setting to run hires with or without control  
+  - Update OpenVINO to 2025.2.0  
+  - Simplified and unified quantization enabled for options  
+  - Add PixelArt filter to processing tab  
+- **SDNQ Quantization**  
+  - Add `auto` quantization mode  
+  - Add `modules_to_not_convert` support for post mode  
+  - Improve offload compatibility  
+  - Fix Qwen 2.5 with int8 matmul  
+  - Fix Dora loading  
+  - Remove per layer GC  
+  - Add support for XYZ grid to test quantization modes  
+    *note*: you need to enable quantization and choose what it applies on, then xyz grid can change quantization mode  
+    *note*: you can also enable 'add time info' to compare performance of different quantization modes  
+- **API**
+  - Add `/sdapi/v1/lora?lora=<lora_name>` endpoint that returns full lora info and metadata  
+  - Add `/sdapi/v1/controlnets?model_type=<model_type|all|None>` endpoints that returns list of available controlnets for specific model type  
+  - Set default sampler to `Default`  
+- **Fixes**  
+  - IPEX with DPM2++ FlowMatch samplers  
+  - Invalid attention processor with ControlNet  
+  - LTXVideo default scheduler  
+  - Balanced offload with OmniGen  
+  - Quantization with OmniGen  
+  - Do not save empty `params.txt` file  
+  - Override `params.txt` using `SD_PATH_PARAMS` env variable  
+  - Add `wheel` to requirements due to `pip` change  
+  - Case-insensitive sampler name matching  
+  - Fix delete file with gallery views  
+  - Add `SD_SAVE_DEBUG` env variable to report all params and metadata save operations as they happen  
+  - Fix TAESD model type detection  
+  - Fix LoRA loader incorrectly reporting errors  
+  - Fix hypertile for img2img and inpaint operations  
+  - Fix prompt parser batch size  
+  - Fix process batch with batch count  
+  - Fix process batch double image save  
+  - Fix unapply texture tiling  
+  - Fix nunchaku batch support  
+  - Fix LoRA change detection on pipeline type change  
+  - Fix LoRA load order when it includes text-encoder data  
+  - Suppress torch empty logging  
+  - Improve TAESD live preview downscale handling  
+
+## Update for 2025-06-16
+
+- **Feature**  
+  - Support for Python 3.13  
+  - TeaCache support for Lumina 2  
+  - Custom UNet and VAE loading support for Lumina 2  
+- **Changes**  
+  - Increase the medvram mode threshold from 8GB to 12GB  
+  - Set CPU backend to use FP32 by default  
+  - Relax Python version checks for Zluda  
+  - Make VAE options not require model reload  
+  - Add warning about incompatible attention processors  
+- **Torch**  
+  - Set default to `torch==2.7.1`  
+  - Force upgrade pip when installing Torch  
+- **ROCm**  
+  - Support ROCm 6.4 with `--use-nightly`  
+  - Don't override user set gfx version  
+  - Don't override gfx version with RX 9000  
+  - Fix flash-atten repo  
+- **SDNQ Quantization**  
+  - Add group size support for convolutional layers  
+  - Add quantized matmul support for for convolutional layers  
+  - Add 7-bit, 5-bit and 3-bit quantization support  
+  - Add separate quant mode option for Text Encoders  
+  - Fix forced FP32 with tensorwise FP8 matmul  
+  - Fix PyTorch <= 2.4 compatibility with FP8 matmul  
+  - Fix VAE with conv quant  
+  - Don't ignore the Quantize with GPU option with offload mode `none` and `model`  
+  - High VRAM usage with Lumina 2  
+- **Fixes**  
+  - Meissonic with multiple generators  
+  - OmniGen with new transformers  
+  - Invalid attention processors  
+  - PixArt Sigma Small and Large loading  
+  - TAESD previews with PixArt and Lumina 2  
+  - VAE Tiling with non-default tile sizes  
+  - Lumina 2 with IPEX  
+  - Nunchaku updated repo  
+  - Double loading of models with custom UNets  
+
+## Update for 2025-06-02
+
+### Highlights for 2025-06-02
 
 This release is all about quantization: with new SD.Next own quantization method: **SDNQ**  
 **SDNQ** is based on **NNCF**, but has been re-implemented, optimized and evolved enough to become its own quantization method!  
@@ -12,11 +221,15 @@ It's fully cross-platform, supports all GPUs and includes tons of quantization m
 
 Also unlike most traditional methods, its also applicable to nearly all model types  
 
-*Hint*: Even if you may not need quantization for your current model, it may be worth trying it out as it can significantly improve performance or capabilities of your existing workflow! For example, you may not have issues with SD15 or SDXL, but you may have been limited running at high resolutions or with multiple ControlNet due to VRAM requirements - this will significantly reduce memory requirements.  
+*Hint*: Even if you may not need quantization for your current model, it may be worth trying it out as it can significantly improve performance or capabilities of your existing workflow! For example, you may not have issues with SD15 or SDXL, but you may have been limited running at high resolutions or with multiple ControlNet due to VRAM requirements - this will significantly reduce memory requirements. And on-the-fly quantization takes just few seconds during model load, there is no need to have multiple quant models permanently saved.  
+
+On a different topic, **SD.Next Wiki & Docs** and its **UI Hints** and **UI Localization** system are community efforts and any contributions are welcome!  
+You dont need any coding experience, but if you learned something and you find documentation either wrong or insufficient, please do suggest edits!  
+Take a look at [Docs](https://github.com/vladmandic/sdnext/wiki/Docs), [Hints](https://github.com/vladmandic/sdnext/wiki/Hints) and [Localization](https://github.com/vladmandic/sdnext/wiki/Locale) contribution guides
 
 [ReadMe](https://github.com/vladmandic/automatic/blob/master/README.md) | [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md) | [Docs](https://vladmandic.github.io/sdnext-docs/) | [WiKi](https://github.com/vladmandic/automatic/wiki) | [Discord](https://discord.com/invite/sd-next-federal-batch-inspectors-1101998836328697867)
 
-### Details for 2025-06-01
+### Details for 2025-06-02
 
 - **SDNQ Quantization**  
   - Renamed `NNCF` to `SDNQ`  
@@ -45,6 +258,7 @@ Also unlike most traditional methods, its also applicable to nearly all model ty
   - Enable Dynamic attention for Scaled-Dot-Product with ROCm, DirectML, MPS and CPU backends  
 - **Fixes**
   - Gallery duplicate entries  
+  - Prompt enhancement args mismatch  
 
 ## Update for 2025-05-17
 
@@ -3395,7 +3609,6 @@ Also new is support for **SDXL-Turbo** as well as new **Kandinsky 3** models and
     - lightweight native implementation of T2I adapters which can guide generation towards specific image style  
     - supports most T2I models, not limited to SD 1.5  
     - models are auto-downloaded on first use
-    - for IP adapter support in *Original* backend, use standard *ControlNet* extension  
   - **AnimateDiff**
     - lightweight native implementation of AnimateDiff models:  
       *AnimateDiff 1.4, 1.5 v1, 1.5 v2, AnimateFace*
@@ -3403,7 +3616,6 @@ Also new is support for **SDXL-Turbo** as well as new **Kandinsky 3** models and
     - models are auto-downloaded on first use  
     - for video saving support, see video support section
     - can be combined with IP-Adapter for even better results!  
-    - for AnimateDiff support in *Original* backend, use standard *AnimateDiff* extension  
   - **HDR latent control**, based on [article](https://huggingface.co/blog/TimothyAlexisVass/explaining-the-sdxl-latent-space#long-prompts-at-high-guidance-scales-becoming-possible)  
     - in *Advanced* params
     - allows control of *latent clamping*, *color centering* and *range maximization*  
