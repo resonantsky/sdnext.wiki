@@ -46,6 +46,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - Overview of main [features](Features)  
 - Frequently Asked Questions [FAQ](FAQ)  
 - [Prompting](Prompting): what is the syntax and how to get the best results  
+- [Parameters](Parameters): list and explanation of all parameters  
 - [Prompt enhancement](Prompt-Enhance): use LLM to automatically enhance your prompts  
 - Networks interface [overview](Networks) and [search](Networks-Search)  
 - What is [LoRA](LoRA) and how to use it  

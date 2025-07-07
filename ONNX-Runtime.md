@@ -4,9 +4,8 @@ SD.Next includes support for ONNX Runtime.
 
 ## How to
 
-Currently, we can't use `--use-directml` because there's no release of `torch-directml` built with latest PyTorch. (this does not mean that you can't use DmlExecutionProvider)
-
-Change `Execution backend` to `diffusers` and `Diffusers pipeline` to `ONNX Stable Diffusion` on the `System` tab.
+Currently, we can't use `--use-directml` because there's no release of `torch-directml` built with latest PyTorch. (this does not mean that you can't use DmlExecutionProvider)  
+Change `Diffusers pipeline` to `ONNX Stable Diffusion` on the `System` tab  
 
 ## Performance
 
