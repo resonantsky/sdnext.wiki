@@ -178,9 +178,6 @@ Only available when using native offloading, configure as usual in *settings -> 
 
 See docs for for more details on [offloading](https://vladmandic.github.io/sdnext-docs/Offload/) and [quantization](https://vladmandic.github.io/sdnext-docs/Quantization/)  
 
-> [!IMPORTANT]
-> FramePack currently does not support SDNQ quantization and will result in black frames if enabled    
-
 ### API
 
 Extension supports API calls: `/sdapi/v1/framepack`  
