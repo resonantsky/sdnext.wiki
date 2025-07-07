@@ -172,12 +172,14 @@ Balanced offload will use more resources, but unless you have a low-end GPU, it 
 
 Add support for **LLM** and **DiT/Video** modules on-the-fly quantization **quantization**  
 Only available when using native offloading, configure as usual in *settings -> quantization*  
-Add support for post-load quantization such as **SDNQ**  
 
 > [!TIP]  
-> Its recommended to enable quantization for `TE`, `Video` and `LLM` modules  
+> Its recommended to enable quantization for `Model`, `TE`, `LLM` modules  
 
 See docs for for more details on [offloading](https://vladmandic.github.io/sdnext-docs/Offload/) and [quantization](https://vladmandic.github.io/sdnext-docs/Quantization/)  
+
+> [!IMPORTANT]
+> FramePack currently does not support SDNQ quantization and will result in black frames if enabled    
 
 ### API
 
