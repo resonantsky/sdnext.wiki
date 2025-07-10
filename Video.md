@@ -24,8 +24,12 @@ SD.Next supports following models out-of-the-box:
 > Download location uses folder specificed by: *Settings -> System paths -> Huggingface*  
 
 > [!NOTE]
-> Support for [FramePack](FramePack) based on **HunyuanVideo-I2V** is implemented as a separate [extension](https://github.com/vladmandic/sd-extension-framepack) for **SD.Next**  
+> Optimized support for [FramePack](FramePack) based on **HunyuanVideo-I2V** is implemented in a separate tab  
 > FramePack allows generation high-quality videos with pretty much unlimited duration and with limited VRAM!  
+
+> [!NOTE]
+> Support for [LTXVideo](LTX) is implemented in a separate tab  
+> LTXVideo allows flexible video guidance using text, image and video prompts with optional upsampling and refining!  
 
 ### Reference list
 
