@@ -142,7 +142,7 @@ This section helps you understand the different **terms** used throughout the SD
 | `hdr_threshold` | `float` | `0.95` | `Range: 0.0 to 1.0` <br> `Syntax: hdr_threshold: 0.9` | HDR activation threshold. Determines which brightness levels trigger HDR processing. |
 | `hdr_maximize` | `bool` | `False` | `Syntax: hdr_maximize: True` | Maximize HDR effect. Applies the strongest possible HDR enhancement. |
 | `hdr_max_center`| `float` | `0.6` | `Range: 0.0 to 1.0` <br> `Syntax: hdr_max_center: 0.5` | Center point for HDR maximization. Defines the brightness level that receives maximum enhancement. |
-| `hdr_max_boundry`| `float` | `1.0` | `Syntax: hdr_max_boundry: 0.8` | Boundary for HDR maximization. Sets the range around the center point for maximum effect. |
+| `hdr_max_boundary`| `float` | `1.0` | `Syntax: hdr_max_boundary: 0.8` | Boundary for HDR maximization. Sets the range around the center point for maximum effect. |
 | `hdr_color_picker`| `str` | `None` | `Syntax: hdr_color_picker: #FF5500` | Color reference for HDR tinting. Applies a color cast to the HDR effect using hex color codes. |
 | `hdr_tint_ratio`| `float` | `0` | `Range: 0.0 to 1.0` <br> `Syntax: hdr_tint_ratio: 0.2` | Strength of HDR color tinting. Controls how much the selected color affects the image. |
 
