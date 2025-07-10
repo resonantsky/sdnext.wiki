@@ -21,29 +21,8 @@ With some major differences and improvements:
 
 <video width=928 height=544 src="https://github.com/user-attachments/assets/59566791-a901-4703-91f3-e4053e03d7c3"></video>
 
-> [!NOTE]
-> At the moment implemented as [SD.Next](https://github.com/vladmandic/sdnext) extension,  
-> but will be fully integrated into the main codebase in the future  
-> Reason is to avoid breaking changes as upstream changes are made to the codebase  
-
 > [!IMPORTANT]
 > Video support requires `ffmpeg` to be installed and available in the `PATH`  
-
-## Install
-
-Exension repository URL: <https://github.com/vladmandic/sd-extension-framepack>  
-
-### Via UI  
-
-Refresh extension list and install extension by selecting it and pressing install  
-
-Or enter repository URL in *SD.Next -> Extensions -> Manual Install* and select *Install*  
-
-Extension will appear as a top-level tab after server restart  
-
-### Via CLI  
-
-Clone repository into SD.Next `/extensions` folder  
 
 ## Modes
 
