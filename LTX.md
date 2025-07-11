@@ -26,6 +26,9 @@ Support includes official LTXVideo LoRAs that can be downloaded from [HuggingFac
 This includes LoRAs that can be used to change behavior of conditioning  
 For example, you can load *Canny/Pose/Depth* or LoRA and then use pre-processed image or video as conditioning input  
 
+Also provided in official repo is [Distilled LoRA](https://huggingface.co/Lightricks/LTX-Video/blob/main/ltxv-13b-0.9.7-distilled-lora128.safetensors)  
+which can be used to reduce required step count and improve quality of generated video  
+
 Third party LoRAs should work as well, but are not tested  
 
 ## Video Encode
