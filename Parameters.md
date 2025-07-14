@@ -220,7 +220,6 @@ Controls the models and methods used to interpret the text prompt.
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `mask` | `Any` | `None` | `Syntax: mask: mask_image.png` | Mask image for inpainting. White areas will be regenerated, black areas will be preserved. | Mask |
 | `mask_blur` | `int` | `4` | `Range: 0 to 64` <br> `Syntax: mask_blur: 8` | Blur radius for mask edges. Higher values create smoother transitions between inpainted and original areas. | Mask blur |
-| `inpainting_fill`| `int` | `0` | `Values: 0 (fill), 1 (original), 2 (latent noise), ...` <br> `Syntax: inpainting_fill: 2` | What to put in masked areas before inpainting. Different modes work better for different scenarios. | |
 | `inpaint_full_res`| `bool` | `False` | `Syntax: inpaint_full_res: True` | Inpaint at full resolution of masked area only. Useful for detailed work on small areas without processing the entire image. | inpaint masked only |
 | `inpaint_full_res_padding`| `int` | `0` | `Range: 0 to 256` <br> `Syntax: inpaint_full_res_padding: 32` | Padding around masked area for full res inpainting. Helps blend the inpainted area with surroundings. | item padding |
 | `inpainting_mask_invert` | `int` | `0` | `Values: 0 (normal), 1 (inverted)` <br> `Syntax: inpainting_mask_invert: 1` | Invert the mask (swap inpaint/keep areas). Useful when your mask highlights what to keep rather than what to change. | invert mask |
