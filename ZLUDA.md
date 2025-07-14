@@ -146,7 +146,7 @@ Compatible with: Navi cards
 1. Prepare Python 3.11 (or 3.12) environment.  
 2. Download a triton wheel that matches your Python version from [here](https://github.com/lshqqytiger/triton/releases).  
    (cp312 is Python 3.12, cp311 is Python 3.11 and cp310 is Python 3.10)  
-3. Install via pip.  
+3. Open a PowerShell Windows in the SDNext folder and install via pip.  
 
 ```
 venv\scripts\python -m pip install --upgrade setuptools
