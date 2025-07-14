@@ -143,14 +143,15 @@ VRAM: ★★★★☆
 Stability: ★★★★☆  
 Compatible with: Navi cards
 
-1. Prepare Python 3.11 (or 3.10) environment.
-2. Download triton wheel from [here](https://github.com/lshqqytiger/triton/releases/tag/bb314b47).  
-3. Install via pip.
+1. Prepare Python 3.11 (or 3.12) environment.  
+2. Download a triton wheel that matches your Python version from [here](https://github.com/lshqqytiger/triton/releases).  
+   (cp312 is Python 3.12, cp311 is Python 3.11 and cp310 is Python 3.10)  
+3. Install via pip.  
 
 ```
-pip install --upgrade path/to/triton-3.3.0+gitbb314b47-cp311-cp311-win_amd64.whl setuptools
+venv\scripts\python -m pip install --upgrade setuptools
+venv\scripts\python -m pip install --upgrade path/to/downloaded/triton.whl
 ```
-(cp311 should be replaced with cp310 if you have Python 3.10)
 
 ※ Developer PowerShell for Visual Studio (or Prompt) will be needed to compile kernel using triton.
 
