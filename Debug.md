@@ -31,6 +31,7 @@ Some debug information would be too much for regular use, so it can be enabled b
 - `SD_CONTROL_DEBUG`: report all debug information related to control module
 - `SD_PROMPT_DEBUG`: print all prompt parsing and encoding information
 - `SD_SAMPLER_DEBUG`: report all possible sampler settings for selected sampler
+- `SD_STYLES_DEBUG`: report styles processing information
 - `SD_STEPS_DEBUG`: report calculations done to scheduler steps
 - `SD_VAE_DEBUG`: report details on all VAE operations
 - `SD_VIDEO_DEBUG`: report all video processing operations as they happen
