@@ -42,8 +42,8 @@ Benchmarks are available in the [Quantization Wiki](Quantization#benchmarks).
 ## Triton  
 
 Triton enables the use of optimized kernels for much better performance.  
-Triton is not required for SDNQ but it is highly recommend for much better performance.  
-SDNQ will use Triton by default via torch.compile if Triton is available.  
+Triton is not required for SDNQ but it is highly recommended for much better performance.  
+SDNQ will use Triton by default via torch.compile if Triton is available. This can be changed with dequantize using torch.compile option.  
 
 ### Triton with Nvidia  
 
