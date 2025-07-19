@@ -183,8 +183,8 @@ Disabled by default.
     FP8 matmul will work with RX 9000 when AMD adds FP8 matmul support to PyTorch.  
 - **Intel**  
   Intel technically support FP8 and INT8 with Alchemist (Arc A770) or newer GPUs but software support isn't ready yet.  
-  Intel GPUs will work with quantized matmul when Intel merges INT8 and FP8 matmul support to PyTorch 2.8.  
-  See https://github.com/pytorch/pytorch/pull/140972 and https://github.com/pytorch/pytorch/issues/132947#issuecomment-2804317769  
+  Intel GPUs will work with quantized matmul when Intel merges INT8 and FP8 matmul support to PyTorch 2.8 or 2.9.  
+  See https://github.com/pytorch/pytorch/pull/157769 and https://github.com/pytorch/pytorch/pull/140972  
 
 Quantized INT8 MatMul is only compatible with symmetric `int` quant types.  
 Quantized FP8 MatMul is only compatible with `float8_e4m3fn` quant type on GPUs. CPUs and some GPUs can use the other FP8 types too.  
