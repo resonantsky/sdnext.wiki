@@ -58,9 +58,9 @@ BannedWords: ['naked']
 
 Should be self-explanatory...
 
-![settings](settings.png)
+<img width="524" height="470" alt="settings" src="https://github.com/user-attachments/assets/211f1f9d-b5f3-408c-b029-2437e1e47a61" />
 
 ## Examples
 
-![example-pasty](example-pasty.jpg)
-![example-pixelate](example-pixelate.jpg)
+![example-pasty](https://github.com/user-attachments/assets/5b119583-e5a1-4ee7-877f-628ce38869aa)
+![example-pixelate](https://github.com/user-attachments/assets/b0b1601b-5a55-4193-8a31-4b3829516081)
