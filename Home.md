@@ -62,6 +62,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - Intro to [IP Adapters](IPAdapter): image guidance  
 - Work with [Models](Models-Tab): validate, convert, download, etc.  
 - Supported [Video](Video) models: recommendations and limitations  
+- Adding nudity detection and censorship with [NudeNet](NudeNet)  
 - Overview of built-in [scripts](Scripts) that provide additional functionality  
 
 ### Advanced model handling
