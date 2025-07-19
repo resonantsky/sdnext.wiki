@@ -10,7 +10,7 @@ See [models overview](Models) for details on each model, including their archite
 - [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Dev and Schnell  
 - [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Fill  
 - [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Kontext-Dev  
-- [lodestones Chroma](lodestones/Chroma)  
+- [lodestones Chroma](https://huggingface.co/lodestones/Chroma)  
 - [FreePix F-Lite](https://huggingface.co/Freepik/F-Lite)  
 - [NVLabs Sana](https://nvlabs.github.io/Sana/) 1.0 and 1.5  
 - [nVidia Cosmos-Predict2 T2I](https://research.nvidia.com/labs/dir/cosmos-predict2/) 2B and 14B  

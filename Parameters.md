@@ -7,11 +7,10 @@ Parameters from the "Settings" sections (like advanced sampler or postprocessing
 ## Table of Contents
 
 - [Understanding Parameter Terminology](#understanding-parameter-terminology)
-- [Models & Loading](#models--loading)
 - [Base Parameters](#base-parameters)
 - [Sampler Parameters](#sampler-parameters)
 - [Guidance Parameters](#guidance-parameters)
-- [CLIP & Text Encoder Parameters](#clip--text-encoder-parameters)
+- [Text Encoder Parameters](#text-encoder-parameters)
 - [Style Parameters](#style-parameters)
 - [VAE Parameters](#vae-parameters)
 - [Enhancement Parameters](#enhancement-parameters)
@@ -27,9 +26,9 @@ Parameters from the "Settings" sections (like advanced sampler or postprocessing
 - [Script Parameters](#script-parameters)
 - [Override Parameters](#override-parameters)
 - [Video Processing Parameters](#video-processing-parameters)
-- [Clip skip](#clip-skip-1)
-- [Resize modes](#resize-modes-1)
-- [Context aware scaling](#context-aware-scaling-1)
+- [CLiP Skip](#clip-skip)
+- [Resize modes](#resize-modes)
+- [Context aware scaling](#context-aware-scaling)
 - [Notes](#notes)
 
 ## Understanding Parameter Terminology
@@ -114,7 +113,7 @@ Controls the Variational Autoencoder (VAE) used for encoding and decoding images
 | `pag_scale` | `float` | `0.0` | `Range: 0.0 to 5.0` <br> `Syntax: pag_scale: 2.0` | Perturbed Attention Guidance scale for enhanced details. Improves fine details without affecting overall composition. | Attention guidance |
 | `pag_adaptive` | `float` | `0.5` | `Range: 0.0 to 1.0` <br> `Syntax: pag_adaptive: 0.8` | Adaptive strength for PAG. Controls how much the guidance adapts to different image regions. | Adaptive scaling |
 
-## CLIP & Text Encoder Parameters
+## Text Encoder Parameters
 
 Controls the models and methods used to interpret the text prompt.
 
