@@ -56,3 +56,22 @@ specified in *Settings -> System paths -> Yolo models* (default: `models/yolo`
 
 Compatible models are any from Yolo model family  
 Models from different families such as Mediapipe are not supported  
+
+## Expert Mode
+
+List of models is typically presented as drowpdown list where one or more models can be selected  
+Alternatively, you can use button next to list to convert it to a text box which allows manual inputs of models and (optionally) their parameters  
+Text is parsed as `,` (comma-separated) list of models
+Each model can have parameters added with `:` character
+
+Example:
+
+> face-yolo8n:steps=5:denoising_strength=0.3,  
+> eyes-v1:mask_blur=0.5,  
+> hand_yolov8n:sampler_name=DDIM  
+
+For full list of parameters, see [Parameters](Parameters) page
+
+> [!WARNING]
+> Expert mode is indended for advanced use and SD.Next does not validate the input  
+> Overriding some parameter values may result in unexpected behavior or errors  
