@@ -1,13 +1,14 @@
 # Change Log for SD.Next
 
-## Update for 2025-07-18
+## Update for 2025-07-20
 
-### Highlights for 2025-07-18
+### Highlights for 2025-07-20
 
 Feature highlights include:  
 - **ModernUI** layout redesign which should make it more user friendly and easier to navigate  
 - New models [WanAI Wan 2.1](https://wan.video/) for text-to-image workflows and [FreePix F-Lite](https://huggingface.co/Freepik/F-Lite)  
 - Redesigned [LTXVideo](https://vladmandic.github.io/sdnext-docs/Video) interface with support for general video models plus optimized [FramePack](https://vladmandic.github.io/sdnext-docs/FramePack) and [LTXVideo](https://vladmandic.github.io/sdnext-docs/LTX) support  
+- Fully integrated nudity detection and optional censorship with [NudeNet](https://vladmandic.github.io/sdnext-docs/NudeNet)  
 - New background replacement and relightning methods using **Latent Bridge Matching** and new **PixelArt** processing filter  
 - New **LLM/VLM** models available for captioning and prompt enhance  
 - Wiki & docs updates  
@@ -25,7 +26,7 @@ Although upgrades and existing installations are tested and should work fine!
 
 [ReadMe](https://github.com/vladmandic/automatic/blob/master/README.md) | [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md) | [Docs](https://vladmandic.github.io/sdnext-docs/) | [WiKi](https://github.com/vladmandic/automatic/wiki) | [Discord](https://discord.com/invite/sd-next-federal-batch-inspectors-1101998836328697867)
 
-### Details for 2025-07-18
+### Details for 2025-07-20
 
 - **License**  
   - SD.Next [license](https://github.com/vladmandic/sdnext/blob/dev/LICENSE.txt) switched from **aGPL-v3.0** to **Apache-v2.0**  
@@ -54,6 +55,8 @@ Although upgrades and existing installations are tested and should work fine!
     available in **prompt enhance**  
   - add [fal AuraFlow 0.2](https://huggingface.co/fal/AuraFlow-v0.2) in addition to existing [fal AuraFlow 0.3](https://huggingface.co/fal/AuraFlow-v0.3) due to large differences in model behavior  
     available via *networks -> models -> reference*  
+  - add integrated [NudeNet](https://vladmandic.github.io/sdnext-docs/NudeNet) as built-in functionality  
+    *note*: used to be available as a separate [extension](https://github.com/vladmandic/sd-extension-nudenet)  
 - **Video**
   - redesigned **Video** interface  
   - support for **Generic** video models  
@@ -68,6 +71,7 @@ Although upgrades and existing installations are tested and should work fine!
     with *t2i, i2i, v2v* workflows  
     optional native upsampling and video refine workflows  
     LoRA support with different conditioning types such as Canny/Depth/Pose, etc.  
+  - support for post load quantization  
 - **UI**  
   - major update to modernui layout  
   - redesign of the *Flat* UI theme  
@@ -81,6 +85,11 @@ Although upgrades and existing installations are tested and should work fine!
     enable in *settings -> compute settings -> sdp options*  
     *note*: SD.Next will use either SageAttention v1/v2/v2++, depending which one is installed  
     until authors provide pre-build wheels for v2++, you need to install it manually or SD.Next will auto-install v1  
+  - support for `torch.compile` for LLM: captioning/prompt-enhannce  
+  - support for `torch.compile` with repeated-blocks  
+    reduces time-to-compile 5x without loss of performance!  
+    enable in *settings -> model compile -> repeated*  
+    *note*: torch.compile is not compatible with balanced offload  
 - **Other**  
   - **Styles** can now include both generation params and server settings  
     see [Styles docs](https://vladmandic.github.io/sdnext-docs/Styles/) for details  
@@ -95,8 +104,12 @@ Although upgrades and existing installations are tested and should work fine!
     if controlnet or processor are selected in xyz grid, they will overwrite settings from first unit in control tab,  
     when using controlnet/processor selected in xyz grid, behavior is forced as control-only  
     also freely selectable are control strength, start and end values  
+  - **Batch** warn on unprocessable images and skip operations on errors so that other images can still be processed  
   - **Metadata** improved parsing and detect foreign metadata  
     detect ComfyUI images  
+- **SDNQ**  
+  - use inference context during quantization  
+  - use static compile  
 - **API**  
   - add `/sdapi/v1/lock-checkpoint` endpoint that can be used to lock/unlock model changes  
     if model is locked, it cannot be changed using normal load or unload methods  
@@ -114,9 +127,9 @@ Although upgrades and existing installations are tested and should work fine!
   - fix xyz with control enabled  
   - fix control order of image save operations  
   - fix control batch-input processing  
+  - fix torchvision bicubic upsample with ipex  
   - cleanup control infotext  
   - allow upscaling with models that have implicit VAE processing  
-  - sdnq use inference context during quantization  
   - framepack improve offloading  
   - improve scripts error handling  
   - improve infotext param parsing  
