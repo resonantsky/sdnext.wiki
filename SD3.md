@@ -10,17 +10,17 @@ StabilityAI's Stable Diffusion 3 family consists of:
 ![screenshot-modernui-sd3](https://github.com/user-attachments/assets/1ed02ecc-23e4-4fda-8ae5-2d7393dc530c)
 
 > [!IMPORTANT]
-> Allow gated access
+> Allow gated access  
 > This is a gated model, you need to accept the terms and conditions to use it  
 > For more information see [Gated Access Wiki](Gated)
 
 > [!IMPORTANT]
-> Set offloading
+> Set offloading  
 > Set appropriate offloading setting before loading the model to avoid out-of-memory errors  
 > For more information see [Offloading Wiki](Offload)  
 
 > [!IMPORTANT]
-> Choose quantization
+> Choose quantization  
 > Check compatibility of different quantizations with your platform and GPU!  
 > For more information see [Quantization Wiki](Quantization)  
 
@@ -28,7 +28,7 @@ StabilityAI's Stable Diffusion 3 family consists of:
 > Regardless of offloading settings, the entire model must be loaded into RAM before it can be used
 > Look at the total model size in the table and make sure you have enough RAM to load the model  
 
-> [!TIP] Use reference models
+> [!TIP] Use reference models  
 > Use of reference models is recommended over manually downloaded models!  
 > Simply select it from *Networks -> Models -> Reference*  
   and model will be auto-downloaded on first use  

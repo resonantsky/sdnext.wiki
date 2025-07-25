@@ -14,22 +14,22 @@ Pick variant that uses less memory as model in original form has very high requi
 ![screenshot-modernui-f1](https://github.com/user-attachments/assets/b509a280-8d3b-48b5-8525-363bad8c1ed2)
 
 > [!IMPORTANT]
-> Allow gated access
+> Allow gated access  
 > This is a gated model, you need to accept the terms and conditions to use it  
 > For more information see [Gated Access Wiki](Gated)
 
 > [!IMPORTANT]
-> Set offloading
+> Set offloading  
 > Set appropriate offloading setting before loading the model to avoid out-of-memory errors  
 > For more information see [Offloading Wiki](Offload)  
 
 > [!IMPORTANT]
-> Choose quantization
+> Choose quantization  
 > Check compatibility of different quantizations with your platform and GPU!  
 > For more information see [Quantization Wiki](Quantization)  
 
 > [!TIP]
-> Use reference models
+> Use reference models  
 > Use of reference models is recommended over manually downloaded models!  
 > Simply select it from *Networks -> Models -> Reference*  
   and model will be auto-downloaded on first use  
