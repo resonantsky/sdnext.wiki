@@ -1,6 +1,6 @@
 # Black Forest Labs FLUX.1
 
-**FLUX.1** family consists of 3 variations:
+**FLUX.1** family consists of 3 variations:  
 - [Pro](https://blackforestlabs.ai/announcing-black-forest-labs/)  
   Model weights are NOT released, model is available only via Black Forest Labs  
 - [Dev](https://huggingface.co/spaces/black-forest-labs/FLUX.1-dev)  
@@ -45,7 +45,7 @@ Pick variant that uses less memory as model in original form has very high requi
 
 ## Components
 
-**FLUX.1** model consists of:
+**FLUX.1** model consists of:  
 - Unet/Transformer: MMDiT  
 - Text encoder 1: [CLIP-ViT/L](https://huggingface.co/openai/clip-vit-large-patch14),
 - Text encoder 2: [T5-XXL Version 1.1](https://huggingface.co/google/t5-v1_1-xxl)  
@@ -145,7 +145,7 @@ When using union model, you must also select control mode in the control unit
 ## Flux Tools
 
 Link to [Flux Tools](https://blackforestlabs.ai/flux-1-tools/) announcement  
-- Redux is actually a tool
+- Redux is actually a tool  
 - Fill is inpaint/outpaint optimized version of Flux-dev  
 - Canny/Depth are optimized versions of Flux-dev for their respective tasks: they are *not* ControlNets that work on top of a model  
 
