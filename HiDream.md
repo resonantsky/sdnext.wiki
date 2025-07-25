@@ -4,13 +4,13 @@ HiDream is a new absolutely massive image generative foundation model with **17B
 
 ![Image](https://github.com/user-attachments/assets/a1c9058a-06a3-490c-bceb-d69b2cd62008)
 
-**HiDream-I1** family consists of 3 variations:
-- [Full](https://huggingface.co/HiDream-ai/HiDream-I1-Full)
-- [Dev](https://huggingface.co/HiDream-ai/HiDream-I1-Dev)
-- [Fast](https://huggingface.co/HiDream-ai/HiDream-I1-Fast)
+**HiDream-I1** family consists of 3 variations:  
+- [Full](https://huggingface.co/HiDream-ai/HiDream-I1-Full)  
+- [Dev](https://huggingface.co/HiDream-ai/HiDream-I1-Dev)  
+- [Fast](https://huggingface.co/HiDream-ai/HiDream-I1-Fast)  
 
-Difference between variants is recommended number of steps:
-- *full=50, dev=28, fast=16*
+Difference between variants is recommended number of steps:  
+- *full=50, dev=28, fast=16*  
 
 **HiDream-I1** is compatibile with:  
 - FlowMatching Samplers  

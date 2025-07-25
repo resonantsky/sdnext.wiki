@@ -53,9 +53,9 @@ Supports 3 modes of operation:
 
 Both FramePack variants are based on HunyuanVideo model, but with different approach to video generation:  
 - **Bi-directional** model: *default*  
-  - Runs generation in reverse order and assembles video  
+  Runs generation in reverse order and assembles video  
 - **Forward-only** model: *F1*  
-  - Runs generation in forward order and assembles video  
+  Runs generation in forward order and assembles video  
 
 ## Resolution Scaling
 
@@ -82,7 +82,7 @@ Prompt suffix is a string that will be added to the end of the prompt
 Each line of **section prompts** will be used as a separate prompt suffix  
 For example, if you have 3 sections and 3 lines in the prompt suffix, each section will use a different line of the prompt suffix  
 
-*Example*: 
+*Example*:  
 - main prompt: *astronaut on the moon*  
 - section prompts:  
   - line-1: *walking*  
