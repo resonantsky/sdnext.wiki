@@ -59,6 +59,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - [XYZ grid](XYZ-Grid) how-to: expertiment with different parameters  
 - [Image processing](Process) overview: postprocess your existing images  
 - [Image captioning and interrogation](Caption) overview: caption and interrogate your existing images  
+- What is [CLiP skip](CLiP-Skip) and how to use it  
 - Intro to [IP Adapters](IPAdapter): image guidance  
 - Work with [Models](Models-Tab): validate, convert, download, etc.  
 - Supported [Video](Video) models: recommendations and limitations  

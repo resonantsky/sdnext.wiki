@@ -1,21 +1,22 @@
 # Change Log for SD.Next
 
-## Update for 2025-07-20
+## Update for 2025-07-27
 
-### Highlights for 2025-07-20
+### Highlights for 2025-07-27
 
 Feature highlights include:  
-- **ModernUI** layout redesign which should make it more user friendly and easier to navigate  
-- New models [WanAI Wan 2.1](https://wan.video/) for text-to-image workflows and [FreePix F-Lite](https://huggingface.co/Freepik/F-Lite)  
+- **ModernUI** layout redesign which should make it more user friendly and easier to navigate plus several new UI themes!  
+- New models [WanAI Wan 2.1](https://wan.video/) for text-to-image workflows, [FreePix F-Lite](https://huggingface.co/Freepik/F-Lite), [Bria 3.2](https://huggingface.co/briaai/BRIA-3.2)
 - Redesigned [LTXVideo](https://vladmandic.github.io/sdnext-docs/Video) interface with support for general video models plus optimized [FramePack](https://vladmandic.github.io/sdnext-docs/FramePack) and [LTXVideo](https://vladmandic.github.io/sdnext-docs/LTX) support  
 - Fully integrated nudity detection and optional censorship with [NudeNet](https://vladmandic.github.io/sdnext-docs/NudeNet)  
 - New background replacement and relightning methods using **Latent Bridge Matching** and new **PixelArt** processing filter  
-- New **LLM/VLM** models available for captioning and prompt enhance  
-- Wiki & docs updates  
+- Additional **LLM/VLM** models available for captioning and prompt enhance  
+- Number of workflow and general quality-of-life improvements, especially around **Styles**, **Detailer**, **Preview**, **Batch**, **Control**  
 - Compute improvements  
+- [Wiki](https://github.com/vladmandic/automatic/wiki) & [Docs](https://vladmandic.github.io/sdnext-docs/) updates, especially new end-to-end [Parameters](https://vladmandic.github.io/sdnext-docs/Parameters/) page  
 
 In this release we finally break with legacy with the removal of the original [A1111](https://github.com/AUTOMATIC1111/stable-diffusion-webui/) codebase which has not been maintained for a while now  
-This plus major cleanup of codebase and external dependencies resulted in ~53k LoC (*lines-of-code*) reduction and spread over [~720 files](https://github.com/vladmandic/sdnext/pull/4017)!  
+This plus major cleanup of codebase and external dependencies resulted in ~55k LoC (*lines-of-code*) reduction and spread over [~750 files](https://github.com/vladmandic/sdnext/pull/4017) in ~160 commits!  
 
 We also switched project license to [Apache-2.0](https://github.com/vladmandic/sdnext/blob/dev/LICENSE.txt) which means that SD.Next is now fully compatible with commercial and non-commercial use and redistribution regardless of modifications!  
 
@@ -24,9 +25,11 @@ And (*as always*) many bugfixes and improvements to existing features!
 *Note*: We recommend clean install for this release due to sheer size of changes  
 Although upgrades and existing installations are tested and should work fine!  
 
+For details, see [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md)  
+
 [ReadMe](https://github.com/vladmandic/automatic/blob/master/README.md) | [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md) | [Docs](https://vladmandic.github.io/sdnext-docs/) | [WiKi](https://github.com/vladmandic/automatic/wiki) | [Discord](https://discord.com/invite/sd-next-federal-batch-inspectors-1101998836328697867)
 
-### Details for 2025-07-20
+### Details for 2025-07-27
 
 - **License**  
   - SD.Next [license](https://github.com/vladmandic/sdnext/blob/dev/LICENSE.txt) switched from **aGPL-v3.0** to **Apache-v2.0**  
@@ -40,6 +43,10 @@ Although upgrades and existing installations are tested and should work fine!
     *note* 1.3B model is a bit too small for good results and 14B is very large at 78GB so aggressive quantization and offloading are recommended  
   - [FreePix F-Lite](https://huggingface.co/Freepik/F-Lite)  
     F-Lite is a 10B model trained exclusively on copyright-safe and SFW content, trained on internal dataset comprising approximately 80 million copyright-safe images  
+    available via *networks -> models -> reference*  
+  - [Bria 3.2](https://huggingface.co/briaai/BRIA-3.2)  
+    Bria is a smaller 4B parameter model built entirely on licensed data and safe for commercial use  
+    *note*: this is a gated model, you need to [accept terms](https://huggingface.co/briaai/BRIA-3.2) and set your [huggingface token](https://vladmandic.github.io/sdnext-docs/Gated/)  
     available via *networks -> models -> reference*  
   - [LBM: Latent Bridge Matching](https://github.com/gojasper/LBM)  
     very fast automatic image background replacement methods with relightning!  
@@ -74,12 +81,14 @@ Although upgrades and existing installations are tested and should work fine!
   - support for post load quantization  
 - **UI**  
   - major update to modernui layout  
+  - add new Windows-like *Blocks* UI theme  
   - redesign of the *Flat* UI theme  
+  - enhanced look&feel for *Gallery* tab with better search and collapsible sections, thanks to @CalamitousFelicitousness
 - **WIKI**  
   - new [Parameters](https://vladmandic.github.io/sdnext-docs/Parameters/) page that lists and explains all generation parameters  
     massive thanks to @CalamitousFelicitousness for bringing this to life!  
   - updated *Models, Video, LTX, FramePack, Styles*, etc.
-- **Compute**
+- **Compute**  
   - support for [SageAttention2++](https://github.com/thu-ml/SageAttention)  
     provides 10-15% performance improvement over default SDPA for transformer-based models!  
     enable in *settings -> compute settings -> sdp options*  
@@ -107,6 +116,11 @@ Although upgrades and existing installations are tested and should work fine!
   - **Batch** warn on unprocessable images and skip operations on errors so that other images can still be processed  
   - **Metadata** improved parsing and detect foreign metadata  
     detect ComfyUI images  
+    detect InvokeAI images  
+  - **Detailer** add `expert` mode where list of detailer models can be converted to textbox for manual editing  
+    see [docs](https://vladmandic.github.io/sdnext-docs/Detailer/) for more information  
+  - **Detailer** add option to merge multiple results from each detailer model  
+    for example, hands model can result in two hands each being processed separately or both hands can be merged into one composite job  
 - **SDNQ**  
   - use inference context during quantization  
   - use static compile  
@@ -118,6 +132,7 @@ Although upgrades and existing installations are tested and should work fine!
   - installer dont cache installed state  
   - fix Cosmos-Predict2 retrying TAESD download  
   - better handle startup import errors  
+  - fix traceback width preventing copy&paste  
   - fix ansi controle output from scripts/extensions  
   - fix diffusers models non-unique hash  
   - fix loading of manually downloaded diffuser models  
@@ -127,7 +142,12 @@ Although upgrades and existing installations are tested and should work fine!
   - fix xyz with control enabled  
   - fix control order of image save operations  
   - fix control batch-input processing  
+  - fix modules merge save model  
   - fix torchvision bicubic upsample with ipex  
+  - fix instantir pipeline  
+  - fix prompt encoding if prompts within batch have different segment counts  
+  - fix detailer min/max size  
+  - fix loopback script  
   - cleanup control infotext  
   - allow upscaling with models that have implicit VAE processing  
   - framepack improve offloading  
@@ -152,10 +172,12 @@ Although upgrades and existing installations are tested and should work fine!
   - remove legacy model configs: `/configs/*.yaml`  
   - remove legacy submodule: `/modules/k-diffusion`  
   - remove legacy hypernetworks support: `/modules/hypernetworks`  
-  - remove legacy lora support: `/extensions-builtin/Lora`
-  - remove legacy clip/blip interrogate module
+  - remove legacy lora support: `/extensions-builtin/Lora`  
+  - remove legacy clip/blip interrogate module  
   - remove modern-ui remove `only-original` vs `only-diffusers` code paths  
   - refactor control processing and separate preprocessing and image save ops  
+  - refactor modernui layouts to rely on accordions more than individual controls  
+  - refactore pipeline apply/unapply optional components & features  
   - split monolithic `shared.py`  
   - cleanup `/modules`: move pipeline loaders to `/pipelines` root  
   - cleanup `/modules`: move code folders used by pipelines to `/pipelines/<pipeline>` folder  
