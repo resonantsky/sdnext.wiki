@@ -1,53 +1,73 @@
 # Change Log for SD.Next
 
-## Update for 2025-07-27
+## Update for 2025-07-29
 
-### Highlights for 2025-07-27
+### Highlights for 2025-07-29
+
+This is a big one: simply looking at number of changes, probably the biggest release since the project started!  
 
 Feature highlights include:  
-- **ModernUI** layout redesign which should make it more user friendly and easier to navigate plus several new UI themes!  
-- New models [WanAI Wan 2.1](https://wan.video/) for text-to-image workflows, [FreePix F-Lite](https://huggingface.co/Freepik/F-Lite), [Bria 3.2](https://huggingface.co/briaai/BRIA-3.2)
-- Redesigned [LTXVideo](https://vladmandic.github.io/sdnext-docs/Video) interface with support for general video models plus optimized [FramePack](https://vladmandic.github.io/sdnext-docs/FramePack) and [LTXVideo](https://vladmandic.github.io/sdnext-docs/LTX) support  
+- [ModernUI](https://github.com/user-attachments/assets/6f156154-0b0a-4be2-94f0-979e9f679501) has quite some redesign which should make it more user friendly and easier to navigate plus several new UI themes  
+  If you're still using **StandardUI**, give [ModernUI](https://vladmandic.github.io/sdnext-docs/Themes/) a try!  
+- New models such as [WanAI 2.2](https://wan.video/) in 5B and A14B variants for both *text-to-video* and *image-to-video* workflows as well as *text-to-image* workflow!  
+  and also [FreePix F-Lite](https://huggingface.co/Freepik/F-Lite), [Bria 3.2](https://huggingface.co/briaai/BRIA-3.2) and [bigASP 2.5](https://civitai.com/models/1789765?modelVersionId=2025412)  
+- Redesigned [Video](https://vladmandic.github.io/sdnext-docs/Video) interface with support for general video models plus optimized [FramePack](https://vladmandic.github.io/sdnext-docs/FramePack) and [LTXVideo](https://vladmandic.github.io/sdnext-docs/LTX) support  
 - Fully integrated nudity detection and optional censorship with [NudeNet](https://vladmandic.github.io/sdnext-docs/NudeNet)  
 - New background replacement and relightning methods using **Latent Bridge Matching** and new **PixelArt** processing filter  
+- Enhanced auto-detection of default sampler types/settings results in avoiding common mistakes  
 - Additional **LLM/VLM** models available for captioning and prompt enhance  
 - Number of workflow and general quality-of-life improvements, especially around **Styles**, **Detailer**, **Preview**, **Batch**, **Control**  
 - Compute improvements  
 - [Wiki](https://github.com/vladmandic/automatic/wiki) & [Docs](https://vladmandic.github.io/sdnext-docs/) updates, especially new end-to-end [Parameters](https://vladmandic.github.io/sdnext-docs/Parameters/) page  
 
 In this release we finally break with legacy with the removal of the original [A1111](https://github.com/AUTOMATIC1111/stable-diffusion-webui/) codebase which has not been maintained for a while now  
-This plus major cleanup of codebase and external dependencies resulted in ~55k LoC (*lines-of-code*) reduction and spread over [~750 files](https://github.com/vladmandic/sdnext/pull/4017) in ~160 commits!  
+This plus major cleanup of codebase and external dependencies resulted in ~55k LoC (*lines-of-code*) reduction and spread over [~750 files](https://github.com/vladmandic/sdnext/pull/4017) in ~200 commits!  
 
 We also switched project license to [Apache-2.0](https://github.com/vladmandic/sdnext/blob/dev/LICENSE.txt) which means that SD.Next is now fully compatible with commercial and non-commercial use and redistribution regardless of modifications!  
 
 And (*as always*) many bugfixes and improvements to existing features!  
-
-*Note*: We recommend clean install for this release due to sheer size of changes  
-Although upgrades and existing installations are tested and should work fine!  
-
 For details, see [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md)  
+
+> [!NOTE]  
+> We recommend clean install for this release due to sheer size of changes  
+> Although upgrades and existing installations are tested and should work fine!  
+
+![Screenshot](https://github.com/user-attachments/assets/6f156154-0b0a-4be2-94f0-979e9f679501)
 
 [ReadMe](https://github.com/vladmandic/automatic/blob/master/README.md) | [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md) | [Docs](https://vladmandic.github.io/sdnext-docs/) | [WiKi](https://github.com/vladmandic/automatic/wiki) | [Discord](https://discord.com/invite/sd-next-federal-batch-inspectors-1101998836328697867)
 
-### Details for 2025-07-27
+### Details for 2025-07-29
 
 - **License**  
   - SD.Next [license](https://github.com/vladmandic/sdnext/blob/dev/LICENSE.txt) switched from **aGPL-v3.0** to **Apache-v2.0**  
     this means that SD.Next is now fully compatible with commercial and non-commercial use and redistribution regardless of modifications!  
 - **Models**
-  - [WanAI Wan 2.1](https://wan.video/) 1.3B and 14B T2V models for T2I workflows  
-    Wan 2.1 is originally designed for *video* workflows, Wan 2.1 model can now also be used for *text-to-image* workflows!  
+  - [WanAI Wan 2.2](https://github.com/Wan-Video/Wan2.2) both 5B and A14B variants, for both T2V and I2V support  
+    go to: *video -> generic -> wan -> pick variant*  
+    optimized support with *VACE*, etc. will follow soon  
+    *caution* Wan2.2 on its own is ~68GB, but also includes optional second-stage for later low-noise processing which is absolutely massive at additional ~54GB  
+    you can enable second stage processing in *settings -> model options*, its disabled by default  
+    *note*: quantization and offloading are highly recommended regardless of first-stage only or both stages!  
+  - [WanAI Wan](https://wan.video/) T2V models for T2I workflows  
+    Wan is originally designed for *video* workflows, but now also be used for *text-to-image* workflows!  
+    supports *Wan-2.1 in 1.3B* and 14B variants and *Wan-2.2 in 5B and A14B* variants  
     supports all standard features such as quantization, offloading, TAESD preview generation, LoRA support etc.  
     can also load unet/transformer fine-tunes in safetensors format using UNET loader  
     simply select in *networks -> models -> reference*  
-    *note* 1.3B model is a bit too small for good results and 14B is very large at 78GB so aggressive quantization and offloading are recommended  
-  - [FreePix F-Lite](https://huggingface.co/Freepik/F-Lite)  
-    F-Lite is a 10B model trained exclusively on copyright-safe and SFW content, trained on internal dataset comprising approximately 80 million copyright-safe images  
+    *note* 1.3B model is a bit too small for good results and 14B is very large at 78GB even without second-stage so aggressive quantization and offloading are recommended  
+  - [FreePix F-Lite](https://huggingface.co/Freepik/F-Lite) in *7B, 10B and Texture* variants  
+    F-Lite is a 7B/10B model trained exclusively on copyright-safe and SFW content, trained on internal dataset comprising approximately 80 million copyright-safe images  
     available via *networks -> models -> reference*  
   - [Bria 3.2](https://huggingface.co/briaai/BRIA-3.2)  
     Bria is a smaller 4B parameter model built entirely on licensed data and safe for commercial use  
     *note*: this is a gated model, you need to [accept terms](https://huggingface.co/briaai/BRIA-3.2) and set your [huggingface token](https://vladmandic.github.io/sdnext-docs/Gated/)  
     available via *networks -> models -> reference*  
+  - [bigASP 2.5](https://civitai.com/models/1789765)  
+    bigASP is an experimental SDXL finetune using Flow matching method  
+    load as usual, and leave sampler set to *Default*  
+    or you can use following samplers: *UniPC, DPM, DEIS, SA*  
+    required sampler settings: *prediction-method=flow-prediction*, *sigma-method=flowmatch*  
+    recommended sampler settings: *flow-shift=1.0*  
   - [LBM: Latent Bridge Matching](https://github.com/gojasper/LBM)  
     very fast automatic image background replacement methods with relightning!  
     *simple*: automatic background replacement using [BiRefNet](https://github.com/ZhengPeng7/BiRefNet)  
@@ -55,6 +75,8 @@ For details, see [ChangeLog](https://github.com/vladmandic/automatic/blob/master
     with optional composite blending  
     available in *img2img or control -> scripts*  
   - add **FLUX.1-Kontext-Dev** inpaint workflow  
+  - add **FLUX.1-Kontext-Dev** **Nunchaku** support  
+    *note*: FLUX.1 Kontext is about 2-3x faster with Nunchaku vs standard execution!  
   - support **FLUX.1** all-in-one safetensors  
   - support for [Google Gemma 3n](https://huggingface.co/google/gemma-3n-E4B-it) E2B and E4B LLM/VLM models  
     available in **prompt enhance** and process **captioning**  
@@ -121,9 +143,13 @@ For details, see [ChangeLog](https://github.com/vladmandic/automatic/blob/master
     see [docs](https://vladmandic.github.io/sdnext-docs/Detailer/) for more information  
   - **Detailer** add option to merge multiple results from each detailer model  
     for example, hands model can result in two hands each being processed separately or both hands can be merged into one composite job  
+  - **Control** auto-update width/height on image upload  
+  - **Control** auto-determine image save path depending on operations performed  
+  - autodetect **V-prediction** models and override default sampler prediction type as needed  
 - **SDNQ**  
   - use inference context during quantization  
   - use static compile  
+  - rename quantization type for text encoders `default` option to `Same as model`  
 - **API**  
   - add `/sdapi/v1/lock-checkpoint` endpoint that can be used to lock/unlock model changes  
     if model is locked, it cannot be changed using normal load or unload methods  
@@ -148,9 +174,12 @@ For details, see [ChangeLog](https://github.com/vladmandic/automatic/blob/master
   - fix prompt encoding if prompts within batch have different segment counts  
   - fix detailer min/max size  
   - fix loopback script  
+  - fix networks tags display  
+  - fix yolo refresh models  
   - cleanup control infotext  
   - allow upscaling with models that have implicit VAE processing  
   - framepack improve offloading  
+  - improve prompt parser tokenizer loader  
   - improve scripts error handling  
   - improve infotext param parsing  
   - improve extensions ui search  
@@ -160,6 +189,7 @@ For details, see [ChangeLog](https://github.com/vladmandic/automatic/blob/master
   - lock directml torch to `torch-directml==0.2.4.dev240913`  
   - lock directml transformers to `transformers==4.52.4`  
   - improve install of `sentencepiece` tokenizer  
+  - add int8 matmul fallback for ipex with onednn qlinear  
 - **Refactoring**  
   *note*: none of the removals result in loss-of-functionality since all those features are already re-implemented  
   goal here is to remove legacy code, code duplication and reduce code complexity  
