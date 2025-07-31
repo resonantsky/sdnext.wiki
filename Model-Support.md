@@ -8,10 +8,10 @@ See [models overview](Models) for details on each model, including their archite
 - [StabilityAI Stable Video Diffusion](https://huggingface.co/stabilityai/stable-video-diffusion-img2vid) Base, XT 1.0, XT 1.1  
 - [StabilityAI Stable Cascade](https://github.com/Stability-AI/StableCascade) Full and Lite  
 - [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Dev and Schnell  
-- [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Fill  
+- [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Fill and Depth  
 - [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Kontext-Dev  
 - [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Krea-Dev  
-- [lodestones Chroma](https://huggingface.co/lodestones/Chroma)  
+- [lodestones Chroma](https://huggingface.co/lodestones/Chroma) Standard, Detail Calibrated and Flash  
 - [FreePix F-Lite](https://huggingface.co/Freepik/F-Lite)  
 - [NVLabs Sana](https://nvlabs.github.io/Sana/) 1.0 and 1.5  
 - [nVidia Cosmos-Predict2 T2I](https://research.nvidia.com/labs/dir/cosmos-predict2/) 2B and 14B  
