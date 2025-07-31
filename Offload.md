@@ -20,10 +20,10 @@ Balanced offload works differently than all other offloading methods as it perfo
  - Configure threshold in *Settings -> Models & Loading -> Balanced offload GPU high / low watermark*
 
 Balanced offloading default behavior is based on detected GPU memory:
-- **default**: offload=balanced, threshold min=0.2 max=0.6  
-- **<= 4gb/lowvram**: offload=sequential quantization=cpu  
-- **<= 12gb/medvram**: offload=balanced threshold min=0.0 vae-tiling=on  
-- **>= 24gb/highvram**: offload=balanced threshold max=0.8 never=clip-l,clip-g,vae  
+- **default**: offload=balanced gpu-min=0.2 gpu-max=0.6 gc-threshold=0.7  
+- **<= 4gb/lowvram**: offload=sequential quantization=cpu vae-tiling=on gc-threshold=0.0  
+- **<= 12gb/medvram**: offload=balanced gpu-min=0.0 vae-tiling=on  
+- **>= 24gb/highvram**: offload=balanced gpu-max=0.8 never=clip-l,clip-g,vae  
 
 > [!WARNING]
 > Not compatible with *Optimum.Quanto* `qint` quantization  

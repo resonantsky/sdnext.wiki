@@ -14,6 +14,7 @@ List of popular text-to-image generative models with their respective parameters
 | StabilityAI | Stable Cascade | Lite | 4.97GB | Multi-stage UNet | 0.7B + 1.0B | CLiP ViT-G | 0.69B | 42x VQE | |
 | Black Forest Labs | Flux | 1 Dev/Schnell| 32.93GB | MMDiT | 11.9B | CLiP ViT-L + T5-XXL | 0.12B + 4.76B | 16ch VAE | |
 | Black Forest Labs | Flux | 1 Kontext-Dev| 32.93GB | MMDiT | 11.9B | CLiP ViT-L + T5-XXL | 0.12B + 4.76B | 16ch VAE | |
+| Black Forest Labs | Flux | 1 Krea-Dev| 32.93GB | MMDiT | 11.9B | CLiP ViT-L + T5-XXL | 0.12B + 4.76B | 16ch VAE | |
 | lodestones | Chroma | 36 | 26.84GB | MMDiT | 8.9B | CLiP ViT-L + T5-XXL | 0.12B + 4.76B | 16ch VAE | |
 | Ostris | Flex | 1 Alpha| 25.65GB | MMDiT | 4.0B | CLiP ViT-L + T5-XXL | 0.12B + 2.95B | 16ch VAE | |
 | FreePix | F-Lite | | 19.81GB | MMDiT | 9.8B | T5-XXL | 2.95B | 16ch VAE | |
