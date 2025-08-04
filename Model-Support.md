@@ -43,3 +43,4 @@ See [models overview](Models) for details on each model, including their archite
 - [HiDream-I1](https://huggingface.co/HiDream-ai/HiDream-I1-Full) *Full, Dev, Fast*  
 - [Wan 2.1](https://wan.video/) 1.3B and 14B T2V models for T2I workflows  
 - [Bria 3.2](https://huggingface.co/briaai/BRIA-3.2)  
+- [Qwen-Image](https://qwenlm.github.io/blog/qwen-image/)  

@@ -55,6 +55,7 @@ List of popular text-to-image generative models with their respective parameters
 | Wan-AI | WAN | 2.1 1.3B | 27.72GB | MMDiT | 1.42xB | UMT5-XXL | 5.68B | 16ch VAE | |
 | Wan-AI | WAN | 2.1 14B | 78.52GB | MMDiT | B | UMT5-XXL | 14.28B | 16ch VAE | |
 | Bria | Bria | 3.2 | 18.66GB | MMDiT | 3.78B | T5-XXL | 4.76B | 16ch VAE | |
+| Qwen | Qwen-Image | N/A | 56.10GB | MMDiT | 20.43B | QWen-2.5 | 8.29B | | |
 
 ## Notes
 
