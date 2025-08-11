@@ -52,7 +52,7 @@ List of popular text-to-image generative models with their respective parameters
 | MeissonFlow | Meissonic | N/A | 3.64GB | DiT | 1.18B | CLiP ViT-H | 0.35B | VQ | |
 | VectorSpaceLab | OmniGen | v1 | 15.47GB | Transformer | 3.76B | Phi-3 | 0 | VAE | |
 | VectorSpaceLab | OmniGen | v2 | 30.50GB | Transformer | 3.97B | Qwen-VL-2.5 | 3.75B | VAE | |
-| HiDream-AI | HiDream | I2 Fast/Dev/Full | 42.71 GB + 15.69 | MMDiT | 17.10B | CLiP ViT-L + ViT+G + T5-XXL + LLama-3.1-8B | 0.12B + 0.69B + 2.95B + 4.54B | 16ch VAE | |
+| HiDream-AI | HiDream | I1 Fast/Dev/Full | 42.71 GB + 15.69 | MMDiT | 17.10B | CLiP ViT-L + ViT+G + T5-XXL + LLama-3.1-8B | 0.12B + 0.69B + 2.95B + 4.54B | 16ch VAE | |
 | Wan-AI | WAN | 2.1 1.3B | 27.72GB | MMDiT | 1.42xB | UMT5-XXL | 5.68B | 16ch VAE | |
 | Wan-AI | WAN | 2.1 14B | 78.52GB | MMDiT | B | UMT5-XXL | 14.28B | 16ch VAE | |
 | Bria | Bria | 3.2 | 18.66GB | MMDiT | 3.78B | T5-XXL | 4.76B | 16ch VAE | |
