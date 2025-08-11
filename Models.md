@@ -18,7 +18,7 @@ List of popular text-to-image generative models with their respective parameters
 | lodestones | Chroma | 36 | 26.84GB | MMDiT | 8.9B | CLiP ViT-L + T5-XXL | 0.12B + 4.76B | 16ch VAE | |
 | Ostris | Flex | 1 Alpha| 25.65GB | MMDiT | 8.16B | CLiP ViT-L + T5-XXL | 0.12B + 2.95B | 16ch VAE | |
 | Ostris | Flex | 2 Preview| 25.65GB | MMDiT | 8.16B | CLiP ViT-L + T5-XXL | 0.12B + 2.95B | 16ch VAE | |
-| FreePix | F-Lite | | 19.81GB | MMDiT | 9.8B | T5-XXL | 2.95B | 16ch VAE | |
+| FreePik | F-Lite | | 19.81GB | MMDiT | 9.8B | T5-XXL | 2.95B | 16ch VAE | |
 | NVLabs | Sana | 1.5 1.6B | 9.49GB | MMDiT | 1.60B | Gemma2 | 2.61B | DC-AE | |
 | NVLabs | Sana | 1.5 4.8B | 15.58GB | MMDiT | 4.72B | Gemma2 | 2.61B | DC-AE | |
 | NVLabs | Sana | 1.0 1600M | 12.63GB | MMDiT | 1.60B | Gemma2 | 2.61B | DC-AE | |
