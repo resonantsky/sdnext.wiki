@@ -42,7 +42,7 @@ If you make changes to `Dockerfile` or update **SD.Next**, you will need to rebu
 
 SD.Next docker template is based on [official base image](https://hub.docker.com/r/pytorch/pytorch/tags) with `python==3.11.11`, `torch==2.8.0` and `cuda==12.8`  
 Base image `pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime` is 3.99GB  
-And full **SD.Next** resulting image is ~8.4GB and contains all required dependencies  
+And full **SD.Next** resulting image is ~11.0GB and contains all required dependencies  
 
 ```shell
 SD_FOLDER=/home/sdnext # path to sdnext home folder
