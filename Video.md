@@ -33,36 +33,36 @@ SD.Next supports following models out-of-the-box:
 
 ### Reference list
 
-| Engine | Model | Type | Size | Optimal Resolution | Default Sampler | Reference Values | Special Notes |
-|---|---|---|---|---|---|---|---|
-| Hunyuan | HunyuanVideo | T2V | 40.9GB | 1280x720 | Euler FlowMatch | Frames:129 CFG:6.0 Steps:50 | |
-| Hunyuan | HunyuanVideo | I2V | 59.2GB | 1280x720 | Euler FlowMatch | Frames:129 CFG:1.0 Steps:50 | |
-| HunyuanVideo | FramePack | T2V/I2V/FLF2V | 25.0GB+15GB | 608x640 | UniPC FlowMatch | Frames:73 Steps:25 | |  
-| Hunyuan | FastHunyuan | T2V | 25.0GB+15GB | 1280x720 | Euler FlowMatch | Frames:125 CFG:6.0 True:1.0 Shift:17 Steps:6 | |
-| Hunyuan | SkyReels | T2V | 25.0GB+15GB | 960x544 | Euler FlowMatch | Frames:97 CFG:1.0 True:6.0 Steps:50 | |
-| Hunyuan | SkyReels | I2V | 25.0GB+15GB| 960x544 | Euler FlowMatch | Frames:97 CFG:1.0 True:6.0 Steps:50 | |
-| WAN21 | WAN 2.1 1.3B | T2V | 28.2GB | 832x480 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
-| WAN21 | WAN 2.1 14B | T2V | 78.1GB | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
-| WAN21 | WAN 2.1 14B 480p | I2V | | 832x480 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
-| WAN21 | WAN 2.1 14B 720p | I2V | | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
-| WAN21 | WAN 2.1 14B 720p | FLF2V | | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | |
-| LTXVideo | LTXVideo 0.9.0 | T2V |  | 704x480 | Euler FlowMatch | Frames:161 Steps:50 | |
-| LTXVideo | LTXVideo 0.9.0 | I2V |  | 704x480 | Euler FlowMatch | Frames:161 Steps:50 | |
-| LTXVideo | LTXVideo 0.9.1 | T2V | 24.1GB | 704x512 | Euler FlowMatch | Frames:161 CFG:3 Steps:50 | |
-| LTXVideo | LTXVideo 0.9.1 | I2V | 24.1GB | 704x512 | Euler FlowMatch | Frames:161 CFG:3 Steps:50 | |
-| LTXVideo | LTXVideo 0.9.5 | T2V | 24.8GB | 768x512 | Euler FlowMatch | Frames:161 Steps:40 | |
-| LTXVideo | LTXVideo 0.9.5 | I2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:40 | |
-| LTXVideo | LTXVideo 0.9.6 2B | T2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:50 | |
-| LTXVideo | LTXVideo 0.9.6 2B Distilled | T2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:8 | |
-| LTXVideo | LTXVideo 0.9.7 13B | T2V/I2V/V2V | 46.3GB | 768x512 | Euler FlowMatch | Frames:161 Steps:50 | |
-| CogVideoX | CogVideoX 1.0 2B | T2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | |
-| CogVideoX | CogVideoX 1.0 5B | T2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | |
-| CogVideoX | CogVideoX 1.0 5B | I2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | |
-| CogVideoX | CogVideoX 1.5 5B | T2V | 30.3GB | 1360x768 | Cog DDIM | Frames:81 CFG:6.0 Steps:50 | Issue: blank output |
-| CogVideoX | CogVideoX 1.5 5B | I2V | | 1360x768 | Cog DDIM | Frames:81 CFG:6.0 Steps:50| Issue: blank output |
-| Allegro | Allegro | T2V | 24.7GB | 1280x720 | Euler a | Frames:88 CFG:7.5 Steps=100 | Issue: blank output |
-| Mochi | Mochi1 | T2V | 23.4GB | 512x512 | Euler FlowMatch | Frames:16 CFG:7.5 Steps:50 | |
-| Latte | Latte1 | T2V | 23.4GB | 512x512 | DDIM | Frames:16 CFG:7.5 Steps:50 | |
+| Engine | Model | Type | Size | Optimal Resolution | Default Sampler | Reference Values | Special Notes | License |
+|---|---|---|---|---|---|---|---|---|
+| Hunyuan | [HunyuanVideo](https://huggingface.co/tencent/HunyuanVideo) | T2V | 40.9GB | 1280x720 | Euler FlowMatch | Frames:129 CFG:6.0 Steps:50 | | [Proprietary](https://huggingface.co/tencent/HunyuanVideo/blob/main/LICENSE) |
+| Hunyuan | [HunyuanVideo](https://huggingface.co/tencent/HunyuanVideo-I2V) | I2V | 59.2GB | 1280x720 | Euler FlowMatch | Frames:129 CFG:1.0 Steps:50 | | [Proprietary](https://huggingface.co/tencent/HunyuanVideo-I2V/blob/main/LICENSE) |
+| HunyuanVideo | FramePack | T2V/I2V/FLF2V | 25.0GB+15GB | 608x640 | UniPC FlowMatch | Frames:73 Steps:25 | | |
+| Hunyuan | FastHunyuan | T2V | 25.0GB+15GB | 1280x720 | Euler FlowMatch | Frames:125 CFG:6.0 True:1.0 Shift:17 Steps:6 | | |
+| Hunyuan | SkyReels | T2V | 25.0GB+15GB | 960x544 | Euler FlowMatch | Frames:97 CFG:1.0 True:6.0 Steps:50 | | |
+| Hunyuan | SkyReels | I2V | 25.0GB+15GB| 960x544 | Euler FlowMatch | Frames:97 CFG:1.0 True:6.0 Steps:50 | | |
+| WAN21 | [WAN 2.1 1.3B](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B) | T2V | 28.2GB | 832x480 | UniPC | Frames:81 CFG:5.0 Steps:50 | | Apache 2.0 |
+| WAN21 | [WAN 2.1 14B](https://huggingface.co/Wan-AI/Wan2.1-T2V-14B) | T2V | 78.1GB | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | | Apache 2.0 |
+| WAN21 | [WAN 2.1 14B 480p](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P) | I2V | | 832x480 | UniPC | Frames:81 CFG:5.0 Steps:50 | | Apache 2.0 |
+| WAN21 | [WAN 2.1 14B 720p](https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-720P) | I2V | | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | | Apache 2.0 |
+| WAN21 | [WAN 2.1 14B 720p](https://huggingface.co/Wan-AI/Wan2.1-FLF2V-14B-720P) | FLF2V | | 1280x720 | UniPC | Frames:81 CFG:5.0 Steps:50 | | Apache 2.0 |
+| LTXVideo | [LTXVideo 0.9.0](https://huggingface.co/Lightricks/LTX-Video) | T2V |  | 704x480 | Euler FlowMatch | Frames:161 Steps:50 | | [Proprietary](https://huggingface.co/Lightricks/LTX-Video/blob/main/ltx-video-2b-v0.9.license.txt) |
+| LTXVideo | [LTXVideo 0.9.0](https://huggingface.co/Lightricks/LTX-Video) | I2V |  | 704x480 | Euler FlowMatch | Frames:161 Steps:50 | | [Proprietary](https://huggingface.co/Lightricks/LTX-Video/blob/main/ltx-video-2b-v0.9.license.txt) |
+| LTXVideo | [LTXVideo 0.9.1](https://huggingface.co/Lightricks/LTX-Video) | T2V | 24.1GB | 704x512 | Euler FlowMatch | Frames:161 CFG:3 Steps:50 | | [Proprietary](https://huggingface.co/Lightricks/LTX-Video/blob/main/ltx-video-2b-v0.9.1.license.txt) |
+| LTXVideo | [LTXVideo 0.9.1](https://huggingface.co/Lightricks/LTX-Video) | I2V | 24.1GB | 704x512 | Euler FlowMatch | Frames:161 CFG:3 Steps:50 | | [Proprietary](https://huggingface.co/Lightricks/LTX-Video/blob/main/ltx-video-2b-v0.9.1.license.txt) |
+| LTXVideo | [LTXVideo 0.9.5](https://huggingface.co/Lightricks/LTX-Video) | T2V | 24.8GB | 768x512 | Euler FlowMatch | Frames:161 Steps:40 | | [Proprietary](https://huggingface.co/Lightricks/LTX-Video/blob/main/ltx-video-2b-v0.9.5.license.txt) |
+| LTXVideo | [LTXVideo 0.9.5](https://huggingface.co/Lightricks/LTX-Video) | I2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:40 | | [Proprietary](https://huggingface.co/Lightricks/LTX-Video/blob/main/ltx-video-2b-v0.9.5.license.txt) |
+| LTXVideo | [LTXVideo 0.9.6 2B](https://huggingface.co/Lightricks/LTX-Video) | T2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:50 | | [Proprietary](https://huggingface.co/Lightricks/LTX-Video/blob/main/LTX-Video-Open-Weights-License-0.X.txt) |
+| LTXVideo | [LTXVideo 0.9.6 2B Distilled](https://huggingface.co/Lightricks/LTX-Video) | T2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:8 | | [Proprietary](https://huggingface.co/Lightricks/LTX-Video/blob/main/LTX-Video-Open-Weights-License-0.X.txt) |
+| LTXVideo | [LTXVideo 0.9.7 13B](https://huggingface.co/Lightricks/LTX-Video) | T2V/I2V/V2V | 46.3GB | 768x512 | Euler FlowMatch | Frames:161 Steps:50 | | [Proprietary](https://huggingface.co/Lightricks/LTX-Video/blob/main/LTX-Video-Open-Weights-License-0.X.txt) |
+| CogVideoX | [CogVideoX 1.0 2B](https://huggingface.co/zai-org/CogVideoX-2b) | T2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | | Apache 2.0 |
+| CogVideoX | [CogVideoX 1.0 5B](https://huggingface.co/zai-org/CogVideoX-5b) | T2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | | [Proprietary](https://huggingface.co/zai-org/CogVideoX-5b/blob/main/LICENSE) |
+| CogVideoX | [CogVideoX 1.0 5B](https://huggingface.co/zai-org/CogVideoX-5b-I2V) | I2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | | [Proprietary](https://huggingface.co/zai-org/CogVideoX-5b-I2V/blob/main/LICENSE) |
+| CogVideoX | [CogVideoX 1.5 5B](https://huggingface.co/zai-org/CogVideoX1.5-5B) | T2V | 30.3GB | 1360x768 | Cog DDIM | Frames:81 CFG:6.0 Steps:50 | Issue: blank output | [Proprietary](https://huggingface.co/zai-org/CogVideoX1.5-5B/blob/main/LICENSE) |
+| CogVideoX | [CogVideoX 1.5 5B](https://huggingface.co/zai-org/CogVideoX1.5-5B-I2V) | I2V | | 1360x768 | Cog DDIM | Frames:81 CFG:6.0 Steps:50| Issue: blank output | [Proprietary](https://huggingface.co/zai-org/CogVideoX-5b-I2V/blob/main/LICENSE) |
+| Allegro | [Allegro](https://huggingface.co/rhymes-ai/Allegro) | T2V | 24.7GB | 1280x720 | Euler a | Frames:88 CFG:7.5 Steps=100 | Issue: blank output | Apache 2.0 |
+| Mochi | [Mochi1](https://huggingface.co/genmo/mochi-1-preview) | T2V | 23.4GB | 512x512 | Euler FlowMatch | Frames:16 CFG:7.5 Steps:50 | | Apache 2.0 |
+| Latte | [Latte1](https://huggingface.co/maxin-cn/Latte-1) | T2V | 23.4GB | 512x512 | DDIM | Frames:16 CFG:7.5 Steps:50 | | Apache 2.0 |
 
 > [!TIP]
 > Each model may require specific resolution or parameters to produce quality results  
