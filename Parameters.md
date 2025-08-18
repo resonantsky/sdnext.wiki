@@ -119,7 +119,7 @@ Controls the models and methods used to interpret the text prompt.
 
 | Parameter | Type | Default | Details / Syntax | Description | UI Label |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `clip_skip` | `int` | `1` | `Range: 1 to 12` <br> `Syntax: clip_skip: 2` | Skip last N layers of CLIP model. Only affects models which use CLIP as their Text Encoder. Values 1 or 2 used with SD1.5, should be left at default 1 with SDXL and other models. More here: [Clip skip](#clip-skip) | Clip skip |
+| `clip_skip` | `int` | `1` | `Range: 1 to 12` <br> `Syntax: clip_skip: 2` | Skip last N layers of CLIP model. Only affects models which use CLIP as their Text Encoder. Values 1 or 2 used with SD1.5, should be left at default 1 with SDXL and other models. More here: [CLiP skip in detail](CLiP-Skip) | Clip skip |
 | `clip_skip_enabled` | `bool` | `False` | `Values: True, False` | Enables the `clip_skip` parameter, which skips final layers of the CLIP model. | |
 | `sd_text_encoder` | `str` | `'Default'` | `Values: List of available Text Encoder models.` | Specifies a custom Text Encoder model instead of the one packaged with the base model. | text encoder model |
 | `prompt_attention` | `str` | `"native"` | `Values: "native", "compel", "xhinker", "a1111", "fixed"` | Selects the parser for handling prompt weighting and attention syntax. | prompt processor |
@@ -275,10 +275,6 @@ These settings control postprocessing operations that run after the main image g
 | `frames` | `int` | `1` | `Values: 1 or higher` <br> `Syntax: frames: 30` | Number of video frames to generate. More frames = longer video but longer generation time. | frames |
 | `scheduler_shift`| `float` | `0.0` | `Syntax: scheduler_shift: 0.5` | Shift scheduler timing for animation effects. Creates motion and transformation effects between frames. | sampler shift |
 | `vae_tile_frames`| `int` | `0` | `Syntax: vae_tile_frames: 8` | Number of frames to tile in VAE for memory efficiency. Helps process longer videos on limited GPU memory. | tile frames |
-
-## Clip skip
-
-TODO
 
 ## Resize modes
 
