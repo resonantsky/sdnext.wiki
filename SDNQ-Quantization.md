@@ -139,6 +139,13 @@ Symetric quants can store negative and positive values meaning they don't have e
 Same as `Quantization type` but for the Text Encoders.  
 `default` option will use the same type as `Quantization type`.  
 
+### Modules to not convert
+
+A comma separated list of module names to skip quantization.  
+Modules listed in this option will not be quantized and will be kept in full precision.  
+An example list: `transformer_blocks.0.img_mod.1.weight, transformer_blocks.0.*, img_in`  
+Default is empty.  
+
 ### Group size
 
 Used to decide how many elements of a tensor will share the same quantization group.  
