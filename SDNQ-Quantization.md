@@ -153,6 +153,7 @@ A JSON dictionary of quantization types and module names list used to quantize t
 Quantization types can be any valid quantization type supported by SDNQ or it can also be `minimum_Xbit`.  
 `minimum_Xbit` will quantize the specified modules into the specifed bit if the main quantization dtype has less precision.  
 For example, `minimum_6bit` will quantize the specified modules to `int6` if you are using `int5` or below but won't do anything if you are using `int6` or above.  
+Default is empty.  
 
 An example dict:  
 ```json
