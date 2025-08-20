@@ -146,6 +146,22 @@ Modules listed in this option will not be quantized and will be kept in full pre
 An example list: `transformer_blocks.0.img_mod.1.weight, transformer_blocks.0.*, img_in`  
 Default is empty.  
 
+### Modules dtype dict
+
+A JSON dictionary of quantization types and module names list used to quantize the model with mixed quantization types.  
+
+Quantization types can be any valid quantization type supported by SDNQ or it can also be `minimum_Xbit`.  
+`minimum_Xbit` will quantize the specified modules into the specifed bit if the main quantization dtype has less precision.  
+For example, `minimum_6bit` will quantize the specified modules to `int6` if you are using `int5` or below but won't do anything if you are using `int6` or above.  
+
+An example dict:  
+```json
+{
+"int8": ["transformer_blocks.0.img_mod.1.weight", "transformer_blocks.0.*"],
+"minimum_6bit": ["img_in"]
+}
+```
+
 ### Group size
 
 Used to decide how many elements of a tensor will share the same quantization group.  
