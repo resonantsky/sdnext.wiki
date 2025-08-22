@@ -8,9 +8,6 @@
 - [Schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell)  
   Open-weight, timestep-distilled from Dev variation, available under Apache2.0 license  
 
-Additionally [SD.Next](https://github.com/vladmandic/sdnext/) includes *pre-quantized* variations of **FLUX.1 Dev** variation: `qint8`, `qint4` and `nf4`  
-Pick variant that uses less memory as model in original form has very high requirements  
-
 ![screenshot-modernui-f1](https://github.com/user-attachments/assets/b509a280-8d3b-48b5-8525-363bad8c1ed2)
 
 > [!IMPORTANT]
