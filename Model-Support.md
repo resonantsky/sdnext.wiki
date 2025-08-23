@@ -12,14 +12,14 @@ See [models overview](Models) for details on each model, including their archite
 - [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Kontext-Dev  
 - [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Krea-Dev  
 - [lodestones Chroma](https://huggingface.co/lodestones/Chroma) Standard, Detail Calibrated and Flash  
-- [FreePik F-Lite](https://huggingface.co/Freepik/F-Lite)  
+- [FreePik F-Lite](https://huggingface.co/Freepik/F-Lite) Standard, Texture and 7B   
 - [NVLabs Sana](https://nvlabs.github.io/Sana/) 1.0 and 1.5  
 - [nVidia Cosmos-Predict2 T2I](https://research.nvidia.com/labs/dir/cosmos-predict2/) 2B and 14B  
-- [AuraFlow](https://huggingface.co/fal/AuraFlow)  
+- [AuraFlow](https://huggingface.co/fal/AuraFlow) 0.3 and 0.2  
 - [AlphaVLLM Lumina-Next-SFT](https://huggingface.co/Alpha-VLLM/Lumina-Next-SFT-diffusers)  
 - [AlphaVLLM Lumina 2](https://github.com/Alpha-VLLM/Lumina-Image-2.0)  
 - [Playground AI](https://huggingface.co/playgroundai/playground-v2-256px-base) v1, v2 256, v2 512, v2 1024 and latest v2.5
-- [Tencent HunyuanDiT](https://github.com/Tencent/HunyuanDiT)  
+- [Tencent HunyuanDiT](https://github.com/Tencent/HunyuanDiT) 1.2 and 1.1  
 - [OmniGen](https://arxiv.org/pdf/2409.11340)  
 - [Meissonic](https://github.com/viiika/Meissonic)  
 - [Kwai Kolors](https://huggingface.co/Kwai-Kolors/Kolors)  
@@ -42,5 +42,12 @@ See [models overview](Models) for details on each model, including their archite
 - [Hyper-SD](https://huggingface.co/ByteDance/Hyper-SD)  
 - [HiDream-I1](https://huggingface.co/HiDream-ai/HiDream-I1-Full) *Full, Dev, Fast*  
 - [Wan 2.1](https://wan.video/) 1.3B and 14B T2V models for T2I workflows  
+- [Wan 2.2](https://wan.video/) 5B and A14B T2V models for T2I workflows  
 - [Bria 3.2](https://huggingface.co/briaai/BRIA-3.2)  
 - [Qwen-Image](https://qwenlm.github.io/blog/qwen-image/)  
+- [Qwen-Image-Edit](https://qwenlm.github.io/blog/qwen-image-edit/)  
+
+## Notes
+
+- HunyuanDit models requires explicit `float16` precision  
+  *set in settings -> compute settings -> model precision -> fp16*  
