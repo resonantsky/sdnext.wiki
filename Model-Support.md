@@ -27,7 +27,7 @@ See [models overview](Models) for details on each model, including their archite
 - [CogView 3+](https://huggingface.co/THUDM/CogView3-Plus-3B)  
 - [LCM: Latent Consistency Models](https://github.com/openai/consistency_models)  
 - [aMUSEd](https://huggingface.co/amused/amused-256) 256 and 512  
-- [Segmind Vega](https://huggingface.co/segmind/Segmind-Vega), [Segmind SSD-1B](https://huggingface.co/segmind/SSD-1B), [Segmind SegMoE]  (https://github.com/segmind/segmoe) *SD and SD-XL*, [Segmind SD Distilled](https://huggingface.co/blog/sd_distillation) *(all variants)*  
+- [Segmind Vega](https://huggingface.co/segmind/Segmind-Vega), [Segmind SSD-1B](https://huggingface.co/segmind/SSD-1B), [Segmind SegMoE](https://github.com/segmind/segmoe) *SD and SD-XL*, [Segmind SD Distilled](https://huggingface.co/blog/sd_distillation) *(all variants)*  
 - [Kandinsky](https://github.com/ai-forever/Kandinsky-2) 2.1, 2.2, 3.0  
 - [PixArt-α XL 2](https://github.com/PixArt-alpha/PixArt-alpha) Medium and Large
 - [PixArt-Σ](https://github.com/PixArt-alpha/PixArt-sigma)  
@@ -47,7 +47,9 @@ See [models overview](Models) for details on each model, including their archite
 - [Qwen-Image](https://qwenlm.github.io/blog/qwen-image/)  
 - [Qwen-Image-Edit](https://qwenlm.github.io/blog/qwen-image-edit/)  
 
-## Notes
+## Support Notes
 
-- HunyuanDit models requires explicit `float16` precision  
+- **HunyuanDit** models requires explicit `float16` precision  
   *set in settings -> compute settings -> model precision -> fp16*  
+- **aMUSEd** models require explicit noise generator device to be unset  
+  *set in settings -> compute settings -> generator device -> unset*  
