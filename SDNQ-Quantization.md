@@ -2,6 +2,7 @@
 
 SD.Next Quantization provides full cross-platform quantization to reduce memory usage and increase performance for any device.  
 
+
 ## Usage
 
 1. Go into `Settings -> Quantization Settings`  
@@ -9,6 +10,7 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
    *Model, TE and LLM* are the main targets for most use cases  
 3. If model is already loaded, reload the model  
    Once quantization options are set, they will be applied to any model loaded after that  
+
 
 ## Features
 
@@ -27,6 +29,7 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 
 Benchmarks are available in the [Quantization Wiki](Quantization#benchmarks).
 
+
 ## Recommended Options  
 
 * `Dequantize using torch.compile`  
@@ -38,6 +41,7 @@ Benchmarks are available in the [Quantization Wiki](Quantization#benchmarks).
   You can use `INT6` or `INT5` with some quality loss and still benefit from Quantized MatMul  
   You can use `UINT4` or `UINT3` to save even more memory but Quantized MatMul will be ignored with them  
   `float8_e4m3fn` is another option for fast speed and high quality but `FP8` has slightly lower quality than `INT8`  
+
 
 ## Triton  
 
@@ -67,7 +71,9 @@ SDNQ will use Triton by default via torch.compile if Triton is available. You ca
   Windows might require additional installation of MSVC if it is not already installed and activated.  
   Installation steps are available in the [PyTorch Inductor Windows wiki](https://docs.pytorch.org/tutorials/prototype/inductor_windows.html)  
 
+
 ## Options
+
 
 ### Quantization enabled
 
@@ -85,6 +91,7 @@ Default is none.
 > VAE Upcast has to be set to false if you use the VAE option with FP16.  
 > If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/blob/main/sdxl_vae.safetensors).  
 
+
 ### Quantization mode
 
 Used to decide when the quantization step will happen on model load.  
@@ -95,6 +102,7 @@ Default is `auto`.
 - `Post` mode will quantize the model after the model is loaded into system RAM.  
 
 `Pre` mode is compatible with DiT and Video models like Flux but older UNet models like SDXL are only compatible with `post` mode.  
+
 
 ### Quantization type
 
@@ -134,10 +142,12 @@ Symetric quants can store negative and positive values meaning they don't have e
 - `float8_e4m3fnuz` uses float8_e4m3fnuz and has -240 to 240 range.  
 - `float8_e5m2fnuz` uses float8_e5m2fnuz and has -57344 to 57344 range.  
 
+
 ### Quantization type for Text Encoders
 
 Same as `Quantization type` but for the Text Encoders.  
 `default` option will use the same type as `Quantization type`.  
+
 
 ### Modules to not convert
 
@@ -145,6 +155,7 @@ A comma separated list of module names to skip quantization.
 Modules listed in this option will not be quantized and will be kept in full precision.  
 An example list: `transformer_blocks.0.img_mod.1.weight, transformer_blocks.0.*, img_in`  
 Default is empty.  
+
 
 ### Modules dtype dict
 
