@@ -163,6 +163,7 @@ An example dict:
 }
 ```
 
+
 ### Group size
 
 Used to decide how many elements of a tensor will share the same quantization group.  
@@ -172,6 +173,10 @@ Linear layers will use this formula to find the group size: `2 ** (2 + number_of
 Convolutions will use this formula to find the group size: `2 ** (1 + number_of_bits)`  
 Setting the group size to `-1` will disable grouping.  
 
+Using Quantized MatMul with FP8 quant types will disable group sizes.  
+Using Quantized Matmul with `int` and `uint` quant types will continue to use Group Sizes by default if the number of bits is less than 6.  
+
+
 ### Quantize convolutional layers
 
 Enabling this option will quantize convolutional layers in UNet models too.  
@@ -179,12 +184,14 @@ Has much better memory savings but lower quality.
 Convolutions will use `uint4` when using quants with less than 4 bits.  
 Disabled by default.  
 
+
 ### Dequantize using torch.compile
 
 Uses Triton via `torch.compile` on the dequantization step.  
 Has significantly higher performance.  
 This setting requires a full restart of the webui to apply.  
 Enabled by default if Triton is available.  
+
 
 ### Use Quantized MatMul
 
@@ -206,17 +213,18 @@ Disabled by default.
 - **Intel**  
   Intel supports INT8 with Alchemist (Arc A770) or newer GPUs but software support isn't ready yet.  
 
-Quantized INT8 MatMul is only compatible with symmetric `int` quant types.  
-Quantized FP8 MatMul is only compatible with `float8_e4m3fn` quant type on GPUs. CPUs and some GPUs can use the other FP8 types too.  
+Quantized INT8 MatMul is compatible with any `int` or `uint` quant type.  
+Quantized FP8 MatMul is only compatible with `float8_e4m3fn` quant type on most GPUs. CPUs and some GPUs can use the other FP8 types too.  
 
 Recommended quant type to use with this option is `int8` for quality and INT8 matmul tends to be faster than FP8. 
 Recommended quant type for FP8 matmul is `float8_e4m3fn` for quality and better hardware support.  
 
-Groups sizes will be disabled when Quantized MatMul is enabled.  
 
 ### Use Quantized MatMul with convolutional layers  
+
 Same as `Use Quantized MatMul` but for the convolutional layers with UNets like SDXL.  
 Disabled by default.  
+
 
 ### Quantize using GPU
 
@@ -229,6 +237,7 @@ If device map is set to `gpu`, model weights will be loaded directly into GPU an
 
 If `Model offload mode` is set to `none`, quantized model weights will be sent to the GPU after quantization and will stay in the GPU.  
 If `Model offload mode` is set to `model`, quantized model weights will be sent to the GPU after quantization and will be sent back to the CPU after the quantization of the current model part is over.  
+
 
 ### Dequantize using full precision
 
