@@ -118,8 +118,10 @@ Unsigned quants have the extra `u` added to the start of their name while the sy
 Unsigned (asymetric) types: `uint8`, `uint7`, `uint6`, `uint5`, `uint4`, `uint3`, `uint2` and `uint1`  
 Symetric types: `int8`, `int7`, `int6`, `int5`, `int4`, `int3`, `int2`, `float8_e4m3fn`, `float8_e5m2`, `float8_e4m3fnuz` and `float8_e5m2fnuz`  
 
-Unsigned quants uses unsigned integers, meaning they can't store negative values and will use another variable called zero point for this purpose.  
-Symetric quants can store negative and positive values meaning they don't have extra zero point value and they run faster than unsigned quants because of this.  
+Asymmetric quants uses unsigned integers, meaning they can't store negative values and will use another variable called zero point for this purpose.  
+Symmetric quants can store negative and positive values meaning they don't have extra zero point value and they run faster than unsigned quants because of this.  
+
+Quality difference between asymmetric and symmetric quantization is very small for 8 to 6 bits but you should use asymmetric methods below 5 bits.  
 
 - `int8` uses int8 and has -128 to 127 range.  
 - `int7` uses eight int7 values packed into seven uint8 values and has -64 to 63 range.  
@@ -226,7 +228,7 @@ Disabled by default.
 Quantized INT8 MatMul is compatible with any `int` or `uint` quant type.  
 Quantized FP8 MatMul is only compatible with `float8_e4m3fn` quant type on most GPUs. CPUs and some GPUs can use the other FP8 types too.  
 
-Recommended quant type to use with this option is `int8` for quality and INT8 matmul tends to be faster than FP8. 
+Recommended quant type to use with this option is `int8` for quality and INT8 matmul tends to be faster than FP8.  
 Recommended quant type for FP8 matmul is `float8_e4m3fn` for quality and better hardware support.  
 
 
