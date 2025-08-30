@@ -57,4 +57,7 @@ Using Ubuntu 24.04 and after executing 10 batches of 1024px images using SDXL mo
 | mimalloc | 6132 MB         | new contender |
 
 > [!NOTE]
-> Results will vary based on system and usage pattern
+> Results will vary based on system and usage pattern  
+> What matters is that memory allocator is can intelligently free up memory that is marked as available by SD.Next over time  
+> while maintaining low memory fragmentation and allowing low-latency allocations  
+> For example, when unloading LoRAs or switching models  
