@@ -38,9 +38,8 @@ Benchmarks are available in the [Quantization Wiki](Quantization#benchmarks).
   Recommended for much better performance if Triton is available on supported GPUs  
   Supported GPUs for quantized matmul are listed in the [Use Quantized MatMul section](SDNQ-Quantization#use-quantized-matmul).  
 * Recommended quantization dtype is `INT8` for its fast speed and almost no loss in quality  
-  You can use `INT6` or `INT5` with some quality loss and still benefit from Quantized MatMul  
-  You can use `UINT4` or `UINT3` to save even more memory but Quantized MatMul will be ignored with them  
-  `float8_e4m3fn` is another option for fast speed and high quality but `FP8` has slightly lower quality than `INT8`  
+  You can use `INT6` with little quality loss to save more memory and `UINT4` to save even more memory  
+  `float8_e4m3fn` is another option for fast speed and high quality but `FP8` has slightly lower quality and performance than `INT8`  
 
 
 ## Triton  
