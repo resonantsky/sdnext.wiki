@@ -29,7 +29,7 @@
 > Use reference models  
 > Use of reference models is recommended over manually downloaded models!  
 > Simply select it from *Networks -> Models -> Reference*  
-  and model will be auto-downloaded on first use  
+> and the model will be auto-downloaded on first use  
 
 > [!IMPORTANT]
 > Do not attempt to assemble a full model by loading all individual components  
