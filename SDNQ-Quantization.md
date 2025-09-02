@@ -240,7 +240,7 @@ Disabled by default.
 
 ### Quantize using GPU
 
-Enabling this option will use the GPU for the quantization calculations on model load.  
+Enabling this option will use the GPU for quantization calculations on model load.  
 Can be faster with weak CPUs but can also be slower because of the GPU to CPU communication overhead.  
 Enabled by default.  
 
