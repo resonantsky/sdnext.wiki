@@ -186,7 +186,7 @@ Convolutions will use this formula to find the group size: `2 ** (1 + number_of_
 Setting the group size to `-1` will disable grouping.  
 
 Using Quantized MatMul with FP8 quant types will disable group sizes.  
-Using Quantized Matmul with `int` and `uint` quant types will continue to use Group Sizes by default if the number of bits is less than 6.  
+Using Quantized Matmul with `int` or `uint` quant types will continue to use Group Sizes by default if the number of bits is less than 6.  
 
 
 ### Quantize convolutional layers
