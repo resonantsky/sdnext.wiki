@@ -102,8 +102,7 @@ T5 enhances text rendering and some details, but its otherwise very lightly used
 Loading lighter T5 will greatly decrease model resource usage, but may not be compatible with all offloading modes  
 
 > [!TIP]
-> To use **prompt attention** syntax with FLUX.1, set  
-*Settings -> Execution -> Prompt attention to **xhinker***
+> To use **prompt attention** syntax with FLUX.1, set *Settings -> Execution -> Prompt attention to **xhinker***
 
 *Example image with different encoder quantization options*  
 ![flux-encoder](https://github.com/user-attachments/assets/afdf6ead-a591-48ae-9eef-f2dd778a645f)
@@ -115,8 +114,7 @@ There are no alternative VAE models released, so this setting is mostly for futu
 
 > [!TIP]
 > To enable **image previews** during generate, set *Settings -> Live Preview -> Method to **TAESD***  
-
-To further speed up generation, you can disable "full quality" which triggers use of TAESD instead of full VAE to decode final image  
+> To further speed up generation, you can disable "full quality" which triggers use of TAESD instead of full VAE to decode final image  
 
 ### Scheduler
 
