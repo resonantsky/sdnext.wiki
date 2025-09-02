@@ -34,7 +34,7 @@ To enable Nunchaku support, set appropriate quantization options in *Settings ->
 At the moment, Nunchaku supports following models:  
 - **FLUX.1** both *Dev* and *Schnell* variants  
 - **SANA** *1.0-1600M* variant  
-- **Qwen Image**  
+- **Qwen Image** *original* and *lightning* variants  
 - **T5** *XXL* variant text-encoder  
   as used by SD35, FLUX.1, HiDream models  
 
