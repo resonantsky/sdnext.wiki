@@ -153,7 +153,8 @@ venv\scripts\python -m pip install --upgrade setuptools
 venv\scripts\python -m pip install --upgrade path/to/downloaded/triton.whl
 ```
 
-※ Developer PowerShell for Visual Studio (or Prompt) will be needed to compile kernel using triton.
+> [!IMPORTANT]
+> Developer PowerShell for Visual Studio (or Prompt) will be needed to compile kernel using triton.
 
 #### Flash Attention 2
 
