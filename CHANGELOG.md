@@ -1,5 +1,395 @@
 # Change Log for SD.Next
 
+## Update for 2025-09-22
+
+- **Models**
+  - [WAN 2.2 14B VACE](https://huggingface.co/alibaba-pai/Wan2.2-VACE-Fun-A14B)  
+    available for *text-to-image* and *text-to-video* and *image-to-video* workflows  
+  - [Tencent FLUX.1 Dev SRPO](https://huggingface.co/tencent/SRPO)  
+    SRPO is trained by Tencent with specific technique: Directly Aligning the Full Diffusion Trajectory with Fine-Grained Human Preference  
+  - [Nunchaku SDXL](https://huggingface.co/nunchaku-tech/nunchaku-sdxl) and [Nunchaku SDXL Turbo](https://huggingface.co/nunchaku-tech/nunchaku-sdxl-turbo)  
+    impact of nunchaku engine on unet-based model such as sdxl is much less than on a dit-based models, but its still significantly faster than baseline  
+    note that nunchaku optimized and prequantized unet is replacement for base unet, so its only applicable to base models, not any of finetunes  
+    *how to use*: enable nunchaku in settings -> quantization and then load either sdxl-base or sdxl-base-turbo reference models  
+    *note*: sdxl support for nunchaku is not in released version of `nunchaku==1.0.0`, so you need to build [nunchaku](https://nunchaku.tech/docs/nunchaku/installation/installation.html) from source
+  - [Nunchaku Flux.1 PulID](https://nunchaku.tech/docs/nunchaku/python_api/nunchaku.pipeline.pipeline_flux_pulid.html)  
+    automatically enabled if loaded model is FLUX.1 with Nunchaku engine enabled and when PulID script is enabled  
+- **Offloading**
+  - improve offloading for pipelines with multiple stages such as *wan-2.2-14b*  
+  - add timers to measure onload/offload times during generate  
+  - experimental offloading using `torch.streams`  
+    enable in settings -> model offloading  
+  - new feature to specify which models types not to offload  
+    in *settings -> model offloading -> model types not to offload*  
+- **Extensions**
+  - **agent-scheduler** was a high-value built-in extension, but it has not been maintained for 1.5 years  
+    it also does not work with control and video tabs which are the core of sdnext nowadays  
+    so it has been removed from built-in extensions: manual installation is still possible  
+- **Other**
+  - server will note when restart is recommended due to package updates  
+  - **logging** enable `debug`, `docs` and `api-docs` by default  
+  - **ipex** simplify internal implementation  
+  - refactor to use new libraries  
+  - styles and wildcards now use same seed as main generate for reproducible results  
+  - **api** new endpoint POST `/sdapi/v1/civitai` to trigger civitai models metadata update  
+    accepts optional `page` parameter to search specific networks page  
+  - **reference models** additional example images, thanks @liutyi  
+  - **video** support for configurable multi-stage models such as WAN-2.2-14B  
+  - [cache-dit](https://github.com/vipshop/cache-dit)  
+    *experimental support*, enable in *settings -> pipeline modifers -> cache-dit*  
+- **Fixes**
+  - framepack: add explicit hf-login before framepack load  
+  - benchmark: remove forced sampler from system info benchmark  
+  - xyz-grid: fix xyz grid with random seeds  
+  - fix download for sd15/sdxl reference models  
+
+## Update for 2025-09-15
+
+### Highlights for 2025-09-15
+
+*What's new*? Big one is that we're (*finally*) switching the default UI to **ModernUI**, for both desktop and mobile use!  
+**StandardUI** is still available and can be selected in settings, but ModernUI is now the default for new installs  
+
+*What's else*? **Chroma** is in its final form, there are several new **Qwen-Image** variants and **Nunchaku** hit version 1.0!  
+Also, there are quite a few offloading improvements and many quality-of-life changes to UI and overal workflows  
+And check out new **history** tab in the right panel, it now shows visualization of entire processing timeline!  
+
+![Screenshot](https://github.com/user-attachments/assets/d6119a63-6ee5-4597-95f6-29ed0701d3b5)
+
+[ReadMe](https://github.com/vladmandic/automatic/blob/master/README.md) | [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md) | [Docs](https://vladmandic.github.io/sdnext-docs/) | [WiKi](https://github.com/vladmandic/automatic/wiki) | [Discord](https://discord.com/invite/sd-next-federal-batch-inspectors-1101998836328697867) | [Sponsor](https://github.com/sponsors/vladmandic)  
+
+### Details for 2025-09-15
+
+- **Models**
+  - **Chroma** final versions: [Chroma1-HD](https://huggingface.co/lodestones/Chroma1-HD), [Chroma1-Base](https://huggingface.co/lodestones/Chroma1-Base) and [Chroma1-Flash](https://huggingface.co/lodestones/Chroma1-Flash)  
+  - **Qwen-Image** [InstantX ControlNet Union](https://huggingface.co/InstantX/Qwen-Image-ControlNet-Union) support  
+    *note* qwen-image is already a very large model and controlnet adds 3.5GB on top of that so quantization and offloading are highly recommended!  
+  - [Qwen-Lightning-Edit](https://huggingface.co/vladmandic/Qwen-Lightning-Edit) and [Qwen-Image-Distill](https://huggingface.co/SahilCarterr/Qwen-Image-Distill-Full) variants  
+  - **Nuchaku** variants of [Qwen-Image-Lightning](https://huggingface.co/nunchaku-tech/nunchaku-qwen-image), [Qwen-Image-Edit](https://huggingface.co/nunchaku-tech/nunchaku-qwen-image-edit), [Nunchaku-Qwen-Image-Edit-Lightning](https://huggingface.co/nunchaku-tech/nunchaku-qwen-image-edit)
+  - **Nunchaku** variant of [Flux.1-Krea-Dev](https://huggingface.co/nunchaku-tech/nunchaku-flux.1-krea-dev)  
+    if you have a compatible nVidia GPU, Nunchaku is the fastest quantization & inference engine  
+  - [HunyuanDiT ControlNet](https://huggingface.co/Tencent-Hunyuan/HYDiT-ControlNet-v1.2) Canny, Depth, Pose  
+  - [KBlueLeaf/HDM-xut-340M-anime](https://huggingface.co/KBlueLeaf/HDM-xut-340M-anime)  
+    highly experimental: HDM *Home-made-Diffusion-Model* is a project to investigate specialized training recipe/scheme  
+    for pretraining T2I model at home based on super-light architecture  
+    *requires*: generator=cpu, dtype=float16, offload=none, both positive and negative prompts are required and must be long & detailed  
+  - [Apple FastVLM](https://huggingface.co/apple/FastVLM-0.5B) in 0.5B, 1.5B and 7B variants  
+    available in captioning tab  
+  - updated [SD.Next Model Samples Gallery](https://vladmandic.github.io/sd-samples/compare.html)  
+- **UI**
+  - default to **ModernUI**  
+    standard ui is still available via *settings -> user interface -> theme type*  
+  - mobile-friendly!  
+  - new **History** section in the right panel  
+    shows detailed job history plus timeline of the execution  
+  - make hints touch-friendly: hold touch to display hint  
+  - improved image scaling in img2img and control interfaces  
+  - add base model type to networks display, thanks @Artheriax  
+  - additional hints to ui, thanks @Artheriax  
+  - add video support to gallery, thanks @CalamitousFelicitousness  
+  - additional artwork for reference models in networks, thanks @liutyi  
+  - improve ui hints display  
+  - restyled all toolbuttons to be modernui native  
+  - reodered system settings  
+  - dynamic direction of dropdowns  
+  - improve process tab layout  
+  - improve detection of active tab  
+  - configurable horizontal vs vertical panel layout  
+    in settings -> user interface -> panel min width  
+    *example*: if panel width is less than specified value, layout switches to verical  
+  - configurable grid images size  
+    in *settings -> user interface -> grid image size*  
+  - gallery now includes reference model images  
+  - reference models now include indicator if they are *ready* or *need download*
+- **Offloading**
+  - **balanced**
+    - enable offload during pre-forward by default  
+    - improve offloading of models with multiple dits  
+    - improve offloading of models with impliciy vae processing  
+    - improve offloading of models with controlnet  
+    - more aggressive offloading of controlnets with lowvram flag  
+  - **group**
+    - new offloading method, using *type=leaf* works on a similar level as sequential offloading  
+      and can present siginificant savings on low-vram gpus, but comes at the higher performace cost  
+- **Quantization**
+  - option to specify models types not to quantize: *settings -> quantization*  
+    allows for having quantization enabled, but skipping specific model types that do not need it  
+    *example*: `sd, sdxl`  
+  - **sdnq**
+    - add quantized matmul support for all quantization types and group sizes  
+    - improve the performance of low bit quants  
+  - **nunchaku**: update to `nunchaku==1.0.0`  
+    *note*: nunchaku updated the repo which will trigger re-download of nunchaku models when first used  
+    nunchaku is currently available for: *Flux.1 Dev/Schnell/Kontext/Krea/Depth/Fill*, *Qwen-Image/Qwen-Lightning*, *SANA-1.6B*  
+  - **tensorrt**: new quantization engine from nvidia  
+    *experimental*: requires new pydantic package which *may* break other things, to enable start sdnext with `--new` flag  
+    *note*: this is model quantization only, no support for tensorRT inference yet  
+- **Other**
+  - refactor reuse-seed and add functionality to all tabs  
+  - refactor modernui js codebase  
+  - move zluda flash attenion to *Triton Flash attention* option  
+  - remove samplers filtering  
+  - allow both flow-matching and discrete samplers for sdxl models  
+  - cleanup command line parameters  
+  - add `--new` command line flag to enable testing of new packages without breaking existing installs  
+  - downgrade rocm to `torch==2.7.1`  
+  - set the minimum supported rocm version on linux to `rocm==6.0`  
+  - disallow `zluda` and `directml` on non-windows platforms  
+  - update openvino to `openvino==2025.3.0`  
+  - add deprecation warning for `python==3.9`  
+  - allow setting denoise strength to 0 in control/img2img  
+    this allows to run workflows which only refine or detail existing image without changing it   
+  - **Detailer** allow manually setting processing resolution  
+    *note*: this does not impact the actual image resolution, only the resolution at which detailer internally operates  
+- **Fixes**
+  - normalize path hanlding when deleting images  
+  - unified compile upscalers  
+  - fix OpenVINO with ControlNet  
+  - fix hidden model tags in networks display  
+  - fix networks reference models display on windows  
+  - fix handling of pre-quantized `flux` models  
+  - fix `wan` use correct pipeline for i2v models  
+  - fix `qwen-image` with hires  
+  - fix `omnigen-2` failure  
+  - fix `auraflow` quantization  
+  - fix `kandinsky-3` noise  
+  - fix `infiniteyou` pipeline offloading  
+  - fix `skyreels-v2` image-to-video  
+  - fix `flex2` img2img denoising strength  
+  - fix `flex2` contronet vs inpaint image selection, thanks @alerikaisattera  
+  - fix some use cases with access via reverse-proxy  
+  - fix segfault on startup with `rocm==6.4.3` and `torch==2.8`  
+  - fix wildcards folders traversal, thanks @dymil  
+  - fix zluda flash attention with enable_gqa  
+  - fix `wan a14b` quantization  
+  - fix reprocess workflow for control with hires  
+  - fix samplers set timesteps vs sigmas  
+  - fix `detailer` missing metadata  
+  - fix `infiniteyou` lora load with  
+
+## Update for 2025-08-20
+
+A quick service release with several important hotfixes, improved localization support and adding new **Qwen** model variants...
+
+[ReadMe](https://github.com/vladmandic/automatic/blob/master/README.md) | [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md) | [Docs](https://vladmandic.github.io/sdnext-docs/) | [WiKi](https://github.com/vladmandic/automatic/wiki) | [Discord](https://discord.com/invite/sd-next-federal-batch-inspectors-1101998836328697867)
+
+- **Models**
+  - [Qwen-Image-Edit](https://huggingface.co/Qwen/Qwen-Image-Edit)  
+    Image editing using natural language prompting, similar to `Flux.1-Kontext`, but based on larger 20B `Qwen-Image` model  
+  - [Nunchaku-Qwen-Image](https://huggingface.co/nunchaku-tech/nunchaku-qwen-image)  
+    if you have a compatible nVidia GPU, Nunchaku is the fastest quantization engine, currently available for Flux.1, SANA and Qwen-Image models  
+    *note*: release version of `nunchaku==0.3.2` does NOT include support, so you need to build [nunchaku](https://nunchaku.tech/docs/nunchaku/installation/installation.html) from source  
+- [SD.Next Model Samples Gallery](https://vladmandic.github.io/sd-samples/compare.html)  
+  - updated with new models  
+- **Features**  
+  - new *setting -> huggingface -> download method*  
+    default is `rust` as new `xet` is known to cause issues  
+  - support for `flux.1-kontext` lora  
+  - support for `qwen-image` lora  
+  - new *setting -> quantization -> modules dtype dict*  
+    used to manually override quant types per module  
+- **UI**  
+  - new artwork for reference models in networks  
+    thanks @liutyi  
+  - updated [localization](https://vladmandic.github.io/sdnext-docs/Locale/) for all 8 languages  
+  - localization support for ModernUI  
+  - single-click on locale rotates current locale  
+    double-click on locale resets locale to `en`  
+  - exclude ModernUI from list of extensions  
+    ModernUI is enabled in settings, not by manually enabling extension  
+- **Docs**  
+  - Models and Video pages updated with links to original model repos, model licenses and original release dates  
+    thanks @alerikaisattera  
+- **Fixes**  
+  - nunchaku use new download links and default to `0.3.2`  
+    nunchaku wheels: <https://huggingface.co/nunchaku-tech/nunchaku/tree/main>  
+  - fix OpenVINO with offloading  
+  - add explicit offload calls on prompt encode  
+  - error reporting on model load failure  
+  - fix torch version checks  
+  - remove extra cache clear  
+  - enable explicit sync calls for `rocm` on windows  
+  - note if restart-needed on initial startup import error  
+  - bypass diffusers-lora-fuse on quantized models  
+  - monkey-patch diffusers to use original weights shape when loading lora  
+  - guard against null prompt  
+  - install `hf_transfter` and `hf_xet` when needed  
+  - fix ui cropped network tags  
+  - enum reference models on startup  
+  - dont report errors if agent scheduler is disabled  
+
+## Update for 2025-08-15
+
+### Highlights for 2025-08-15
+
+New release two weeks after the last one and its a big one with over 150 commits!
+- Several new models: [Qwen-Image](https://qwenlm.github.io/blog/qwen-image/) (plus *Lightning* variant) and [FLUX.1-Krea-Dev](https://www.krea.ai/blog/flux-krea-open-source-release)  
+- Several updated models: [Chroma](https://huggingface.co/lodestones/Chroma), [SkyReels-V2](https://huggingface.co/Skywork/SkyReels-V2-DF-14B-720P-Diffusers), [Wan-VACE](https://huggingface.co/Wan-AI/Wan2.1-VACE-14B-diffusers), [HunyuanDiT](https://huggingface.co/Tencent-Hunyuan/HunyuanDiT-v1.2-Diffusers-Distilled)  
+- Plus continuing with major **UI** work with new embedded **Docs/Wiki** search, redesigned real-time **hints**, **wildcards** UI selector, built-in **GPU monitor**, **CivitAI** integration and more!  
+- On the compute side, new profiles for high-vram GPUs, offloading improvements, parallel-load for large models, support for new `torch` release and improved quality when using low-bit quantization!      
+- [SD.Next Model Samples Gallery](https://vladmandic.github.io/sd-samples/compare.html): pre-generated image gallery with 60 models (45 base and 15 finetunes) and 40 different styles resulting in 2,400 high resolution images!  
+  gallery additionally includes model details such as typical load and inference times as well as sizes and types of each model component (*e.g. unet, transformer, text-encoder, vae*)  
+- And (*as always*) many bugfixes and improvements to existing features!  
+
+![sd-samples](https://github.com/user-attachments/assets/3efc8603-0766-4e4e-a4cb-d8c9b13d1e1d)
+
+[ReadMe](https://github.com/vladmandic/automatic/blob/master/README.md) | [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md) | [Docs](https://vladmandic.github.io/sdnext-docs/) | [WiKi](https://github.com/vladmandic/automatic/wiki) | [Discord](https://discord.com/invite/sd-next-federal-batch-inspectors-1101998836328697867)
+
+*Note*: Change-in-behavior - locations of downloaded HuggingFace models and components are changed to allow for de-duplication of common modules and switched from using system default cache folder to `models/huggingface`  
+SD.Next will warn on startup on unused cache entries that can be removed. Also, to take advantage of de-duplication, you'll need to delete models from your `models/Diffusers` folder and let SD.Next re-download them!  
+
+### Details for 2025-08-15
+
+- **Models**  
+  - [Qwen-Image](https://qwenlm.github.io/blog/qwen-image/)  
+    new image foundational model with *20B* params DiT and using *Qwen2.5-VL-7B* as the text-encoder!  
+    available via *networks -> models -> reference*  
+    *note*: this model is almost 2x the size of Flux, quantization and offloading are highly recommended!  
+    *recommended* params: *steps=50, attention-guidance=4*  
+    also available is pre-packaged [Qwen-Lightning](https://huggingface.co/vladmandic/Qwen-Lightning)  
+    which is an unofficial merge of [Qwen-Image](https://qwenlm.github.io/blog/qwen-image/) with [Qwen-Lightning-LoRA](https://github.com/ModelTC/Qwen-Image-Lightning/) to improve quality and allow for generating in 8-steps!  
+  - [FLUX.1-Krea-Dev](https://www.krea.ai/blog/flux-krea-open-source-release)  
+    new 12B base model compatible with FLUX.1-Dev from *Black Forest Labs* with opinionated aesthetics and aesthetic preferences in mind  
+    available via *networks -> models -> reference*  
+  - [Chroma](https://huggingface.co/lodestones/Chroma)  
+    great model based on FLUX.1 and then redesigned and retrained by *lodestones*  
+    update with latest **HD**, **HD Flash** and **HD Annealed** variants which are based on *v50* release  
+    available via *networks -> models -> reference*  
+  - [SkyReels-V2](https://huggingface.co/Skywork/SkyReels-V2-DF-14B-720P-Diffusers)  
+    SkyReels-V2 is a genarative video model based on Wan-2.1 but with heavily modified execution to allow for infinite-length video generation  
+    supported variants are:  
+    - diffusion-forcing: *T2I DF 1.3B* for 540p videos, *T2I DF 14B* for 720p videos, *I2I DF 14B* for 720p videos  
+    - standard: *T2I 14B* for 720p videos and *I2I 14B* for 720p videos  
+  - [Wan-VACE](https://huggingface.co/Wan-AI/Wan2.1-VACE-14B-diffusers)  
+    basic support for *Wan 2.1 VACE 1.3B* and *14B* variants  
+    optimized support with granular guidance control will follow soon  
+  - [HunyuanDiT-Distilled](https://huggingface.co/Tencent-Hunyuan/HunyuanDiT-v1.2-Diffusers-Distilled)  
+    variant of HunyuanDiT with reduced steps and improved performance  
+**Torch**  
+  - Set default to `torch==2.8.0` for *CUDA, ROCm and OpenVINO*  
+  - Add support for `torch==2.9.0-nightly`  
+- **UI**  
+  - new embedded docs/wiki search!  
+    **Docs** search: fully-local and works in real-time on all document pages  
+    **Wiki** search: uses github api to search online wiki pages  
+  - updated real-time hints, thanks @CalamitousFelicitousness  
+  - add **Wilcards** UI  
+    in networks display  
+  - every heading element is collapsible!  
+  - quicksettings reset button to restore all quicksettings to default values  
+    because things do sometimes get wrong...  
+  - configurable image fit in all image views  
+  - rewritten **CivitAI downloader**  
+    in *models -> civitai*  
+    *hint*: you can enter model id in a search bar to pull information on specific model directly  
+    *hint*: you can download individual versions or batch-download all-at-once!  
+  - redesigned **GPU monitor**  
+    - standard-ui: *system -> gpu monitor*  
+    - modern-ui: *aside -> console -> gpu monitor*  
+    - supported for *nVidia CUDA* and *AMD ROCm* platforms  
+    - configurable interval in *settings -> user interface*  
+  - updated *models* tab
+    - updated *models -> current* tab  
+    - updated *models -> list models* tab  
+    - updated *models -> metadata* tab  
+  - updated *extensions* tab
+  - redesigned *settings -> user interface*  
+  - gallery bypass browser cache for thumbnails  
+  - gallery safer delete operation  
+  - networks display indicator for currently active items  
+    applies to: *styles, loras*  
+  - apply privacy blur to hf and civitai tokens  
+  - image download will now use actual image filename  
+  - increase default and maximum ui request timeout to 2min/5min  
+  - *hint*: card layout  
+    card layout is used by networks, gallery, civitai search, etc.  
+    you can change card size in *settings -> user interface*  
+- **Offloading**  
+  - changed **default** values for offloading based on detected gpu memory  
+    see [offloading docs](https://vladmandic.github.io/sdnext-docs/Offload/) for details  
+  - new feature to specify which modules to offload always or never  
+    in *settings -> model offloading -> offload always/never*  
+  - new `highvram` profile provides significant performance boost on gpus with more than 24gb  
+  - new `offload during pre-forward` option  
+    in *settings -> model offloading*  
+    switches from explicit offloading to implicit offloading on module execution change  
+  - new `diffusers_offload_nonblocking` exerimental setting  
+    instructs torch to use non-blocking move operations when possible  
+- **Features**  
+  - new `T5: Use shared instance of text encoder` option  
+    in *settings -> text encoder*  
+    since a lot of new models use T5 text encoder, this option allows to share  
+    the same instance across all models without duplicate downloads  
+    *note* this will not reduce size of your already downloaded models, but will reduce size of future downloads  
+  - **Wan** select which stage to run: *first/second/both* with configurable *boundary ration* when running both stages  
+    in settings -> model options  
+  - prompt parser allow explict `BOS` and `EOS` tokens in prompt  
+  - **Nunchaku** support for *FLUX.1-Fill* and *FLUX.1-Depth* models  
+  - update requirements/packages  
+  - use model vae scale-factor for image width/heigt calculations  
+  - **SDNQ** add `modules_dtype_dict` to quantize *Qwen Image* with mixed dtype  
+  - **prompt enhance**
+    add `allura-org/Gemma-3-Glitter-4B`, `Qwen/Qwen3-4B-Instruct-2507`, `Qwen/Qwen2.5-VL-3B-Instruct` model support  
+    improve system prompt  
+  - **schedulers** add **Flash FlowMatch**  
+  - **model loader** add parallel loader option  
+    enabled by default, selectable in *settings -> model loading*  
+  - **filename namegen** use exact sequence number instead of next available  
+    this allows for more predictable and consistent filename generation  
+  - **network delete** new feature that allows to delete network from disk  
+    in *networks -> show details -> delete*  
+    this will also delete description, metadata and previews associated with the network  
+    only applicable to safetensors networks, not downloaded diffuser models  
+- **Wiki**  
+  - Models page updated with links to original model repos and model licenses, thanks @alerikaisattera  
+  - Updated Model-Support with newly supported models  
+  - Updated Offload, Prompting, API pages  
+- **API**
+  - add `/sdapi/v1/checkpoint` POST endpoint to simply load a model  
+  - add `/sdapi/v1/modules` GET endpoint to get info on model components/modules  
+  - all generate endpoints now support `sd_model_checkpoint` parameter  
+    this allows to specify which model to use for generation without needing to use additional endpoints  
+- **Refactor**
+  - change default huggingface cache folder from system default to `models/huggingface`  
+    sd.next will warn on startup on unused cache entries  
+  - new unified pipeline component loader in `pipelines/generic`  
+  - remove **LDSR**  
+  - remove `api-only` cli option  
+- **Docker**  
+  - update cuda base image: `pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime`  
+  - update official builds: <https://hub.docker.com/r/vladmandic/sdnext-cuda/tags>  
+- **Fixes**  
+  - refactor legacy processing loop  
+  - fix settings components mismatch  
+  - fix *Wan 2.2-5B I2V* workflow  
+  - fix *Wan* T2I workflow  
+  - fix OpenVINO  
+  - fix video model vs pipeline mismatch  
+  - fix video generic save frames  
+  - fix inpaint image metadata  
+  - fix processing image save loop  
+  - fix progress bar with refine/detailer  
+  - fix api progress reporting endpoint  
+  - fix `openvino` backend failing to compile  
+  - fix `zluda` with hip-sdk==6.4
+  - fix `nunchaku` fallback on unsupported model  
+  - fix `nunchaku` windows download links  
+  - fix *Flux.1-Kontext-Dev* with variable resolution  
+  - use `utf_16_be` as primary metadata decoding  
+  - fix `sd35` width/height alignment  
+  - fix `nudenet` api  
+  - fix global state tracking  
+  - fix ui tab detection for networks  
+  - fix ui checkbox/radio styling for non-default themes  
+  - fix loading custom transformers and t5 safetensors tunes  
+  - add mtime to reference models  
+  - patch torch version so 3rd party libraries can use expected format  
+  - unified stat size/mtime calls  
+  - reapply offloading on ipadapter load  
+  - api set default script-name  
+  - avoid forced gc and rely on thresholds  
+  - add missing interrogate in output panel  
+
 ## Update for 2025-07-29
 
 ### Highlights for 2025-07-29
@@ -289,6 +679,7 @@ And (as always) many bugfixes and improvements to existing features!
     *note*: you need to enable quantization and choose what it applies on, then xyz grid can change quantization mode  
     *note*: you can also enable 'add time info' to compare performance of different quantization modes  
 - **API**
+  - Add `/sdapi/v1/network?page=<page_name>&item=<item_name>` endpoint that returns full network info  
   - Add `/sdapi/v1/lora?lora=<lora_name>` endpoint that returns full lora info and metadata  
   - Add `/sdapi/v1/controlnets?model_type=<model_type|all|None>` endpoints that returns list of available controlnets for specific model type  
   - Set default sampler to `Default`  
@@ -916,6 +1307,7 @@ Models...And support for new models: **CogView-4**, **SANA 1.5**,
   - fix paste incorrect float to int cast  
   - fix server restart from ui  
   - fix style apply params  
+  - fix `wan22-i2v`  
   - do not allow edit of built-in styles  
   - improve lora compatibility with balanced offload  
 
