@@ -65,21 +65,43 @@ You can combine any number of LoRAs in a single prompt to get the desired output
 
 ### Advanced
 
+### Component selection
+
+By default, LoRA is applied to all model components it was trained on.
+However, you can also specify which component to apply LoRA to by adding `:module=xxx` to the LoRA tag. 
+
+Example:
+> `<lora:test_lora:1.0:module=unet>`
+
+would apply LoRA *only* on unet regardless of LoRA content.  
+
+This is particularly useful when you have multiple LoRAs and you want to apply them on different parts of the model.  
+
+Example:
+> `<lora:firstlora:1.0:low>` and `<lora:secondlora:1.0:high>`  
+
+*note*: `low` is shorthand for `module=transformer_2` and `high` is shortcut for `module=transformer`
+
 #### Component weights
 
 Typically `:strength` is applied uniformly for all components of the LoRA.  
 However, you can also specify individual component weights by adding `:comp=x.x` to the LoRA tag.  
-Example:  `<lora:test_lora:te=0.5:unet=1.5>`  
+
+Example:
+> `<lora:test_lora:te=0.5:unet=1.5>`  
 
 #### Block weights
 
 Instead of using simple `:strength`, you can specify individual block weights for LoRA by adding `:in=x.x:mid=y.y:out=z.z` to the LoRA tag.  
-Example `<lora:test_lora:1.0:in=0:mid=1:out=0>`  
+Example:
+> `<lora:test_lora:1.0:in=0:mid=1:out=0>`  
 
 #### Stepwise weights
 
 LoRA can also be applied will full per-step control by adding step-specific instuctions to the LoRA tag.  
-Example: `<lora:test_lora:te=0.1@1,0.6@6>`  
+Example:
+> `<lora:test_lora:te=0.1@1,0.6@6>`  
+
 Would mean apply LoRA to text-encoder with strength 0.1 on step 1 and then switch to strength 0.6 on step 6.  
 
 #### Troubleshooting
