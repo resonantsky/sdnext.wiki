@@ -10,7 +10,9 @@ For details, go to [Installation](Installation#initial-installation).
 
 ## Performance
 
-The performance is quite bad compared to ROCm.
+The performance is quite bad compared to ZLUDA and ROCm.
+
+If your card is relatively new and you prefer Windows system, we recommend ZLUDA.
 
 If you are familiar with Linux system, we recommend ROCm.
 
