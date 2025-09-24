@@ -17,7 +17,7 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 * SDNQ is fully cross-platform, supports all GPUs and CPUs and includes many quantization methods:  
   - *8-bit, 7-bit, 6-bit, 5-bit, 4-bit, 3-bit, 2-bit and 1-bit int and uint*  
   - *8-bit e5, e4 and fnuz float*  
-  *note*: `int8` is very close to the original 16 bit quality  
+  - *note*: `int8` is very close to the original 16 bit quality  
 * Supports nearly all model types  
 * Supports compute optimizations using Triton via `torch.compile`  
 * Supports Quantized MatMul with significant speedups on INT8 or FP8 supported GPUs  
