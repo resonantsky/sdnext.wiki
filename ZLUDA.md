@@ -6,6 +6,9 @@
 
 ZLUDA support is unofficial and support is limited at this time  
 
+- For unofficial instructions on how to manually build ROCm libraries, see [ROCm Custom Build](#rocm-custom-build) section  
+- For unofficial instructions on how to install ROCm for older GPUs such as Polaris and Vega, see [ROCm for Polaris and Vega](https://github.com/vladmandic/sdnext/issues/3898) post  
+
 ## Installing ZLUDA for AMD GPUs in Windows
 
 > [!NOTE]
