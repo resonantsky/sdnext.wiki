@@ -170,6 +170,8 @@ pip install --no-build-isolation git+https://github.com/Disty0/flash-attention@n
 
 ## ROCm on Windows
 
+### Windows PyTorch Preview
+
 AMD [released](https://www.amd.com/en/resources/support-articles/release-notes/RN-AMDGPU-WINDOWS-PYTORCH-PREVIEW.html) the first official preview version of PyTorch.
 
 1. Install [Git](https://git-scm.com/downloads/win) and [Python **3.12**](https://www.python.org/downloads/release/python-3137/).
@@ -192,5 +194,38 @@ git pull
 ```
 7. Run SD.Next with this command:
 ```shell
-./webui.bat --use-rocm --experimental
+./webui.bat --use-rocm
+```
+
+### TheRock PyTorch
+
+1. Install [Git](https://git-scm.com/downloads/win) and [Python 3.12](https://www.python.org/downloads/release/python-3137/).
+2. Open the terminal in a folder you want to install SD.Next and install SD.Next from GitHub with this command:
+```shell
+git clone https://github.com/vladmandic/sdnext
+```
+3. Enter into the sdnext folder:
+```shell
+cd sdnext
+```
+4. Create Python virtual environment.
+```shell
+python3 -m venv venv
+```
+5. Install ROCm SDK package. Replace `[REPLACE_THIS]` with gfx110X-dgpu, gfx1151, gfx120X-all, gfx94X-dcgpu, or gfx950-dcgpu depending on your card.
+```shell
+./venv/Scripts/activate
+pip3 install rocm rocm-sdk-core rocm-sdk-libraries-[REPLACE_THIS] --index-url https://rocm.nightlies.amd.com/v2-staging/[REPLACE_THIS]
+```
+6. Switch to dev branch:
+```shell
+git switch dev
+```
+7. Make sure that you are up to date.
+```shell
+git pull
+```
+8. Run SD.Next with this command:
+```shell
+./webui.bat --use-rocm
 ```
