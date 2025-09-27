@@ -212,10 +212,10 @@ cd sdnext
 ```shell
 python3 -m venv venv
 ```
-5. Install ROCm SDK package. Replace `[REPLACE_THIS]` with gfx110X-dgpu, gfx1151, gfx120X-all, gfx94X-dcgpu, or gfx950-dcgpu depending on your card.
+5. Install PyTorch. Replace `[REPLACE_THIS]` with gfx110X-dgpu, gfx1151, gfx120X-all, gfx94X-dcgpu, or gfx950-dcgpu depending on your card.
 ```shell
 ./venv/Scripts/activate
-pip3 install rocm rocm-sdk-core rocm-sdk-libraries-[REPLACE_THIS] --index-url https://rocm.nightlies.amd.com/v2-staging/[REPLACE_THIS]
+pip3 install torch torchvision --index-url https://rocm.nightlies.amd.com/v2-staging/[REPLACE_THIS]
 ```
 6. Switch to dev branch:
 ```shell
