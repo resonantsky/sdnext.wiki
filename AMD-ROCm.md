@@ -212,20 +212,15 @@ cd sdnext
 ```shell
 python -m venv venv
 ```
-5. Install PyTorch. Replace `[REPLACE_THIS]` with gfx110X-dgpu, gfx1151, gfx120X-all, gfx94X-dcgpu, or gfx950-dcgpu depending on your card.
-```shell
-./venv/Scripts/activate
-pip3 install torch torchvision --index-url https://rocm.nightlies.amd.com/v2-staging/[REPLACE_THIS]
-```
-6. Switch to dev branch:
+5. Switch to dev branch:
 ```shell
 git switch dev
 ```
-7. Make sure that you are up to date.
+6. Make sure that you are up to date.
 ```shell
 git pull
 ```
-8. Run SD.Next with this command:
+7. Run SD.Next with this command:
 ```shell
 ./webui.bat --use-rocm
 ```
