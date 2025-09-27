@@ -210,7 +210,7 @@ cd sdnext
 ```
 4. Create Python virtual environment.
 ```shell
-python3 -m venv venv
+python -m venv venv
 ```
 5. Install PyTorch. Replace `[REPLACE_THIS]` with gfx110X-dgpu, gfx1151, gfx120X-all, gfx94X-dcgpu, or gfx950-dcgpu depending on your card.
 ```shell
