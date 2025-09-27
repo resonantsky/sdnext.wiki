@@ -170,35 +170,6 @@ pip install --no-build-isolation git+https://github.com/Disty0/flash-attention@n
 
 ## ROCm on Windows
 
-### Windows PyTorch Preview
-
-AMD [released](https://www.amd.com/en/resources/support-articles/release-notes/RN-AMDGPU-WINDOWS-PYTORCH-PREVIEW.html) the first official preview version of PyTorch.
-
-1. Install [Git](https://git-scm.com/downloads/win) and [Python **3.12**](https://www.python.org/downloads/release/python-3137/).
-2. Install [AMD Software: PyTorch on Windows Preview Edition 25.20.01.14 Driver for Windows® 11](https://drivers.amd.com/drivers/amd-software-adrenalin-edition-25.20.01.14-win10-win11-pytorch-windows-preview-combined.exe).
-3. Open the terminal in a folder you want to install SD.Next and install SD.Next from GitHub with this command:
-```shell
-git clone https://github.com/vladmandic/sdnext
-```
-4. Enter into the sdnext folder:
-```shell
-cd sdnext
-```
-5. Switch to dev branch:
-```shell
-git switch dev
-```
-6. Make sure that you are up to date.
-```shell
-git pull
-```
-7. Run SD.Next with this command:
-```shell
-./webui.bat --use-rocm
-```
-
-### TheRock PyTorch
-
 1. Install [Git](https://git-scm.com/downloads/win) and [Python 3.12](https://www.python.org/downloads/release/python-3137/).
 2. Open the terminal in a folder you want to install SD.Next and install SD.Next from GitHub with this command:
 ```shell
