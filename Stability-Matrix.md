@@ -31,4 +31,4 @@ Stability Matrix provides its own user interface that is different from the defa
 
 > [!NOTE]
 > StabilityMatrix supports all basic features of **SD.Next**  
-> But advanced features that are **SD.Next** exclusive may not be supported
+> Advanced features that are **SD.Next** exclusive may not be supported as they are not exposed in Stability Matrix UI  
