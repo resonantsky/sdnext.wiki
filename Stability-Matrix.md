@@ -17,13 +17,13 @@ Typically **SD.Next** has its own installation process, but when using Stability
 
 > webui.bat --use-cuda --reinstall # for nVidia CUDA  
 > webui.bat --use-rocm --reinstall # for AMD ROCm  
-> webui.bat --use-xpu --reinstall  # for Intel XPU
+> webui.bat --use-ipex --reinstall  # for Intel XPU
 
 ### Linux
 
 > ./webui.sh --use-cuda --reinstall # for nVidia CUDA  
 > ./webui.sh --use-rocm --reinstall # for AMD ROCm  
-> ./webui.sh --use-xpu --reinstall  # for Intel XPU
+> ./webui.sh --use-ipex --reinstall  # for Intel XPU
 
 ## User Interface
 
