@@ -216,12 +216,9 @@ Disabled by default.
   Requires Turing (RTX 2000) or newer GPUs for INT8 matmul.  
   Requires Ada (RTX 4000) or newer GPUs for FP8 matmul.  
 - **AMD**  
-  Requires ROCm, not supported with Zluda.  
-  Requires RDNA3 (RX 7000) or newer GPUs for INT8 matmul.  
-  Requires MI300X for FP8 matmul.  
+  Requires RDNA (RX 5000) or newer GPUs for INT8 matmul.  
+  Requires MI300X or RDNA4 (RX 9000) for FP8 matmul.  
   - RDNA3 supports INT8 matmul but runs at the same speed as FP16.  
-  - RDNA4 (RX 9000) supports fast INT8 and FP8 matmul but software support isn't ready yet.  
-    FP8 matmul will work with RX 9000 when AMD adds FP8 matmul support to PyTorch.  
 - **Intel**  
   Requires Alchemist (Arc A) or newer GPUs for INT8 matmul.  
   Intel doesn't support FP8 matmul.  
