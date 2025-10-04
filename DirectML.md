@@ -2,6 +2,10 @@
 
 SD.Next includes support for PyTorch-DirectML.
 
+> [!IMPORTANT]
+> DirectML support is marked as End-of-Life (EOL) and will be removed in the future releases
+> `torch-directml` received no updates in over 1 year and its currently superceded by `rocm` or `zluda`  
+
 ## How to
 
 Add `--use-directml` on commandline arguments.
