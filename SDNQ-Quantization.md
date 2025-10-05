@@ -209,8 +209,7 @@ Enabled by default if Triton is available.
 
 Enabling this option will use quantized INT8 or FP8 MatMul instead of BF16 / FP16.  
 Has significantly higher performance on GPUs with INT8 or FP8 support.   
-Requires Triton.
-Disabled by default.  
+Requires Triton. Disabled by default.  
 
 **Supported GPUs**  
 - **Nvidia**  
