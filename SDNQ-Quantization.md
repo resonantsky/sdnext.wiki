@@ -219,6 +219,7 @@ Requires Triton. Disabled by default.
   Requires RDNA2 (RX 6000) or newer GPUs for INT8 matmul.  
   Requires MI300X or RDNA4 (RX 9000) for FP8 matmul.  
   - RDNA3 (RX 7000) supports INT8 matmul but runs at the same speed as FP16.  
+  - RDNA2 (RX 6000) and older GPUs are supported via Triton.  
 - **Intel**  
   Requires Alchemist (Arc A) or newer GPUs for INT8 matmul.  
   Intel doesn't support FP8 matmul.  
