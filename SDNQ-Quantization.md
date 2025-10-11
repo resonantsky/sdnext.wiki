@@ -200,7 +200,7 @@ Enabling this option will apply SVDQuant on top of SDNQ quantization.
 SVDQuant has much higher quality but runs slower.  
 SVDQuant also makes Loras usable with 4 bit quantization.  
 More info on SVDQuant: https://arxiv.org/abs/2411.05007  
-Default is disabled.  
+Disabled by default.  
 
 
 ### Quantize convolutional layers
