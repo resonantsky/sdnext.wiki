@@ -179,7 +179,7 @@ An example dict:
 ### Group size
 
 Used to decide how many elements of a tensor will share the same quantization group.  
-Higher values have better performance but less quality.  
+Higher values have better performance and less memory usage but with less quality.  
 Default is `0`, meaning it will decide the group size based on your quantization type setting.  
 Linear layers will use this formula to find the group size: `2 ** (2 + number_of_bits)`  
 Convolutions will use this formula to find the group size: `2 ** (1 + number_of_bits)`  
@@ -187,6 +187,20 @@ Setting the group size to `-1` will disable grouping.
 
 Using Quantized MatMul with FP8 quant types will disable group sizes.  
 Using Quantized Matmul with `int` or `uint` quant types will continue to use Group Sizes by default if the number of bits is less than 6.  
+
+
+### SVDQuant Rank size
+The rank size to use for SVDQuant quantization.  
+Higher values have better quality but with less performance and more memory usage.  
+Default is 32.  
+
+
+### Use SVDQuant quantization
+Enabling this option will apply SVDQuant on top of SDNQ quantization.  
+SVDQuant has much higher quality but runs slower.  
+SVDQuant also makes Loras usable with 4 bit quantization.  
+More info on SVDQuant: https://arxiv.org/abs/2411.05007  
+Default is disabled.  
 
 
 ### Quantize convolutional layers
