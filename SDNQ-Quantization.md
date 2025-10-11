@@ -192,7 +192,7 @@ Using Quantized Matmul with `int` or `uint` quant types will continue to use Gro
 ### SVDQuant Rank size
 The rank size to use for SVDQuant quantization.  
 Higher values have better quality but with less performance and more memory usage.  
-Default is 32.  
+Default is `32`.  
 
 
 ### Use SVDQuant quantization
