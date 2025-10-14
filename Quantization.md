@@ -84,11 +84,12 @@ SD.Next supports multiple quantization engines, each with multiple quantization 
 SD.Next Quantization provides full cross-platform quantization for any device and SDNQ is the most versatile choice  
 
 > [!NOTE]
-> Advantage of **SDNQ** is that it does work on any platform with good performance!  
+> Advantage of **SDNQ** is that it does work on any platform with good performance and quality!  
 
 - broad platform and GPU support  
 - balanced offload and Lora support  
 - quantized matmul support  
+- svd quantization support  
 - on-the-fly fast quantization support  
 - enable in *Settings -> Quantization Settings -> SDNQ*  
 - see [SDNQ Wiki](SDNQ-Quantization) for more details  
