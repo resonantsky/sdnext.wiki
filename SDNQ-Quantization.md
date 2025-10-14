@@ -189,23 +189,23 @@ Using Quantized MatMul with FP8 quant types will disable group sizes.
 Using Quantized Matmul with `int` or `uint` quant types will continue to use Group Sizes by default if the number of bits is less than 6.  
 
 
-### SVDQuant Rank size
-The rank size to use for SVDQuant quantization.  
+### SVD Rank size
+The rank size to use for SVD quantization.  
 Higher values have better quality but with less performance and more memory usage.  
 Default is `32`.  
 
 
-### SVDQuant quantization steps  
+### SVD quantization steps  
 The number of steps to use in the Lowrank SVD estimation.  
 Higher values have better quality but takes longer to quantize.  
 Default is `8`.  
 
 
-### Use SVDQuant quantization
-Enabling this option will apply SVDQuant on top of SDNQ quantization.  
-SVDQuant has much higher quality but runs slower.  
-SVDQuant also makes Loras usable with 4 bit quantization.  
-More info on SVDQuant: https://arxiv.org/abs/2411.05007  
+### Use SVD quantization
+Enabling this option will apply SVD quantization on top of SDNQ quantization.  
+SVD has much higher quality but runs slower.  
+SVD also makes Loras usable with 4 bit quantization.  
+More info on SVD quantization: https://arxiv.org/abs/2411.05007  
 Disabled by default.  
 
 Note: SVD Lowrank used by SDNQ is not deterministic.  
