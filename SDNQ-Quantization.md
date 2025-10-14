@@ -25,6 +25,7 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 * Supports quantization for the convolutional layers with UNet models  
 * Supports post load quantization for any model  
 * Supports on the fly usage of LoRa models  
+* Supports SVD Quantization  
 * Supports balanced offload  
 
 Benchmarks are available in the [Quantization Wiki](Quantization#benchmarks).
