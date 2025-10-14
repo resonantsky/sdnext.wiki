@@ -129,6 +129,16 @@ So by adding negative prompt, you're:
 
 All-in-all, negative prompts are useful to steer model away from certain concepts, but should not be used as a *"general purpose long negative prompt"*
 
+> [!NOTE]
+> Negative prompting availability depends on the model
+
+Negative prompting requires models with both positive and negative guidance.
+For example, SD-XL will first perform positive guidance and then modify it with negative guidance for each generation step.
+However, if negative guidance is *disabled* or model does not have negative guidance, negative prompts will not be taked into effect.
+
+Examples of models where negative guidance can be disabled by setting guidance scale to 0 or 1: *SD 1.5, SD-XL*  
+Examples of models where negative guidance is not available by default: *FLUX.1, Flex, OmniGen*  
+
 ### Prompt attention
 
 First, nothing wrong with wanting to add extra attention to certain parts of the prompt. But it should be used sparingly and only when needed and keep in mind that overall prompt should be balanced.
