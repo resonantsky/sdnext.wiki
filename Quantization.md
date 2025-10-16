@@ -233,23 +233,10 @@ If your installation fails, you can try building `triton` from sources or find p
 
 ### Triton for Windows
 
-A Triton fork is available for Windows and can be installed by running the following PowerShell script from your SD.Next installation folder:
+A Triton fork is available for Windows and can be installed on Nvidia GPUs.  
+Open a CMD window from your SD.Next installation folder and install Triton Windows with these commands:
 
-> install-triton.ps1
-
-```powershell
-$ErrorActionPreference = "Stop"
-
-$VENV_DIR = if ($env:VENV_DIR) { $env:VENV_DIR } else { Resolve-Path "venv" }
-$PYTHON = "$VENV_DIR\Scripts\python"
-$PIP = "$VENV_DIR\Scripts\pip"
-
-$sys_ver = & $PYTHON -VV
-$sys_ver_major, $sys_ver_minor = $sys_ver.Split(" ")[1].Split(".")[0, 1]
-$filename = "triton-3.2.0-cp$sys_ver_major$sys_ver_minor-cp$sys_ver_major$sys_ver_minor-win_amd64.whl"
-$url = "https://github.com/woct0rdho/triton-windows/releases/download/v3.2.0-windows.post10/$filename"
-
-Invoke-WebRequest $url -OutFile $filename
-& $PIP install $filename
-Remove-Item $filename
+```
+venv\Scripts\activate
+pip install triton-windows
 ```
