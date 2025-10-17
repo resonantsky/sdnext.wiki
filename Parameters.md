@@ -26,7 +26,7 @@ Parameters from the "Settings" sections (like advanced sampler or postprocessing
 - [Script Parameters](#script-parameters)
 - [Override Parameters](#override-parameters)
 - [Video Processing Parameters](#video-processing-parameters)
-- [CLiP Skip](#clip-skip)
+- [CLiP Skip](#text-encoder-parameters)
 - [Resize modes](#resize-modes)
 - [Context aware scaling](#context-aware-scaling)
 - [Notes](#notes)

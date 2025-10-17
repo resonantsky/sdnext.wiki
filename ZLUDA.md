@@ -57,7 +57,7 @@ gfx803: RX 570, RX 580
 5. Drag and drop the `library` folder from zip file into `%HIP_PATH%bin\rocblas` (The folder you opened in step 1).
 6. Reboot PC
 
-If your GPU model not in the HIP SDK column or not available in the above list, follow the instructions in [ROCm Support guide](AMD-ROCm#rocm-windows-support) to build your own RocblasLibs.  
+If your GPU model not in the HIP SDK column or not available in the above list, follow the instructions in [ROCm Support guide](AMD-ROCm#rocm-on-windows) to build your own RocblasLibs.  
 
 > [!WARNING]
 > Building your own libraries is not for the faint of heart
