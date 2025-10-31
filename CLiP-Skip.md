@@ -1,7 +1,7 @@
 # CLiP Skip
 
 > [!WARNING]
-Using CLiP skip values without understanding their implications can lead to unexpected and most likely corrupt image outputs.
+> Using CLiP skip values without understanding their implications can lead to unexpected and most likely corrupt image outputs.
 
 ## What is a CLiP skip
 
