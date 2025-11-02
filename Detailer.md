@@ -33,9 +33,28 @@ In case you want to add detailer-specific prompts but also keep the primary prom
 
 For example, `[prompt]. blue eyes`
 
-### Multiple Detailers
+## Advanced Usage
 
-If you're using multiple detailer models, you can specify prompt for each model separately by placing them on separate lines: 1st model will use prompt from 1st line, etc.  
+### Separating prompts
+
+If detailer prompt is specified and contains multiple lines with linebreaks, each line will be used separately:
+- For each detailer model (in order)
+- For each detected object (in order)
+
+Example with single model and 3 detected objects:
+
+```text
+Base Prompt:
+  three woman walking down the city street  
+Detailer prompt:  
+  pink makeup and red lipstick  
+  green eyeshadow  
+  blue eye contacts  
+```
+
+And if you have 2 models and 3 detected objects, first model will use first 3 lines of the prompt (one per object) and second model will use next 3 lines of the prompt (one per object)  
+
+Same goes for negative prompts.
 
 ### Multi-class models
 
