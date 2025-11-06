@@ -231,7 +231,7 @@ Enabled by default if Triton is available.
 
 ### Use Quantized MatMul
 
-Enabling this option will use quantized INT8 or FP8 MatMul instead of BF16 / FP16.  
+Enabling this option will use quantized INT8 or FP8 MatMul instead of BF16 / FP16 when running the model.  
 Has significantly higher performance on GPUs with INT8 or FP8 support.   
 Requires Triton. Disabled by default.  
 
