@@ -6,8 +6,6 @@
 - Intel Flex Series  
 - Intel Max Series  
 
-> [!NOTE]
-
 
 ## Install Guide for Windows
 
