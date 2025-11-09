@@ -1,11 +1,5 @@
 # IPEX and Intel GPUs
 
-## GPU Support with IPEX and SD.Next
-
-- Intel ARC Series  
-- Intel Flex Series  
-- Intel Max Series  
-
 
 ## Install Guide for Windows
 
