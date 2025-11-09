@@ -1,15 +1,121 @@
 # Kanvas
 
-[Kanvas](https://github.com/vladmandic/sdnext-kanvas) is an advanced image editing module for [SD.Next](https://github.com/vladmandic/sdnext) that provides a rich set of features for manipulating images before processing them using various AI models.  
-It offers tools for uploading, resizing, painting, filtering images and masking, making it a versatile tool for users looking to enhance their image editing capabilities.  
+[Kanvas](https://github.com/vladmandic/sdnext-kanvas) is an advanced image editing module for [SD.Next](https://github.com/vladmandic/sdnext)  
+that provides a rich set of features for manipulating images before processing them using various models  
+
+It offers tools for uploading, mixing, resizing, painting, filtering and masking images,  
+making it a versatile tool for users looking to enhance their image editing capabilities  
+
+![Image](https://github.com/user-attachments/assets/54b25586-b611-4d70-a28f-ee3360944034)
 
 > [!NOTE]
 > Kanvas is enabled by default and available in a unified **Control** interface in both *ModernUI* and *StandardUI*  
 > Legacy **Img2Img** interface continues to use standard *Gradio* image handling  
 
+### Stage
+
+Stage is the main container for the Kanvas and contains two layers: **image layer** and **mask layer**  
+Each of the layers can contain multiple objects
+
+> [!TIP]
+> To have a full-screen Kanvas experience, collapse left and right sidebars and output panel  
+
+### Working with Objects
+
+Objects can be **images**, **paint shapes** or **text** and are organized in groups on each of image and mask layers  
+Kanvas allows you to work with any object on either layer: each object can be selected, moved, resized, cropped or deleted independently  
+
+*Example*:
+1. Upload image
+2. Click on image to select it
+3. Click on *Move/Resize* button
+4. Move or resize image using mouse or touch gestures  
+5. Upload another image, etc...
+
+> [!TIP]
+> By default, Kanvas stage is scaled to fit viewable area  
+> This may result in pixel-offset between mouse pointer and actual object position  
+> To perform precise editing, use *zoom lock* button to disable auto-scaling and work at 1:1 pixel ratio  
+
+> [!NOTE]
+> Size indicator in the toolbar shows current stage size  
+
+### Text vs Image vs Inpaint
+
+When you start processing, objects in both layers will determine which workflow SD.Next will use  
+- All objects on the **image layer** will be merged into single image and passed as input to SD.Next
+- All objects on the **mask layer** will be merged into single mask and passed as input to SD.Next
+
+SD.Next will then decide which workflow to use based on the presence of image and/or mask  
+- If image is empty, SD.Next will use standard *text-to-image* workflows
+- If image is not empty, SD.Next will use *image-to-image* workflows
+- If mask is not empty, SD.Next will use *inpainting* workflows
+
+### Toolbar
+
+<img width="760" height="37" alt="Image" src="https://github.com/user-attachments/assets/f6ef598d-aa32-4f9c-bc07-58e6b95b9971" />
+
+### Layer Selection
+
+Select active layer by clicking on either *image layer* or *mask layer* button in the toolbar  
+
+### Upload / Remove / Reset
+
+Use *upload* button to upload images to the active layer (image or mask) depending on the current selection  
+Use *remove* button to remove any selected object from the active layer  
+Use *reset* button to clear all objects from both layers and reset the stage  
+
+### Opacity
+
+Use *opacity* slider to adjust opacity of any selected object on either image or mask layer depending on the current selection  
+
+### Move/Resize
+
+Use *move/resize* tool to move or resize any selected object on either image or mask layer depending on the current selection.
+
+> [!TIP]
+> If you move objets around the stage, you may end up with large empty areas around the objects  
+> Simply double-click on an empty area to automatically resize the stage to fit all objects  
+
+### Crop
+
+Use *crop* tool to crop any selected object on either image or mask layer depending on the current selection  
+
+### Paint
+
+Use *free paint* tool to draw on either image or mask layer depending on the current selection  
+
+### Outpaint
+
+TBD
+
+### Filters
+
+Use *filter* tool to apply various filters to any selected object on either image or mask layer  
+depending on the current selection  
+To use filter tool:  
+1. Select an object
+2. Click on *filter* button
+3. Select desired filter from the dropdown menu and adjust filter parameters as needed
+4. Click on *filter* button again to apply the filter  
+
+### Text
+
+Use *text* tool to add text objects by specifying font, color, brush mode and text content in the toolbar  
+and then dragging a text box on the stage from top-left to bottom-right  
+Kanvas will auto-size text to fit inside the box  
+Note that text will be drawn on the active layer (image or mask) depending on the current selection  
+
+### Settings
+
+<img width="318" height="356" alt="Image" src="https://github.com/user-attachments/assets/1453e193-3108-4833-94fc-09359c75b68a" />
+
+### Disable Kanvas
+
 > [!TIP]
 > To disable Kanvas module and enable standard Gradio image handling, set the environment variable  
 > `SD_DISABLE_KANVAS=true`
 
-> [!NOTE]
-> Kanvas is built using [TypeScript](https://www.typescriptlang.org/) and leveraging the power of [Konva.js](https://konvajs.org/) library for canvas manipulation  
+### Implementation
+
+Kanvas is built using [TypeScript](https://www.typescriptlang.org/) and leveraging the power of [Konva.js](https://konvajs.org/) library for canvas manipulation  
