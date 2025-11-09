@@ -51,6 +51,9 @@ SD.Next will then decide which workflow to use based on the presence of image an
 - If image is not empty, SD.Next will use *image-to-image* workflows
 - If mask is not empty, SD.Next will use *inpainting* workflows
 
+> [!NOTE]
+> Before sending Kanvas to SD.Next processing, make sure to deselect any selected objects  
+
 ### Toolbar
 
 <img width="760" height="37" alt="Image" src="https://github.com/user-attachments/assets/f6ef598d-aa32-4f9c-bc07-58e6b95b9971" />
@@ -69,7 +72,7 @@ Use *reset* button to clear all objects from both layers and reset the stage
 
 Use *opacity* slider to adjust opacity of any selected object on either image or mask layer depending on the current selection  
 
-### Move/Resize
+### Move / Resize
 
 Use *move/resize* tool to move or resize any selected object on either image or mask layer depending on the current selection.
 
@@ -106,6 +109,12 @@ and then dragging a text box on the stage from top-left to bottom-right
 Kanvas will auto-size text to fit inside the box  
 Note that text will be drawn on the active layer (image or mask) depending on the current selection  
 
+### Zoom / Scale
+
+Zoom in/out using mouse wheel, toolbar buttons or touch gestures  
+Use *zoom lock* button to toggle auto-scaling of the stage to fit viewable area  
+When *zoom lock* is enabled, stage will remain at 1:1 pixel ratio for precise editing  
+
 ### Settings
 
 <img width="318" height="356" alt="Image" src="https://github.com/user-attachments/assets/1453e193-3108-4833-94fc-09359c75b68a" />
@@ -118,4 +127,5 @@ Note that text will be drawn on the active layer (image or mask) depending on th
 
 ### Implementation
 
+Kanvas is maintained in a separate repository: [sdnext-kanvas](https://github.com/vladmandic/sdnext-kanvas) and is included as a submodule in the main SD.Next repository  
 Kanvas is built using [TypeScript](https://www.typescriptlang.org/) and leveraging the power of [Konva.js](https://konvajs.org/) library for canvas manipulation  
