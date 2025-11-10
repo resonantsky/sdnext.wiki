@@ -68,7 +68,13 @@ Select active layer by clicking on either *image layer* or *mask layer* button i
 ### Upload / Remove / Reset
 
 Use *upload* button to upload images to the active layer (image or mask) depending on the current selection  
+You can upload multiple images one by one and each immage will be added as a separate object on the active layer  
+Alternatively, you can drag-and-drop an image directly onto the stage and they will be added as separate objects on the active layer  
+
 Use *remove* button to remove any selected object from the active layer  
+Remove button only affects currently selected object on the active layer which allows you to delete specific objects without affecting other objects on either layer  
+For example, you can select and delete one image or you can select and delete line segment which you've painted  
+
 Use *reset* button to clear all objects from both layers and reset the stage  
 
 ### Opacity
