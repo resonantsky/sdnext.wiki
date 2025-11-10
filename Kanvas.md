@@ -37,6 +37,9 @@ Kanvas allows you to work with any object on either layer: each object can be se
 > This may result in pixel-offset between mouse pointer and actual object position  
 > To perform precise editing, use *zoom lock* button to disable auto-scaling and work at 1:1 pixel ratio  
 
+> [!TIP]
+> To pan entire stage when its zoomed in, hold *control* and drag with mouse or touch gestures  
+
 > [!NOTE]
 > Size indicator in the toolbar shows current stage size  
 
