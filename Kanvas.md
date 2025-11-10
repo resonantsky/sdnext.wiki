@@ -99,7 +99,12 @@ Use *free paint* tool to draw on either image or mask layer depending on the cur
 
 ### Outpaint
 
-TBD
+Outpaint is achieved by  
+1. Uploading an image to image layer  
+2. Selecting *move/resize* tool and moving the image so the stage increases  
+   Place the image how you want it to appear in the final output  
+3. Optionall resize image, although that is not required  
+4. Click on *outpaint* button to create the outpainting pattern and mask in the blank areas of the stage around the image  
 
 ### Filters
 
@@ -110,6 +115,10 @@ To use filter tool:
 2. Click on *filter* button
 3. Select desired filter from the dropdown menu and adjust filter parameters as needed
 4. Click on *filter* button again to apply the filter  
+
+> [TIP]
+> For outpainting to take effect, its recommended to increase denoising strength in SD.Next processing settings  
+> Recommended values are 0.65-0.85  
 
 ### Text
 
