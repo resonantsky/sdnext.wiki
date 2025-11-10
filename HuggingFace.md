@@ -38,7 +38,7 @@ And model becomes visible in sdnext under name `noobai-XL-Vpred-1.0`
 You can do full download as-is using any tool
 For example: browser, `git lfs`, `wget`, `curl`, `hf` cli, etc.  
 
-Example using `hf` cli:
+*Example* using `hf` cli:
 
 - > `hf download --local-dir /sdnext/models/Diffusers/noobai-XL-Vpred-1.0 Laxhar/noobai-XL-Vpred-1.0`
 
@@ -47,6 +47,6 @@ Example using `hf` cli:
 > Model folder should not be prefixed with `models--<author>--` as per standard HuggingFace folder structure as to indicate to SD.Next that this is a manually downloaded model and should be treated as such  
 > Folder name MUST contain original model name as on HuggingFace to allow SD.Next to match model type and select correct loader for it
 
-Example:
+*Example*:
 - Ok: `/sdnext/models/Diffusers/noobai-XL-Vpred-1.0-my-version`
 - Not ok: `/sdnext/models/Diffusers/my-version`
