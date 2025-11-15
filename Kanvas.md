@@ -101,9 +101,9 @@ Use *free paint* tool to draw on either image or mask layer depending on the cur
 
 Outpaint is achieved by  
 1. Uploading an image to image layer  
-2. Selecting *move/resize* tool and moving the image so the stage increases  
-   Place the image how you want it to appear in the final output  
-3. Optionally resize image, although that is not required  
+2. Resize image by changing its resolution to desired size
+3. Select *move/resize* tool and move the image to a desired position on the stage  
+   Optionally resize image, although that is not required  
 4. Click on *outpaint* button to enter outpaint mode  
 5. Set outpaint expand and blur parameters as necessary  
 6. click on *outpaint* button again to apply outpainting  
@@ -143,6 +143,22 @@ When *zoom lock* is enabled, stage will remain at 1:1 pixel ratio for precise ed
 ### Settings
 
 <img width="318" height="356" alt="Image" src="https://github.com/user-attachments/assets/1453e193-3108-4833-94fc-09359c75b68a" />
+
+### Server-side Masking
+
+SD.Next further enhances Kanvas capabilities by providing advanced masking options in the input panel  
+For example, you can skip drawing a mask in the Kanvas mask layer and instead use *Auto-segment* or *Auto-mask* in the *Input* panel to generate a mask based on the uploaded image  
+
+*Example* auto-mask using `BEN2` model:
+
+<img width="1024" alt="Image" src="https://github.com/user-attachments/assets/85d44d3e-9a6f-4d7c-b88d-c8ebc61f8d41" />
+
+
+Aditionaly, any server options are automatically applied to Kanvas mask when processing images:
+- Blur: applies Gaussian blur to the Kanvas mask
+- Dilate / Erode: shrinks or expands the Kanvas mask
+
+Any server-side mask options can be rendered to preview panel before processing
 
 ### Disable Kanvas
 
