@@ -15,8 +15,8 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 ## Features
 
 * SDNQ is fully cross-platform, supports all GPUs and CPUs and includes many quantization methods:  
-  - *8-bit, 7-bit, 6-bit, 5-bit, 4-bit, 3-bit, 2-bit and 1-bit int and uint*  
-  - *8-bit e5, e4 and fnuz float*  
+  - *16-bit, 8-bit, 7-bit, 6-bit, 5-bit, 4-bit, 3-bit, 2-bit and 1-bit int and uint*  
+  - *16-bit, 8-bit e5, e4 and fnuz float*  
   - *note*: `int8` is very close to the original 16 bit quality  
 * Supports nearly all model types  
 * Supports compute optimizations using Triton via `torch.compile`  
@@ -124,6 +124,7 @@ Symmetric quants can store negative and positive values meaning they don't have 
 
 Quality difference between asymmetric and symmetric quantization is very small for 8 to 6 bits but you should use asymmetric methods below 5 bits.  
 
+- `int16` uses int16 and has -32768 to 32767 range.  
 - `int8` uses int8 and has -128 to 127 range.  
 - `int7` uses eight int7 values packed into seven uint8 values and has -64 to 63 range.  
 - `int6` uses four int6 values packed into three uint8 values and has -32 to 31 range.  
@@ -131,6 +132,7 @@ Quality difference between asymmetric and symmetric quantization is very small f
 - `int4` uses two int4 values packed into a single uint8 value and has -8 to 7 range.  
 - `int3` uses eight int3 values packed into a three uint8 values and has -4 to 3 range.  
 - `int2` uses four int2 values packed into a single uint8 value and has -2 to 1 range.  
+- `uint16` uses uint16 and has 0 to 65535 range.  
 - `uint8` uses uint8 and has 0 to 255 range.  
 - `uint7` uses eight uint7 values packed into seven uint8 values and has 0 to 127 range.  
 - `uint6` uses four uint6 values packed into three uint8 values and has 0 to 63 range.  
@@ -139,6 +141,7 @@ Quality difference between asymmetric and symmetric quantization is very small f
 - `uint3` uses eight uint3 values packed into a three uint8 value and has 0 to 7 range.  
 - `uint2` uses four uint2 values packed into a single uint8 value and has 0 to 3 range.  
 - `uint1` uses eight uint1 values packed into a single uint8 value and has 0 to 1 range.  
+- `float16` uses float16 and has -65504 to 65504 range.  
 - `float8_e4m3fn` uses float8_e4m3fn and has -448 to 448 range.  
 - `float8_e5m2` uses float8_e5m2 and has -57344 to 57344 range.  
 - `float8_e4m3fnuz` uses float8_e4m3fnuz and has -240 to 240 range.  
