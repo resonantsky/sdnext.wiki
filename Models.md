@@ -16,7 +16,10 @@ List of popular text-to-image generative models with their respective parameters
 | Black Forest Labs | Flux | [1 Dev](https://huggingface.co/black-forest-labs/FLUX.1-dev)| 32.93GB | MMDiT | 11.9B | CLiP ViT-L + T5-XXL | 0.12B + 4.76B | 16ch VAE | [Proprietary](https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md) | 2024 August |
 | Black Forest Labs | Flux | [1 Kontext-Dev](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev) | 32.93GB | MMDiT | 11.9B | CLiP ViT-L + T5-XXL | 0.12B + 4.76B | 16ch VAE | [Proprietary](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/blob/main/LICENSE.md) | 2025 June |
 | Black Forest Labs | Flux | [1 Krea-Dev](https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev) | 32.93GB | MMDiT | 11.9B | CLiP ViT-L + T5-XXL | 0.12B + 4.76B | 16ch VAE | [Proprietary](https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev/blob/main/LICENSE.md) | 2025 July |
-| lodestones | Chroma | [48](https://huggingface.co/lodestones/Chroma) | 26.84GB | MMDiT | 8.9B | CLiP ViT-L + T5-XXL | 0.12B + 4.76B | 16ch VAE | Apache 2.0 | 2025 July |
+| lodestones | Chroma | [48](https://huggingface.co/lodestones/Chroma) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | 16ch VAE | Apache 2.0 | 2025 July |
+| lodestones | Chroma | [1 HD](https://huggingface.co/odestones/Chroma1-HD) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | 16ch VAE | Apache 2.0 | 2025 July |
+| lodestones | Chroma | [1 Base](https://huggingface.co/odestones/Chroma1-Base) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | 16ch VAE | Apache 2.0 | 2025 July |
+| lodestones | Chroma | [1 Flash](https://huggingface.co/odestones/Chroma1-Flash) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | 16ch VAE | Apache 2.0 | 2025 July |
 | Ostris | Flex | [1 Alpha](https://huggingface.co/ostris/Flex.1-alpha) | 25.65GB | MMDiT | 8.16B | CLiP ViT-L + T5-XXL | 0.12B + 2.95B | 16ch VAE | Apache 2.0 | 2025 January |
 | Ostris | Flex | [2 Preview](https://huggingface.co/ostris/Flex.2-preview) | 25.65GB | MMDiT | 8.16B | CLiP ViT-L + T5-XXL | 0.12B + 2.95B | 16ch VAE | Apache 2.0 | 2025 April |
 | FreePik | [F-Lite](https://huggingface.co/Freepik/F-Lite) | | 19.81GB | MMDiT | 9.8B | T5-XXL | 2.95B | 16ch VAE | OpenRAIL | 2025 May |
@@ -62,7 +65,9 @@ List of popular text-to-image generative models with their respective parameters
 | Wan-AI | WAN | [2.1 1.3B](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B) | 27.72GB | MMDiT | 1.42xB | UMT5-XXL | 5.68B | 16ch VAE | Apache 2.0 | 2025 February |
 | Wan-AI | WAN | [2.1 14B](https://huggingface.co/Wan-AI/Wan2.1-T2V-14B) | 78.52GB | MMDiT | B | UMT5-XXL | 14.28B | 16ch VAE | Apache 2.0 | 2025 February |
 | Bria | Bria | [3.2](https://huggingface.co/briaai/BRIA-3.2) | 18.66GB | MMDiT | 3.78B | T5-XXL | 4.76B | 16ch VAE | Proprietary | 2025 June |
-| Alibaba | [Qwen-Image](https://huggingface.co/Qwen/Qwen-Image) | | 56.10GB | MMDiT | 20.43B | QWen-2.5 | 8.29B | | Apache 2.0 | 2025 August |
+| Alibaba | [Qwen-Image](https://huggingface.co/Qwen/Qwen-Image) | | 56.10GB | MMDiT | 20.43B | Qwen-2.5-VL-7B | 8.29B | | Apache 2.0 | 2025 August |
+| Alibaba | [Qwen-Image-Edit](https://huggingface.co/Qwen/Qwen-Image-Edit) | | 56.10GB | MMDiT | 20.43B | Qwen-2.5-VL-7B | 8.29B | | Apache 2.0 | 2025 August |
+| Alibaba | Qwen-Image-Edit | [2509](https://huggingface.co/Qwen/Qwen-Image-Edit-2509) | 56.10GB | MMDiT | 20.43B | Qwen-2.5-VL-7B | 8.29B | | Apache 2.0 | 2025 September |
 
 ## Notes
 
