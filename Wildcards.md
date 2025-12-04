@@ -37,8 +37,12 @@ You can also mix and match both wildcards and curly braces in the same prompt:
 - Wildcards can be nested  
   Line inside wildcard file can also have a wildcard referrring to another wildcard, etc.  
 - Supports filename-only and path-based wildcards with full subfolder support  
-  If wildcard is refered as `__color__` then it will look for file `color.txt` in wildcards folder and *any* subfoldrer  
-  If wildcard is refered as `__nsp/color__` then it will look for `color.txt` *only* in `nsp` folder inside wildcards folder  
+  If wildcard is refered as `__color__` then it will look for  
+  - file `color.txt` in *any* subfolders  
+  If wildcard is refered as `__color/__` then it will look for  
+  - folder `color` with any wildcard files inside it  
+  If wildcard is refered as `__nsp/color__` then it will look for  
+  - `color.txt` *only* in `nsp` folder inside wildcards folder  
 - Wildcards files can be in one-choice per line or multiple choices per line separated by `|` format  
 
 ### Validation
