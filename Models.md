@@ -22,9 +22,9 @@ List of popular text-to-image generative models with their respective parameters
 | lodestones | Chroma | [1 Flash](https://huggingface.co/odestones/Chroma1-Flash) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | Flux | Apache 2.0 | 2025 July |
 | Ostris | Flex | [1 Alpha](https://huggingface.co/ostris/Flex.1-alpha) | 25.65GB | MMDiT | 8.16B | CLiP ViT-L + T5-XXL | 0.12B + 2.95B | Flux | Apache 2.0 | 2025 January |
 | Ostris | Flex | [2 Preview](https://huggingface.co/ostris/Flex.2-preview) | 25.65GB | MMDiT | 8.16B | CLiP ViT-L + T5-XXL | 0.12B + 2.95B | Flux | Apache 2.0 | 2025 April |
-| FreePik | [F-Lite](https://huggingface.co/Freepik/F-Lite) | | 19.81GB | MMDiT | 9.8B | T5-XXL | 2.95B | Flux | OpenRAIL | 2025 May |
-| FreePik | F-Lite | [Texture](https://huggingface.co/Freepik/F-Lite-Texture) | 19.81GB | MMDiT | 9.8B | T5-XXL | 2.95B | Flux | OpenRAIL | 2025 May |
-| FreePik | F-Lite | [7B](https://huggingface.co/Freepik/F-Lite-7B) | 13.89GB | MMDiT | 7B | T5-XXL | 2.95B | Flux | OpenRAIL | 2025 May |
+| FreePik | [F-Lite](https://huggingface.co/Freepik/F-Lite) | | 19.81GB | DiT | 9.8B | T5-XXL | 2.95B | Flux | OpenRAIL | 2025 May |
+| FreePik | F-Lite | [Texture](https://huggingface.co/Freepik/F-Lite-Texture) | 19.81GB | DiT | 9.8B | T5-XXL | 2.95B | Flux | OpenRAIL | 2025 May |
+| FreePik | F-Lite | [7B](https://huggingface.co/Freepik/F-Lite-7B) | 13.89GB | DiT | 7B | T5-XXL | 2.95B | Flux | OpenRAIL | 2025 May |
 | NVLabs | Sana | 1.5 1.6B | 9.49GB | MMDiT | 1.60B | Gemma2 | 2.61B | DC-AE | [Proprietary](https://huggingface.co/Efficient-Large-Model/SANA1.5_4.8B_1024px_diffusers/blob/main/LICENSE.txt) | 2025 March |
 | NVLabs | Sana | 1.5 4.8B | 15.58GB | MMDiT | 4.72B | Gemma2 | 2.61B | DC-AE | [Proprietary](https://huggingface.co/Efficient-Large-Model/SANA1.5_4.8B_1024px_diffusers/blob/main/LICENSE.txt) | 2025 March |
 | NVLabs | Sana | [1.0 1600M](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px) | 12.63GB | MMDiT | 1.60B | Gemma2 | 2.61B | DC-AE | [Proprietary](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px/blob/main/LICENSE.txt) | 2024 November |
