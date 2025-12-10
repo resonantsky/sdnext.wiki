@@ -10,7 +10,7 @@ See [models overview](Models) for details on each model, including their archite
 - [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Dev and Schnell  
 - [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Fill and Depth  
 - [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Kontext-Dev  
-- [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Krea-Dev  
+- [Black Forest Labs FLUX.2](https://bfl.ai/blog/flux-2) Dev  
 - [lodestones Chroma](https://huggingface.co/lodestones/Chroma) Standard, Detail Calibrated and Flash  
 - [FreePik F-Lite](https://huggingface.co/Freepik/F-Lite) Standard, Texture and 7B   
 - [NVLabs Sana](https://nvlabs.github.io/Sana/) 1.0 and 1.5  
@@ -28,7 +28,8 @@ See [models overview](Models) for details on each model, including their archite
 - [LCM: Latent Consistency Models](https://github.com/openai/consistency_models)  
 - [aMUSEd](https://huggingface.co/amused/amused-256) 256 and 512  
 - [Segmind Vega](https://huggingface.co/segmind/Segmind-Vega), [Segmind SSD-1B](https://huggingface.co/segmind/SSD-1B), [Segmind SegMoE](https://github.com/segmind/segmoe) *SD and SD-XL*, [Segmind SD Distilled](https://huggingface.co/blog/sd_distillation) *(all variants)*  
-- [Kandinsky](https://github.com/ai-forever/Kandinsky-2) 2.1, 2.2, 3.0  
+- [Kandinsky](https://github.com/ai-forever/Kandinsky-2) 2.1, 2.2, 3.0, 5.0  
+- [Z-Image](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) Turbo  
 - [PixArt-α XL 2](https://github.com/PixArt-alpha/PixArt-alpha) Medium and Large
 - [PixArt-Σ](https://github.com/PixArt-alpha/PixArt-sigma)  
 - [Warp Wuerstchen](https://huggingface.co/blog/wuertschen)  
@@ -46,6 +47,8 @@ See [models overview](Models) for details on each model, including their archite
 - [Bria 3.2](https://huggingface.co/briaai/BRIA-3.2)  
 - [Qwen-Image](https://qwenlm.github.io/blog/qwen-image/)  
 - [Qwen-Image-Edit](https://qwenlm.github.io/blog/qwen-image-edit/)  
+- [Photoroom PRX](https://huggingface.co/Photoroom/prx-1024-t2i-beta) Beta
+- [Google Gemini](https://blog.google/products/gemini/gemini-nano-banana-examples/) 2.5 Flash and 3.0 Pro  
 
 ## Support Notes
 
