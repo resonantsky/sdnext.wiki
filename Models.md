@@ -24,17 +24,17 @@ List of popular text-to-image generative models with their respective parameters
 | Ostris | Flex | [2 Preview](https://huggingface.co/ostris/Flex.2-preview) | 25.65GB | MMDiT | 8.16B | CLiP ViT-L + T5-XXL | 0.12B + 2.95B | Flux | Apache 2.0 | 2025 April |
 | FreePik | [F-Lite](https://huggingface.co/Freepik/F-Lite) | | 19.81GB | DiT | 9.8B | T5-XXL | 2.95B | Flux | OpenRAIL | 2025 May |
 | FreePik | F-Lite | [Texture](https://huggingface.co/Freepik/F-Lite-Texture) | 19.81GB | DiT | 9.8B | T5-XXL | 2.95B | Flux | OpenRAIL | 2025 May |
-| FreePik | F-Lite | [7B](https://huggingface.co/Freepik/F-Lite-7B) | 13.89GB | DiT | 7B | T5-XXL | 2.95B | Flux | OpenRAIL | 2025 May |
-| NVLabs | Sana | 1.5 1.6B | 9.49GB | MMDiT | 1.60B | Gemma2 | 2.61B | DC-AE | [Proprietary](https://huggingface.co/Efficient-Large-Model/SANA1.5_4.8B_1024px_diffusers/blob/main/LICENSE.txt) | 2025 March |
-| NVLabs | Sana | 1.5 4.8B | 15.58GB | MMDiT | 4.72B | Gemma2 | 2.61B | DC-AE | [Proprietary](https://huggingface.co/Efficient-Large-Model/SANA1.5_4.8B_1024px_diffusers/blob/main/LICENSE.txt) | 2025 March |
-| NVLabs | Sana | [1.0 1600M](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px) | 12.63GB | MMDiT | 1.60B | Gemma2 | 2.61B | DC-AE | [Proprietary](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px/blob/main/LICENSE.txt) | 2024 November |
-| NVLabs | Sana | [1.0 600M](https://huggingface.co/Efficient-Large-Model/Sana_600M_1024px) | 7.51GB | MMDiT | 0.59B | Gemma2 | 2.61B | DC-AE | [Proprietary](https://huggingface.co/Efficient-Large-Model/Sana_600M_1024px/blob/main/LICENSE.txt) | 2024 November |
+| FreePik | F-Lite | [7B](https://huggingface.co/Freepik/F-Lite-7B) | 13.89GB | DiT | 6.9B | T5-XXL | 2.95B | Flux | OpenRAIL | 2025 May |
+| NVLabs | Sana | 1.5 1.6B | 9.49GB | DiT | 1.60B | Gemma2 | 2.61B | DC-AE | [Proprietary](https://huggingface.co/Efficient-Large-Model/SANA1.5_4.8B_1024px_diffusers/blob/main/LICENSE.txt) | 2025 March |
+| NVLabs | Sana | 1.5 4.8B | 15.58GB | DiT | 4.72B | Gemma2 | 2.61B | DC-AE | [Proprietary](https://huggingface.co/Efficient-Large-Model/SANA1.5_4.8B_1024px_diffusers/blob/main/LICENSE.txt) | 2025 March |
+| NVLabs | Sana | [1.0 1600M](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px) | 12.63GB | DiT | 1.60B | Gemma2 | 2.61B | DC-AE | [Proprietary](https://huggingface.co/Efficient-Large-Model/Sana_1600M_1024px/blob/main/LICENSE.txt) | 2024 November |
+| NVLabs | Sana | [1.0 600M](https://huggingface.co/Efficient-Large-Model/Sana_600M_1024px) | 7.51GB | DiT | 0.59B | Gemma2 | 2.61B | DC-AE | [Proprietary](https://huggingface.co/Efficient-Large-Model/Sana_600M_1024px/blob/main/LICENSE.txt) | 2024 November |
 | nVidia | Cosmos-Predict2 T2I | [2B](https://huggingface.co/nvidia/Cosmos-Predict2-2B-Text2Image) | 13.32GB | MMDiT | 1.96B | T5-XXL | 4.86 | Wan | [Proprietary](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) | 2025 June |
 | nVidia | Cosmos-Predict2 T2I | [14B](https://huggingface.co/nvidia/Cosmos-Predict2-14B-Text2Image) | 37.36GB | MMDiT | 14.26B | T5-XXL | 4.86 | Wan | [Proprietary](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) | 2025 June |
 | FAL | AuraFlow | [0.2](https://huggingface.co/fal/AuraFlow-v0.2) | 31.90GB | MMDiT | 6.8B | UMT5 | 12.1B | SDXL | Apache 2.0 | 2024 July |
 | FAL | AuraFlow | [0.3](https://huggingface.co/fal/AuraFlow-v0.3) | 31.90GB | MMDiT | 6.8B | UMT5 | 12.1B | SDXL | Apache 2.0 | 2024 August |
-| AlphaVLLM | Lumina | [Next SFT](https://huggingface.co/Alpha-VLLM/Lumina-Next-SFT-diffusers) | 8.67GB | DiT | 1.7B | Gemma | 2.5B | SDXL | Apache 2.0 | 2024 June |
-| AlphaVLLM | Lumina | [2](https://huggingface.co/Alpha-VLLM/Lumina-Image-2.0) | 20.75GB | DiT | 2.61B | Gemma-2 | 2.61B | Flux | Apache 2.0 | 2025 January |
+| AlphaVLLM | Lumina | [Next SFT](https://huggingface.co/Alpha-VLLM/Lumina-Next-SFT-diffusers) | 8.67GB | NextDiT | 1.7B | Gemma | 2.5B | SDXL | Apache 2.0 | 2024 June |
+| AlphaVLLM | Lumina | [2](https://huggingface.co/Alpha-VLLM/Lumina-Image-2.0) | 20.75GB | NextDiT | 2.61B | Gemma-2 | 2.61B | Flux | Apache 2.0 | 2025 January |
 | PixArt | Alpha | [XL 2](https://huggingface.co/PixArt-alpha/PixArt-XL-2-1024-MS) | 21.3GB | DiT | 0.61B | T5-XXL | 4.76B | VAE | OpenRAIL | 2023 November |
 | PixArt | Sigma | [XL 2](https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS) | 21.3GB | DiT | 0.61B | T5-XXL | 4.76B | VAE | OpenRAIL | 2024 April |
 | Segmind | [SSD-1B](https://huggingface.co/segmind/SSD-1B) |  | 8.72GB | UNet | 1.33B | CLiP ViT-L + ViT+G | 0.12B + 0.69B | SDXL | Apache 2.0 | 2023 October |
@@ -45,6 +45,7 @@ List of popular text-to-image generative models with their respective parameters
 | PlaygroundAI | Playground | [1.0](https://huggingface.co/playgroundai/playground-v1) | 4.95GB| UNet | 0.86B | CLiP ViT-L | 0.12B | VAE | ? | 2023 December |
 | PlaygroundAI | Playground | [2.x](https://huggingface.co/playgroundai/playground-v2-256px-base) | 13.35GB | UNet | 2.56B | CLiP ViT-L + ViT+G | 0.12B + 0.69B | VAE | [Proprietary](https://huggingface.co/playgroundai/playground-v2-1024px-aesthetic/blob/main/LICENSE.md) | 2023 December |
 | Tencent | HunyuanDiT | [1.2](https://huggingface.co/Tencent-Hunyuan/HunyuanDiT) | 14.09GB | DiT | 1.5B | BERT + T5-XL | 3.52B + 1.67B | SDXL | [Proprietary](https://huggingface.co/Tencent-Hunyuan/HunyuanDiT/blob/main/LICENSE.txt) | 2024 May |
+| Tencent | Hunyuan Image | [2.1](https://huggingface.co/tencent/HunyuanImage-2.1) | 34.9GB | MMDiT | 17.4B | Qwen-2.5-VL-7B + T5 | 8.29B + 0.22B | Hunyuan Image | [Proprietary](https://github.com/Tencent-Hunyuan/HunyuanImage-2.1/blob/main/LICENSE) | 2025 August |
 | Warp AI | [Wuerstchen](https://huggingface.co/warp-ai/wuerstchen) | | 12.16GB | Multi-stage UNet | 1.0B + 1.05B | CLiP ViT-L + ViT+G | 0.12B + 0.69B | 42x VQE | MIT | 2023 August |
 | Kandinsky | Kandinsky | [2.1](https://huggingface.co/ai-forever/Kandinsky_2.1) | 5.15GB | Unet | 1.25B | CLiP ViT-G | 0.69B | SBER MOVQGAN | Apache 2.0 | 2023 April |
 | Kandinsky | Kandinsky | [2.2](https://github.com/ai-forever/Kandinsky-2) | 5.15GB | Unet | 1.25B | CLiP ViT-G | 0.69B | SBER MOVQGAN | Apache 2.0 | 2023 July |
