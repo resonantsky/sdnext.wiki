@@ -11,7 +11,10 @@ Google cloud GenAI models can be used for image and video generation:
 > To use Google GenAI models, you need to set up authentication using an **API key** or **service account credentials**,  
 > depending on whether you are using Vertex AI or Google Developer access.
 
-You can setup authentication via SD.Next directly via *settings -> model options -> google genai*:
+> [!NOTE]
+> You can setup authentication via SD.Next directly via *settings -> model options -> google genai*  
+> Or using Google documented environment variables  
+
 - Google cloud use VertexAI endpoints  
   Use VertexAI endpoints for GenAI models, by default SD.Next will use Google Developer endpoints  
   - If VertexAI is enabled, you need to provide service account credentials:  
