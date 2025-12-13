@@ -170,7 +170,7 @@ pip install --no-build-isolation git+https://github.com/Disty0/flash-attention@n
 
 ## ROCm on Windows
 
-1. Install [Git](https://git-scm.com/downloads/win) and [Python 3.12](https://www.python.org/downloads/release/python-3137/).
+1. Install [Git](https://git-scm.com/downloads/win) and [Python 3.12](https://www.python.org/downloads/release/python-31210/).
 2. Open the terminal in a folder you want to install SD.Next and install SD.Next from GitHub with this command:
 ```shell
 git clone https://github.com/vladmandic/sdnext
