@@ -56,6 +56,16 @@ And if you have 2 models and 3 detected objects, first model will use first 3 li
 
 Same goes for negative prompts.
 
+### Segmentation
+
+Some detailer models can detect segmentation mask of the detected object, not just bounding box  
+To use segmentation mask, enable **Use segmentation** option  
+If selected detailer model does not have segmentation capabilities,  
+SD.Next will automatically fall-back to using normal bounding boxes for detected objects
+
+> [!TIP]
+> Models that have segmentation capabilities often have `seg` in the name  
+
 ### Multi-class models
 
 Most object detection models are trained on a single class of objects, e.g. *face* or *hands*  
