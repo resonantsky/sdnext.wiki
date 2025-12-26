@@ -72,8 +72,13 @@ List of popular text-to-image generative models with their respective parameters
 | Alibaba/Qwen | [Qwen-Image](https://huggingface.co/Qwen/Qwen-Image) | | 56.10GB | MMDiT | 20.43B | Qwen2.5-VL-7B | 8.29B | Qwen Image | Apache 2.0 | 2025 August |
 | Alibaba/Qwen | [Qwen-Image-Edit](https://huggingface.co/Qwen/Qwen-Image-Edit) | | 56.10GB | MMDiT | 20.43B | Qwen2.5-VL-7B | 8.29B | Qwen Image | Apache 2.0 | 2025 August |
 | Alibaba/Qwen | Qwen-Image-Edit | [2509](https://huggingface.co/Qwen/Qwen-Image-Edit-2509) | 56.10GB | MMDiT | 20.43B | Qwen2.5-VL-7B | 8.29B | Qwen Image | Apache 2.0 | 2025 September |
+| Alibaba/Qwen | Qwen-Image-Edit | [2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) | 56.10GB | MMDiT | 20.43B | Qwen2.5-VL-7B | 8.29B | Qwen Image | Apache 2.0 | 2025 December |
+| Alibaba/Qwen | [Qwen-Image-Layered](https://huggingface.co/Qwen/Qwen-Image-Layered) | | 56.10GB | MMDiT | 20.43B | Qwen2.5-VL-7B | 8.29B | Qwen Image Layered | Apache 2.0 | 2025 December |
 | Photoroom | PRX | [1024 T2I beta](https://huggingface.co/Photoroom/prx-1024-t2i-beta) | 15.5GB | MMDiT | 1.3B | T5-Gemma-2B-2B-UL2 | 2B | Flux | Apache 2.0 | 2025 November |
 | Alibaba/Tongyi-MAI | Z-Image | [Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) | 32.9GB | S3-DiT | 6.1B | Qwen3-4B | 4B | Flux | Apache 2.0 | 2025 November |
+| Meituan | [Longcat Image](https://huggingface.co/meituan-longcat/LongCat-Image) |  | 29.3GB | MMDiT | 6B | Qwen2.5-VL-7B | 8.29B | Flux | Apache 2.0 | 2025 December |
+| Meituan | Longcat Image | [Edit](https://huggingface.co/meituan-longcat/LongCat-Image-Edit) | 29.3GB | MMDiT | 6B | Qwen2.5-VL-7B | 8.29B | Flux | Apache 2.0 | 2025 December |
+| AIDC-AI | [Ovis Image 7B](https://huggingface.co/AIDC-AI/Ovis-Image-7B) |  | 23.38GB | MMDiT | 7B | Ovis2.5 2B | 2.5B | Flux | Apache 2.0 | 2025 November |
 
 ## Notes
 
