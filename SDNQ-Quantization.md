@@ -43,6 +43,11 @@ Benchmarks are available in the [Quantization Wiki](Quantization#benchmarks).
   `float8_e4m3fn` is another option for fast speed and high quality but `FP8` has slightly lower quality and performance than `INT8`  
 
 
+## Quantized MatMul type  
+Overrides the Quantized MatMul type.  
+Default is `auto` which will use INT8 MatMul with INT and UINT types and will use FP8 matmul with FP types.  
+
+
 ## Triton  
 
 Triton enables the use of optimized kernels for much better performance.  
