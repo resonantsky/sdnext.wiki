@@ -17,7 +17,7 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 * SDNQ is fully cross-platform, supports all GPUs and CPUs and includes many quantization methods:  
   - Supports *19* int-based and *69* float-based quantization schemes in total  
   - *16-bit, 8-bit, 7-bit, 6-bit, 5-bit, 4-bit, 3-bit, 2-bit and 1-bit int and uint*  
-  - *16-bit, 8-bit, 7-bit, 6-bit, 5-bit, 4-bit, 3-bit, 2-bit and 1-bit float and their variant*  
+  - *16-bit, 8-bit, 7-bit, 6-bit, 5-bit, 4-bit, 3-bit, 2-bit and 1-bit float and their variants*  
   - *note*: `int8` is very close to the original 16 bit quality  
 * Supports nearly all model types  
 * Supports compute optimizations using Triton via `torch.compile`  
