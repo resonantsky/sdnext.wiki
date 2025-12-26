@@ -149,13 +149,13 @@ Quality difference between asymmetric and symmetric quantization is very small f
 - `uint1` uses eight uint1 values packed into a single uint8 value and has 0 to 1 range.  
 - `float16` uses float16 and has -65504 to 65504 range.  
 - `float8_e4m3fn` uses float8_e4m3fn and has -448 to 448 range.  
-- `float7_e3m3fn` uses float7_e3m3fn and has -30 to 30 range.  
-- `float6_e2m3fn` uses float6_e2m3fn and has -7.5 to 7.5 range.  
-- `float5_e2m2fn` uses float5_e2m2fn and has -7.0 to 7.0 range.  
-- `float4_e2m1fn` uses float4_e2m1fn and has -6.0 to 6.0 range.  
-- `float3_e1m1fn` uses float3_e1m1fn and has -3.0 to 3.0 range.  
-- `float2_e1m0fn` uses float2_e1m0fn and has -2.0 to 2.0 range.  
-- `float1_e1m0fnu` uses float1_e1m0fnu and has 0 to 2.0 range.  
+- `float7_e3m3fn` uses float7_e3m3fn packed into uint7 and has -30 to 30 range.  
+- `float6_e2m3fn` uses float6_e2m3fn packed into uint6 and has -7.5 to 7.5 range.  
+- `float5_e2m2fn` uses float5_e2m2fn packed into uint5 and has -7.0 to 7.0 range.  
+- `float4_e2m1fn` uses float4_e2m1fn packed into uint4 and has -6.0 to 6.0 range.  
+- `float3_e1m1fn` uses float3_e1m1fn packed into uint3 and has -3.0 to 3.0 range.  
+- `float2_e1m0fn` uses float2_e1m0fn packed into uint2 and has -2.0 to 2.0 range.  
+- `float1_e1m0fnu` uses float1_e1m0fnu packed into uint1 and has 0 to 2.0 range.  
 
 
 ### Quantization type for Text Encoders
