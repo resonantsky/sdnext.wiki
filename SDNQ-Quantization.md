@@ -150,7 +150,7 @@ Quality difference between asymmetric and symmetric quantization is very small f
 - `float16` uses float16 and has -65504 to 65504 range.  
 - `float8_e4m3fn` uses float8_e4m3fn and has -448 to 448 range.  
 - `float7_e3m3fn` uses float7_e3m3fn packed into uint7 and has -30 to 30 range.  
-- `float6_e2m3fn` uses float6_e2m3fn packed into uint6 and has -7.5 to 7.5 range.  
+- `float6_e3m2fn` uses float6_e3m2fn packed into uint6 and has -28 to 28 range.  
 - `float5_e2m2fn` uses float5_e2m2fn packed into uint5 and has -7.0 to 7.0 range.  
 - `float4_e2m1fn` uses float4_e2m1fn packed into uint4 and has -6.0 to 6.0 range.  
 - `float3_e1m1fn` uses float3_e1m1fn packed into uint3 and has -3.0 to 3.0 range.  
