@@ -146,6 +146,13 @@ Quality difference between asymmetric and symmetric quantization is very small f
 - `float8_e5m2` uses float8_e5m2 and has -57344 to 57344 range.  
 - `float8_e4m3fnuz` uses float8_e4m3fnuz and has -240 to 240 range.  
 - `float8_e5m2fnuz` uses float8_e5m2fnuz and has -57344 to 57344 range.  
+- `float7_e3m3fn` uses float7_e3m3fn and has -30 to 30 range.  
+- `float6_e2m3fn` uses float6_e2m3fn and has -7.5 to 7.5 range.  
+- `float5_e2m2fn` uses float5_e2m2fn and has -7.0 to 7.0 range.  
+- `float4_e2m1fn` uses float4_e2m1fn and has -6.0 to 6.0 range.  
+- `float3_e1m1fn` uses float3_e1m1fn and has -3.0 to 3.0 range.  
+- `float2_e1m0fn` uses float2_e1m0fn and has -2.0 to 2.0 range.  
+- `float1_e1m0fnu` uses float1_e1m0fnu and has 0 to 2.0 range.  
 
 
 ### Quantization type for Text Encoders
