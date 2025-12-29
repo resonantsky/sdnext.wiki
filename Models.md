@@ -18,9 +18,9 @@ List of popular text-to-image generative models with their respective parameters
 | Black Forest Labs | Flux | [1 Krea-Dev](https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev) | 32.93GB | MMDiT | 11.9B | CLiP ViT-L + T5-XXL | 0.12B + 4.76B | Flux | [Proprietary](https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev/blob/main/LICENSE.md) | 2025 July |
 | Black Forest Labs | Flux | [2 Dev](https://huggingface.co/black-forest-labs/FLUX.2-dev)| 114GB | MMDiT | 32B | Mistral Small 3.2-2506 | 24B | Flux 2 | [Proprietary](https://huggingface.co/black-forest-labs/FLUX.2-dev/blob/main/LICENSE.md) | 2025 November |
 | lodestones | Chroma | [48](https://huggingface.co/lodestones/Chroma) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | Flux | Apache 2.0 | 2025 July |
-| lodestones | Chroma | [1 HD](https://huggingface.co/odestones/Chroma1-HD) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | Flux | Apache 2.0 | 2025 July |
-| lodestones | Chroma | [1 Base](https://huggingface.co/odestones/Chroma1-Base) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | Flux | Apache 2.0 | 2025 July |
-| lodestones | Chroma | [1 Flash](https://huggingface.co/odestones/Chroma1-Flash) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | Flux | Apache 2.0 | 2025 July |
+| lodestones | Chroma | [1 HD](https://huggingface.co/lodestones/Chroma1-HD) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | Flux | Apache 2.0 | 2025 July |
+| lodestones | Chroma | [1 Base](https://huggingface.co/lodestones/Chroma1-Base) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | Flux | Apache 2.0 | 2025 July |
+| lodestones | Chroma | [1 Flash](https://huggingface.co/lodestones/Chroma1-Flash) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | Flux | Apache 2.0 | 2025 July |
 | Ostris | Flex | [1 Alpha](https://huggingface.co/ostris/Flex.1-alpha) | 25.65GB | MMDiT | 8.16B | CLiP ViT-L + T5-XXL | 0.12B + 2.95B | Flux | Apache 2.0 | 2025 January |
 | Ostris | Flex | [2 Preview](https://huggingface.co/ostris/Flex.2-preview) | 25.65GB | MMDiT | 8.16B | CLiP ViT-L + T5-XXL | 0.12B + 2.95B | Flux | Apache 2.0 | 2025 April |
 | FreePik | [F-Lite](https://huggingface.co/Freepik/F-Lite) | | 19.81GB | DiT | 9.8B | T5-XXL | 2.95B | Flux | OpenRAIL | 2025 May |
