@@ -118,12 +118,10 @@ Default is `int8`.
 
 INT8 quants have very similar quality to the full 16 bit precision while using 2 times less memory.  
 INT6 quants are the middle ground. Similar quality to to the full 16 bit precision while using 2.7 times less memory.  
-INT4 quants have lower quality and less performance but uses 3.6 times less memory.  
+UINT4 quants have lower quality and less performance but uses 3.6 times less memory.  
 FP8 quants have similar quality to INT6 but with the same memory usage as INT8.  
 
 Unsigned quants have the extra `u` added to the start of their name while the symmetric quants don't have any prefix.  
-Unsigned (asymmetric) types: `uint8`, `uint7`, `uint6`, `uint5`, `uint4`, `uint3`, `uint2` and `uint1`  
-Symmetric types: `int8`, `int7`, `int6`, `int5`, `int4`, `int3`, `int2`, `float8_e4m3fn`, `float8_e5m2`, `float8_e4m3fnuz` and `float8_e5m2fnuz`  
 
 Asymmetric quants uses unsigned integers, meaning they can't store negative values and will use another variable called zero point for this purpose.  
 Symmetric quants can store negative and positive values meaning they don't have extra zero point value and they run faster than unsigned quants because of this.  
