@@ -113,7 +113,7 @@ Default is `auto`.
 ### Quantization type
 
 Used to decide the data type used to store the model weights.  
-Recommended types are `int8` for 8 bit, `int6` for 6 bit, `float8_e4m3fn` for fp8 and `uint4` for 4 bit.  
+Recommended types are `int8` for 8 bit, `int6` for 6 bit and `uint4` for 4 bit.  
 Default is `int8`.  
 
 INT8 quants have very similar quality to the full 16 bit precision while using 2 times less memory.  
