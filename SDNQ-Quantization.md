@@ -256,9 +256,6 @@ Requires Triton. Disabled by default.
   Requires Alchemist (Arc A) or newer GPUs for INT8 matmul.  
   Intel doesn't support FP8 matmul.  
 
-Quantized INT8 MatMul is compatible with any `int` or `uint` quant type.  
-Quantized FP8 MatMul is only compatible with `float8_e4m3fn` quant type on most GPUs. CPUs and some GPUs can use the other FP8 types too.  
-
 Recommended quant type to use with this option is `int8` for quality and INT8 matmul tends to be faster than FP8.  
 Recommended quant type for FP8 matmul is `float8_e4m3fn` for quality and better hardware support.  
 
