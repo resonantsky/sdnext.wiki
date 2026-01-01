@@ -51,8 +51,8 @@ List of popular text-to-image generative models with their respective parameters
 | Kandinsky | Kandinsky | [2.1](https://huggingface.co/ai-forever/Kandinsky_2.1) | 5.15GB | Unet | 1.25B | CLiP ViT-G | 0.69B | SBER MOVQGAN | Apache 2.0 | 2023 April |
 | Kandinsky | Kandinsky | [2.2](https://github.com/ai-forever/Kandinsky-2) | 5.15GB | Unet | 1.25B | CLiP ViT-G | 0.69B | SBER MOVQGAN | Apache 2.0 | 2023 July |
 | Kandinsky | Kandinsky | [3.0](https://huggingface.co/ai-forever/Kandinsky3.0) | 27.72GB | Unet | 3.05B | T5-XXXL | 8.72B | SBER MOVQGAN | Apache 2.0 | 2023 November |
-| Kandinsky | Kandinsky | [5.0 T2I Lite](https://huggingface.co/kandinskylab/Kandinsky-5.0-T2I-Lite-sft-Diffusers) | 33.20GB | DiT | 6B | Qwen2.5-VL-7B + CLiP ViT-L | 8.29B + 0.12B | Flux | Apache 2.0 | 2025 November |
-| Kandinsky | Kandinsky | [5.0 I2I Lite](https://huggingface.co/kandinskylab/Kandinsky-5.0-I2I-Lite-sft-Diffusers) | 33.20GB | DiT | 6B | Qwen2.5-VL-7B + CLiP ViT-L | 8.29B + 0.12B | Flux | Apache 2.0 | 2025 November |
+| Kandinsky | Kandinsky | [5.0 T2I Lite](https://huggingface.co/kandinskylab/Kandinsky-5.0-T2I-Lite-sft-Diffusers) | 33.20GB | DiT | 6B | Qwen2.5-VL-7B + CLiP ViT-L | 8.29B + 0.12B | Flux | MIT | 2025 November |
+| Kandinsky | Kandinsky | [5.0 I2I Lite](https://huggingface.co/kandinskylab/Kandinsky-5.0-I2I-Lite-sft-Diffusers) | 33.20GB | DiT | 6B | Qwen2.5-VL-7B + CLiP ViT-L | 8.29B + 0.12B | Flux | MIT | 2025 November |
 | Thudm | CogView | [3 Plus](https://huggingface.co/zai-org/CogView3-Plus-3B) | 24.96GB | DiT | 2.85B | T5-XXL | 4.76B | CogView | Apache 2.0 | 2024 October |
 | Thudm | CogView | [4](https://huggingface.co/zai-org/CogView4-6B) | 30.39GB | DiT | 6.37B | GLM-4 | 9.40B | CogView | Apache 2.0 | 2025 March |
 | IDKiro | [SDXS](https://huggingface.co/IDKiro/sdxs-512-0.9) |  | 2.05GB | UNet | 0.32B | CLiP ViT-L | 0.12B | VAE | OpenRAIL | 2024 March |
