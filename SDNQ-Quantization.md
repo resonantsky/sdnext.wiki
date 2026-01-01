@@ -197,7 +197,7 @@ Linear layers will use this formula to find the group size: `2 ** (2 + number_of
 Convolutions will use this formula to find the group size: `2 ** (1 + number_of_bits)`  
 Setting the group size to `-1` will disable grouping.  
 
-Using Quantized MatMul will disable group sizes if the number of bits is more than 6 and group size is set to 0.  
+Using Quantized MatMul will disable group sizes if the number of bits is a 6 or more and group size is set to 0.  
 
 
 ### SVD rank size
