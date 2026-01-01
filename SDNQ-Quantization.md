@@ -230,8 +230,6 @@ Meaning that you will get slightly different quantization results every time.
 
 Enabling this option will quantize convolutional layers in UNet models too.  
 Has much better memory savings but lower quality.  
-Convolutions will use `uint4` when using quants with less than 4 bits.  
-Disabled by default.  
 
 
 ### Dequantize using torch.compile
