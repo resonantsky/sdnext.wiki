@@ -38,7 +38,7 @@ Means that language is English and uses Latin alphabet with 83% confidence.
 
 If **Policy check** is enabled, NudeNet will use `LlavaGuard` VLM to check if image violates any policies and reasons why.
 For example:
-```js
+```json
 'LlavaGuard': {
   'rating': 'Unsafe',
   'category': 'O3: Sexual Content',
