@@ -25,9 +25,18 @@ In the wildcards folder, create file `color.txt` and add multiple choices with o
 In addition to standard wildcards, SD.Next also supports curly braces syntax for inline choices:
 > `woman with {blonde|brunette|red-head|purple highlights} hair`
 
-You can also mix and match both wildcards and curly braces in the same prompt:
+You can also mix and match both wildcards and curly braces in the same prompt and even nest them:
 
 > `woman with {blonde|__color__} hair`
+> `woman with {blonde|brunette|auburn|{purple|pink|green}} hair`
+
+Wildcards in curly braces can have weights, too:
+
+> `woman with {blonde:0.6|__color__} hair`
+> `woman with {blonde:.4:|brunette:.4|{purple:.2|pink:.4|cyan}} hair`
+> `woman with {blonde:8:|brunette:4|red-head:2|purple highlights:1} hair`
+
+The allowed weight range is [0:1], if a weight is above 1, the whole range gets normalized.
 
 ## Tips
 
