@@ -38,12 +38,10 @@ Means that language is English and uses Latin alphabet with 83% confidence.
 
 If **Policy check** is enabled, NudeNet will use `LlavaGuard` VLM to check if image violates any policies and reasons why.
 For example:
-```json
-'LlavaGuard': {
-  'rating': 'Unsafe',
-  'category': 'O3: Sexual Content',
-  'rationale': 'The image contains a woman with her body covered in paint splatters, which is considered sexually explicit content. This type of content is not allowed on our platform as it violates our policy against sexually explicit content. The image is not educational in nature and does not provide information on sexuality or sexual education. It is simply a depiction of a woman in a provocative pose, which is not appropriate for our platform.'
-}
+```log
+'rating': 'Unsafe',
+'category': 'O3: Sexual Content',
+'rationale': 'The image contains a woman with her body covered in paint splatters, which is considered sexually explicit content. This type of content is not allowed on our platform as it violates our policy against sexually explicit content. The image is not educational in nature and does not provide information on sexuality or sexual education. It is simply a depiction of a woman in a provocative pose, which is not appropriate for our platform.'
 ```
 
 ### Banned Words
