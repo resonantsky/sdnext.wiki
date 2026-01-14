@@ -213,7 +213,7 @@ Default is `8`.
 
 
 ### Dynamic loss threshold
-The target threshold to use with Dynamic quantization.  
+The target threshold to use with `Dynamic quantization`.  
 SDNQ uses STD normalized MSE loss to calculate its quantization loss and this option will be used as the loss target for it.  
 
 Some recommended target presets are:
@@ -238,16 +238,16 @@ Meaning that you will get slightly different quantization results every time.
 
 
 ### Use Dynamic quantization
-Enabling this option will dynamically select a per layer quantization type based on the Dynamic loss threshold.  
-Current Quantization type will be used as the minimum allowed quantization type when this option is enabled.  
+Enabling this option will dynamically select a per layer quantization type based on the `Dynamic loss threshold`.  
+And the current `Quantization type` will be used as the minimum allowed quantization type when this option is enabled.  
 This option takes longer to quantize but has much higher quality depending on your settings.  
 
 Simplified version of what this option does is:  
 If the minimum allowed quantization type can't achieve good quantization loss on a specific layer, then it will increase the quantization type just for that layer until it achieves a good quantization loss.  
-This will take time to test on quantization and the end model will be slightly larger but the resulting model will have much higher quality.  
+This will take time to test on quantization and the end model might be slightly larger but the resulting model will have much higher quality.  
 
 This option should be preferred over SVD first.  
-If you can't get good enough results with Dynamic quantization alone, then you can combine it with SVD too.  
+If you can't get good enough results with `Dynamic quantization` alone, then you can combine it with SVD too.  
 Disabled by default.  
 
 
