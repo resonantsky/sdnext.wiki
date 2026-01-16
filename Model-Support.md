@@ -11,7 +11,7 @@ See [models overview](Models) for details on each model, including their archite
 - [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Dev and Schnell  
 - [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Fill and Depth  
 - [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Kontext-Dev  
-- [Black Forest Labs FLUX.2](https://bfl.ai/blog/flux-2) Dev  
+- [Black Forest Labs FLUX.2](https://bfl.ai/blog/flux-2) Dev and Klein  
 - [lodestones Chroma](https://huggingface.co/lodestones/Chroma) Standard, Detail Calibrated and Flash  
 - [FreePik F-Lite](https://huggingface.co/Freepik/F-Lite) Standard, Texture and 7B   
 - [NVLabs Sana](https://nvlabs.github.io/Sana/) 1.0 and 1.5  
@@ -49,8 +49,8 @@ See [models overview](Models) for details on each model, including their archite
 - [Wan 2.1](https://wan.video/) 1.3B and 14B T2V models for T2I workflows  
 - [Wan 2.2](https://wan.video/) 5B and A14B T2V models for T2I workflows  
 - [Bria 3.2](https://huggingface.co/briaai/BRIA-3.2)  
-- [Qwen-Image](https://qwenlm.github.io/blog/qwen-image/)  
-- [Qwen-Image-Edit](https://qwenlm.github.io/blog/qwen-image-edit/)  
+- [Qwen-Image](https://qwenlm.github.io/blog/qwen-image/) original, 2509 and 2511  
+- [Qwen-Image-Edit](https://qwenlm.github.io/blog/qwen-image-edit/) original and 2512  
 - [Photoroom PRX](https://huggingface.co/Photoroom/prx-1024-t2i-beta) Beta
 - [Google Gemini](https://blog.google/products/gemini/gemini-nano-banana-examples/) 2.5 Flash and 3.0 Pro  
 
