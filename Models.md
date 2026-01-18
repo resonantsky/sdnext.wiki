@@ -17,6 +17,10 @@ List of popular text-to-image generative models with their respective parameters
 | Black Forest Labs | Flux | [1 Kontext-Dev](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev) | 32.93GB | MMDiT | 11.9B | CLiP ViT-L + T5-XXL | 0.12B + 4.76B | Flux | [Proprietary](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/blob/main/LICENSE.md) | 2025 June |
 | Black Forest Labs | Flux | [1 Krea-Dev](https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev) | 32.93GB | MMDiT | 11.9B | CLiP ViT-L + T5-XXL | 0.12B + 4.76B | Flux | [Proprietary](https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev/blob/main/LICENSE.md) | 2025 July |
 | Black Forest Labs | Flux | [2 Dev](https://huggingface.co/black-forest-labs/FLUX.2-dev)| 114GB | MMDiT | 32B | Mistral Small 3.2-2506 | 24B | Flux 2 | [Proprietary](https://huggingface.co/black-forest-labs/FLUX.2-dev/blob/main/LICENSE.md) | 2025 November |
+| Black Forest Labs | Flux | [2 Klein 9B](https://huggingface.co/black-forest-labs/FLUX.2-klein-9B)| 34.7GB | MMDiT | 9B | Qwen3-8B | 8B | Flux 2 | [Proprietary](https://huggingface.co/black-forest-labs/FLUX.2-klein-9B/blob/main/LICENSE.md) | 2026 January |
+| Black Forest Labs | Flux | [2 Klein Base 9B](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B)| 34.7GB | MMDiT | 9B | Qwen3-8B | 8B | Flux 2 | [Proprietary](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B/blob/main/LICENSE.md) | 2026 January |
+| Black Forest Labs | Flux | [2 Klein 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B)| 16GB | MMDiT | 4B | Qwen3-4B | 4B | Flux 2 | Apache 2.0 | 2026 January |
+| Black Forest Labs | Flux | [2 Klein Base 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B)| 16GB | MMDiT | 4B | Qwen3-4B | 4B | Flux 2 | Apache 2.0 | 2026 January |
 | lodestones | Chroma | [48](https://huggingface.co/lodestones/Chroma) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | Flux | Apache 2.0 | 2025 July |
 | lodestones | Chroma | [1 HD](https://huggingface.co/lodestones/Chroma1-HD) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | Flux | Apache 2.0 | 2025 July |
 | lodestones | Chroma | [1 Base](https://huggingface.co/lodestones/Chroma1-Base) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | Flux | Apache 2.0 | 2025 July |
@@ -53,12 +57,12 @@ List of popular text-to-image generative models with their respective parameters
 | Kandinsky | Kandinsky | [3.0](https://huggingface.co/ai-forever/Kandinsky3.0) | 27.72GB | Unet | 3.05B | T5-XXXL | 8.72B | SBER MOVQGAN | Apache 2.0 | 2023 November |
 | Kandinsky | Kandinsky | [5.0 T2I Lite](https://huggingface.co/kandinskylab/Kandinsky-5.0-T2I-Lite-sft-Diffusers) | 33.20GB | DiT | 6B | Qwen2.5-VL-7B + CLiP ViT-L | 8.29B + 0.12B | Flux | MIT | 2025 November |
 | Kandinsky | Kandinsky | [5.0 I2I Lite](https://huggingface.co/kandinskylab/Kandinsky-5.0-I2I-Lite-sft-Diffusers) | 33.20GB | DiT | 6B | Qwen2.5-VL-7B + CLiP ViT-L | 8.29B + 0.12B | Flux | MIT | 2025 November |
-| Thudm | CogView | [3 Plus](https://huggingface.co/zai-org/CogView3-Plus-3B) | 24.96GB | DiT | 2.85B | T5-XXL | 4.76B | CogView | Apache 2.0 | 2024 October |
-| Thudm | CogView | [4](https://huggingface.co/zai-org/CogView4-6B) | 30.39GB | DiT | 6.37B | GLM-4 | 9.40B | CogView | Apache 2.0 | 2025 March |
+| Z.ai | CogView | [3 Plus](https://huggingface.co/zai-org/CogView3-Plus-3B) | 24.96GB | DiT | 2.85B | T5-XXL | 4.76B | CogView | Apache 2.0 | 2024 October |
+| Z.ai | CogView | [4](https://huggingface.co/zai-org/CogView4-6B) | 30.39GB | DiT | 6.37B | GLM-4 | 9.40B | CogView | Apache 2.0 | 2025 March |
+| Z.ai | [GLM Image](https://huggingface.co/zai-org/GLM-Image) |  | 35.8GB | Autoregressive transformer + DiT | 7B | GLM-4-9B-0414 | 9B | GLM Image | MIT | 2026 January |
 | IDKiro | [SDXS](https://huggingface.co/IDKiro/sdxs-512-0.9) |  | 2.05GB | UNet | 0.32B | CLiP ViT-L | 0.12B | VAE | OpenRAIL | 2024 March |
 | Open-MUSE | aMUSEd | [256](https://huggingface.co/amused/amused-256) | 3.41GB | ViT | 0.60B | CLiP ViT-L | 0.12B | VQ | OpenRAIL | 2023 December |
 | Koala | Koala | [700M](https://huggingface.co/etri-vilab/koala-700m) | 6.58GB | UNet | 0.78B | CLiP ViT-L + ViT+G | 0.12B + 0.69B | VAE | [Proprietary](https://github.com/youngwanLEE/sdxl-koala/blob/main/LICENSE.md) | 2024 January |
-| Thu-ML | UniDiffuser | [v1](https://huggingface.co/thu-ml/unidiffuser-v1) | 5.37GB | U-ViT | 0.95B | CLiP ViT-L + CLiP ViT-B | 0.12B + 0.16B | VAE | aGPL v3 | 2023 May |
 | Salesforce | [BLIP-Diffusion](https://github.com/salesforce/LAVIS/tree/main/projects/blip-diffusion) |  | 7.23GB | UNet | 0.86B | CLiP ViT-L + BLiP-2 | 0.12B + 0.49B | VAE | BSD 3 | 2023 July |
 | DeepFloyd | IF | [M](https://github.com/deep-floyd/IF) | 12.79GB | Multi-stage UNet | 0.37B + 0.46B | T5-XXL | 4.76B | Pixel | [Proprietary](https://github.com/deep-floyd/IF/blob/develop/LICENSE-MODEL) | 2023 April |
 | DeepFloyd | IF | [L](https://github.com/deep-floyd/IF) | 15.48GB | Multi-stage UNet | 0.61B + 0.93B | T5-XXL | 4.76B | Pixel | [Proprietary](https://github.com/deep-floyd/IF/blob/develop/LICENSE-MODEL) | 2023 April |
@@ -70,6 +74,7 @@ List of popular text-to-image generative models with their respective parameters
 | Alibaba/Wan-AI | WAN | [2.1 14B](https://huggingface.co/Wan-AI/Wan2.1-T2V-14B) | 78.52GB | DiT | B | UMT5-XXL | 14.28B | Wan | Apache 2.0 | 2025 February |
 | Bria | Bria | [3.2](https://huggingface.co/briaai/BRIA-3.2) | 18.66GB | MMDiT | 3.78B | T5-XXL | 4.76B | 16ch VAE | Proprietary | 2025 June |
 | Alibaba/Qwen | [Qwen-Image](https://huggingface.co/Qwen/Qwen-Image) | | 56.10GB | MMDiT | 20.43B | Qwen2.5-VL-7B | 8.29B | Qwen Image | Apache 2.0 | 2025 August |
+| Alibaba/Qwen | Qwen-Image | [2512](https://huggingface.co/Qwen/Qwen-Image-2512) | 56.10GB | MMDiT | 20.43B | Qwen2.5-VL-7B | 8.29B | Qwen Image | Apache 2.0 | 2025 December |
 | Alibaba/Qwen | [Qwen-Image-Edit](https://huggingface.co/Qwen/Qwen-Image-Edit) | | 56.10GB | MMDiT | 20.43B | Qwen2.5-VL-7B | 8.29B | Qwen Image | Apache 2.0 | 2025 August |
 | Alibaba/Qwen | Qwen-Image-Edit | [2509](https://huggingface.co/Qwen/Qwen-Image-Edit-2509) | 56.10GB | MMDiT | 20.43B | Qwen2.5-VL-7B | 8.29B | Qwen Image | Apache 2.0 | 2025 September |
 | Alibaba/Qwen | Qwen-Image-Edit | [2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) | 56.10GB | MMDiT | 20.43B | Qwen2.5-VL-7B | 8.29B | Qwen Image | Apache 2.0 | 2025 December |
