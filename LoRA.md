@@ -112,28 +112,44 @@ For any LoRA related issues, please follow the below procedure:
 - create [GitHub issue](https://github.com/vladmandic/sdnext/issues)
 - upload full `sdnext.log` as well as any console exception messages  
 
-### LoRA Loader
+## LoRA Loader Settings
 
-SD.Next has multiple ways that address how LoRA is loaded and applied, all available in *"Settings -> Networks"*:  
-You must pick only one of the below methods:  
-- **LoRA fuse directly to model**: *enabled* (default)
-  - Apply LoRA first time its needed without maintaining model weights as backup  
-  - Unapply works by subtracting LoRA from model weights  
-  - This can result in numerical instabilities and/or model degradation when switching LoRAs  
-    if LoRA numerical range is not normalized or badly trained,  
-    but saves 2x memory compared to older load/apply/unapply methods  
-- **LoRA load using legacy method**: *disabled*
-  - Apply LoRA first time its needed and create model backup weights in system memory  
-  - Unapply works by restoring model weights  
-  - Most stable method, but can use up to 2x sysem memory  
-- **LoRA load using legacy method**: *enabled*
-  - Apply LoRA on-the-fly during model execution and create model backup weights in system memory
-  - Unapply works by restoring model weights  
-  - This was default method prior to 12/2024 release  
-- **LoRA load using Diffusers method**: *enabled*  
-  - Do not use SD.Next native LoRA processing and rely on underlying `diffusers` library for all LoRA actions  
-  - Does not support all LoRA types  
+SD.Next provides several options for how LoRAs are loaded and applied.
+All settings are available in *Settings -> Extra Networks -> LoRA*.
 
-> [!TIP]
-> If you see visual model degradation after unapplying LoRA,  
-> you can restore model weights using *"System -> Reload Model"*  
+### Loading Method
+
+**LoRA load using Diffusers method** (`lora_force_diffusers`)
+- When *disabled* (default): Uses SD.Next's native LoRA implementation
+- When *enabled*: Uses HuggingFace Diffusers' built-in LoRA support
+
+### Fuse Options
+
+Fusing merges LoRA weights directly into the model instead of applying them on-the-fly.
+This reduces memory usage since no backup weights are stored.
+
+**LoRA native fuse with model** (`lora_fuse_native`)
+- Applies when using the native loading method
+- Default: *enabled*
+
+**LoRA diffusers fuse with model** (`lora_fuse_diffusers`)
+- Applies when using the Diffusers loading method
+- Enables torch.compile compatibility
+- Default: *disabled*
+
+> [!WARNING]
+> **Fused LoRA effects can persist after removal**
+> After removing or switching a LoRA while fusing is enabled, you may still see its style in generated images.
+> To fully restore the original model, use *System -> Reload Model*.
+
+### Other Settings
+
+**LoRA force reload always** (`lora_force_reload`)
+- Forces LoRA to reload from storage on every generation
+- Useful for debugging or when LoRA files are being modified externally
+- Default: *disabled*
+
+**LoRA memory cache** (`lora_in_memory_limit`)
+- Number of LoRAs to keep cached in memory
+- Reduces reload time when switching between frequently used LoRAs
+- Default: 1
