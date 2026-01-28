@@ -23,26 +23,29 @@ Diffusion models are trained by gradually adding noise to an image until it beco
 ### Speed vs Quality Trade-offs
 
 The choice of scheduler significantly impacts the final result:
-- **Efficiency**: Schedulers like **UniPC**, **LCM**, or **TCD** are optimized for speed, producing high-quality images in just 4–8 steps.
-- **Precision**: Schedulers like **DPM++ 2M** or **Heun** provide high mathematical accuracy and smoother gradients, typically requiring 20–30 steps for optimal results.
-- **Consistency**: Deterministic schedulers (**ODE**-based) will always produce the same image for the same seed, while stochastic schedulers (**SDE**-based) may vary slightly even with the same seed.
+
+- **Efficiency**: Schedulers like **UniPC**, **LCM**, or **TCD** are optimized for speed, producing high-quality images in just 4–8 steps  
+- **Precision**: Schedulers like **DPM++ 2M** or **Heun** provide high mathematical accuracy and smoother gradients, typically requiring 20–30 steps for optimal results  
+- **Consistency**: Deterministic schedulers (**ODE**-based) will always produce the same image for the same seed, while stochastic schedulers (**SDE**-based) may vary slightly even with the same seed  
 
 ### Model Compatibility
 
 For a scheduler to work correctly, it must match the **prediction type** the model was trained with:
-- **Epsilon**: The standard for most models (e.g., SD 1.5, SDXL). The model predicts the noise added to the image.
-- **V-Prediction**: Used in models like SD 2.1-v and certain SDXL refinements. The model predicts a velocity vector that balances noise and signal, which helps avoid color shifts at very high/low noise levels.
-- **Flow Matching**: The modern standard for models like **Flux** and **SD3**. The model predicts a constant-speed linear path ("flow") between pure noise and pure data. This typically results in much faster convergence and higher detail retention.
+
+- **Epsilon**: The standard for most models (e.g., SD 1.5, SDXL). The model predicts the noise added to the image  
+- **V-Prediction**: Used in models like SD 2.1-v and certain SDXL refinements. The model predicts a velocity vector that balances noise and signal, which helps avoid color shifts at very high/low noise levels  
+- **Flow Matching**: The modern standard for models like **Flux** and **SD3**. The model predicts a constant-speed linear path ("flow") between pure noise and pure data. This typically results in much faster convergence and higher detail retention  
 
 > [!IMPORTANT]
 > Using mismatched scheduler/precition-type will result in pure noise or artifacts
 
 ## List
 
-List of schedulers available in SD.Next is broken down into 3 groups:
-- Schedulers present in core [Diffusers Library](#diffusers)
-- Additional schedulers ported by [SDNext Extensions](#sdnext)
-- Collection of [RES4LYF Custom Suite](#res4lyf)
+List of schedulers available in SD.Next is broken down into 3 groups:  
+
+- Schedulers present in core [Diffusers Library](#diffusers)  
+- Additional schedulers ported by [SDNext Extensions](#sdnext)  
+- Collection of [RES4LYF Custom Suite](#res4lyf)  
 
 ## Diffusers
 
@@ -53,9 +56,9 @@ The original samplers that defined the diffusion era, focusing on iterative deno
 
 | Scheduler | Description | Variants |
 | :--- | :--- | :--- |
-| **DDPMScheduler** | Denoising Diffusion Probabilistic Models; the standard for training and original inference. | 3 (PT, Parallel) |
-| **DDIMScheduler** | Denoising Diffusion Implicit Models; enables faster, non-Markovian sampling and inversion. | 5 (PT, Parallel, CogVideoX, Inverse) |
-| **PNDMScheduler** | Pseudo Numerical Methods for Diffusion Models; uses multi-step Runge-Kutta logic. | 2 (PT, Flax) |
+| **DDPMScheduler** | Denoising Diffusion Probabilistic Models; the standard for training and original inference. | 2 (PT, Parallel) |
+| **DDIMScheduler** | Denoising Diffusion Implicit Models; enables faster, non-Markovian sampling and inversion. | 4 (PT, Parallel, CogVideoX, Inverse) |
+| **PNDMScheduler** | Pseudo Numerical Methods for Diffusion Models; uses multi-step Runge-Kutta logic. | 1 |
 
 ### 2. DPM-Solver Family
 A suite of high-order solvers specifically designed to solve the Probability Flow ODE of diffusion models with fewer steps.
@@ -64,7 +67,7 @@ A suite of high-order solvers specifically designed to solve the Probability Flo
 
 | Scheduler | Description | Variants |
 | :--- | :--- | :--- |
-| **DPMSolverMultistepScheduler** | Efficient high-order multistep solver; the standard recommendation for Stable Diffusion. | 5 (PT, Inverse, CogVideoX, Cosine) |
+| **DPMSolverMultistepScheduler** | Efficient high-order multistep solver; the standard recommendation for Stable Diffusion. | 4 (PT, Inverse, CogVideoX, Cosine) |
 | **DPMSolverSinglestepScheduler** | Higher-order singlestep solver for precise but slightly slower sampling. | 1 |
 | **DPMSolverSDEScheduler** | Stochastic variant using SDE integration for improved texture and variety. | 1 |
 | **EDMDPMSolverMultistepScheduler** | DPM-Solver implementation optimized for the EDM (Elucidating Design Space) framework. | 1 |
