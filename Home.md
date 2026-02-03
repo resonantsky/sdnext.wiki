@@ -7,7 +7,6 @@
 
 ## SD.Next: All-in-one WebUI for AI generative image and video creation
 
-
 <div align="center">
 <img src="https://github.com/vladmandic/sdnext/raw/master/html/logo-transparent.png" width=320 alt="SD.Next">
 </div>
@@ -47,6 +46,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - Frequently Asked Questions [FAQ](FAQ)  
 - [Prompting](Prompting): what is the syntax and how to get the best results  
 - [Parameters](Parameters): list and explanation of all parameters  
+- [Scheduler](Scheduler): list, explanation and capabilities of all schedulers  
 - [Prompt enhancement](Prompt-Enhance): use LLM to automatically enhance your prompts  
 - Networks interface [overview](Networks) and [search](Networks-Search)  
 - What is [LoRA](LoRA) and how to use it  
