@@ -9,6 +9,7 @@
     - [Diffusers Library](#diffusers)
     - [SDNext Extensions](#sdnext)
     - [RES4LYF Custom Suite](#res4lyf)
+- [Table with Capabilities](#schedulers-capabilities)
 
 ## Introduction
 
