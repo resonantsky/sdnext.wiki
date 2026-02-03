@@ -217,6 +217,130 @@ Infrastructure for controlling noise profiles and driving the integration proces
 | **SigmaArcsineScheduler** | Arcsine-based profile for concentrated sampling near boundaries. | 1 |
 | **SigmaSmoothScheduler** | Smoothstep-based profile for consistent noise transitions. | 1 |
 
+## Schedulers Capabilities
+
+Following table lists all supported schedulers with their capabilities  
+Legend:
+- *Epsilon*: supports model trained with epsilon prediction type
+- *VPred*: supports model trained with v-prediction prediction type
+- *Flow*: supports model trained with flow matching prediction type
+- *Sigmas*: supports custom sigmas noise schedule
+- *Timesteps*: supports custom timesteps noise schedule
+- *Karras*: supports karras-style sigma schedule
+- *Beta*: supports beta-style sigma schedule
+- *Exponential*: supports exponential-style sigma schedule
+
+| Name | Class | Origin | Epsilon | VPred | Flow | Sigmas | Timesteps | Karras | Beta | Exponential |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| UniPC | UniPCMultistepScheduler | Diffusers | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| DDIM | DDIMScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| Euler | EulerDiscreteScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [x] | [x] | [x] |
+| Euler a | EulerAncestralDiscreteScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| Euler SGM | EulerDiscreteScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [x] | [x] | [x] |
+| Euler EDM | EDMEulerScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| Euler FlowMatch | FlowMatchEulerDiscreteScheduler | Diffusers | [ ] | [ ] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| DPM++ | DPMSolverMultistepScheduler | Diffusers | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| DPM++ 2M | DPMSolverMultistepScheduler | Diffusers | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| DPM++ 3M | DPMSolverMultistepScheduler | Diffusers | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| DPM++ 1S | DPMSolverSinglestepScheduler | Diffusers | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| DPM++ SDE | DPMSolverMultistepScheduler | Diffusers | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| DPM++ 2M SDE | DPMSolverMultistepScheduler | Diffusers | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| DPM++ 2M EDM | EDMDPMSolverMultistepScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| DPM++ Cosine | CosineDPMSolverMultistepScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| DPM SDE | DPMSolverSDEScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [x] | [x] | [x] |
+| DPM++ Inverse | DPMSolverMultistepInverseScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [x] | [x] | [x] |
+| DPM++ 2M Inverse | DPMSolverMultistepInverseScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [x] | [x] | [x] |
+| DPM++ 3M Inverse | DPMSolverMultistepInverseScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [x] | [x] | [x] |
+| UniPC FlowMatch | FlowUniPCMultistepScheduler | SD.Next | [ ] | [ ] | [x] | [ ] | [x] | [ ] | [ ] | [ ] |
+| DPM2 FlowMatch | FlowMatchDPMSolverMultistepScheduler | SD.Next | [ ] | [ ] | [x] | [ ] | [x] | [ ] | [x] | [ ] |
+| DPM2a FlowMatch | FlowMatchDPMSolverMultistepScheduler | SD.Next | [ ] | [ ] | [x] | [ ] | [x] | [ ] | [x] | [ ] |
+| DPM2++ 2M FlowMatch | FlowMatchDPMSolverMultistepScheduler | SD.Next | [ ] | [ ] | [x] | [ ] | [x] | [ ] | [x] | [ ] |
+| DPM2++ 2S FlowMatch | FlowMatchDPMSolverMultistepScheduler | SD.Next | [ ] | [ ] | [x] | [ ] | [x] | [ ] | [x] | [ ] |
+| DPM2++ SDE FlowMatch | FlowMatchDPMSolverMultistepScheduler | SD.Next | [ ] | [ ] | [x] | [ ] | [x] | [ ] | [x] | [ ] |
+| DPM2++ 2M SDE FlowMatch | FlowMatchDPMSolverMultistepScheduler | SD.Next | [ ] | [ ] | [x] | [ ] | [x] | [ ] | [x] | [ ] |
+| DPM2++ 3M SDE FlowMatch | FlowMatchDPMSolverMultistepScheduler | SD.Next | [ ] | [ ] | [x] | [ ] | [x] | [ ] | [x] | [ ] |
+| Heun | HeunDiscreteScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [x] | [x] | [x] |
+| Heun FlowMatch | FlowMatchHeunDiscreteScheduler | Diffusers | [ ] | [ ] | [x] | [ ] | [x] | [ ] | [ ] | [ ] |
+| Flash FlowMatch | FlashFlowMatchEulerDiscreteScheduler | SD.Next | [ ] | [ ] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| DEIS | DEISMultistepScheduler | Diffusers | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| RES DEIS | RESDEISMultistepScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| SA Solver | SASolverScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [x] | [x] | [x] |
+| DC Solver | DCSolverMultistepScheduler | SD.Next | [x] | [x] | [ ] | [ ] | [x] | [x] | [ ] | [ ] |
+| DDPM | DDPMScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| DDPM Parallel | DDPMParallelScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| DDIM Parallel | DDIMParallelScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| PNDM | PNDMScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| IPNDM | IPNDMScheduler | Diffusers | [ ] | [ ] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| LMSD | LMSDiscreteScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [x] | [x] | [x] |
+| KDPM2 | KDPM2DiscreteScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [x] | [x] | [x] |
+| KDPM2 a | KDPM2AncestralDiscreteScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [x] | [x] | [x] |
+| CMSI | CMStochasticIterativeScheduler | Diffusers | [ ] | [ ] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| VDM Solver | VDMScheduler | SD.Next | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| BDIA DDIM | BDIA_DDIMScheduler | SD.Next | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| LCM | LCMScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| LCM FlowMatch | FlowMatchLCMScheduler | Diffusers | [ ] | [ ] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| TCD | TCDScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| TDD | TDDScheduler | SD.Next | [x] | [x] | [ ] | [ ] | [x] | [x] | [ ] | [ ] |
+| PeRFlow | PeRFlowScheduler | SD.Next | [ ] | [ ] | [x] | [ ] | [x] | [ ] | [ ] | [ ] |
+| UFOGen | UFOGenScheduler | SD.Next | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| CogX DDIM | CogVideoXDDIMScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
+| ABNorsett 2M | ABNorsettScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| ABNorsett 3M | ABNorsettScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| ABNorsett 4M | ABNorsettScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Lawson 2S A | LawsonScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Lawson 2S B | LawsonScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Lawson 4S | LawsonScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| ETD-RK 2S | ETDRKScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| ETD-RK 3S A | ETDRKScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| ETD-RK 3S B | ETDRKScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| ETD-RK 4S A | ETDRKScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| ETD-RK 4S B | ETDRKScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| PEC 423 | PECScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| PEC 433 | PECScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| RES-Unified 2S | RESUnifiedScheduler | Res4Lyf | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| RES-Unified 3S | RESUnifiedScheduler | Res4Lyf | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| RES-Unified 2M | RESUnifiedScheduler | Res4Lyf | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| RES-Unified 3M | RESUnifiedScheduler | Res4Lyf | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| RES-Singlestep 2S | RESSinglestepScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| RES-Singlestep 3S | RESSinglestepScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| RES-Multistep 2M | RESMultistepScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| RES-Multistep 3M | RESMultistepScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| RES-SDE 2S | RESSinglestepSDEScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| RES-SDE 3S | RESSinglestepSDEScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| DEIS-Multistep | DEISMultistepScheduler | Diffusers | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| DEIS-Unified 1S | RESUnifiedScheduler | Res4Lyf | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| DEIS-Unified 2M | RESUnifiedScheduler | Res4Lyf | [x] | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| Sigmoid Sigma | CommonSigmaScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Sine Sigma | CommonSigmaScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Easing Sigma | CommonSigmaScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Arcsine Sigma | CommonSigmaScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Smoothstep Sigma | CommonSigmaScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Langevin Dynamics | LangevinDynamicsScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Euclidean Flow | RiemannianFlowScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Hyperbolic Flow | RiemannianFlowScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Spherical Flow | RiemannianFlowScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Lorentzian Flow | RiemannianFlowScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Linear-RK 2 | LinearRKScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Linear-RK 3 | LinearRKScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Linear-RK 4 | LinearRKScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Linear-RK Euler | LinearRKScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Linear-RK Heun | LinearRKScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Linear-RK Ralston | LinearRKScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Lobatto 2 | LobattoScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Lobatto 3 | LobattoScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Lobatto 4 | LobattoScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Radau IIA 2 | RadauIIAScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Radau IIA 3 | RadauIIAScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Radau IIA 4 | RadauIIAScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Gauss-Legendre 2S | GaussLegendreScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Gauss-Legendre 3S | GaussLegendreScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Gauss-Legendre 4S | GaussLegendreScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Specialized-RK 3S | SpecializedRKScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Specialized-RK 4S | SpecializedRKScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Runge-Kutta 4/4 | RungeKuttaScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Runge-Kutta 5/7 | RungeKuttaScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+| Runge-Kutta 6/7 | RungeKuttaScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
+
 ### Credits
 
 Based on the [RES4LYF](https://github.com/ClownsharkBatwing/RES4LYF) implementation for ComfyUI by @ClownsharkBatwing
