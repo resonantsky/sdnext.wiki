@@ -282,7 +282,7 @@ Legend:
 | LCM FlowMatch | FlowMatchLCMScheduler | Diffusers | [ ] | [ ] | [x] | [ ] | [x] | [x] | [x] | [x] |
 | TCD | TCDScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
 | TDD | TDDScheduler | SD.Next | [x] | [x] | [ ] | [ ] | [x] | [x] | [ ] | [ ] |
-| PeRFlow | PeRFlowScheduler | SD.Next | [ ] | [ ] | [x] | [ ] | [x] | [ ] | [ ] | [ ] |
+| PeRFlow | PeRFlowScheduler | SD.Next | [x] | [ ] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
 | UFOGen | UFOGenScheduler | SD.Next | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
 | CogX DDIM | CogVideoXDDIMScheduler | Diffusers | [x] | [x] | [ ] | [ ] | [x] | [ ] | [ ] | [ ] |
 | ABNorsett 2M | ABNorsettScheduler | Res4Lyf | [x] | [x] | [x] | [ ] | [x] | [x] | [x] | [x] |
