@@ -28,4 +28,3 @@ But this is a short look at the pipeline:
    From step#3 with cross-attention to blend results  
 7. Run additional models as needed  
    - Upscale (e.g. ESRGAN)  
-   - Resore Face (e.g. GFPGAN or CodeFormer)  

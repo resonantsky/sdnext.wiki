@@ -254,35 +254,7 @@ Check the HiDiffusion checkbox in the SD.NEXT webUI in either the Text, Image or
 <br>
 <br>
 
-# Face restore
-
-## Introduction
-
-Face restore will try to detect a face or multiple faces in a generated image, then it will do a seperate pass over the face which makes the face have an higher resolution and more detailed.
-
-## Models
-
-SD.NEXT has 3 different choices for face restoration:
-
-- Codeformer
-- GFPGAN
-- Detailer
-
-### Codeformer
-
-CodeFormer, created by sczhou, is a robust face restoration algorithm designed to work with both old photos and AI-generated faces. The underlying technology of CodeFormer is based on a Transformer-based prediction network, which models global composition and context for code prediction. This allows the model to discover natural faces that closely approximate the target faces, even when the inputs are severely degraded. A controllable feature transformation module is also included, which enables a flexible trade-off between fidelity and quality. More here: [Codeformer](https://shangchenzhou.com/projects/CodeFormer/).
-
-The CodeFormer weight parameter:
-<!-- Add image here -->
-0 = Maximum effect; 1 = Minimum effect.
-
-### GFPGAN
-
-GFPGAN stands for "Generative Facial Prior Generative Adversarial Network". It is an artificial intelligence model developed for the purpose of real-world face restoration. The model is designed to repair and enhance faces in photos, particularly useful for restoring old or damaged photographs. GFPGAN leverages generative adversarial networks (GANs), specifically utilizing facial priors encapsulated in a pre-trained face GAN like StyleGAN2, to restore realistic and faithful facial details. More here: [GFPGAN](https://github.com/TencentARC/GFPGAN).
-
-<!-- Add image here -->
-
-### Detailer
+## Detailer
 
 Face Hires is a feature that aims to improve the details of faces in generated images. It draws inspiration from the popular Adetailer extension, but simplifies the workflow to a single checkbox, making it easy to enable or disable.
 

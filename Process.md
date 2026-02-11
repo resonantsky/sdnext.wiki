@@ -12,8 +12,6 @@ This guide covers the process tab in the app. The process tab is where you can u
 
 - [Upscale](#upscale)  
 - [Video](#video)  
-- [GFPGAN](#gpfgan)  
-- [CodeFormer](#codeformer)  
 - [Remove background](#remove-background)
 
 ## Tabs
@@ -39,14 +37,6 @@ Upscale your image with the chosen model.
 ### Video
 
 Processes a bath or folder of images into a video, gif or png.
-
-### GPFGAN
-
-Uses the GPFGAN model on your image and applies face restore that enhances facial details.
-
-### CodeFormer
-
-Use the CodeFormer model on your image and applies face restore that enhances facial details.
 
 ### Remove background
 
