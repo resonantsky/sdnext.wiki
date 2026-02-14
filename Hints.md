@@ -32,10 +32,6 @@ By editing the hints file, you can add or modify hints displayed in the UI for e
 Before submitting updates, validate your edits:  
 Save it locally and run `python cli/validate-locale.py`  
 
-*Optional*: If you want to run full validation,  
-start you local SDNext server, open browser console and run `analyzeHints()` function  
-It will analyze all hints and print detailed report in the console:
-
 ### Contribution
 
 Best way to submit additions/changes is to create GitHub PR with changes to that file  
