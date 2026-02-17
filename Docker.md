@@ -113,6 +113,14 @@ SD.Next community members have provided prebuilt docker images for various platf
 
 ### Notes
 
+### Operating System Support
+
+The SD.Next container can be run on any OS that supports Docker and provides GPU routing to the container  
+
+> [!TIP]
+> Note that some OS may further limit the access to hardware resources  
+> In which case, it is recommented to add `--priviledged` flag to provide docker container full access to system resources  
+
 #### Log Example
 
 ```log
