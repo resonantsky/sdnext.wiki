@@ -88,10 +88,9 @@ The server is finished launching when the console shows an entry for **"Startup 
 
 ## Install Python and Git
 
-> [!NOTE]
-> SD.Next supports Python versions `3.10.x` up to `3.13.x`  
-> However, not all compute backends exist on Python `3.13` as they may be based on older `torch` versions  
-> Recommended version is latest service release of Python `3.12.x`  
+> [!IMPORTANT]
+> Check supported and recommended Python version!
+> [Python](Python)
 
 ### Windows
 
