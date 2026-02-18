@@ -8,11 +8,12 @@ To use **AMD ROCm** with **SD.Next** you need to
 > AMD ROCm is officially supported for specific AMD GPUs.  
 
 > [!IMPORTANT]  
-> Currently, PyTorch support on Windows is not officially maintained by PyTorch team. See [AMD's announcement](https://www.amd.com/en/resources/support-articles/release-notes/RN-AMDGPU-WINDOWS-PYTORCH-PREVIEW.html) for more information.  
+> Currently, PyTorch support on Windows is not officially maintained by PyTorch team.  
+> See [AMD's announcement](https://www.amd.com/en/resources/support-articles/release-notes/RN-AMDGPU-WINDOWS-PYTORCH-PREVIEW.html) for more information.  
 
 > [!WARNING]  
 > Unofficial support for other platforms is provided by the community and **SD.Next** does not guarantee it will work.  
-> Use of any third-party libraries is at your own risk.    
+> Use of any third-party libraries is at your own risk.  
 
 - For preview support on Windows platform, see [ROCm on Windows](#rocm-on-windows) section.  
 - For unofficial support for Windows platform, see [ZLUDA](https://github.com/vladmandic/sdnext/wiki/ZLUDA) page.  
@@ -99,7 +100,7 @@ Install ROCm SDK:
 sudo pacman -S rocm-hip-sdk libxml2-legacy gcc14 gcc14-libs
 ```
 
-### Running SD.Next with ROCm locally   
+### Running SD.Next with ROCm locally
 
 Open the terminal in a folder you want to install SD.Next and install SD.Next from Github with this command:  
 ```shell
@@ -149,7 +150,9 @@ sudo docker run -it \
 
 ## ROCm performance tuning on Linux
 
-### MIOpen database tuning 
+For more details, see [AMD-MIOpen Guide](AMD-MIOpen.md) page.
+
+### MIOpen database tuning
 
 On first use, when using a resolution for the first time, or when upgrading Pytorch versions, ROCm runs a series of benchmarks to select the most efficient approach. This can lead to slow (up to 5-8 minutes) startup times, in particular if you use a refine pass at high resolution, but it only happens once per resolution (subsequent runs are much faster). If for any case this is undesirable, you can set the environment variable `MIOPEN_FIND_MODE` to `FAST`. This will reduce a lot the startup time on first use at the price of worse performance when generating.
 On the other hand, for best performance during generation (but slower startup on first use), you can set the variable `MIOPEN_FIND_ENFORCE` to `SEARCH`. 
