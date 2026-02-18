@@ -25,6 +25,7 @@ Known missing functionality with python 3.13 and 3.14 includes:
 - `insightface` no longer maintained and only provides pre-compiled wheels for up to `python==3.12`,  
    so all face swapping features will not work on `python==3.13` until a compatible version of `insightface` is released  
 - `rembg` background removal depends on number of packages that do not provide compatible wheels  
+- *beta sampling* when used with some samplers may fail due to incompatible `torchsde` package  
 
 ## Backend Compatibility
 
