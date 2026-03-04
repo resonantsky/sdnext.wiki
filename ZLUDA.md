@@ -1,10 +1,13 @@
 # ZLUDA
 
-**ZLUDA** is a CUDA Wrapper that allows to run applications using normally unsupported GPUS such as AMD GPUs in Windows  
+**ZLUDA** is a CUDA Wrapper that allows to run applications using normally unsupported GPUS such as AMD GPUs in Windows.  
+
+> [!IMPORTANT]
+> If you are looking for the official ROCm support through AMD's [TheRock](https://github.com/ROCm/TheRock) project, please refer to [ROCm on Windows](https://github.com/vladmandic/sdnext/wiki/AMD-ROCm#rocm-on-windows) section of [AMD ROCm](https://github.com/vladmandic/sdnext/wiki/AMD-ROCm) page.
 
 ## Warning
 
-ZLUDA support is unofficial and support is limited at this time  
+ZLUDA support is unofficial and support is limited at this time.  
 
 - For unofficial instructions on how to manually build ROCm libraries, see [ROCm Custom Build](#rocm-custom-build) section  
 - For unofficial instructions on how to install ROCm for older GPUs such as Polaris and Vega, see [ROCm for Polaris and Vega](https://github.com/vladmandic/sdnext/issues/3898) post  
@@ -33,8 +36,11 @@ ZLUDA is now auto-installed, and automatically added to PATH, when starting webu
 
 ### Install HIP SDK
 
-Install HIP SDK 6.2 from <https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html>  
+Install HIP SDK 6.2 (or 6.4) from <https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html>  
 So long as your regular AMD GPU driver is up to date, you don't need to install the PRO driver HIP SDK suggests.
+
+> [!IMPORTANT]
+> HIP SDK 7.x is NOT supported at the moment.
 
 ### Replace HIP SDK library files for unsupported GPU architectures
 
