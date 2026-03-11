@@ -15,12 +15,12 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 ## Features
 
 * SDNQ is fully cross-platform, supports all GPUs and CPUs and includes many quantization methods:  
-  - Supports *25* int-based and *103* float-based quantization schemes totaling to *128* supported quantization schemes  
-  - *16-bit, 14-bit, 12-bit, 10-bit, 8-bit, 7-bit, 6-bit, 5-bit, 4-bit, 3-bit, 2-bit and 1-bit int and uint*  
-  - *16-bit, 14-bit, 12-bit, 10-bit, 8-bit, 7-bit, 6-bit, 5-bit, 4-bit, 3-bit, 2-bit and 1-bit float and their variants*  
+  - *Supports bit rates all the way from 1-bit to 16-bit*  
+  - *Supports integer, unsigned integer, floating point, unsigned floating point formats and their variants*  
+  - Supports *33* int-based and *143* float-based quantization schemes totaling to *176* supported quantization schemes  
 * Supports nearly all model types  
 * Supports compute optimizations using Triton via `torch.compile`  
-* Supports Quantized MatMul with significant speedups on INT8 or FP8 supported GPUs  
+* Supports Quantized MatMul with significant speedups on INT8, FP8 or FP16 supported GPUs  
 * Supports on the fly quantization during model load with little to no overhead (called as `pre` mode)  
 * Supports quantization for the convolutional layers with UNet models  
 * Supports post load quantization for any model  
@@ -45,7 +45,7 @@ Benchmarks are available in the [Quantization Wiki](Quantization#benchmarks).
 
 ## Quantized MatMul type  
 Overrides the Quantized MatMul type.  
-Default is `auto` which will use INT8 MatMul with INT and UINT types and will use FP8 matmul with FP types.  
+Default is `auto` which will use INT8 MatMul with INT and UINT types, FP8 MatMul with FP types below 12 bits and Quantized FP16 MatMul with FP types above 12 bits.  
 
 
 ## Triton  
@@ -128,9 +128,13 @@ Symmetric quants can store negative and positive values meaning they don't have 
 Quality difference between asymmetric and symmetric quantization is very small for 8 to 6 bits but you should use asymmetric methods below 5 bits.  
 
 - `int16` uses int16 and has -32768 to 32767 range.  
+- `int15` uses sixteen int15 values packed into fifteen int16 values and has -16384 to 16383 range.  
 - `int14` uses eight int14 values packed into seven int16 values and has -8192 to 8191 range.  
+- `int13` uses sixteen int13 values packed into thirteen int16 values and has -4096 to 4095 range.  
 - `int12` uses four int12 values packed into three int16 values and has -2048 to 2047 range.  
+- `int11` uses sixteen int11 values packed into eleven int16 values and has -1024 to 1023 range.  
 - `int10` uses eight int10 values packed into five int16 values and has -512 to 511 range.  
+- `int9` uses sixteen int9 values packed into nine int16 values and has -256 to 255 range.  
 
 - `int8` uses int8 and has -128 to 127 range.  
 - `int7` uses eight int7 values packed into seven uint8 values and has -64 to 63 range.  
@@ -141,9 +145,13 @@ Quality difference between asymmetric and symmetric quantization is very small f
 - `int2` uses four int2 values packed into a single uint8 value and has -2 to 1 range.  
 
 - `uint16` uses uint16 and has 0 to 65535 range.  
+- `uint15` uses sixteen uint15 values packed into fifteen int16 values and has 0 to 32768 range.  
 - `uint14` uses eight uint14 values packed into seven int16 values and has 0 to 16384 range.  
+- `uint13` uses sixteen uint13 values packed into thirteen int16 values and has 0 to 8192 range.  
 - `uint12` uses four uint12 values packed into three int16 values and has 0 to 4096 range.  
+- `uint11` uses sixteen uint11 values packed into eleven int16 values and has 0 to 2048 range.  
 - `uint10` uses eight uint10 values packed into five int16 values and has 0 to 1024 range.  
+- `uint9` uses sixteen uint9 values packed into nine int16 values and has 0 to 512 range.  
 
 - `uint8` uses uint8 and has 0 to 255 range.  
 - `uint7` uses eight uint7 values packed into seven uint8 values and has 0 to 127 range.  
@@ -155,9 +163,13 @@ Quality difference between asymmetric and symmetric quantization is very small f
 - `uint1` uses eight uint1 values packed into a single uint8 value and has 0 to 1 range.  
 
 - `float16` uses float16 and has -65504 to 65504 range.  
+- `float15_e5m9fn` uses float15_e5m9fn packed into uint15 and has -130944 to 130944 range.  
 - `float14_e5m8fn` uses float14_e5m8fn packed into uint14 and has -130816 to 130816 range.  
+- `float13_e5m7fn` uses float13_e5m7fn packed into uint13 and has -130560 to 130560 range.  
 - `float12_e5m6fn` uses float12_e5m6fn packed into uint12 and has -130048 to 130048 range.  
+- `float11_e5m5fn` uses float11_e5m5fn packed into uint11 and has -129024 to 129024 range.  
 - `float10_e5m4fn` uses float10_e5m4fn packed into uint10 and has -126976 to 126976 range.  
+- `float9_e4m4fn` uses float9_e4m4fn packed into uint9 and has -496 to 496 range.  
 
 - `float8_e4m3fn` uses float8_e4m3fn and has -448 to 448 range.  
 - `float7_e3m3fn` uses float7_e3m3fn packed into uint7 and has -30 to 30 range.  
