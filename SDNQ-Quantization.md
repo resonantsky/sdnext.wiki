@@ -43,11 +43,6 @@ Benchmarks are available in the [Quantization Wiki](Quantization#benchmarks).
   `float8_e4m3fn` is another option for fast speed and high quality but `FP8` has slightly lower quality and performance than `INT8`  
 
 
-## Quantized MatMul type  
-Overrides the Quantized MatMul type.  
-Default is `auto` which will use INT8 MatMul with INT and UINT types, FP8 MatMul with FP types below 12 bits and Quantized FP16 MatMul with FP types above 12 bits.  
-
-
 ## Triton  
 
 Triton enables the use of optimized kernels for much better performance.  
@@ -185,6 +180,11 @@ Quality difference between asymmetric and symmetric quantization is very small f
 
 Same as `Quantization type` but for the Text Encoders.  
 `default` option will use the same type as `Quantization type`.  
+
+
+## Quantized MatMul type  
+Overrides the Quantized MatMul type.  
+Default is `auto` which will use INT8 MatMul with INT and UINT types, FP8 MatMul with FP types below 12 bits and Quantized FP16 MatMul with FP types above 12 bits.  
 
 
 ### Modules to not convert
