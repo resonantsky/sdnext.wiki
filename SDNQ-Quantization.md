@@ -243,7 +243,7 @@ SDNQ uses STD normalized MSE loss to calculate its quantization loss and this op
 
 Some recommended target presets are:
 
-12 bit: `4e-6`  
+12 bit: `1e-6`  
 10 bit: `1e-5`  
 8 bit: `1e-4`  
 6 bit: `1e-3`  
