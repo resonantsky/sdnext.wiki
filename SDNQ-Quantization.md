@@ -185,6 +185,7 @@ Same as `Quantization type` but for the Text Encoders.
 ## Quantized MatMul type  
 Overrides the Quantized MatMul type.  
 Default is `auto` which will use INT8 MatMul with INT and UINT types, FP8 MatMul with FP types below 16 bits and Quantized FP16 MatMul with FP types above 16 bits.  
+This option has no effect if `Use Quantized MatMul` options is disabled.  
 
 
 ### Modules to not convert
