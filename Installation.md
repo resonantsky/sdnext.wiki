@@ -4,6 +4,10 @@
 > These instructions assume that you already have **Git** and **Python** installed and available in your user `PATH`  
 > If you do not have both Git and Python installed, follow the instructions in [Install Python and Git](#install-python-and-git) to set those up **first**  
 
+> [!TIP]
+> If you are on Windows platform, you can use All-in-One SD.Next Installer & Launcher which will set up everything for you and provide a convenient interface for launching SD.Next.
+> See [Launcher](Launcher) guide for more details and instructions.
+
 ## Clone SD.Next
 
 **Start terminal**  
