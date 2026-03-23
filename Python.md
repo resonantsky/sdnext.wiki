@@ -4,6 +4,7 @@
 > Recommended Python version by SD.Next is `python==3.12`
 
 SD.Next supports pretty much all current versions of Python, but with some disclaimers:  
+
 - `python==3.9` is end-of-life and no longer validated by SD.Next, so compatibility is limited  
 - `python==3.10` is end-of-support and not recommended  
 - `python==3.11` is fully supported  
@@ -22,6 +23,7 @@ At the very minimum, you will need a C++ compiler toolchain and Python developme
 ## Missing Features
 
 Known missing functionality with python 3.13 and 3.14 includes:
+
 - `insightface` no longer maintained and only provides pre-compiled wheels for up to `python==3.12`,  
    so all face swapping features will not work on `python==3.13` until a compatible version of `insightface` is released  
 - `rembg` background removal depends on number of packages that do not provide compatible wheels  
@@ -30,6 +32,7 @@ Known missing functionality with python 3.13 and 3.14 includes:
 ## Backend Compatibility
 
 Compute backends such as `torch` and `onnxruntime` also have varying levels of support for different Python versions  
+
 - For `cuda` and `rocm` which are under active development,  
   support for all python versions is generally good  
 - For older and less actively developed backends such as `zluda` and `directml`,  

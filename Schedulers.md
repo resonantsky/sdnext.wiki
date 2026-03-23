@@ -4,7 +4,6 @@
     - [The Core Concept](#the-core-concept)
     - [Speed vs Quality Trade-offs](#speed-vs-quality-trade-offs)
     - [Model Compatibility](#model-compatibility)
-- [Recommended Schedulers](#recommended-schedulers)
 - [Complete List](#list)
     - [Diffusers Library](#diffusers)
     - [SDNext Extensions](#sdnext)

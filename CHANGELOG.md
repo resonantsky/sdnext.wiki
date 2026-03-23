@@ -1,22 +1,543 @@
 # Change Log for SD.Next
 
-## Update for 2025-11-09
+## Update for 2026-03-23
 
-- **Features**  
+### Highlights for 2026-03-23
+
+This release brings massive code refactoring to modernize codebase and removal of some obsolete features. Leaner & Faster!  
+And since its a bit quieter period when it comes to new models, notable additions would be : *FireRed-Image-Edit* *SkyWorks-UniPic-3* and *Anima-Preview-2*  
+
+If you're on Windows platform, we have a brand new [All-in-one Installer & Launcher](https://github.com/vladmandic/sdnext-launcher): simply download [exe or zip](https://github.com/vladmandic/sdnext-launcher/releases) and done!
+
+*What else*? Really a lot!  
+New color grading module, updated localization with new languages and improved translations, new civitai integration module, new finetunes loader, several new upscalers, improvements to LLM/VLM in captioning and prompt enhance, a lot of new control preprocessors, new realtime server info panel, some new UI themes  
+And major work on API hardening: security, rate limits, secrets handling, new endpoints, etc.  
+But also many smaller quality-of-life improvements - for full details, see [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md)  
+
+[ReadMe](https://github.com/vladmandic/automatic/blob/master/README.md) | [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md) | [Docs](https://vladmandic.github.io/sdnext-docs/) | [WiKi](https://github.com/vladmandic/automatic/wiki) | [Discord](https://discord.com/invite/sd-next-federal-batch-inspectors-1101998836328697867) | [Sponsor](https://github.com/sponsors/vladmandic)  
+
+### Details for 2026-03-23
+
+- **Models**
+  - [Google Flash 3.1 Image](https://ai.google.dev/gemini-api/docs/models/gemini-3-flash-preview) a.k.a. *Nano Banana 2*  
+  - [FireRed Image Edit](https://huggingface.co/FireRedTeam/FireRed-Image-Edit-1.0) *1.0 and 1.1*  
+    *Note*: FireRed is a fine-tune of Qwen-Image-Edit regardless of its claim as a new base-model  
+  - [Skyworks UniPic-3](https://huggingface.co/Skywork/Unipic3), *Consistency and DMD* variants to reference/community section  
+    *Note*: UniPic-3 is a fine-tune of Qwen-Image-Edit with new distillation regardless of its claim of major changes  
+  - [Anima Preview-v2](https://huggingface.co/circlestone-labs/Anima)  
+- **Image manipulation**
+  - new **color grading** module  
+    apply basic corrections to your images: brightness,contrast,saturation,shadows,highlights  
+    move to professional photo corrections: hue,gamma,sharpness,temperature  
+    correct tone: shadows,midtones,highlights  
+    add effects: vignette,grain  
+    apply professional lut-table using .cube file  
+    *hint* color grading is available as step during generate or as processing item for already existing images  
+  - update **latent corrections** *(former HDR Corrections)*  
+    expand allowed models  
+  - add support for [spandrel](https://github.com/chaiNNer-org/spandrel)  
+    **upscaling** engine with suport for new upscaling model families  
+  - add two new ai upscalers: *RealPLKSR NomosWebPhoto* and *RealPLKSR AnimeSharpV2*  
+  - add two new **interpolation** methods: *HQX* and *ICB*  
+  - use high-quality [sharpfin](https://github.com/drhead/Sharpfin) accelerated library  
+    when available (*cuda-only*)  
+  - **upscalers**: extend chainner support for additional models  
+- **Captioning / Prompt Enhance**
+  - new models: **Qwen-3.5**, **Mistral-3** in multiple variations  
+  - new models: multiple *heretic* and *abliterated* finetunes for **Qwen, Gemma, Mistral**  
+  - **captioning** and **prompt enhance**: add support for all cloud-based Gemini models  
+    *3.1/3.0/2.5 pro/flash/flash-lite*  
+  - improve captioning and prompt enhance memory handling/offloading  
+- **Control**
+  - new **pre-processors**:  
+    *anyline, depth_anything v2, dsine, lotus, marigold normals, oneformer, rtmlib pose, sam2, stablenormal, teed, vitpose*  
+- **Features**
+  - **secrets** handling: new `secrets.json` and special handling for tokens/keys/passwords  
+    used to be treated like any other `config.json` param which can cause security issues  
+  - pipelines: add **ZImageInpaint**  
+  - rewritten **civitai** module  
+    browse/discover mode with sort, period, type/base dropdowns; URL paste; subfolder sorting; auto-browse; dynamic dropdowns  
+  - **hires**: allow using different lora in refiner prompt  
+  - **nunchaku** models are now listed in networks tab as reference models  
+    instead of being used implicitly via quantization  
+  - improve image **metadata** parser for foreign metadata (e.g. XMP)  
+- **Compute**
+  - **ROCm** support for additional AMD GPUs: `gfx103X`, thanks @crashingalexsan  
+  - **Cuda** `torch==2.10` removed support for `rtx1000` series, use following before first startup:  
+    > `set TORCH_COMMAND='torch==2.9.1 torchvision==0.24.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu126'`  
+- **UI**
+  - new panel: **server info** with detailed runtime informaton  
+  - **networks** add **UNet/DiT**  
+  - **localization** improved translation quality and new translations locales:  
+    *en, en1, en2, en3, en4, hr, es, it, fr, de, pt, ru, zh, ja, ko, hi, ar, bn, ur, id, vi, tr, sr, po, he, xx, yy, qq, tlh*  
+    yes, this now includes stuff like *latin, esperanto, arabic, hebrew, klingon* and a lot more!  
+    and also introduce some pseudo-locales such as: *techno-babbel*, *for-n00bs*  
+    *hint*: click on locale icon in bottom-left corner to cycle through available locales, or set default in *settings -> ui*  
+  - **server settings** new section in *settings*  
+  - **kanvas** add paste image from clipboard  
+  - **themes** add *CTD-NT64Light*, *CTD-NT64Medium* and *CTD-NT64Dark*, thanks @resonantsky  
+  - **themes** add *Vlad-Neomorph*  
+  - **gallery** add option to auto-refresh gallery, thanks @awsr  
+  - **token counters** add per-section display for supported models, thanks @awsr  
+- **API**
+  - **rate limiting**: global for all endpoints, guards against abuse and denial-of-service type of attacks  
+    configurable in *settings -> server settings*  
+  - new `/sdapi/v1/upload` endpoint with support for both POST with form-data or PUT using raw-bytes  
+  - new `/sdapi/v1/torch` endpoint for torch info (backend, version, etc.)  
+  - new `/sdapi/v1/gpu` endpoint for GPU info  
+  - new `/sdapi/v1/rembg` endpoint for background removal  
+  - new `/sdadpi/v1/unet` endpoint to list available unets/dits  
+  - use rate limiting for api logging  
+- **Internal**
+  - `python==3.13` full support  
+  - `python==3.14` initial support  
+    see [docs](https://vladmandic.github.io/sdnext-docs/Python/) for details  
+  - remove hard-dependnecies:  
+    `clip, numba, skimage, torchsde, omegaconf, antlr, patch-ng, patch-ng, astunparse, addict, inflection, jsonmerge, kornia`,  
+    `resize-right, voluptuous, yapf, sqlalchemy, invisible-watermark, pi-heif, ftfy, blendmodes, PyWavelets, imp`  
+    these are now installed on-demand when needed  
+  - bump `huggingface_hub==1.5.0`  
+  - bump `transformers==5.3.0`  
+  - refactor to/from *image/tensor* logic  
+  - refactor reorganize `cli` scripts  
+  - refactor move tests to dedicated `/test/`  
+  - refactor all image handling to `modules/image/`  
+  - refactor: many params that were server-global are now ui params that are handled per-request  
+    *schedulers, todo, tome, etc.*  
+  - refactor: error handling during `torch.compile`  
+  - refactor: move `rebmg` to core instead of extensions  
+  - remove face restoration  
+  - unified command line parsing  
+  - use explicit icon image references in `gallery`, thanks @awsr  
+  - launch use threads to async execute non-critical tasks  
+  - switch from deprecated `pkg_resources` to `importlib`  
+  - modernize typing and type annotations  
+  - improve `pydantic==2.x` compatibility  
+  - refactor entire logging into separate `modules/logger`  
+  - replace `timestamp` based startup checks with state caching  
+  - split monolithic `shared` module and introduce `ui_definitions`  
+  - modularize all imports and avoid re-imports  
+  - use `threading` for deferable operatios  
+  - use `threading` for io-independent parallel operations  
+  - remove requirements: `clip`, `open-clip`  
+  - add new build of `insightface`, thanks @hameerabbasi  
+  - reduce use of generators with ui interactor  
+  - better subprocess execute, thanks @awsr  
+  - better wslopen handling, thanks @awsr  
+- **Obsolete**
+  - remove `normalbae` pre-processor  
+  - remove `dwpose` pre-processor  
+  - remove `hdm` model support  
+  - remove `xadapter` script  
+  - remove `codeformer` and `gfpgan` face restorers  
+- **Checks**
+  - switch to `pyproject.toml` for tool configs  
+  - update `lint` rules, thanks @awsr  
+  - add `ty` to optional lint tooling  
+  - add `pyright` to optional lint tooling  
+- **Fixes**
+  - ui `gallery` cache recursive cleanup, thanks @awsr  
+  - ui main results pane sizing  
+  - ui connection monitor  
+  - handle `clip` installer doing unwanted `setuptools` update  
+  - cleanup for `uv` installer fallback  
+  - add `metadata` restore to always-on scripts  
+  - improve `wildcard` weights parsing, thanks @Tillerz  
+  - model detection for `anima`  
+  - handle `lora` unwanted unload  
+  - improve `preview` error handler  
+  - handle `gallery` over remote/unsecure connections  
+  - fix `ltx2-i2v`  
+  - handle missing `preview` image  
+  - kandinsky 5 t2i/i2i model type detection  
+  - kanvas notify core on image size change  
+  - command arg `--reinstall` stricter enforcement  
+  - handle `api` state reset  
+  - processing upscaler refresh button  
+  - simplify and validate `rembg` dependencies  
+  - improve video generation progress tracking
+  - handle startup with bad `scripts` more gracefully  
+  - thread-safety for `error-limiter`, thanks @awsr  
+  - add `lora` support for flux2-klein
+
+## Update for 2026-02-04
+
+### Highlights for 2026-02-04
+
+Refresh release two weeks after prior release, yet we still somehow managed to pack in *~150 commits*!  
+Highlights would be two new models: **Z-Image-Base** and **Anima**, *captioning* support for **tagger** models and a massive addition of new **schedulers**  
+Also here are updates to `torch` and additional GPU archs support for `ROCm` backends, plus a lot of internal improvements and fixes.
+
+[ReadMe](https://github.com/vladmandic/automatic/blob/master/README.md) | [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md) | [Docs](https://vladmandic.github.io/sdnext-docs/) | [WiKi](https://github.com/vladmandic/automatic/wiki) | [Discord](https://discord.com/invite/sd-next-federal-batch-inspectors-1101998836328697867) | [Sponsor](https://github.com/sponsors/vladmandic)  
+
+### Details for 2026-02-04
+
+- **Models**
+  - [Tongyi-MAI Z-Image Base](https://tongyi-mai.github.io/Z-Image-blog/)  
+    yup, its finally here, the full base model of **Z-Image**  
+  - [CircleStone Anima](https://huggingface.co/circlestone-labs/Anima)  
+    2B anime optimized model based on a modified Cosmos-Predict, using Qwen3-0.6B as a text encoder  
+- **Features**
+  - **caption** tab support for Booru tagger models, thanks @CalamitousFelicitousness  
+  - add SmilingWolf WD14/WaifuDiffusion tagger models, thanks @CalamitousFelicitousness  
+  - support comments in wildcard files, using `#`  
+  - support aliases in metadata skip params, thanks @CalamitousFelicitousness  
+  - ui gallery improve cache cleanup and add manual option, thanks @awsr  
+  - selectable options to add system info to metadata, thanks @Athari  
+    see *settings -> image metadata*  
+- **Schedulers**
+  - schedulers documentation has new home: <https://vladmandic.github.io/sdnext-docs/Schedulers/>
+  - add 13(!) new scheduler families
+    not a port, but more of inspired-by [res4lyf](https://github.com/ClownsharkBatwing/RES4LYF) library  
+    all schedulers should be compatible with both `epsilon` and `flow` prediction style!  
+    *note*: each family may have multiple actual schedulers, so the list total is 56(!) new schedulers
+    - core family: *RES*
+    - exponential: *DEIS, ETD, Lawson, ABNorsett*
+    - integrators: *Runge-Kutta, Linear-RK, Specialized-RK, Lobatto, Radau-IIA, Gauss-Legendre*
+    - flow: *PEC, Riemannian, Euclidean, Hyperbolic, Lorentzian, Langevin-Dynamics*
+  - add 3 additional schedulers: *CogXDDIM, DDIMParallel, DDPMParallel*  
+    not originally intended to be a general purpose schedulers, but they work quite nicely and produce good results  
+  - image metadata: always log scheduler class used  
+- **API**  
+  - add `/sdapi/v1/xyz-grid` to enumerate xyz-grid axis options and their choices  
+    see `/cli/api-xyzenum.py` for example usage  
+  - add `/sdapi/v1/sampler` to get current sampler config  
+  - modify `/sdapi/v1/samplers` to enumerate available samplers possible options  
+    see `/cli/api-samplers.py` for example usage  
+- **Internal**
+  - tagged release history: <https://github.com/vladmandic/sdnext/tags>  
+    each major for the past year is now tagged for easier reference  
+  - **torch** update
+    *note*: may cause slow first startup/generate  
+    **cuda**: update to `torch==2.10.0`  
+    **xpu**: update to `torch==2.10.0`  
+    **rocm**: update to `torch==2.10.0`  
+    **openvino**: update to `torch==2.10.0` and `openvino==2025.4.1`  
+  - rocm: expand available gfx archs, thanks @crashingalexsan  
+  - rocm: set `MIOPEN_FIND_MODE=2` by default, thanks @crashingalexsan  
+  - relocate all json data files to `data/` folder  
+    existing data files are auto-migrated on startup  
+  - refactor and improve connection monitor, thanks @awsr  
+  - further work on type consistency and type checking, thanks @awsr  
+  - log captured exceptions  
+  - improve temp folder handling and cleanup  
+  - remove torch errors/warings on fast server shutdown  
+  - add ui placeholders for future agent-scheduler work, thanks @ryanmeador  
+  - implement abort system on repeated errors, thanks @awsr  
+    currently used by lora and textual-inversion loaders  
+  - update package requirements  
+- **Fixes**
+  - add video ui elem_ids, thanks @ryanmeador  
+  - use base steps as-is for non sd/sdxl models  
+  - ui css fixes for modernui  
+  - support lora inside prompt selector  
+  - framepack video save  
+  - metadata save for manual saves  
+
+## Update for 2026-01-22
+
+Bugfix refresh
+
+- add `SD_DEVICE_DEBUG` env variable to trace rocm/xpu/directml init failures  
+- fix detailer double save  
+- fix lora load when using peft/diffusers loader  
+- fix rocm hipblaslt detection  
+- fix image delete, thanks @awsr  
+- fix `all_seeds` error  
+- fix qwen settings typo, thanks @liutyi  
+- improve `wrap_gradio` error handling  
+- use refiner/detail steps as-is for non sd/sdxl models  
+
+## Update for 2026-01-20
+
+### Highlights for 2026-01-20
+
+First release of 2026 brings quite a few new models: **Flux.2-Klein, Qwen-Image-2512, LTX-2-Dev, GLM-Image**  
+There are also improvements to *SDNQ* quantization engine, updated *Prompt Enhance*, *Image Preview* and many others.  
+Plus some significant under-the-hood changes to improve code coverage and quality which resulted in more than usual levels of bug-fixes and some ~330 commits!  
+For full list of changes, see full changelog.
+
+[ReadMe](https://github.com/vladmandic/automatic/blob/master/README.md) | [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md) | [Docs](https://vladmandic.github.io/sdnext-docs/) | [WiKi](https://github.com/vladmandic/automatic/wiki) | [Discord](https://discord.com/invite/sd-next-federal-batch-inspectors-1101998836328697867) | [Sponsor](https://github.com/sponsors/vladmandic)  
+
+### Details for 2026-01-20
+
+- **Models**
+  - [Flux.2 Klein](https://bfl.ai/blog/flux2-klein-towards-interactive-visual-intelligence)  
+    Flux.2-Klein is a new family of compact models from BFL in *4B and 9B sizes* and avaialable as *destilled and base* variants  
+    also includes are *sdnq prequantized variants*  
+    *note*: 9B variant is [gated](https://vladmandic.github.io/sdnext-docs/Gated/)  
+  - [Qwen-Image-2512](https://qwen.ai/blog?id=qwen-image-2512)  
+    Qwen-Image successor, significantly reduces the AI-generated look and adds finer natural detailils and improved text rendering  
+    available in both *original*, *sdnq-svd prequantized* and *sdnq-dynamic prequantized*  variants  
+    thanks @CalamitousFelicitousness  
+  - [LTX-2 19B Dev](https://ltx.io/model/ltx-2)  
+    LTX-2 is a new very large 19B parameter video generation model from Lightricks using Gemma-3 text encoder  
+    available for T2I/I2I workflows in original and sdnq prequantized variants  
+    *note*: model is very sensitive to input params and will result in errors otherwise  
+  - [GLM-Image](https://z.ai/blog/glm-image)  
+    GLM-image is a new image generation model that adopts a hybrid autoregressive with diffusion decoder architecture  
+    available in both *original* and *sdnq-dynamic prequantized* variants  
+    thanks @CalamitousFelicitousness  
+    *note*: model requires pre-release versions of `transformers` package:  
+    > pip install --upgrade git+<https://github.com/huggingface/transformers.git>  
+    > ./webui.sh --experimental  
+  - [Nunchaku Z-Image Turbo](https://huggingface.co/nunchaku-tech/nunchaku-z-image-turbo)  
+    nunchaku optimized z-image turbo  
+- **Feaures**
+  - **SDNQ**: add *dynamic* quantization method  
+    sdnq can dynamically determine best quantization method for each module layer  
+    slower to quantize on-the-fly, but results in better quality with minimal resource usage  
+  - **SDNQ** now has *19 int* based and *69 float* based quantization types  
+    *note*: not all are exposed via ui purely for simplicity, but all are available via api and scripts  
+  - **wildcards**: allow weights, thanks @Tillerz  
+  - **sampler**: add laplace beta schedule  
+    results in better prompt adherence and smoother infills  
+  - **prompt enhance**: improve handling and refresh ui, thanks @CalamitousFelicitousness  
+    new models such moondream-3 and xiaomo-mimo  
+    add support for *thinking* mode where model can reason about the prompt  
+    add support for *vision* processing where prompt enhance can also optionally analyze input image  
+    add support for *pre-fill* mode where prompt enhance can continue from existing caption  
+  - **chroma**: add inpaint pipeline support  
+  - **taesd preview**: support for more models, thanks @alerikaisattera  
+  - **image ouput paths**: better handling of relative/absolute paths, thanks @CalamitousFelicitousness  
+- **UI**
+  - kanvas add send-to functionality  
+  - kanvas improve support for standardui  
+  - improve extensions tab layout and behavior, thanks @awsr  
+  - indicate collapsed/hidden sections  
+  - persistent panel minimize/maximize state  
+  - gallery improve sorting behavior  
+  - gallery implement prev/next navigation in full screen viewer, thanks @ryanmeador  
+- **Internal**
+  - **lora** native support by default will now skip text-encoder  
+    can be enabled in *settings -> networks*
+  - update core js linting to `eslint9`, thanks @awsr  
+  - update modernui js linting to `eslint9`, thanks @awsr  
+  - update kanvas js linting to `eslint9`, thanks @awsr  
+  - update strong typing checks, thanks @awsr  
+  - update reference models previews, thanks @liutyi  
+  - update models specs page, thanks @alerikaisattera  
+  - sdnq improvements  
+  - startup sequence optimizations  
+  - rocm/hip/hipblast detection and initialization improvements  
+  - zluda detection and initialization improvements  
+  - new env variable `SD_VAE_DEFAULT` to force default vae processing  
+  - update `nunchaku==1.1.0`  
+  - lora switch logic from force-diffusers to allow-native  
+  - split `reference.json`  
+  - print system env on startup  
+  - disable fallback on models with custom loaders  
+  - refactor triggering of prompt parser and set secondary prompts when needed  
+  - refactor handling of seeds  
+  - allow unsafe ssl context for downloads  
+- **Fixes**
+  - controlnet: controlnet with non-english ui locales  
+  - core: add skip_keys to offloading logic, fixes wan frames mismatch, thanks @ryanmeador  
+  - core: force model move on offload=none  
+  - core: hidiffusion tracing  
+  - core: hip device name detection  
+  - core: reduce triton test verbosity  
+  - core: switch processing class not restoring params  
+  - extension tab: update checker, date handling, formatting etc., thanks @awsr  
+  - lora force unapply on change  
+  - lora handle null description, thanks @CalamitousFelicitousness  
+  - lora loading when using torch without distributed support  
+  - lora skip with strength zero  
+  - lora: generate slowdown when consequtive lora-diffusers enabled  
+  - model: google-genai auth, thanks @CalamitousFelicitousness  
+  - model: improve qwen i2i handling  
+  - model: kandinsky-5 image and video on non-cuda platforms  
+  - model: meituan-longca-image-edit missing image param  
+  - model: wan 2.2 i2v  
+  - model: z-image single-file loader  
+  - other: update civitai base models, thanks @trojaner  
+  - ui: gallery save/delete  
+  - ui: mobile auto-collapse when using side panel, thanks @awsr  
+  - ui: networks filter by model type  
+  - ui: networks icon/list view type switch, thanks @awsr  
+  - vae: force align width/height to vae scale factor  
+  - wildards with folder specification  
+
+## Update for 2025-12-26
+
+### Highlights for 2025-12-26
+
+End of year release update, just two weeks after previous one, with several new models and features:
+- Several new models including highly anticipated **Qwen-Image-Edit 2511** as well as **Qwen-Image-Layered**, **LongCat Image** and **Ovis Image**  
+- New features including support for **Z-Image** *ControlNets* and *fine-tunes* and **Detailer** segmentation support  
+
+[ReadMe](https://github.com/vladmandic/automatic/blob/master/README.md) | [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md) | [Docs](https://vladmandic.github.io/sdnext-docs/) | [WiKi](https://github.com/vladmandic/automatic/wiki) | [Discord](https://discord.com/invite/sd-next-federal-batch-inspectors-1101998836328697867) | [Sponsor](https://github.com/sponsors/vladmandic)  
+
+### Details for 2025-12-26
+
+- **Models**
+  - [LongCat Image](https://github.com/meituan-longcat/LongCat-Image) in *Image* and *Image Edit* variants  
+    LongCat is a new 8B diffusion base model using Qwen-2.5 as text encoder  
+  - [Qwen-Image-Edit 2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) in *base* and *pre-quantized* variants  
+    Key enhancements: mitigate image drift, improved character consistency, enhanced industrial design generation, and strengthened geometric reasoning ability  
+  - [Qwen-Image-Layered](https://huggingface.co/Qwen/Qwen-Image-Layered) in *base* and *pre-quantized* variants  
+    Qwen-Image-Layered, a model capable of decomposing an image into multiple RGBA layers  
+    *note*: set number of desired output layers in *settings -> model options*  
+  - [Ovis Image 7B](https://huggingface.co/AIDC-AI/Ovis-Image-7B)  
+    Ovis Image is a new text-to-image base model based on Qwen3 text-encoder and optimized for text-rendering  
+- **Features**
+  - Google **Gemini** and **Veo** models support for both *Dev* and *Vertex* access methods  
+    see [docs](https://vladmandic.github.io/sdnext-docs/Google-GenAI/) for details  
+  - **Z-Image Turbo** support loading transformer file-tunes in safetensors format  
+    as with any transformers/unet finetunes, place them then `models/unet`  
+    and use **UNET Model** to load safetensors file as they are not complete models  
+  - **Z-Image Turbo** support for **ControlNet Union**  
+    includes 1.0, 2.0 and 2.1 variants  
+  - **Detailer** support for segmentation models  
+    some detection models can produce exact segmentation mask and not just box  
+    to enable, set `use segmentation` option  
+    added segmentation models: *anzhc-eyes-seg*, *anzhc-face-1024-seg-8n*, *anzhc-head-seg-8n*  
+- **Internal**
+  - update nightlies to `rocm==7.1`  
+  - mark `python==3.9` as deprecated  
+  - extensions improved status indicators, thanks @awsr  
+  - additional type-safety checks, thanks @awsr  
+  - add model info to ui overlay  
+- **Wiki/Docs/Illustrations**  
+  - update models page, thanks @alerikaisattera  
+  - update reference models samples, thanks @liutyi  
+- **Fixes**  
+  - generate forever fix loop checks, thanks @awsr  
+  - tokenizer expclit use for flux2, thanks @CalamitousFelicitousness  
+  - torch.compile skip offloading steps  
+  - kanvas css with standardui  
+  - control input media with non-english locales  
+  - handle embeds when on meta device  
+  - improve offloading when model has manual modules  
+  - ui section colapsible state, thanks @awsr  
+  - ui filter by model type  
+
+## Update for 2025-12-11
+
+### Highlights for 2025-12-11
+
+*What's new?*  
+New native [kanvas](https://vladmandic.github.io/sdnext-docs/Kanvas/) module for image manipulation that fully replaces *img2img*, *inpaint* and *outpaint* controls, massive update to **Captioning/VQA** models and features  
+New generation of **Flux.2** large image model, new **Z-Image** model that is creating a lot of buzz, new **Kandinsky 5 Lite** image model and new **Photoroom PRX** model  
+And first cloud models with **Google Nano Banana** *2.5 Flash and 3.0 Pro* and **Google Veo** *3.1* video model  
+Also new are **HunyuanVideo 1.5** and **Kandinsky 5 Pro** video models  
+Plus a lot of internal improvements and fixes  
+
+![Screenshot](https://github.com/user-attachments/assets/54b25586-b611-4d70-a28f-ee3360944034)
+
+[ReadMe](https://github.com/vladmandic/automatic/blob/master/README.md) | [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md) | [Docs](https://vladmandic.github.io/sdnext-docs/) | [WiKi](https://github.com/vladmandic/automatic/wiki) | [Discord](https://discord.com/invite/sd-next-federal-batch-inspectors-1101998836328697867) | [Sponsor](https://github.com/sponsors/vladmandic)  
+
+### Details for 2025-12-11
+
+- **Models**
+  - [Black Forest Labs FLUX.2 Dev](https://bfl.ai/blog/flux-2) and prequantized variation [SDNQ-SVD-Uint4](https://huggingface.co/Disty0/FLUX.2-dev-SDNQ-uint4-svd-r32)  
+    **FLUX.2-Dev** is a brand new model from BFL and uses large 32B DiT together with Mistral 24B as text encoder  
+    model is available for text, image and edit tasks and can optionally use control input as second input image  
+    this is a very large model at ~100GB, so use of prequantized model at ~32GB is strongly advised
+    using prequant version and default offloading, model runs on GPUs with ~20GB  
+    *note*: model is [gated](https://vladmandic.github.io/sdnext-docs/Gated/)  
+  - [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) and prequantized variation [SDNQ-SVD-Uint4](https://huggingface.co/Disty0/Z-Image-Turbo-SDNQ-uint4-svd-r32)  
+    **Z-Image** is a powerful and highly efficient image generation model with 6B parameters and using Qwen-3 as text encoder  
+    unlike most of new models that are far larger, Z-Image architecture allows it to run with good performance even on mid-range hardware  
+    *note*: initial release is *Turbo* variant only with *Base* and *Edit* variants to follow  
+  - [Kandinsky 5.0 Lite](https://huggingface.co/kandinskylab/Kandinsky-5.0-I2V-Lite-5s-Diffusers) is a new 6B model using Qwen-2.5 as text encoder  
+    it comes in text-to-image and image-edit variants  
+  - **Google Gemini Nano Banana** [2.5 Flash](https://blog.google/products/gemini/gemini-nano-banana-examples/) and [3.0 Pro](https://deepmind.google/models/gemini-image/pro/)
+    first cloud-based model directly supported in SD.Next UI  
+    *note*: need to set `GOOGLE_API_KEY` environment variable with your key to use this model  
+  - [Photoroom PRX 1024 Beta](https://huggingface.co/Photoroom/prx-1024-t2i-beta)  
+    PRX (Photoroom Experimental) is a small 1.3B parameter t2i model trained entirely from scratch, it uses T5-Gemma text-encoder  
+- **Video**  
+  - [HunyuanVideo 1.5](https://huggingface.co/tencent/HunyuanVideo-1.5) in T2V and I2V variants, both standard and distilled and both 720p and 480p resolutions  
+    **HunyuanVideo 1.5** improves upon previous 1.0 version with better quality and higher resolution outputs, it uses Qwen2.5-VL text-encoder  
+    distilled variants provide faster generation with slightly reduced quality  
+  - [Kandinsky 5.0 Pro Video](https://huggingface.co/kandinskylab/Kandinsky-5.0-T2V-Pro-sft-5s-Diffusers) in T2V and I2V variants  
+    larger 19B (and more powerful version) of previously released Lite 2B models  
+  - [Google Veo 3.1](https://gemini.google/us/overview/video-generation/) for T2V and I2V workflows  
+    *note*: need to set `GOOGLE_API_KEY` environment variable with your key to use this model  
+- **Kanvas**: new module for native canvas-based image manipulation  
+  kanvas is a full replacement for *img2img, inpaint and outpaint* controls  
+  see [docs](https://vladmandic.github.io/sdnext-docs/Kanvas/) for details  
+  *experimental*: report any feedback in master [issue](https://github.com/vladmandic/sdnext/issues/4358)  
+- **Captioning** and **VQA: Visual Question & Answer**  
+  massive update to both features and supported models, thanks @CalamitousFelicitousness  
+  models:  
+  - additional `mooondream-2` features  
+  - support for `moondream-3-preview`  
+  - support for `qwen3-vl` with thinking  
+  - additional `gemma-3-vl` finetunes  
+  - support for `XiaomiMiMo`  
+  ui:  
+  - ability to annotate actual image, not just generate captions/answers  
+    e.g. actualy mark detected regions/points  
+  features:  
+  - ui indicator of model capabilities  
+  - support for *prefill* style of prompting/answering  
+  - support for *reasoning* mode for supported models  
+    with option to output answer-only or reasoning-process
+  - additional debug logging  
+- **Other Features**
   - **wildcards**: allow recursive inline wildcards using curly braces syntax  
   - **sdnq**: simplify pre-quantization saved config  
   - **attention**: additional torch attention settings  
   - **lora**: separate fuse setting for native-vs-diffuser implementations  
   - **auth**: strong-enforce auth check on all api endpoints  
+  - **amdgpu**: prefer rocm-on-windows over zluda  
+  - **amdgpu**: improve rocm-on-windows installer  
+  - **sdnq**: improve dequant logic  
+  - **gallery**: significant performance improvements, thanks @awsr  
+- **API**
+  - `/control` endpoint is now fully compatible with scripts  
+  - `/control` additional params to to control *xyz grid*  
+    see `cli/api-xyz.py` for simple example  
+  - `/detailers` new endpoint to list available detailers, both built-in and any custom downloaded  
+  - `/face-restorers` expanded to list model folders  
 - **Internal**
-  - refactor attention handling  
-  - remove obsolete video scripts  
+  - python: set 3.10 as minimum supported version  
+  - sdnq: multiple improvements to quantization and dequantization logic
+  - torch: update to `torch==2.9.1` for *cuda, ipex, openvino, rocm* backends
+  - attention: refactor attention handling  
+  - scripts: remove obsolete video scripts  
+  - lint: update global lint rules  
+  - chrono: switch to official pipeline  
+  - pipeline: add optional preprocess and postprocess hooks  
+  - auth: wrap all internal api calls with auth check and use token when possible  
+  - installer: reduce requirements  
+  - installer: auto-restart on self-update  
+  - server: set correct mime-types  
+  - sdnq: unconditional register on startup  
+  - python: start work on future-proofing for modern python versions, thanks @awsr  
+  - nunchaku: update to `1.0.2`  
+  - lint: add rules for run-on-windows  
+  - gallery: setting to enable/disable client-side caching, thanks @awsr  
+  - gallery: faster thumbnail generation, thanks @awsr  
+  - gallery: purge old thumbnails, thanks @awsr  
+- **Docs**
+  - update supported models table with VAE information, thanks @alerikaisattera
 - **Fixes**
+  - xyz-grid: improve parsing of axis lists, thanks @awsr  
   - hires: strength save/load in metadata, thanks @awsr  
   - imgi2img: fix initial scale tab, thanks @awsr  
+  - img2img: fix restoring refine sampler from metadata, thanks @awsr
+  - log: client log formatting, thanks @awsr  
+  - rocm: check if installed before forcing install  
   - pony-v7: fix text-encoder  
   - detailer: with face-restorers  
   - detailer: using lora in detailer prompt  
+  - detailer: fail on unsupported models instead of corrputing results  
+  - ui: fix collapsible panels  
+  - svd: fix stable-video-diffusion dtype mismatch  
+  - animatediff: disable sdnq if used  
+  - lora: restore pipeline type if reload/recompile needed  
+  - process: improve send-to functionality  
+  - control: safe load non-sparse controlnet  
+  - control: fix marigold preprocessor with bfloat16  
+  - auth: fix password being shown in clear text during login  
+  - github: better handling of forks  
+  - firefox: remove obsolete checks, thanks @awsr  
+  - runai streamer: cleanup logging, thanks @CalamitousFelicitousness  
+  - gradio: event handlers, thanks @awsr  
+  - seedvr: handle non-cuda environments, thanks @resonantsky  
 
 ## Update for 2025-11-06
 
@@ -279,7 +800,7 @@ Highlight are:
     requires qwen-image-edit-2509 or its variant as multi-image edits are not available in original qwen-image  
     in ui control tab: inputs -> separate init image  
     add image for *input media* and *control media*  
-    can be 
+    can be
   - [Cache-DiT](https://github.com/vipshop/cache-dit)  
     cache-dit is a unified, flexible and training-free cache acceleration framework  
     compatible with many dit-based models such as FLUX.1, Qwen, HunyuanImage, Wan2.2, Chroma, etc.  
@@ -494,7 +1015,7 @@ And check out new **history** tab in the right panel, it now shows visualization
   - update openvino to `openvino==2025.3.0`  
   - add deprecation warning for `python==3.9`  
   - allow setting denoise strength to 0 in control/img2img  
-    this allows to run workflows which only refine or detail existing image without changing it   
+    this allows to run workflows which only refine or detail existing image without changing it
 - **Fixes**
   - normalize path hanlding when deleting images  
   - unified compile upscalers  
@@ -580,7 +1101,7 @@ New release two weeks after the last one and its a big one with over 150 commits
 - Several new models: [Qwen-Image](https://qwenlm.github.io/blog/qwen-image/) (plus *Lightning* variant) and [FLUX.1-Krea-Dev](https://www.krea.ai/blog/flux-krea-open-source-release)  
 - Several updated models: [Chroma](https://huggingface.co/lodestones/Chroma), [SkyReels-V2](https://huggingface.co/Skywork/SkyReels-V2-DF-14B-720P-Diffusers), [Wan-VACE](https://huggingface.co/Wan-AI/Wan2.1-VACE-14B-diffusers), [HunyuanDiT](https://huggingface.co/Tencent-Hunyuan/HunyuanDiT-v1.2-Diffusers-Distilled)  
 - Plus continuing with major **UI** work with new embedded **Docs/Wiki** search, redesigned real-time **hints**, **wildcards** UI selector, built-in **GPU monitor**, **CivitAI** integration and more!  
-- On the compute side, new profiles for high-vram GPUs, offloading improvements, parallel-load for large models, support for new `torch` release and improved quality when using low-bit quantization!      
+- On the compute side, new profiles for high-vram GPUs, offloading improvements, parallel-load for large models, support for new `torch` release and improved quality when using low-bit quantization!
 - [SD.Next Model Samples Gallery](https://vladmandic.github.io/sd-samples/compare.html): pre-generated image gallery with 60 models (45 base and 15 finetunes) and 40 different styles resulting in 2,400 high resolution images!  
   gallery additionally includes model details such as typical load and inference times as well as sizes and types of each model component (*e.g. unet, transformer, text-encoder, vae*)  
 - And (*as always*) many bugfixes and improvements to existing features!  
