@@ -242,6 +242,11 @@ Default is `8`.
 The target threshold to use with `Dynamic quantization`.  
 SDNQ uses STD normalized MSE loss to calculate its quantization loss and this option will be used as the loss target for it.  
 
+Setting the loss threshold to a negative value or the value `None` will make SDNQ auto-select a threshold based on this formula:  
+```py
+10 ** -(num_bits / 2)
+```
+
 Some recommended target presets are:
 
 16 bit: `1e-8`  
@@ -254,7 +259,7 @@ Some recommended target presets are:
 2 bit: `1e-1`  
 
 These targets are not set in stone and might require some trial and error depending on the model.  
-Default is `1e-2` 
+Default is `None` 
 
 
 ### Use SVD quantization
