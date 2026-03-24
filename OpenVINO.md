@@ -7,7 +7,7 @@ OpenVINO is an open-source toolkit for optimizing and deploying deep learning mo
 * Supports **AMD** GPUs on **Windows** with **FP16** support.  
 * Supports **INTEL** dGPUs and iGPUs.  
 * Supports **NVIDIA** GPUs.  
-* Supports **CPUs** with **BF16** and **INT8** support.  
+* Supports **CPUs** with **BF16** or **FP32** support.  
 * Supports multiple devices at the same time using **Hetero Device**.  
 
 It is basically a TensorRT / Olive competitor that works with any hardware.  
@@ -86,21 +86,6 @@ sudo docker run -it \
 - Compilation takes a few minutes and using LoRas will trigger recompilation.   
 - Attention Slicing and HyperTile will not work.  
 
-### Quantization  
-
-Quantization enables 8 bit support without autocast.  
-Enable `OpenVINO Quantize Models with NNCF` option in Compute Settings to use it.  
-> [!NOTE]
-> Quantization has noticeable quality impact and generally not recommended.  
-
-## Model Compression  
-
-Enable `Compress Model weights with NNCF` option in Compute Settings to use it.  
-Select a 4 bit mode from `OpenVINO compress mode for NNCF` to use 4 bit.  
-For GPUs; select both CPU and GPU from the device selection if you want to use GPU with Model Compression.  
-
-> [!NOTE]
-> VAE will still be compressed to INT8 if you use a 4 bit mode.  
 
 ## Custom Devices
 
