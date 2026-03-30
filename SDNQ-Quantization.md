@@ -346,5 +346,5 @@ If `Model offload mode` is set to `model`, quantized model weights will be sent 
 ### Dequantize using full precision
 
 Enabling this option will use `FP32` on the dequantization step and will keep the scales, zero points and svd in FP32.  
-Has higher quality outputs but lower performance.  
+Has higher quality outputs but also has higher memory usage.  
 Enabled by default.  
