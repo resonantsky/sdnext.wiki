@@ -317,6 +317,7 @@ Requires Triton. Disabled by default.
 - **Intel**  
   Requires Alchemist (Arc A) or newer GPUs for INT8 matmul.  
   Intel doesn't support FP8 matmul.  
+  Intel can emulate FP8 matmul but it will be very slow.  
 
 Recommended quant type to use with this option is `int8` for quality and better hardware compatibility.  
 INT8 matmul is also significantly faster than FP8 matmul on consumer Nvidia GPUs.  
