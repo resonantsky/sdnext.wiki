@@ -12,7 +12,7 @@ SD.Next supports following models out-of-the-box:
 
 - [Hunyuan](https://huggingface.co/Tencent/HunyuanVideo): *HunyuanVideo, FastHunyuan, SkyReels* | *T2V, I2V*  
 - [WAN21](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers): *1.3B, 14B* | *T2V, I2V, FLF2V*  
-- [LTXVideo](https://huggingface.co/Lightricks/LTX-Video): *0.9.0, 0.9.1, 0.9.5, 0.9.6* | *T2V, I2V*  
+- [LTXVideo](https://huggingface.co/Lightricks/LTX-Video): *0.9.0, 0.9.1, 0.9.5, 0.9.6*, *0.9.8*, *2.0*, *2.3* | *T2V, I2V*  
 - [CogVideoX](https://huggingface.co/THUDM/CogVideoX-5b): *2B, 5B* | *T2V, I2V*  
 - [Allegro](https://huggingface.co/rhymes-ai/Allegro): *T2V*  
 - [Mochi1](https://huggingface.co/genmo/mochi-1-preview): *T2V*  
@@ -59,6 +59,8 @@ SD.Next supports following models out-of-the-box:
 | LTXVideo | [LTXVideo 0.9.6 2B Distilled](https://huggingface.co/Lightricks/LTX-Video) | T2V | | 768x512 | Euler FlowMatch | Frames:161 Steps:8 | | [Proprietary](https://huggingface.co/Lightricks/LTX-Video/blob/main/LTX-Video-Open-Weights-License-0.X.txt) |
 | LTXVideo | [LTXVideo 0.9.7 13B](https://huggingface.co/Lightricks/LTX-Video) | T2V/I2V/V2V | 46.3GB | 768x512 | Euler FlowMatch | Frames:161 Steps:50 | | [Proprietary](https://huggingface.co/Lightricks/LTX-Video/blob/main/LTX-Video-Open-Weights-License-0.X.txt) |
 | LTXVideo | [LTXVideo 0.9.8 13B](https://huggingface.co/Lightricks/LTX-Video) | T2V/I2V/V2V | 46.3GB | 768x512 | Euler FlowMatch | Frames:161 Steps:50 | | [Proprietary](https://huggingface.co/Lightricks/LTX-Video/blob/main/LTX-Video-Open-Weights-License-0.X.txt) |
+| LTXVideo | [LTXVideo 2.0 19B](https://huggingface.co/Lightricks/LTX-2) | T2V/I2V/V2V | 63.0GB | 768x512 | Euler FlowMatch | Frames:161 Steps:50 | | [Proprietary](https://huggingface.co/Lightricks/LTX-Video/blob/main/LTX-Video-Open-Weights-License-0.X.txt) |
+| LTXVideo | [LTXVideo 2.3 22B](https://huggingface.co/Lightricks/LTX-2.3) | T2V/I2V/V2V | 71.7GB | 768x512 | Euler FlowMatch | Frames:161 Steps:50 | | [Proprietary](https://huggingface.co/Lightricks/LTX-Video/blob/main/LTX-Video-Open-Weights-License-0.X.txt) |
 | CogVideoX | [CogVideoX 1.0 2B](https://huggingface.co/zai-org/CogVideoX-2b) | T2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | | Apache 2.0 |
 | CogVideoX | [CogVideoX 1.0 5B](https://huggingface.co/zai-org/CogVideoX-5b) | T2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | | [Proprietary](https://huggingface.co/zai-org/CogVideoX-5b/blob/main/LICENSE) |
 | CogVideoX | [CogVideoX 1.0 5B](https://huggingface.co/zai-org/CogVideoX-5b-I2V) | I2V | | 720x480 | Cog DDIM | Frames:49 CFG:6.0 Steps:50 | | [Proprietary](https://huggingface.co/zai-org/CogVideoX-5b-I2V/blob/main/LICENSE) |
