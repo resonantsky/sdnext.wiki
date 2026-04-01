@@ -84,7 +84,8 @@ Plus collection of [Benchmarks](Benchmark) to highlight what to expect using dif
 
 ### User interface
 
-- Changing look & feel using [Themes](Themes)  
+- [Enso](Enso): alternative React-based UI with infinite canvas workspace *(work-in-progress)*
+- Changing look & feel using [Themes](Themes)
 - [Localization](Locale) information
 - List of [Keyboard shortcuts](Hotkeys)
 
