@@ -9,7 +9,7 @@ It builds upon the familiar layout of ModernUI improved to meet the intersection
 > [!WARNING]
 > For optimum safety it's recommended to clone and set up a separate installation of SD.Next for experimenting with Enso.
 
-![Enso workspace](UPLOAD_URL_FOR_Enso_hero.png)
+<img width="1024" alt="Enso_hero" src="https://github.com/user-attachments/assets/807df5f6-32b6-44ad-8fd0-a4be0d72473a" />
 
 ## What Makes It Different
 
@@ -21,7 +21,7 @@ It builds upon the familiar layout of ModernUI improved to meet the intersection
 - **Presets and rich job history** - Save, export and import presets of settings and inputs, recall your prior jobs from the job history queue - both in full, including input images
 - **Real-time progress** - Per-job WebSocket channels push live preview frames and progress updates without polling.
 
-![Enso img2img](UPLOAD_URL_FOR_Enso_img2img.png)
+<img width="1024" alt="Enso_img2img" src="https://github.com/user-attachments/assets/d0637ee6-6db5-4999-a89e-1fbedb25ecd6" />
 
 ## Installation
 
@@ -75,7 +75,7 @@ It uses semantic fuzzy search, so even if it receives a best-effort guess of the
 
 The default keybind of the Command Palette is `Ctrl + K`.
 
-![Command palette](UPLOAD_URL_FOR_Enso_commandpalette.png)
+<img width="864" alt="Enso_commandpalette" src="https://github.com/user-attachments/assets/75d6ffab-3a56-4fd9-acc0-b131a7d04773" />
 
 ## Current status
 
