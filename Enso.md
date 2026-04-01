@@ -4,10 +4,10 @@ Enso is an alternative UI for SD.Next built with React and an infinite canvas wo
 It builds upon the familiar layout of ModernUI improved to meet the intersection between power users and casual users, solving the user experience challenges in more advanced workflows without taking away functionality.
 
 > [!NOTE]
-> Enso is a work-in-progress alpha. Features, layout, and V2 APIs may change as development continues.
+> Enso is a work-in-progress alpha. Features, layout, and V2 APIs may change as development continues
 
 > [!WARNING]
-> For optimum safety it's recommended to clone and set up a separate installation of SD.Next for experimenting with Enso.
+> For optimum safety it's recommended to clone and set up a separate installation of SD.Next for experimenting with Enso
 
 <img width="1024" alt="Enso_hero" src="https://github.com/user-attachments/assets/807df5f6-32b6-44ad-8fd0-a4be0d72473a" />
 
@@ -36,7 +36,7 @@ And access at `/enso` endpoint.
 Enso runs as a SD.Next extension, downloaded and installed automatically with the flag and is updated with the usual `--upgrade` flag.
 
 > [!TIP]
-> Enso uses its own **v2 API** (`/sdapi/v2/`) and does not interfere with the existing v1 API or the Gradio UI.
+> Enso uses its own **v2 API** (`/sdapi/v2/`) and does not interfere with the existing v1 API or the Gradio UI
 
 ## Layout Overview
 
@@ -97,4 +97,4 @@ Other features like video generation are under intense development, and they mig
 <!-- PLACEHOLDER: 2-3 screenshots showing different workflows (e.g. inpainting, ControlNet, gallery) -->
 
 > [!NOTE]
-> For issues, feature requests, or feedback related to Enso, use the Enso repository rather than the main SD.Next issue tracker.
+> For issues, feature requests, or feedback related to Enso, use the Enso repository rather than the main SD.Next issue tracker
