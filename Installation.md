@@ -20,6 +20,7 @@ Launch your preferred system terminal and navigate to the directory where you wa
 > - Installing SDNext as *superuser/administrator/root*: use user account  
 > - Using folder with admin/superuser/root permissions: use folder owned by user account  
 > - Using hidden/readonly folders or folders starting with `.`, e.g.: `.sdnext`  
+> - Using folder with spaces in the name, e.g.: `C:\My SD Next` or `~/My SD Next`  
 > - Using special folders such as *Windows* or *OneDrive*  
 
 **Clone SD.Next**  
