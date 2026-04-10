@@ -23,6 +23,7 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 * Supports Quantized MatMul with significant speedups on INT8, FP8 or FP16 supported GPUs  
 * Supports on the fly quantization during model load with little to no overhead (called as `pre` mode)  
 * Supports quantization for the convolutional layers with UNet models  
+* Supports quantization for the embedding layers with Text models  
 * Supports post load quantization for any model  
 * Supports on the fly usage of LoRa models  
 * Supports SVD Quantization  
@@ -220,7 +221,7 @@ Used to decide how many elements of a tensor will share the same quantization gr
 Higher values have better performance and less memory usage but with less quality.  
 Default is `0`, meaning it will decide the group size based on your quantization type setting.  
 Linear layers will use this formula to find the group size: `2 ** (2 + number_of_bits)`  
-Convolutions will use this formula to find the group size: `2 ** (1 + number_of_bits)`  
+Convolutions and Embeddings will use this formula to find the group size: `2 ** (1 + number_of_bits)`  
 Setting the group size to `-1` will disable grouping.  
 
 Using Quantized MatMul will disable group sizes if the number of bits is a 6 or more and group size is set to 0.  
@@ -289,6 +290,12 @@ Disabled by default.
 
 Enabling this option will quantize convolutional layers in UNet models too.  
 Has much better memory savings but lower quality.  
+
+
+### Quantize embedding layers
+
+Enabling this option will quantize embedding layers in Text models too.  
+Has better memory savings but lower quality.  
 
 
 ### Dequantize using torch.compile
