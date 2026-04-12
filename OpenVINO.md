@@ -7,7 +7,7 @@ OpenVINO is an open-source toolkit for optimizing and deploying deep learning mo
 * Supports **INTEL** dGPUs, iGPUs and NPUs.  
 * Supports **AMD** dGPUs and iGPUs on **Windows** with **FP16** support.  
 * Supports **NVIDIA** GPUs.  
-* Supports **CPUs** with **BF16** or **FP32** support.  
+* Supports **CPUs** with **BF16**, **FP16** or **FP32** support.  
 * Supports multiple devices at the same time using **Hetero Device**.  
 
 It is basically a TensorRT / Olive competitor that works with any hardware.  
