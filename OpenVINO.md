@@ -89,17 +89,13 @@ sudo docker run -it \
 
 ## Custom Devices
 
-Use the `OpenVINO devices to use` option in `Compute Settings` if you want to specify a device.  
+Use the `OpenVINO devices` option in `Backend Settings` if you want to specify a device.  
 Selecting multiple devices will use multiple devices as a single `HETERO` device.  
 
-Using `--device-id` cli argument with the WebUI will use a **GPU** with the specified **Device ID**.  
-Using `--use-cpu openvino` cli argument with the WebUI will use the **CPU**.  
-
-If no device is specified, then the default device that will be used with OpenVINO will be auto detected with the following priority:  
-`GPU` -> `GPU.1` -> `GPU.0` -> Last device in the OpenVINO available devices list (`CPU`)
+If no device is specified, then the default device will be auto selected by OpenVINO.  
 
 ## Model Caching
 
 OpenVINO can save compiled models to cache folder so you won't have to compile them again.  
-`OpenVINO disable model caching` option in **Compute Settings** will disable caching. Disable this option to enable caching.  
+`OpenVINO disable model caching` option in **Backend Settings** will disable caching. Disable this option to enable caching.  
 `Directory for OpenVINO cache` option in **System Paths** will set a new location for saving OpenVINO caches.  
