@@ -16,7 +16,7 @@ Below are several examples where reprocess can be useful:
 
 ## How does it work
 
-Reprocess works on latent level, meaning that any workflow that runs in latent space will add its latents to reprocess history  
+Reprocess works at the latent level, meaning that any workflow that runs in latent space adds its latents to reprocess history.  
 For example, each of the following operations will add to reprocess history:  
 
 - Generate

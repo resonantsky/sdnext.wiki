@@ -117,7 +117,7 @@ Know your model: different models were trained on different datasets, some may u
 
 ### Negative prompt
 
-When you add negative prompt, what happens is that its basically appended to prompt just using negative weights.
+When you add a negative prompt, it is basically appended to the prompt using negative weights.
 This makes model "steer away" from terms in negative prompt, but to do so it first has to INTRODUCE them to the context.
 
 So by adding negative prompt, you're:
@@ -173,8 +173,8 @@ Dataset:
 
 Result?
 
-- Its almost like model was "lobotomized".  
-  E.g. For concept of "topless", its not like it just doesn't have sample data for it, it was "burned out" of the model.
+- It's almost like the model was "lobotomized".  
+  E.g. for the concept of "topless", it is not just missing sample data. It was effectively "burned out" of the model.
   So to add concepts that model did not understand it takes massive effort, almost close to retraining. Fail.
 
 ### SDXL
@@ -200,8 +200,8 @@ Result?
 
 Result?
 
-- Model that *thinks-it-knows-everything* and now it's up to you to prove it wrong.  
-  E.g., it knows what a topless person looks like, and its "certain" that nipples should be presented as blank.  
-  Which means it would like take a massive effort to retrain what it learned in the wrong way.  
+- Model that *thinks-it-knows-everything* and now it is up to you to prove it wrong.  
+  E.g., it knows what a topless person looks like, and it is "certain" that nipples should be presented as blank.  
+  Which means it would take a massive effort to retrain what it learned the wrong way.  
   I hope to be proven wrong, but this looks like a fail.
 - **How to prompt**? Use of long LLM-generated captions means that model should be prompted using very descriptive language and completely stop using using styles, keywords and attention-modifiers. And since LLM generated captions do not include styles as we know them, we need to replace them with detailed descriptions - it's almost like we need to think like LLM to prompt it - how would LLM describe the image I'm trying to create?

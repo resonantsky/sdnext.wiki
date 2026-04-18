@@ -6,7 +6,7 @@
 
 ### Analyze current model
 
-Analyze the current model to understand its characteristics, training data and details, so you can understand the model on a more technological level.
+Analyze the current model to understand its characteristics, training data, and details at a deeper technical level.
 
 ## Convert
 
@@ -48,7 +48,7 @@ Lists all the details(not as much as in current) of all the checkpoint models.
 
 ### Calculate hash for all models
 
-Calculates hash for each checkpoint model. The hash makes it easier to identify the model or model used(even if its renamed).
+Calculates a hash for each checkpoint model. The hash makes it easier to identify the model used, even if it has been renamed.
 
 ## Huggingface
 

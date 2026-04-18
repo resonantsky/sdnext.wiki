@@ -1,14 +1,14 @@
 # Video
 
-SD.Next supports video creation using top-level **Video tab**  
-Supoport includes **T2V: text-to-video** and **I2V: image-to-video**  
+SD.Next supports video creation using the top-level **Video** tab.  
+Support includes **T2V: text-to-video** and **I2V: image-to-video**.  
 
 > [!TIP]
-> Latest video models use LLMs for prompting and due to that requires very long and descriptive prompt  
+> Latest video models use LLMs for prompting and therefore require very long, descriptive prompts.  
 
 ## Supported models
 
-SD.Next supports following models out-of-the-box:
+SD.Next supports the following models out of the box:
 
 - [Hunyuan](https://huggingface.co/Tencent/HunyuanVideo): *HunyuanVideo, FastHunyuan, SkyReels* | *T2V, I2V*  
 - [WAN21](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers): *1.3B, 14B* | *T2V, I2V, FLF2V*  
@@ -21,7 +21,7 @@ SD.Next supports following models out-of-the-box:
 
 > [!NOTE]
 > All models are auto-downloaded upon first use  
-> Download location uses folder specificed by: *Settings -> System paths -> Huggingface*  
+> Download location uses the folder specified in: *Settings -> System paths -> Huggingface*  
 >
 > [!NOTE]
 > Optimized support for [FramePack](FramePack) based on **HunyuanVideo-I2V** is implemented in a separate tab  

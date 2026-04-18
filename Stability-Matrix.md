@@ -7,7 +7,7 @@ Installing and using **SD.Next** via Stability Matrix is *supported*
 ## Installation
 
 Stability Matrix installs basic requirements *before* starting **SD.Next** for the first time  
-Typically **SD.Next** has its own installation process, but when using Stability Matrix, this is skipped as it detects already installed requirements  
+Typically **SD.Next** has its own installation process, but when using Stability Matrix this step is skipped because it detects already installed requirements.  
 
 > [!WARNING]
 > This can result in incorrect dependencies, specifically incorrect version of `torch` so SD.Next is not able to use GPU acceleration  

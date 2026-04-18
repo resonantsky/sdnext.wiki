@@ -93,7 +93,7 @@ Also, required NV libs are already present and linked which makes using nVidia G
 ### Memory
 
 By default WSL allocates 50% of total memory on Windows  
-If you want to give WSL option to use more memory, increase memory limits  
+If you want to allow WSL to use more memory, increase its memory limits.  
 
 For example, edit WSL configuration
 > `C:\Users\<username>\.wslconfig`
@@ -188,7 +188,7 @@ or if you want to share just models, use `--model-dir` cmd flag, for example `./
 If you're using some other distro than recommended one,  
 you may need to install additional packages such as:
 
-- upgrade python (if its below 3.9) or downgrade pthon (if its above 3.12)
+- upgrade Python (if it is below 3.9) or downgrade Python (if it is above 3.12)
 
 > sudo apt install python3.11 python3.11-venv python3-pip  
 > export PYTHON=/usr/bin/python3.11

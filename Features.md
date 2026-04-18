@@ -269,9 +269,9 @@ This process addresses the common issue where models fail to perfectly resolve d
 
 #### Parameters
 
-Face hires will use secondary prompt for face restore step if its present. if its not, it will use normal primary prompt.
+Face Hires uses the secondary prompt for the face restore step if it is present. If not, it uses the primary prompt.
 
-Face hires has number of tunable paramteters in settings in the postprocessing tab.
+Face Hires has a number of tunable parameters in settings under the postprocessing tab.
 
 - Minimum confidence: minimum score that each detected face must meet during detection phase.
 - Max faces: maximum number of faces per image it will try to run on.
@@ -289,11 +289,11 @@ Face hires has number of tunable paramteters in settings in the postprocessing t
 
 ### Second pass Introduction
 
-Second pass means that after an image is finished with it's first pass, it has the function to do another pass, Second pass.
+Second pass means that after an image finishes its first pass, it can run a second pass for refinement.
 
 ### Second pass Usage
 
-You can enable the second pass on the refine tab in ther generation settings. <br>
+You can enable the second pass on the refine tab in the generation settings. <br>
 
 You can customize the second pass to your needs: <br>
 <!-- Add image here -->
@@ -354,7 +354,7 @@ You can enable clip skip in the advanced tab in the image generation settings. T
 
 ### Embedding Introduction
 
-Embedding, also called textual inversion, is an alternative way to control the style of your images in Stable Diffusion. Embedding is the result of textual inversion, a method to define new keywords in a model without modifying it. The method has gained attention because its capable of injecting new styles or objects to a model with as few as 3 -5 sample images.
+Embedding, also called textual inversion, is an alternative way to control the style of your images in Stable Diffusion. It defines new keywords in a model without modifying the model itself. The method gained attention because it can inject new styles or objects into a model with as few as 3-5 sample images.
 
 ### Embedding Usage
 
@@ -374,7 +374,7 @@ You can add your embeddings in `.\*Your SD.NEXT directory*\models\embeddings`
 
 ### Upscaling Introduction
 
-Upscaling is when an image is upscaled using stable diffusion, the algorithm analyzes the image's pixel values to determine the diffusion rate. The rate calculated is then used to expand the pixels in higher resolution, resulting in a sharper and clearer image without compromising its quality.
+Upscaling in Stable Diffusion analyzes an image's pixel values to determine the diffusion rate. That rate is then used to expand the image at higher resolution, resulting in a sharper and clearer output without heavily compromising quality.
 
 ### Upscaling Usage
 
@@ -428,7 +428,7 @@ For more information you can click on the links below:
 - [Complete Samplers Guide](https://www.felixsanz.dev/articles/complete-guide-to-samplers-in-stable-diffusion)
 - [Stable Diffusion Sampler Art](https://stable-diffusion-art.com/samplers/)
 
-Both guides explain in detail several different samplers and their capabilities along with their advantages and disadvantages and the appropiate amount of steps you should use with each sampler.
+Both guides explain several samplers in detail, including their capabilities, tradeoffs, and the appropriate step counts for each one.
 
 Below is a screenshot of all the samplers SD.Next provides:
 <!-- Add image here -->
@@ -441,7 +441,7 @@ Below is a screenshot of all the samplers SD.Next provides:
 
 ### PAG Introduction
 
-PAG or Pertubed Attention Guidance is like a modern/better version of CFG scale, although less universal as it cannot be applied in all circumstances. If it's applied, it will be added to image metadata and you'll see it in the log as `StableDiffusionPAGPipeline`. <br>
+PAG, or Perturbed Attention Guidance, is a more modern alternative to CFG scale, although it is less universal and cannot be applied in all cases. If it is applied, it is added to image metadata and appears in the log as `StableDiffusionPAGPipeline`. <br>
 
 You can find more information about PAG by clicking on [this](https://github.com/KU-CVLAB/Perturbed-Attention-Guidance).
 

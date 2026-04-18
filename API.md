@@ -79,7 +79,7 @@ A typical use of this API would be to poll the progress endpoint while a generat
 
 ### T2I with ControlNet  
 
-The `/sdapi/v1/control` endpoint supports doing the same operations as `txt2img` and `img2img` (with slightly different parameters), but in addition to that it supports specific operations like using ControlNet. ControlNet can be used in many different ways, but a very common usage is to generate an image with txt2img and have the ControlNet units and their specific images (called `override images` in SD.Next parlance) condition the generation.
+The `/sdapi/v1/control` endpoint supports the same operations as `txt2img` and `img2img` (with slightly different parameters), but it also supports ControlNet-specific operations. A common pattern is to generate an image with txt2img while using ControlNet units and their specific images (called `override images` in SD.Next parlance) to condition the generation.
 
 To do so with the API, you will first need:
     - The number of ControlNet units to use (minimum 1)

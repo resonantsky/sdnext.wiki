@@ -49,7 +49,7 @@ Note that majority of available downloads are not actually all-in-one models and
 
 > [!IMPORTANT]
 > Do not attempt to assemble a full model by loading all individual components  
-> That may be how some other apps are designed to work, but its not how SD.Next works  
+> That may be how some other apps are designed to work, but it is not how SD.Next works.  
 > Always load full model and then replace individual components as needed  
 >
 > [!WARNING]
@@ -57,7 +57,7 @@ Note that majority of available downloads are not actually all-in-one models and
 > It means exactly that - you're trying to load a model component instead of full model  
 >
 > [!TIP]
-> For convience, you can add setting that allow quick replacements of model components to your  
+> For convenience, you can add settings that allow quick replacement of model components to your  
 > **quicksettings** by adding *Settings -> User Interface -> Quicksettings  list -> sd_unet, sd_vae, sd_text_encoder*
 
 ![image](https://github.com/user-attachments/assets/37a6b28f-2b80-4981-bf98-29290352733e)
@@ -98,7 +98,7 @@ To load a Unet/Transformer safetensors file:
 SD.Next allows changing optional text encoder on-the-fly  
 
 Go to *Settings -> Models -> Text encoder* and select the desired text encoder  
-T5 enhances text rendering and some details, but its otherwise very lightly used and optional  
+T5 enhances text rendering and some details, but it is otherwise lightly used and optional.  
 Loading lighter T5 will greatly decrease model resource usage, but may not be compatible with all offloading modes  
 
 ### VAE
@@ -113,4 +113,4 @@ To further speed up generation, you can disable "full quality" which triggers us
 
 ### Scheduler
 
-Due to specifics of flow-matching methods, number of steps also has strong influence on the image composition, not just on the way how its resolved
+Due to the specifics of flow-matching methods, the number of steps also has a strong influence on image composition, not just on how the image is resolved.

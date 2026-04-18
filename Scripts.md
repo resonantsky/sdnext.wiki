@@ -224,7 +224,7 @@ Simply enable T-Gate in the scripts, experiment with the steps a bit to see what
 
 ## Text-to-Video
 
-[Text-to-Video](https://github.com/kabachuha/sd-webui-text2video) is a build in script that makes making animated art very easy, it has multiple models available all of them are personal preference and what works best for your configuration.
+[Text-to-Video](https://github.com/kabachuha/sd-webui-text2video) is a built-in script that makes animated art much easier to create. It offers multiple models, and the best choice depends on your configuration and personal preference.
 
 First choose the script under the scripts, then choose the desired amount of frames, then like you would do normally fill in your positive prompt, negative prompts and etc., then choose the desired output format and click generate.
 

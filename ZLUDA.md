@@ -317,7 +317,7 @@ essential.  The script `rdeps.py` will automatically download any missing depend
 ### Patching Tensile for ROCm (For Advanced Users, Not-a-must-Do)
 
 These steps are necessary for specific configurations of ROCm and may not be required in all cases.
-If you had a optimized logic for you gpu arche,you may skip this steps.Especily build libs for xnack- features.
+If you already have optimized logic for your GPU architecture, you may skip these steps, especially when building libraries for `xnack-` features.
 
 ### Determine Your ROCm Version
 
@@ -371,7 +371,7 @@ Note: edit the line 41 in file rdeps.py for rocBLAS  ,The old repo has an outdat
 git clone -b 2024.02.14 https://github.com/microsoft/vcpkg
 ```
 
-to udpate the vckpg version.
+to update the `vcpkg` version.
 
 * **vcpkg Version:** If your vcpkg version was built after April 2023, replace `CMakeLists.txt` in
 `Tensile/tree/develop/Tensile/Source/lib/CMakeLists.txt` with this
