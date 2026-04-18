@@ -13,21 +13,21 @@ StabilityAI's Stable Diffusion 3 family consists of:
 > Allow gated access  
 > This is a gated model, you need to accept the terms and conditions to use it  
 > For more information see [Gated Access Wiki](Gated)
-
+>
 > [!IMPORTANT]
 > Set offloading  
 > Set appropriate offloading setting before loading the model to avoid out-of-memory errors  
 > For more information see [Offloading Wiki](Offload)  
-
+>
 > [!IMPORTANT]
 > Choose quantization  
 > Check compatibility of different quantizations with your platform and GPU!  
 > For more information see [Quantization Wiki](Quantization)  
-
+>
 > [!WARNING]
 > Regardless of offloading settings, the entire model must be loaded into RAM before it can be used
 > Look at the total model size in the table and make sure you have enough RAM to load the model  
-
+>
 > [!TIP] Use reference models  
 > Use of reference models is recommended over manually downloaded models!  
 > Simply select it from *Networks -> Models -> Reference*  
@@ -51,11 +51,11 @@ Note that majority of available downloads are not actually all-in-one models and
 > Do not attempt to assemble a full model by loading all individual components  
 > That may be how some other apps are designed to work, but its not how SD.Next works  
 > Always load full model and then replace individual components as needed  
-
+>
 > [!WARNING]
 > If you're getting error message during model load: `file=xxx is not a complete model`  
 > It means exactly that - you're trying to load a model component instead of full model  
-
+>
 > [!TIP]
 > For convience, you can add setting that allow quick replacements of model components to your  
 > **quicksettings** by adding *Settings -> User Interface -> Quicksettings  list -> sd_unet, sd_vae, sd_text_encoder*

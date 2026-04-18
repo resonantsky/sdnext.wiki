@@ -17,7 +17,7 @@ ZLUDA support is unofficial and support is limited at this time.
 > [!NOTE]
 > This guide assumes you have [Git and Python](Installation#install-python-and-git) installed,  
 > and are comfortable using the command prompt, navigating Windows Explorer, renaming files and folders, and working with zip files.
-
+>
 > [!IMPORTANT]
 > If you have an integrated AMD GPU (iGPU), you may need to disable it,  
 > or use the `HIP_VISIBLE_DEVICES` environment variable.
@@ -188,17 +188,17 @@ Using triton, you can enable `torch.compile`.
 
 ## Comparison (DirectML)
 
-|             | DirectML | ZLUDA  |
-|-------------|----------|--------|
-| Speed       | Slower   | Faster |
-| VRAM Usage  | More     | Less   |
-| VRAM GC     | ❌        | ✅      |
-| Traning     | *        | ✅      |
-| Flash Attention | ❌   | ✅      |
-| FFT         | ✅        | ⚠️     |
-| DNN         | ❓        | ✅      |
-| RTC         | ❓        | ✅      |
-| Source Code | Closed-source   | Open-source |
+|                 | DirectML      | ZLUDA       |
+| --------------- | ------------- | ----------- |
+| Speed           | Slower        | Faster      |
+| VRAM Usage      | More          | Less        |
+| VRAM GC         | ❌             | ✅           |
+| Traning         | *             | ✅           |
+| Flash Attention | ❌             | ✅           |
+| FFT             | ✅             | ⚠️          |
+| DNN             | ❓             | ✅           |
+| RTC             | ❓             | ✅           |
+| Source Code     | Closed-source | Open-source |
 
 ❓: unknown  
 ⚠️: partially supported  
@@ -206,18 +206,18 @@ Using triton, you can enable `torch.compile`.
 
 ## Compatibility
 
-| DTYPE |            |
-|-------|------------|
-| FP64  | ✅          |
-| FP32  | ✅          |
-| FP16  | ✅          |
-| BF16  | ✅          |
-| LONG  | ✅          |
-| INT8  | ✅          |
-| UINT8 | ✅*         |
-| INT4  | ❓          |
-| FP8   | ⚠️          |
-| BF8   | ⚠️          |
+| DTYPE |     |
+| ----- | --- |
+| FP64  | ✅   |
+| FP32  | ✅   |
+| FP16  | ✅   |
+| BF16  | ✅   |
+| LONG  | ✅   |
+| INT8  | ✅   |
+| UINT8 | ✅*  |
+| INT4  | ❓   |
+| FP8   | ⚠️  |
+| BF8   | ⚠️  |
 
 *: Not tested.
 

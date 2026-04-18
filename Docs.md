@@ -15,7 +15,7 @@ Standard format for all Wiki/Docs documents is [Markdown](https://docs.github.co
 You can edit any existing article by editing its markdown file or create a new article by creating a new markdown file  
 
 > [!NOTE] GitHub does not support creation of PRs directly towards Wiki repositories
-
+>
 > [!IMPORTANT] To avoid out-of-sync edits, always make sure you're using latest copy of wiki before performing any edits
 
 Once you've completed the edits, you can submit your file using whatever is simplest to you:

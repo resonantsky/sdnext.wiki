@@ -3,7 +3,7 @@
 > [!TIP]
 > These instructions assume that you already have **Git** and **Python** installed and available in your user `PATH`  
 > If you do not have both Git and Python installed, follow the instructions in [Install Python and Git](#install-python-and-git) to set those up **first**  
-
+>
 > [!TIP]
 > If you are on Windows platform, you can use All-in-One SD.Next Installer & Launcher which will set up everything for you and provide a convenient interface for launching SD.Next.
 > See [Launcher](Launcher) guide for more details and instructions.
@@ -26,7 +26,7 @@ Launch your preferred system terminal and navigate to the directory where you wa
 **Clone SD.Next**  
 Clone the repository by running following command in your desired location and then navigate into the cloned directory  
 > `git clone https://github.com/vladmandic/sdnext <optional directory name>`  
-
+>
 > [!TIP]
 > If you already have SD.Next installed and want to update to latest version, see [Update](Update) guide  
 
@@ -61,16 +61,16 @@ The server is finished launching when the console shows an entry for **"Startup 
 > - For the initial setup and future tech support, it is advisable to include the `--debug` option which provides more detailed logging information  
 > - All command line options can also be set via env variable  
 >   For example `--debug` is same as `set SD_DEBUG=true`  
-
+>
 > [!TIP]
 > - If you don't want to use built-in `venv` support and prefer to run SD.Next in your own environment  
 >   such as *Docker* container, *Conda* environment or any other virtual environment,  
 >   you can skip `venv` create/activate and launch SD.Next directly (command line flags noted above still apply):  
 >   `python launch.py --debug`
-
+>
 > [!TIP]
 > - For improved memory utilization on Linux, see [Malloc](Malloc)  
-
+>
 > [!TIP]
 > - If you want to use `dev` version instead of main release `master`, see [Update](Update) guide  
 

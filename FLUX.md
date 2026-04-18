@@ -14,28 +14,28 @@
 > Allow gated access  
 > This is a gated model, you need to accept the terms and conditions to use it  
 > For more information see [Gated Access Wiki](Gated)
-
+>
 > [!IMPORTANT]
 > Set offloading  
 > Set appropriate offloading setting before loading the model to avoid out-of-memory errors  
 > For more information see [Offloading Wiki](Offload)  
-
+>
 > [!IMPORTANT]
 > Choose quantization  
 > Check compatibility of different quantizations with your platform and GPU!  
 > For more information see [Quantization Wiki](Quantization)  
-
+>
 > [!TIP]
 > Use reference models  
 > Use of reference models is recommended over manually downloaded models!  
 > Simply select it from *Networks -> Models -> Reference*  
 > and the model will be auto-downloaded on first use  
-
+>
 > [!IMPORTANT]
 > Do not attempt to assemble a full model by loading all individual components  
 > That may be how some other apps are designed to work, but its not how SD.Next works  
 > Always load full model and then replace individual components as needed  
-
+>
 > [!WARNING]
 > If you're getting error message during model load: `file=xxx is not a complete model`  
 > It means exactly that - you're trying to load a model component instead of full model  
@@ -165,10 +165,10 @@ All models are auto-downloaded on first use
 Performance and memory usage of different **FLUX.1** variations:
 
 | dtype | time (sec) | performance | memory   | offload    | note |
-|-------|------------|-------------|----------|------------|------|
+| ----- | ---------- | ----------- | -------- | ---------- | ---- |
 | bf16  |            |             | >32 GB   | none       | *1   |
 | bf16  | 50.47      | 0.40 it/s   |          | balanced   | *2   |
-| bf16  | 94.28      | 0.21 it/s   |  1.89 GB | sequential |      |
+| bf16  | 94.28      | 0.21 it/s   | 1.89 GB  | sequential |      |
 | nf4   | 14.69      | 1.36 it/s   | 17.92 GB | none       |      |
 | nf4   | 21.02      | 0.95 it/s   |          | balanced   | *2   |
 | nf4   |            |             |          | sequential | err  |

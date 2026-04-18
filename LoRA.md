@@ -36,7 +36,7 @@ They vary in:
 > [!WARNING]
 > LoRA must always match base model used for its training  
 > For example, you cannot use SD1.5 LoRA with SD-XL model  
-
+>
 > [!WARNING]
 > SD.Next attempts to automatically detect and apply the correct LoRA type.  
 > However, new LoRA types are popping up all the time
@@ -56,10 +56,10 @@ You can combine any number of LoRAs in a single prompt to get the desired output
 
 > [!TIP]  
 > If you want to automatically apply trigger words/tags to prompt, you can use `auto-apply` feature in *"Settings -> Networks"*  
-
+>
 > [!TIP]
 > You can change the strength of the lora by changing the number `<lora:name:x.x>` to the desired number  
-
+>
 > [!TIP]
 > If you're combining multiple LoRAs, you can also "export" that as a single lora via *"Models -> Extract LoRA"*  
 

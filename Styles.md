@@ -21,7 +21,7 @@ Location of styles is specified in Settings -> System Paths -> Styles folder, de
 
 > [!TIP]
 > Button ↶ "*Apply selected style to prompt*" will apply currently selected styles to current prompt as-is and remove style from being applied during runtime
-
+>
 > [!TIP]
 > Button ↷ "*Save current prompt to style*" will simply save current prompt to named style. Such style can be later edited for more fine-tuning  
 

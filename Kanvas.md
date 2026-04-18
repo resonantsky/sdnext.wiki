@@ -28,11 +28,11 @@ with tools for upload, paste, paint, resize, crop, filters, text, outpaint, mask
 > [!TIP]
 > For effective editing in Kanvas, collapse SD.Next panels so Kanvas has maximum workspace.
 > This applies to the left sidebar, right sidebar, and output panel.
-
+>
 > [!NOTE]
 > Kanvas is enabled by default and available in unified **Control** interfaces in both *ModernUI* and *StandardUI*.
 > Legacy **Img2Img** continues to use standard *Gradio* image handling.
-
+>
 > [!TIP]
 > Quick shortcuts:
 >
@@ -79,7 +79,7 @@ Example:
 > [!TIP]
 > By default, the stage is auto-scaled to fit the visible area.  
 > For precise edits, enable *Zoom lock* and work at 1:1 scale.
-
+>
 > [!TIP]
 > To pan while zoomed in, hold *Ctrl* and drag.
 
@@ -101,11 +101,11 @@ When processing starts, Kanvas rasterizes the **active stage** layers and SD.Nex
 
 In short, this decision can be summarized as:
 
-| Inputs on active stage | SD.Next mode |
-| --- | --- |
-| No image, no mask | Text-to-image |
-| Image present, no mask | Image-to-image |
-| Any image state with mask content present | Inpainting |
+| Inputs on active stage                    | SD.Next mode   |
+| ----------------------------------------- | -------------- |
+| No image, no mask                         | Text-to-image  |
+| Image present, no mask                    | Image-to-image |
+| Any image state with mask content present | Inpainting     |
 
 > [!NOTE]
 > Deselecting active transforms before processing helps avoid accidental edits.
@@ -142,8 +142,8 @@ Use *remove* to delete the currently selected object.
 Kanvas keeps a history of stage edits and supports both toolbar and keyboard undo/redo:
 - Use toolbar buttons: *Undo* (`⟲`) and *Redo* (`⟳`)
 - Keyboard:
- 	- Undo: `Ctrl+Z` (or `Cmd+Z` on macOS)
- 	- Redo: `Ctrl+Shift+Z`, `Cmd+Shift+Z`, or `Ctrl+Y`
+     - Undo: `Ctrl+Z` (or `Cmd+Z` on macOS)
+     - Redo: `Ctrl+Shift+Z`, `Cmd+Shift+Z`, or `Ctrl+Y`
 
 History tracks structural edits (for example upload, remove, resize, filters, text, outpaint, stage operations),
 as well as paint and wand operations.
@@ -203,7 +203,7 @@ Typical outpaint flow:
 
 > [!NOTE]
 > Higher expand values increase overlap, which can improve blending.
-
+>
 > [!IMPORTANT]
 > Outpainting requires suitable *Input -> Denoising strength* in SD.Next (typically 0.65-0.85).
 

@@ -121,19 +121,19 @@ Set these two environment variables before launching SD.Next:
 
 Controls *how* MIOpen searches for the best solver:
 
-| Value | Mode | Behavior |
-|-------|------|----------|
-| `2` | Fast | Uses heuristics — guesses a good solver without testing. Fast startup, suboptimal performance. |
-| `3` | Hybrid | Checks the cache first; if not found, benchmarks all solvers and saves the winner. **Recommended.** |
+| Value | Mode   | Behavior                                                                                            |
+| ----- | ------ | --------------------------------------------------------------------------------------------------- |
+| `2`   | Fast   | Uses heuristics — guesses a good solver without testing. Fast startup, suboptimal performance.      |
+| `3`   | Hybrid | Checks the cache first; if not found, benchmarks all solvers and saves the winner. **Recommended.** |
 
 ### MIOPEN_FIND_ENFORCE
 
 Controls *when* MIOpen is allowed to update the cache:
 
-| Value | Behavior |
-|-------|----------|
-| `1` | Never update the cache (read-only) |
-| `3` | Update the cache when new results are found. **Recommended for tuning.** |
+| Value | Behavior                                                                 |
+| ----- | ------------------------------------------------------------------------ |
+| `1`   | Never update the cache (read-only)                                       |
+| `3`   | Update the cache when new results are found. **Recommended for tuning.** |
 
 ### Commands
 
@@ -217,13 +217,13 @@ This is useful if you want to share a pre-built cache across multiple installs, 
 
 MIOpen caches results per unique operation shape. You'll see a slow first run again when:
 
-| Trigger | Why |
-|---------|-----|
+| Trigger                   | Why                                            |
+| ------------------------- | ---------------------------------------------- |
 | New model (SD 1.5 → SDXL) | Different layer sizes = new convolution shapes |
-| Different resolution | Tensor dimensions change |
-| Different batch size | Affects solver selection |
-| Cache was deleted | Fresh start |
-| Model updated/modified | Some shapes may differ |
+| Different resolution      | Tensor dimensions change                       |
+| Different batch size      | Affects solver selection                       |
+| Cache was deleted         | Fresh start                                    |
+| Model updated/modified    | Some shapes may differ                         |
 
 Switching between two resolutions you've already tuned (e.g. 512 and 1024) will not re-tune — results for both are already cached.
 
@@ -231,12 +231,12 @@ Switching between two resolutions you've already tuned (e.g. 512 and 1024) will 
 
 ## Mode Comparison
 
-| | Find Mode 2 (Fast) | Find Mode 3 + Enforce 3 |
-|---|---|---|
-| **First run speed** | Normal | Slow (benchmarking) |
-| **Subsequent speed** | Suboptimal | Optimal |
-| **Cache written** | No | Yes |
-| **Best for** | Debugging, stability issues | Production use |
+|                      | Find Mode 2 (Fast)          | Find Mode 3 + Enforce 3 |
+| -------------------- | --------------------------- | ----------------------- |
+| **First run speed**  | Normal                      | Slow (benchmarking)     |
+| **Subsequent speed** | Suboptimal                  | Optimal                 |
+| **Cache written**    | No                          | Yes                     |
+| **Best for**         | Debugging, stability issues | Production use          |
 
 **Use Mode 2 if:** you're seeing crashes, driver timeouts, or unusually long hangs during the first run. Mode 2 never benchmarks, so it can work around instability.
 

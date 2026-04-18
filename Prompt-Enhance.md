@@ -21,15 +21,15 @@ SD.Next includes built-in prompt enhancer that uses LLM to enhance your prompts:
 
 > [!WARNING]
 > If SD.Next detected censored output, it will print warning in the log file and return original prompt  
-
+>
 > [!NOTE]
 > Any model hosted on huggingface in original format should work  
 > as long as it implements standard `transformers.AutoModelForCausalLM` interface
-
+>
 > [!NOTE]
 > Not all model architecture are supported for `gguf` format  
 > Typically `gguf` support is added slightly later than `transformers` support  
-
+>
 > [!TIP]
 > Debug logging can be enabled using `SD_LLM_DEBUG=true` env variable  
 

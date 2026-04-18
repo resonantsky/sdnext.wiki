@@ -201,16 +201,16 @@ Idicates how much regional prompting is applied to the image generation.
 
 ResAdapter, a plug-and-play resolution adapter for enabling any diffusion model generate resolution-free images: no additional training, no additional inference and no style transfer.
 
-|               Models               | Parameters  |  Resolution Range  |    Ratio Range    |
-|:---------------------------------: |:----------: |:-----------------: |:----------------: |
-| resadapter_v2_sd1.5                | 0.9M        | 128 <= x <= 1024   | 0.28 <= r <= 3.5  |
-| resadapter_v2_sdxl                 | 0.5M        | 256 <= x <= 1536   | 0.28 <= r <= 3.5  |
-| resadapter_v1_sd1.5                | 0.9M        | 128 <= x <= 1024   | 0.5 <= r <= 2     |
-| resadapter_v1_sd1.5_extrapolation  | 0.9M        | 512 <= x <= 1024   | 0.5 <= r <= 2     |
-| resadapter_v1_sd1.5_interpolation  | 0.9M        | 128 <= x <= 512    | 0.5 <= r <= 2     |
-| resadapter_v1_sdxl                 | 0.5M        | 256 <= x <= 1536   | 0.5 <= r <= 2     |
-| resadapter_v1_sdxl_extrapolation   | 0.5M        | 1024 <= x <= 1536  | 0.5 <= r <= 2     |
-| resadapter_v1_sdxl_interpolation   | 0.5M        | 256 <= x <= 1024   | 0.5 <= r <= 2     |
+| Models                            | Parameters | Resolution Range  | Ratio Range      |
+| :-------------------------------: | :--------: | :---------------: | :--------------: |
+| resadapter_v2_sd1.5               | 0.9M       | 128 <= x <= 1024  | 0.28 <= r <= 3.5 |
+| resadapter_v2_sdxl                | 0.5M       | 256 <= x <= 1536  | 0.28 <= r <= 3.5 |
+| resadapter_v1_sd1.5               | 0.9M       | 128 <= x <= 1024  | 0.5 <= r <= 2    |
+| resadapter_v1_sd1.5_extrapolation | 0.9M       | 512 <= x <= 1024  | 0.5 <= r <= 2    |
+| resadapter_v1_sd1.5_interpolation | 0.9M       | 128 <= x <= 512   | 0.5 <= r <= 2    |
+| resadapter_v1_sdxl                | 0.5M       | 256 <= x <= 1536  | 0.5 <= r <= 2    |
+| resadapter_v1_sdxl_extrapolation  | 0.5M       | 1024 <= x <= 1536 | 0.5 <= r <= 2    |
+| resadapter_v1_sdxl_interpolation  | 0.5M       | 256 <= x <= 1024  | 0.5 <= r <= 2    |
 
 #### Weight
 

@@ -5,7 +5,7 @@
 > [!IMPORTANT]
 > Do not manually install CUDA on your system as `torch` will install the appropriate CUDA version in its own environment  
 > System-wide installation of CUDA may cause conflicts and is not required for SD.Next to utilize nVidia GPUs.
-
+>
 > [!TIP]
 > Disable system memory fallback to avoid massive performance degradation when exhausting GPU memory: [Instructions](https://nvidia.custhelp.com/app/answers/detail/a_id/5490)
 

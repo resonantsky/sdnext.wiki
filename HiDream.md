@@ -21,15 +21,15 @@ Difference between variants is recommended number of steps:
 > Due to size (over 25B params in 58GB), offloading and on-the-fly quantization are pretty much a necessity  
 > Running HiDream on <16GB GPU is possible with *BnB-NF4* or *Quanto-Int4* quantization and default Balanced offload settings  
 > Note that you must pick quantization methods that are compatible with your GPU and platform  
-
+>
 > [!NOTE]
 > Set appropriate **offloading** setting before loading the model to avoid out-of-memory errors  
 > For more information see [Offloading Wiki](Offload)  
-
+>
 > [!NOTE]
 > Check compatibility of different **quantizations** with your platform and GPU!  
 > For more information see [Quantization Wiki](Quantization)  
-
+>
 > [!IMPORTANT]
 > Use **reference models**  
 > Simply select it from *Networks -> Models -> Reference*  
@@ -42,7 +42,7 @@ Exact location of both folders can be found in *Settings -> System Paths*
 
 > [!WARNING]
 > Manually downloaded models in either `safetensors` or `gguf` formats are currently not supported  
-
+>
 > [!IMPORTANT]
 > **Llama-3.1-8b-instruct** LLM model used by HiDream is a gated model!  
 > You need to request access from the authors to use it  

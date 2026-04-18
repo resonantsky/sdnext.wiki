@@ -74,7 +74,7 @@ SD.Next supports multiple quantization engines, each with multiple quantization 
 > Not all quantization engines are available on all platforms, see notes below for details!  
 > Using any quantization engine for the first time may result in failure as required libraries are downloaded and installed  
 > Restart SD.Next and try again if you encounter any issues  
-
+>
 > [!TIP]
 > If you're on Windows with a compatible GPU, you may try **WSL2** for broader feature compatibiliy  
 > See [WSL Wiki](WSL) for more details
@@ -169,37 +169,37 @@ This is not a comprehensive benchmark, but rather a quick overview of the perfor
 > steps==20  
 > batch==1  
 
-| Engine | DType | It/s | Note |
-| --- | --- | --- | --- |
-| Torch | Float16 | 0.68 | |
-| Torch | BFloat16 | 0.68 | Default |
-| BnB | NF4 | 1.48 | |
-| BnB | FP8 | 1.42 | |
-| SDNQ | INT8 | 1.33 | |
-| SDNQ | INT8 | 1.44 | Dequantize using torch.compile |
-| SDNQ | INT8 | 2.08 | Dequantize & MatMul |
-| SDNQ | FP8 E4M | 1.33 | |
-| SDNQ | FP8 E4M | 1.44 | Dequantize using torch.compile |
-| SDNQ | FP8 E4M | 1.88 | Dequantize & MatMul |
-| SDNQ | INT7 | 1.10 | |
-| SDNQ | INT7 | 1.37 | Dequantize using torch.compile |
-| SDNQ | INT7 | 1.96 | Dequantize & MatMul |
-| SDNQ | INT6 | 1.16 | |
-| SDNQ | INT6 | 1.42 | Dequantize using torch.compile |
-| SDNQ | INT6 | 2.04 | Dequantize & MatMul |
-| SDNQ | INT5 | 1.14 | |
-| SDNQ | INT5 | 1.42 | Dequantize using torch.compile |
-| SDNQ | INT5 | 2.04 | Dequantize & MatMul |
-| SDNQ | UINT4 | 1.28 | |
-| SDNQ | UINT4 | 1.48 | Dequantize using torch.compile |
-| SDNQ | UINT3 | 1.20 | |
-| SDNQ | UINT3 | 1.42 | Dequantize using torch.compile |
-| Quanto | INT8 | 1.23 | offload=model |
-| TorchAO | INT8 | 0.65 | Weights-only |
-| TorchAO | INT8 | 1.20 | Weights-only & offload=model |
-| Layerwise | FP8 E4M | 1.37 | |
-| SVDQuant | INT4 | 4.75 | Nunchaku pre-compiled |
-| SVDQuant | INT4 | 5.65 | Nunchaku pre-compiled + attention |
+| Engine    | DType    | It/s | Note                              |
+| --------- | -------- | ---- | --------------------------------- |
+| Torch     | Float16  | 0.68 |                                   |
+| Torch     | BFloat16 | 0.68 | Default                           |
+| BnB       | NF4      | 1.48 |                                   |
+| BnB       | FP8      | 1.42 |                                   |
+| SDNQ      | INT8     | 1.33 |                                   |
+| SDNQ      | INT8     | 1.44 | Dequantize using torch.compile    |
+| SDNQ      | INT8     | 2.08 | Dequantize & MatMul               |
+| SDNQ      | FP8 E4M  | 1.33 |                                   |
+| SDNQ      | FP8 E4M  | 1.44 | Dequantize using torch.compile    |
+| SDNQ      | FP8 E4M  | 1.88 | Dequantize & MatMul               |
+| SDNQ      | INT7     | 1.10 |                                   |
+| SDNQ      | INT7     | 1.37 | Dequantize using torch.compile    |
+| SDNQ      | INT7     | 1.96 | Dequantize & MatMul               |
+| SDNQ      | INT6     | 1.16 |                                   |
+| SDNQ      | INT6     | 1.42 | Dequantize using torch.compile    |
+| SDNQ      | INT6     | 2.04 | Dequantize & MatMul               |
+| SDNQ      | INT5     | 1.14 |                                   |
+| SDNQ      | INT5     | 1.42 | Dequantize using torch.compile    |
+| SDNQ      | INT5     | 2.04 | Dequantize & MatMul               |
+| SDNQ      | UINT4    | 1.28 |                                   |
+| SDNQ      | UINT4    | 1.48 | Dequantize using torch.compile    |
+| SDNQ      | UINT3    | 1.20 |                                   |
+| SDNQ      | UINT3    | 1.42 | Dequantize using torch.compile    |
+| Quanto    | INT8     | 1.23 | offload=model                     |
+| TorchAO   | INT8     | 0.65 | Weights-only                      |
+| TorchAO   | INT8     | 1.20 | Weights-only & offload=model      |
+| Layerwise | FP8 E4M  | 1.37 |                                   |
+| SVDQuant  | INT4     | 4.75 | Nunchaku pre-compiled             |
+| SVDQuant  | INT4     | 5.65 | Nunchaku pre-compiled + attention |
 
 
 ## Recommendations  

@@ -18,7 +18,7 @@ By editing the hints file, you can add or modify hints displayed in the UI for e
 
 > [!WARNING]
 > Do not change any of the other fields in the file, only the `hint` field should be modified
-
+>
 > [!IMPORTANT]
 > Items that are part of *"missing"* section are auto-created items with default hint only  
 > If you want to customize/improve them, move them to the correct section and add your hint,  

@@ -79,11 +79,11 @@ With **resize outpaint**, you again have two options:
   ![Image](https://github.com/user-attachments/assets/504e6c39-371d-490b-9442-08d389f6fdc6)  
   *Note*: Status bar will display updated image details:  
   > Control input | Image | Size 929x929 | Mode RGB  
-
+>
 > [!NOTE]
 > Instead of uploading image to outpaint tab,  
 > you can use *send to* feature to transfer generated image from Text/Image/Control tabs  
-
+>
 > [!TIP]
 > Note that after confirming expand/zoom/reposition with the mouse click  
 > image may look the same so pay attention to the status bar!  

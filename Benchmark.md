@@ -15,18 +15,18 @@ It runs identical tests, but often CLI is faster due to lower overhead.
 
 Basic tests using UI:
 
-|||Diffusers||Original|||
-|---|---|---|---|---|---|---|
-|Precision|Params|SDP|xFormers|SDP|xFormers|None|
-|FP32|Default|33.0|20.0||||
-|BF16|Default|73.0|45.5||||
-|FP16|Default|73.0|75.0|48.0|48.6|17.3|
-||NHWC (channels last)|72.0|||||
-||HyperTile (256)|79.0|||||
-||ToMe (0.5)|77.0|||||
-||Model no-move (medvram)|85.0|||||
-||VAE no-slicing, no-tiling|73.8|||||
-||Sequential offload (lowvram)|27.0|||||
+| Diffusers                    |         | Original |          |      |          |      |
+| ---------------------------- | ------- | -------- | -------- | ---- | -------- | ---- |
+| Precision                    | Params  | SDP      | xFormers | SDP  | xFormers | None |
+| FP32                         | Default | 33.0     | 20.0     |      |          |      |
+| BF16                         | Default | 73.0     | 45.5     |      |          |      |
+| FP16                         | Default | 73.0     | 75.0     | 48.0 | 48.6     | 17.3 |
+| NHWC (channels last)         | 72.0    |          |          |      |          |      |
+| HyperTile (256)              | 79.0    |          |          |      |          |      |
+| ToMe (0.5)                   | 77.0    |          |          |      |          |      |
+| Model no-move (medvram)      | 85.0    |          |          |      |          |      |
+| VAE no-slicing, no-tiling    | 73.8    |          |          |      |          |      |
+| Sequential offload (lowvram) | 27.0    |          |          |      |          |      |
 
 ### Notes: Options
 
@@ -51,17 +51,17 @@ Basic tests using UI:
 
 ## Compile
 
-|Compile type|Performance|Overhead|
-|---|---|---|
-|cudnn/default|73.5|4|
-|inductor/default|89.0|40|
-|inductor/reduce-overhead|92.0|40|
-|inductor/max-autotune|91.0|220|
-|nvfuser/default|84.0|5|
-|cudagraphs/reduce-overhead|85.0|14|
-|stable-fast/sdp|96.0|76|
-|stable-fast/xformers|96.0|101|
-|stable-fast/full-graph|94.0|96|
+| Compile type               | Performance | Overhead |
+| -------------------------- | ----------- | -------- |
+| cudnn/default              | 73.5        | 4        |
+| inductor/default           | 89.0        | 40       |
+| inductor/reduce-overhead   | 92.0        | 40       |
+| inductor/max-autotune      | 91.0        | 220      |
+| nvfuser/default            | 84.0        | 5        |
+| cudagraphs/reduce-overhead | 85.0        | 14       |
+| stable-fast/sdp            | 96.0        | 76       |
+| stable-fast/xformers       | 96.0        | 101      |
+| stable-fast/full-graph     | 94.0        | 96       |
 
 ### Notes: Compile
 
@@ -83,18 +83,18 @@ Basic tests using UI:
 
 ## Results
 
-|||Diffusers|Original|
-|---|---|---|---|
-|Precision|Params|it/s|it/s|
-|BF16|Default|8.54|7.75|
-|FP16|Default|6.92|7.23|
-|FP32|Default|3.73|3.74|
-|BF16|HyperTile (256)|10.03|9.32|
-|BF16|ToMe (0.5)|9.24|8.61|
-|BF16|No IPEX Optimize|8.23|7.82|
-|BF16|Model no-move (medvram)|9.04||
-|BF16|VAE no-slicing, no-tiling|8.67||
-|BF16|Sequential offload (lowvram)|1.60|0.67|
+| Diffusers | Original                     |       |      |
+| --------- | ---------------------------- | ----- | ---- |
+| Precision | Params                       | it/s  | it/s |
+| BF16      | Default                      | 8.54  | 7.75 |
+| FP16      | Default                      | 6.92  | 7.23 |
+| FP32      | Default                      | 3.73  | 3.74 |
+| BF16      | HyperTile (256)              | 10.03 | 9.32 |
+| BF16      | ToMe (0.5)                   | 9.24  | 8.61 |
+| BF16      | No IPEX Optimize             | 8.23  | 7.82 |
+| BF16      | Model no-move (medvram)      | 9.04  |      |
+| BF16      | VAE no-slicing, no-tiling    | 8.67  |      |
+| BF16      | Sequential offload (lowvram) | 1.60  | 0.67 |
 
 ## API Benchmarks
 
@@ -128,23 +128,23 @@ Basic tests using UI:
 
 ## GPU Results
 
-|||Diffusers|
-|---|---|---|
-|Precision|Params|it/s|
-|Default|Default|9.21|
+| Diffusers |         |      |
+| --------- | ------- | ---- |
+| Precision | Params  | it/s |
+| Default   | Default | 9.21 |
 
 ## CPU Results
 
-|||Diffusers|
-|---|---|---|
-|Precision|Params|s/it|
-|Default|Default|3.00|
-|Default|LCM & CFG 0|1.60|
-|INT8|Default|3.30|
-|INT4_SYM|Default|4.00|
-|INT4_ASYM|Default|4.30|
-|NF4|Default|5.25|
-|FP32|Diffusers & No OpenVINO|4.20|
+| Diffusers |                         |      |
+| --------- | ----------------------- | ---- |
+| Precision | Params                  | s/it |
+| Default   | Default                 | 3.00 |
+| Default   | LCM & CFG 0             | 1.60 |
+| INT8      | Default                 | 3.30 |
+| INT4_SYM  | Default                 | 4.00 |
+| INT4_ASYM | Default                 | 4.30 |
+| NF4       | Default                 | 5.25 |
+| FP32      | Diffusers & No OpenVINO | 4.20 |
 
 # DirectML
 

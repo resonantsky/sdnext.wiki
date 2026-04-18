@@ -66,11 +66,11 @@ Which precision is going to get loaded depends on:
 Stage A and auxiliary models sizes are fixed and noted above  
 Stage B and Stage C models are dependent on the variation and precision used  
 
-Variation | Precision | Stage B | Stage C
-----------|-----------|---------|---------
-Full      | FP32      | 6.2GB   | 14GB
-Full      | BF16      | 3.1GB   | 7GB
-Full      | FP16      | N/A     | 7GB
-Lite      | FP32      | 2.8GB   | 4GB
-Lite      | BF16      | 1.4GB   | 2GB
-Lite      | FP16      | N/A     | N/A
+| Variation | Precision | Stage B | Stage C |
+| --------- | --------- | ------- | ------- |
+| Full      | FP32      | 6.2GB   | 14GB    |
+| Full      | BF16      | 3.1GB   | 7GB     |
+| Full      | FP16      | N/A     | 7GB     |
+| Lite      | FP32      | 2.8GB   | 4GB     |
+| Lite      | BF16      | 1.4GB   | 2GB     |
+| Lite      | FP16      | N/A     | N/A     |

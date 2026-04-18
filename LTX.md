@@ -45,7 +45,7 @@ By default, model will not create image files, but can be enabled in video setti
 > [!TIP]
 > Hardware-accelerated codecs (e.g. `hevc_nvenc`) will be at the top of the list  
 > Use hardware-accelerated codecs whenever possible  
-
+>
 > [!WARNING]
 > Video encoding can be very memory intensive depending on codec and number of frames  
 

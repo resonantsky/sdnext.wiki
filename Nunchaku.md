@@ -8,7 +8,7 @@ Nunchaku can speed up inference by **2-5x** compared to standard 16-bit or 8-bit
 > [!IMPORTANT]
 > Nunchaku is supported *only* on **CUDA** platforms using **Turing/Ampere/Ada/Blackwell** GPUs  
 > Nunchaku requires Python **3.11** or **3.12**  
-
+>
 > [!NOTE]
 > On Blackweel GPUs, Nunchaku will default to `FP4` methods  
 > while on other GPU generations it will use `INT4` methods
@@ -42,7 +42,7 @@ At the moment, Nunchaku supports following models:
 > SD.Next will auto-download Nunchaku's prequantized modules as needed on first access  
 > Nunchaku replaces model's DiT module with a custom pre-quantized one,  
 > Any model fine-tune will be ignored  
-
+>
 > [!NOTE]
 > For FLUX.1 Nunchaku supports multiple base modeles:
 > - Black-Forrest FLUX.1 Dev and Schnell  

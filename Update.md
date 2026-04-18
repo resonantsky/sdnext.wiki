@@ -19,7 +19,7 @@ Update under-the-hood uses standard git operations with some extras:
 Instead of using automatic update using `--update` flag, you can update SD.Next manually using GIT:
 
 > git pull  
-
+>
 > [!NOTE]
 > In case you have any git conflicts, you must resolve then *before* running git pull or otherwise it will fail
 
@@ -49,9 +49,9 @@ You do not need a separate installation of SD.Next
 
 > git checkout master # to switch to master branch  
 > git checkout dev # to switch to dev branch  
-
+>
 > [!TIP]
 > Before switching branches, it is recommended to perform update  
-
+>
 > [!WARNING]  
 > If differences between branches are significant, it may trigger installation of new requirements  

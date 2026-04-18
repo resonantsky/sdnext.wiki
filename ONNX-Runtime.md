@@ -16,7 +16,7 @@ The performance depends on the execution provider.
 Currently, `CUDAExecutionProvider` and `DmlExecutionProvider` are supported.
 
 |                           | ONNX | Olive | GPU | CPU |
-|---------------------------|------|-------|-----|-----|
+| ------------------------- | ---- | ----- | --- | --- |
 | CPUExecutionProvider      | ✅    | ❌     | ❌   | ✅   |
 | DmlExecutionProvider      | ✅    | ✅     | ✅   | ❌   |
 | CUDAExecutionProvider     | ✅    | ✅     | ✅   | ❌   |
@@ -113,21 +113,21 @@ TBA
 
 ## Performance
 
-| Property         | Value                                                      |
-|------------------|------------------------------------------------------------|
-| Prompt           | a castle, best quality                                     |
-| Negative Prompt  | worst quality                                              |
-| Sampler          | Euler                                                      |
-| Sampling Steps   | 20                                                         |
-| Device           | RX 7900 XTX 24GB                                           |
-| Version          | olive-ai(0.4.0) onnxruntime-directml(1.16.3) ROCm(5.6) torch(olive: 2.1.2, rocm: 2.1.0) |
-| Model            | runwayml/stable-diffusion-v1-5 (ROCm), lshqqytiger/stable-diffusion-v1-5-olive (Olive) |
-| Precision        | fp16                                                       |
-| Token Merging    | Olive(0, not supported) ROCm(0.5)                         |
+| Property        | Value                                                                                   |
+| --------------- | --------------------------------------------------------------------------------------- |
+| Prompt          | a castle, best quality                                                                  |
+| Negative Prompt | worst quality                                                                           |
+| Sampler         | Euler                                                                                   |
+| Sampling Steps  | 20                                                                                      |
+| Device          | RX 7900 XTX 24GB                                                                        |
+| Version         | olive-ai(0.4.0) onnxruntime-directml(1.16.3) ROCm(5.6) torch(olive: 2.1.2, rocm: 2.1.0) |
+| Model           | runwayml/stable-diffusion-v1-5 (ROCm), lshqqytiger/stable-diffusion-v1-5-olive (Olive)  |
+| Precision       | fp16                                                                                    |
+| Token Merging   | Olive(0, not supported) ROCm(0.5)                                                       |
 
-| Olive with DmlExecutionProvider | ROCm |
-|-------|------|
-|![Olive](https://github.com/vladmandic/sdnext/assets/39524005/4d440319-a0f1-44fe-9772-9c118fdf06ac)|![ROCm](https://github.com/vladmandic/sdnext/assets/39524005/365eeae9-e666-4641-9333-0aa79dd43ddf)|
+| Olive with DmlExecutionProvider                                                                     | ROCm                                                                                               |
+| --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| ![Olive](https://github.com/vladmandic/sdnext/assets/39524005/4d440319-a0f1-44fe-9772-9c118fdf06ac) | ![ROCm](https://github.com/vladmandic/sdnext/assets/39524005/365eeae9-e666-4641-9333-0aa79dd43ddf) |
 
 ## Pros and Cons
 

@@ -5,7 +5,7 @@ It builds upon the familiar layout of ModernUI improved to meet the intersection
 
 > [!NOTE]
 > Enso is a work-in-progress alpha. Features, layout, and V2 APIs may change as development continues
-
+>
 > [!WARNING]
 > For optimum safety it's recommended to clone and set up a separate installation of SD.Next for experimenting with Enso
 
@@ -54,15 +54,15 @@ Enso runs as a SD.Next extension, downloaded and installed automatically with th
 +------------------------------------------------------------+
 ```
 
-| Region | What it does |
-| --- | --- |
-| **Top Bar** | Model selector, preset selector, image tools, connection status |
-| **Left Rail** | View switcher: Images, Video, Process, Caption, Gallery |
-| **Left Panel** | Generation parameters, action bar (generate/stop/skip), result thumbnails |
-| **Canvas** | The workspace with floating toolbar and dock panels |
+| Region          | What it does                                                               |
+| --------------- | -------------------------------------------------------------------------- |
+| **Top Bar**     | Model selector, preset selector, image tools, connection status            |
+| **Left Rail**   | View switcher: Images, Video, Process, Caption, Gallery                    |
+| **Left Panel**  | Generation parameters, action bar (generate/stop/skip), result thumbnails  |
+| **Canvas**      | The workspace with floating toolbar and dock panels                        |
 | **Right Panel** | Quick settings, networks, models, queue, extensions, settings, system info |
-| **Right Rail** | Icon column to toggle right panel tabs |
-| **Bottom Bar** | Generation progress, VRAM/RAM usage, uptime |
+| **Right Rail**  | Icon column to toggle right panel tabs                                     |
+| **Bottom Bar**  | Generation progress, VRAM/RAM usage, uptime                                |
 
 <!-- PLACEHOLDER: annotated screenshot with regions labeled matching the table above -->
 

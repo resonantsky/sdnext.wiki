@@ -49,12 +49,12 @@ Full instructions can be found here: <https://microsoft.github.io/mimalloc/index
 
 Using Ubuntu 24.04 and after executing 10 batches of 1024px images using SDXL model  
 
-| manager  | reserved memory | note  |
-|----------|-----------------| ----- |
-| malloc   | 9345 MB         | baseline |
+| manager  | reserved memory | note                                      |
+| -------- | --------------- | ----------------------------------------- |
+| malloc   | 9345 MB         | baseline                                  |
 | tcmaloc  | 8423 MB         | very performant and stable over long runs |
-| jemalloc | 5468 MB         | best memory savings |
-| mimalloc | 6132 MB         | new contender |
+| jemalloc | 5468 MB         | best memory savings                       |
+| mimalloc | 6132 MB         | new contender                             |
 
 > [!NOTE]
 > Results will vary based on system and usage pattern  

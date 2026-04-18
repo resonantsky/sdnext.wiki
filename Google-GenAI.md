@@ -10,7 +10,7 @@ Google cloud GenAI models can be used for image and video generation:
 > [!IMPORTANT]
 > To use Google GenAI models, you need to set up authentication using an **API key** or **service account credentials**,  
 > depending on whether you are using Vertex AI or Google Developer access.
-
+>
 > [!NOTE]
 > You can setup authentication via SD.Next directly via *settings -> model options -> google genai*  
 > Or using Google documented environment variables  

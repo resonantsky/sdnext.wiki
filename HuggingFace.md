@@ -23,7 +23,7 @@ This will automatically create folder structure as expected by sdnext for huggin
 
 > [!NOTE]
 > `hf` command [cli guide](https://huggingface.co/docs/huggingface_hub/guides/cli)
-
+>
 > [!IMPORTANT]
 > You must set folder to a correct `Diffusers` folder as specified in your SD.Next config  
 

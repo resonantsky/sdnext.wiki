@@ -37,7 +37,7 @@ Works on layer-by-layer basis of each model component that is marked as offload-
 
 > [!WARNING]
 > Not compatible with Quanto `qint` or BitsAndBytes `nf4` quantization  
-
+>
 > [!NOTE]
 > Use of `--lowvram` automatically triggers use of sequenential offload
 
@@ -62,20 +62,20 @@ Limitations: N/A
 - LoRA mode=backup can use up to 2x system memory  
   Using backup can be prohibitive on large models such as SD35 or FLUX.1
 
-| Offload mode | LoRA type | LoRA mode | LoRA overhead | End-to-end it/s | Note |
-| --- | --- | --- | --- | --- | --- |
-| none | none | N/A | N/A | 6.7 | fastest inference |
-| balanced | none | N/A | N/A | 4.5 | default without LoRA |
-| sequential | none | N/A | N/A | 0.6 | lowvram |
-| none | native | backup | 1.8 / 0.0 | 6.0 | |
-| balanced | native | backup | 1.3 / 0.0 | 2.8 | |
-| sequential | native | backup | 5.8 / 0.0 | 0.5 | |
-| none | native | fuse | 1.3 / 1.3 | 4.8 | |
-| balanced | native | fuse | 2.8 / 2.5 | 3.1 | default with LoRA |
-| sequential | native | fuse | 8.8 / 7.7 | 0.4 | |
-| none | diffusers | default | 2.9 / 2.9 | 3.8 | |
-| balanced | diffusers | default | 2.2 / 2.2 | 2.1 | |
-| sequential | diffusers | default | 4.6 / 4.6 | 0.3 | |
-| none | diffusers | fuse | 5.7 / 5.7 | 2.0 | |
-| balanced | diffusers | fuse | N/A | | did not complete |
-| sequential | diffusers | fuse | N/A | | did not complete |
+| Offload mode | LoRA type | LoRA mode | LoRA overhead | End-to-end it/s | Note                 |
+| ------------ | --------- | --------- | ------------- | --------------- | -------------------- |
+| none         | none      | N/A       | N/A           | 6.7             | fastest inference    |
+| balanced     | none      | N/A       | N/A           | 4.5             | default without LoRA |
+| sequential   | none      | N/A       | N/A           | 0.6             | lowvram              |
+| none         | native    | backup    | 1.8 / 0.0     | 6.0             |                      |
+| balanced     | native    | backup    | 1.3 / 0.0     | 2.8             |                      |
+| sequential   | native    | backup    | 5.8 / 0.0     | 0.5             |                      |
+| none         | native    | fuse      | 1.3 / 1.3     | 4.8             |                      |
+| balanced     | native    | fuse      | 2.8 / 2.5     | 3.1             | default with LoRA    |
+| sequential   | native    | fuse      | 8.8 / 7.7     | 0.4             |                      |
+| none         | diffusers | default   | 2.9 / 2.9     | 3.8             |                      |
+| balanced     | diffusers | default   | 2.2 / 2.2     | 2.1             |                      |
+| sequential   | diffusers | default   | 4.6 / 4.6     | 0.3             |                      |
+| none         | diffusers | fuse      | 5.7 / 5.7     | 2.0             |                      |
+| balanced     | diffusers | fuse      | N/A           |                 | did not complete     |
+| sequential   | diffusers | fuse      | N/A           |                 | did not complete     |
