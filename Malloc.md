@@ -1,6 +1,6 @@
 # Memory Allocator
 
-Combination of OS default memory allocator `malloc` with Python's default memory allocator is pessimistic when it comes to system memory garbage collection and it will sometimes hold on to allocated memory longer than necessary even if GC is triggered explicitly   
+Combination of OS default memory allocator `malloc` with Python's default memory allocator is pessimistic when it comes to system memory garbage collection and it will sometimes hold on to allocated memory longer than necessary even if GC is triggered explicitly
 This appears to user as a memory leak as process memory usage grows over time  
 This is especially noticeable when frequently loading/unloading large objects such as models or LoRAs  
 

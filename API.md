@@ -64,14 +64,14 @@ You will get back a JSON dictionary with these keys:
 - `progress`: a number ranging from 0 (idle / generation not started) to 1 (generation completed)
 - `eta_relative`: an indication of time remaining relative to the current step of the generation
 - `images`: A list of base64-encoded images, one or more depending how many you generate in a single batch (if `skip_current_image` is `true`, this list is empty)
-- `state`: A JSON dictionary with the following keys. 
-    - `job_count`: The number of jobs running, if 0, the server is idle; if > 1, the server is running one or more job
-    - `sampling_step`: The current sampling step of the current job
-    - `sampling_steps`: The number of sampling steps in the current job
-    - `skipped`: A boolean value, `true` if the current generation was skipped
-    - `interrupted`: A boolean value, `true` if the current generation was interrupted
-    - `job`: A string with the current job ID
-    - `job_no`: The current job number
+- `state`: A JSON dictionary with the following keys.
+  - `job_count`: The number of jobs running, if 0, the server is idle; if > 1, the server is running one or more job
+  - `sampling_step`: The current sampling step of the current job
+  - `sampling_steps`: The number of sampling steps in the current job
+  - `skipped`: A boolean value, `true` if the current generation was skipped
+  - `interrupted`: A boolean value, `true` if the current generation was interrupted
+  - `job`: A string with the current job ID
+  - `job_no`: The current job number
 
 A typical use of this API would be to poll the progress endpoint while a generation is running, collecting information, and stopping while `progress` is 1. You may want also to check that `job_count` is 0, but you must be aware that it might be 0 right before a task starts.
 
@@ -85,7 +85,7 @@ To do so with the API, you will first need:
     - The number of ControlNet units to use (minimum 1)
     - For each unit, the naeme of the specific ControlNet model to use (you can obtain a list by querying the `/sdapi/v1/controlnets` endpoint)
     - The override image to use for each unit
-    - For each unit, the name of the specific preprocessor to apply to the image (a list can be obtained by querying the `/sdapi/v1/preprocessors` endpoint), or `None` if no preprocessing is required 
+    - For each unit, the name of the specific preprocessor to apply to the image (a list can be obtained by querying the `/sdapi/v1/preprocessors` endpoint), or `None` if no preprocessing is required
 
 Then you need to prepare your payload to be sent via POST to the `/sdapi/v1/control` endpoint. You can refer to the documentation of the `/sdapi/v1/txt2img` endpoint for most of the parameters like sampler, steps, hires, and so on. Here are the ones that are specific of this one:
 

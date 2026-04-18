@@ -68,7 +68,7 @@ You can combine any number of LoRAs in a single prompt to get the desired output
 ### Component selection
 
 By default, LoRA is applied to all model components it was trained on.
-However, you can also specify which component to apply LoRA to by adding `:module=xxx` to the LoRA tag. 
+However, you can also specify which component to apply LoRA to by adding `:module=xxx` to the LoRA tag.
 
 Example:
 > `<lora:test_lora:1.0:module=unet>`

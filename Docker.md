@@ -237,7 +237,7 @@ Example using [RunPod](https://runpod.io/):
 2. Create Pod  
    1. Select platform with desired GPU  
    2. Edit template:  
-      > Container image: _username_/sdnext-cuda:latest  
+      > Container image: *username*/sdnext-cuda:latest  
       > Expose HTTP port: 7860  
 3. Deploy Pod  
    Wait for deployment to complete  

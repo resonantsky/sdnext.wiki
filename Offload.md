@@ -14,10 +14,10 @@ Balanced offload works differently than all other offloading methods as it perfo
 - Recommended for compatible high VRAM GPUs  
 - Faster but requires compatible platform and sufficient VRAM  
 - Balanced offload moves parts of the model depending on the user-specified threshold allowing to control how much VRAM is to be used  
- - High threshold will set the maximum memory usage allowed for the model weights of a single model component  
- - Low threshold will decide when to offload unused models back to RAM  
+- High threshold will set the maximum memory usage allowed for the model weights of a single model component  
+- Low threshold will decide when to offload unused models back to RAM  
    If the VRAM usage is higher than the low threshold, it will offload, otherwise it will do nothing  
- - Configure threshold in *Settings -> Models & Loading -> Balanced offload GPU high / low watermark*
+- Configure threshold in *Settings -> Models & Loading -> Balanced offload GPU high / low watermark*
 
 Balanced offloading default behavior is based on detected GPU memory:
 - **default**: offload=balanced gpu-min=0.2 gpu-max=0.6 gc-threshold=0.7  

@@ -22,7 +22,7 @@ It is basically a TensorRT / Olive competitor that works with any hardware.
 - Install [Git and Python](Installation#install-python-and-git)
 
 > [!NOTE]
-> Do not mix OpenVINO with your old install. Treat OpenVINO as a seperate backend.  
+> Do not mix OpenVINO with your old install. Treat OpenVINO as a separate backend.  
 
 ### Running SD.Next with OpenVINO
 
@@ -56,12 +56,13 @@ Linux:
 > It will install the necessary libraries at the first run so it will take a while depending on your internet.
 
 ## Running SD.Next with Docker
-Checkout the [Docker wiki](https://github.com/vladmandic/sdnext/wiki/Docker) if you want to build a custom Docker image.  
+
+Check out the [Docker wiki](https://github.com/vladmandic/sdnext/wiki/Docker) if you want to build a custom Docker image.  
 
 
 Using Docker with a prebuilt image:  
 
-```
+```shell
 export SDNEXT_DOCKER_ROOT_FOLDER=~/sdnext
 sudo docker run -it \
   --name sdnext-openvino \
@@ -77,14 +78,15 @@ sudo docker run -it \
 
 > [!NOTE]
 > It will install the necessary libraries at the first run so it will take a while depending on your internet.  
-> Resulting docker image will use 1.1 GB disk space (uncompressed) for the docker image and 2.5 GB for the venv. 
+> Resulting docker image will use 1.1 GB disk space (uncompressed) for the docker image and 2.5 GB for the venv.
 
 
 ## More Info
 
 ### Limitations
+
 - Same limitations with TensorRT / Olive applies here too.  
-- Compilation takes a few minutes and using LoRas will trigger recompilation.   
+- Compilation takes a few minutes and using LoRas will trigger recompilation.
 - Attention Slicing and HyperTile will not work.  
 
 

@@ -1,13 +1,13 @@
 # Schedulers
 
 - [Introduction](#introduction)
-    - [The Core Concept](#the-core-concept)
-    - [Speed vs Quality Trade-offs](#speed-vs-quality-trade-offs)
-    - [Model Compatibility](#model-compatibility)
+  - [The Core Concept](#the-core-concept)
+  - [Speed vs Quality Trade-offs](#speed-vs-quality-trade-offs)
+  - [Model Compatibility](#model-compatibility)
 - [Complete List](#list)
-    - [Diffusers Library](#diffusers)
-    - [SDNext Extensions](#sdnext)
-    - [RES4LYF Custom Suite](#res4lyf)
+  - [Diffusers Library](#diffusers)
+  - [SDNext Extensions](#sdnext)
+  - [RES4LYF Custom Suite](#res4lyf)
 - [Table with Capabilities](#schedulers-capabilities)
 
 ## Introduction
@@ -50,6 +50,7 @@ List of schedulers available in SD.Next is broken down into 3 groups:
 ## Diffusers
 
 ### 1. Foundational Gaussian Schedulers
+
 The original samplers that defined the diffusion era, focusing on iterative denoising through Markovian and non-Markovian processes.
 - **Foundational Math**: Based on the original Ho et al. and Song et al. formulations.
 - **Versatility**: Support for inversion and parallel sampling.
@@ -61,6 +62,7 @@ The original samplers that defined the diffusion era, focusing on iterative deno
 | **PNDMScheduler** | Pseudo Numerical Methods for Diffusion Models; uses multi-step Runge-Kutta logic. | 1 |
 
 ### 2. DPM-Solver Family
+
 A suite of high-order solvers specifically designed to solve the Probability Flow ODE of diffusion models with fewer steps.
 - **ODE Efficiency**: Purpose-built for the semi-linear structure of diffusion ODEs.
 - **Karras Support**: Deep integration with Karras-style noise schedules.
@@ -73,6 +75,7 @@ A suite of high-order solvers specifically designed to solve the Probability Flo
 | **EDMDPMSolverMultistepScheduler** | DPM-Solver implementation optimized for the EDM (Elucidating Design Space) framework. | 1 |
 
 ### 3. Euler & Heun (Karras-style) Schedulers
+
 Classical numerical methods adapted for discrete-time diffusion, often preferred for their predictable and clean convergence.
 - **Prediction Modes**: Heavy support for `epsilon`, `v_prediction`, and `sample` targets.
 - **Ancestral Sampling**: Includes `ancestral` variants that add noise at each step.
@@ -85,6 +88,7 @@ Classical numerical methods adapted for discrete-time diffusion, often preferred
 | **LMSDiscreteScheduler** | Linear Multi-step solver using a history of gradients to improve convergence. | 2 (PT, Flax) |
 
 ### 4. Modern Distillation & High-Speed Solvers
+
 State-of-the-art solvers designed for 1-4 step inference through consistency or distillation techniques.
 - **Extreme Speed**: Enables near real-time generation.
 - **Consistency Models**: Based on the Consistency Models (CM) and Latent Consistency (LCM) research.
@@ -97,6 +101,7 @@ State-of-the-art solvers designed for 1-4 step inference through consistency or 
 | **ConsistencyDecoderScheduler** | Specialized scheduler for the DALL-E 3 consistency decoder models. | 1 |
 
 ### 5. Flow Matching & Rectified Flow
+
 Schedulers for the latest generation of "Flow" models (like Flux, SD3, and AuraFlow) which use linear velocity targets.
 - **Velocity Prediction**: Designed specifically for models trained on flow-matching objectives.
 - **Linear Trajectories**: Optimal for models that denoise along a straight line.
@@ -109,6 +114,7 @@ Schedulers for the latest generation of "Flow" models (like Flux, SD3, and AuraF
 ## SDNext
 
 ### 1. High-Precision & Advanced ODE Solvers
+
 Solvers designed for superior convergence and precision, often using predictor-corrector or boundary-diffusion frameworks.
 
 | Scheduler | Description | Variants |
@@ -118,6 +124,7 @@ Solvers designed for superior convergence and precision, often using predictor-c
 | **TDDScheduler** | Time-Dependent Diffusion; experimental sampler that extends DPMSolverSinglestep with special jump logic and TDD-specific training step support. | 3 |
 
 ### 2. Flow Matching Optimized Solvers
+
 Specialized solvers designed for the latest generation of Flow-based models (e.g., Flux, SD3, AuraFlow), supporting resolution-aware trajectory shifting.
 
 | Scheduler | Description | Variants |
@@ -127,6 +134,7 @@ Specialized solvers designed for the latest generation of Flow-based models (e.g
 | **FlashFlowMatchEulerDiscreteScheduler** | Optimized Euler-based scheduler for FlashFlow models, featuring resolution-aware dynamic shifting (mu/base/max shift). | 1 |
 
 ### 3. Fast-Step & Distillation Solvers
+
 Production-grade solvers optimized for extremely low step counts (1-4 steps) while maintaining visual fidelity.
 
 | Scheduler | Description | Variants |
@@ -134,6 +142,7 @@ Production-grade solvers optimized for extremely low step counts (1-4 steps) whi
 | **UFOGenScheduler** | Diffusion GAN-based sampler implementing both one-step and multi-step sampling trajectories with thresholding support. | 1 |
 
 ### 4. Continuous & Variational Frameworks
+
 Schedulers based on specific mathematical foundations for variational objectives and continuous time formulations.
 
 | Scheduler | Description | Variants |
@@ -141,6 +150,7 @@ Schedulers based on specific mathematical foundations for variational objectives
 | **VDMScheduler** | Variational Diffusion Models; supports both discrete and continuous formulations of VDM objectives (linear, cosine, or sigmoid schedules). | 1 |
 
 ## Unique Features
+
 - **Dynamic Compensation (DC)**: Implements dynamic extrapolation to correct for trajectory drift during the denoising process.
 - **Brownian Tree Noise Sampler**: Provides significantly more stable convergence in Flow Matching compared to standard random noise.
 - **Resolution-Aware Shifting**: Automatically adjusts noise schedules based on the image sequence length (total pixels) to optimize quality across resolutions.
@@ -149,6 +159,7 @@ Schedulers based on specific mathematical foundations for variational objectives
 ## RES4LYF
 
 ### 1. RES Family (Refined Exponential Solvers)
+
 The core of the suite, implementing state-of-the-art exponential integration with high-order accuracy and perfect variance tracking.
 - **High-Order Convergence**: Maintains structural integrity at low step counts.
 - **Variance Preservation**: Eliminates brightness drift and color shift during generation.
@@ -163,6 +174,7 @@ The core of the suite, implementing state-of-the-art exponential integration wit
 | **RESSinglestepSDEScheduler** | Stochastic variant of the singlestep solver for high-quality, diverse image generation. | 4 |
 
 ### 2. Exponential Time Differencing (ETD) & Lawson
+
 Advanced integrators that solve the linear part of the Probability Flow ODE exactly, providing superior stability for high-order updates.
 - **Exact ODE Handling**: Solves the deterministic part of the diffusion process without approximation.
 - **Superior Stability**: Prevents numerical explosions in high-order (3rd and 4th) sampling steps.
@@ -175,6 +187,7 @@ Advanced integrators that solve the linear part of the Probability Flow ODE exac
 | **DEISMultistepScheduler** | Diffusion Exponential Integrator Sampler utilizing multistep polynomial extrapolation. | 3 |
 
 ### 3. Classical Numerical Integrators
+
 Standard mathematical integrators optimized and refactored for the specific dynamics of the diffusion reverse process.
 - **Familiar Tableaus**: Uses proven RK, Radau, and Lobatto logic.
 - **Modern Refactor**: Fully updated to operate in normalized signal space for VP/VE compatibility.
@@ -189,6 +202,7 @@ Standard mathematical integrators optimized and refactored for the specific dyna
 | **GaussLegendreScheduler** | High-precision symmetric solvers based on Gauss-Legendre quadrature. | 3 |
 
 ### 4. Flow Matching & Physics-Inspired Samplers
+
 Solvers designed for Flow Matching/Rectified Flow models and physics-based sampling dynamics.
 - **Non-Euclidean Flows**: Supports Hyperbolic, Spherical, and Lorentzian geometries.
 - **Stochastic Refinement**: Uses Langevin and tangent-based methods for unique textures.
@@ -206,6 +220,7 @@ Solvers designed for Flow Matching/Rectified Flow models and physics-based sampl
 | **SimpleExponentialScheduler** | Lightweight solver using simple exponential decay for fast, low-step sampling. | 1 |
 
 ### 5. Utilities & Sigma Generators
+
 Infrastructure for controlling noise profiles and driving the integration process.
 
 | Scheduler | Description | Variants |

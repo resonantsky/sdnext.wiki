@@ -276,7 +276,7 @@ Change `gfx906;gfx1012` to your GPU LLVM Target. If you want to build multiple o
 
 Upon successful compilation, rocblas.dll will be generated. In this example, the file path is `C:\ROCm\rocBLAS-rocm-5.7.0\build\release\staging\rocblas.dll`. In addition, some Tensile data files will also be produced in `C:\ROCm\rocBLAS-rocm-5.7.0\build\release\Tensile\library`.
 
-To compile HIP SDK programs that use hipBLAS/rocBLAS, you need to replace the rocblas.dll file in the SDK with the one that you have just made yourself. Then, place `rocblas.dll `into `C:\Program Files\AMD\ROCm\5.7\bin` and the Tensile data files into `C:\Program Files\AMD\ROCm\5.7\bin\rocblas\library`.
+To compile HIP SDK programs that use hipBLAS/rocBLAS, you need to replace the rocblas.dll file in the SDK with the one that you have just made yourself. Then, place `rocblas.dll`into `C:\Program Files\AMD\ROCm\5.7\bin` and the Tensile data files into `C:\Program Files\AMD\ROCm\5.7\bin\rocblas\library`.
 
 Your programs should run smooth as silk on the designated graphics card now.
 
@@ -286,7 +286,7 @@ This guide will walk you through building rocBLAS using the official ROCm docume
 
 This guide is for users with AMD GPUs lacking official ROCm/[HIP SDK](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html) support, or those wanting to enable HIP SDK support for hip sdk 5.7 and 6.1.2  on Windows for integrated AMD GPUs(iGPUs)."
 
-If you already have the libraries, you can skip this section! 
+If you already have the libraries, you can skip this section!
 
 **Prerequisites:** Ensure the following software is installed on your PC. `python`, `git`, and the `HIP SDK`are
 essential.  The script `rdeps.py` will automatically download any missing dependencies when you run it.
@@ -299,7 +299,7 @@ essential.  The script `rdeps.py` will automatically download any missing depend
 * **Git:** (Download from [https://git-scm.com/](https://git-scm.com/))
 * **HIP SDK:** (Download from [https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html))
 
-###  Downloading the Source Code:
+### Downloading the Source Code
 
 1. **rocBLAS:** Download the latest version ([https://github.com/ROCm/rocBLAS](https://github.com/ROCm/rocBLAS/releases)).
    * **ROCm 5.7.0:**  Download `rocBLAS 3.1.0`
@@ -314,20 +314,20 @@ essential.  The script `rdeps.py` will automatically download any missing depend
    * **ROCm 6.1.2:** Download `Tensile 4.40.0`
 [Tensile 4.40.0 for ROCm 6.1.2](https://github.com/ROCm/Tensile/releases/tag/rocm-6.1.2)
 
-###  Patching Tensile for ROCm (For Advanced Users, Not-a-must-Do)
+### Patching Tensile for ROCm (For Advanced Users, Not-a-must-Do)
 
 These steps are necessary for specific configurations of ROCm and may not be required in all cases.
 If you had a optimized logic for you gpu arche,you may skip this steps.Especily build libs for xnack- features.
 
-### Determine Your ROCm Version:
+### Determine Your ROCm Version
 
 * **ROCm 5.7.0:** Follow the instructions for "**For hip 5.7**" below.
 * **ROCm 6.1.2:** Follow the instructions for "**For hip 6.1.2**" below.
 
 
-###  Patches for Tensile:
+### Patches for Tensile
 
-#### For hip 5.7.0:
+#### For hip 5.7.0
 
 1. Download
 [Tensile-fix-fallback-arch-build.patch](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/Tensile-fix-fallback-arch-build.patch).
@@ -337,13 +337,15 @@ If you had a optimized logic for you gpu arche,you may skip this steps.Especily 
 3. Open a terminal within the `Tensile` folder.
 
 4. Apply the patch:
+
    ```bash
    git apply Tensile-fix-fallback-arch-build.patch
    ```
+
    * If nothing appears after applying, it's patched successfully. Otherwise, you may need to manually add the
 patch content to `TensileCreateLibrary.py`, you may also skip this steps if you have optimized logic available.
 
-#### For hip 6.1.2:
+#### For hip 6.1.2
 
 1. Download
 [Tensile-fix-fallback-arch-build-hip-6.1.2.patch](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/Tensile-fix-fallback-arch-build-hip-6.1.2.patch).
@@ -353,6 +355,7 @@ patch content to `TensileCreateLibrary.py`, you may also skip this steps if you 
 3. Open a terminal within the `Tensile` folder.
 
 4. Apply the patch:
+
    ```bash
    git apply Tensile-fix-fallback-arch-build-hip-6.1.2.patch
    ```
@@ -360,11 +363,14 @@ patch content to `TensileCreateLibrary.py`, you may also skip this steps if you 
    * If nothing appears after applying, it's patched successfully. Otherwise, you may need to manually add the
 patch content to `TensileCreateLibrary.py`.
 
-### ( Skip this step for ROCm 6.1.2 ) 
-Note: edit the line 41 in file rdeps.py for rocBLAS  ,The old repo has an outdated vckpg, which will lead to fail build.update the vcpkg ,by replace with the following line 
+### ( Skip this step for ROCm 6.1.2 )
+
+Note: edit the line 41 in file rdeps.py for rocBLAS  ,The old repo has an outdated vckpg, which will lead to fail build.update the vcpkg ,by replace with the following line
+
 ```
 git clone -b 2024.02.14 https://github.com/microsoft/vcpkg
 ```
+
 to udpate the vckpg version.
 
 * **vcpkg Version:** If your vcpkg version was built after April 2023, replace `CMakeLists.txt` in
@@ -373,22 +379,27 @@ to udpate the vckpg version.
 folder (e.g., `rocm`).
   * For more information, see the [official ROCm
 guide](https://rocmdocs.amd.com/projects/rocBLAS/en/latest/install/Windows_Install_Guide.html#windows-install).
-### Build with rdeps and rmake:
+
+### Build with rdeps and rmake
 
 1. Navigate to the `rocm/rocBLAS` directory in your terminal.
 2. Run `python rdeps.py`. This script will configure your environment and download necessary packages.
- ```    
-	 python rdeps.py
+
+ ```
+  python rdeps.py
 ```
+
 ( using `install.sh -d` in linux , if you encounter any mistakes , try to google and fix with it or try it again  )
 after done . try next step
 
-3. After `rdeps.py` completes, run 
+1. After `rdeps.py` completes, run
+
 ```
 
 python rmake.py -a "gfx1101;gfx1103" --lazy-library-loading--no-merge-architectures -t "C:\rocm\Tensile-rocm-5.7.0"
 
 ```
+
 (adjust paths and architectures as needed).
 
 **Important:**
@@ -403,9 +414,9 @@ After successfully building rocBLAS from source, you need to replace the default
 version for your HIP programs to utilize it. Here's how:
 
 1. **Locate your Compiled Files:**
-   *  `rocblas.dll`: Located in `C:\ROCM\rocBLAS-rocm-5.7.0\build\release\staging\` (or a similar path based on
+   * `rocblas.dll`: Located in `C:\ROCM\rocBLAS-rocm-5.7.0\build\release\staging\` (or a similar path based on
 your build location).
-   *  Tensile data files: Found within `C:\ROCM\rocBLAS-rocm-5.7.0\build\release\Tensile\library\` (adjust the
+   * Tensile data files: Found within `C:\ROCM\rocBLAS-rocm-5.7.0\build\release\Tensile\library\` (adjust the
 path if needed).
 
 2. **Replace the Default rocBLAS:**
@@ -431,8 +442,9 @@ Tensile data files.
 * Make sure the ROCm version in the `bin` directory matches the version of rocBLAS you built.
 
 ### Note: Editing Tensile/Common.py
+
 This file contains general parameters used by the Tensile library. To ensure compatibility with your GPU, you need
-to update two specific settings.Update the value of `" globalParameters["SupportedISA"]" `and `"CACHED_ASM_CAPS"` with your`gpu ISA and info` .and choose the simliar gpu achetecture. eg `RND2 for gfx1031 ,RND2 for gfx1032`, then copy and put below with your gpu number and others availble gpu data .For hip sdk 6.1.2 , `CACHED_ASM_CAPS` info move to tensile/AsmCaps.py, also edit architectureMap from line299 to 310 , add your arch infomation .map your arch information to correct logic file .however , some optimized logic don't exsit in the offoicial release. then we need to creat it.otherwilse ,it will creat a fallback no optimized rocblas and library.
+to update two specific settings.Update the value of `" globalParameters["SupportedISA"]"`and `"CACHED_ASM_CAPS"` with your`gpu ISA and info` .and choose the simliar gpu achetecture. eg `RND2 for gfx1031 ,RND2 for gfx1032`, then copy and put below with your gpu number and others availble gpu data .For hip sdk 6.1.2 , `CACHED_ASM_CAPS` info move to tensile/AsmCaps.py, also edit architectureMap from line299 to 310 , add your arch infomation .map your arch information to correct logic file .however , some optimized logic don't exsit in the offoicial release. then we need to creat it.otherwilse ,it will creat a fallback no optimized rocblas and library.
 
 **Here's a step-by-step guide:**
 
@@ -480,15 +492,15 @@ your desired GPU architecture (e.g., `gfx1031`).
 
 **Important Files to Modify:**
 
-*  **Tensile:** Within the Tensile folder, make changes to:
-    * `CMakeLists.txt`: This file configures the build process and needs adjustments for new architectures.
-    * `AMDGPU.hpp`: Defines the architecture-specific interface.
-    * `PlaceholderLibrary.hpp`, `Predicaters.hpp`, `OclUtiles.cpp`: These files contain code related to specific
+* **Tensile:** Within the Tensile folder, make changes to:
+  * `CMakeLists.txt`: This file configures the build process and needs adjustments for new architectures.
+  * `AMDGPU.hpp`: Defines the architecture-specific interface.
+  * `PlaceholderLibrary.hpp`, `Predicaters.hpp`, `OclUtiles.cpp`: These files contain code related to specific
 functionalities, which might require modifications for your target GPU.
 
 * **rocBLAS:** In the rocBLAS folder:
-    * `CMakeLists.txt`: Similar to Tensile, update this file for your new architecture.
-    * `handle.cpp`, `tensile_host.cpp`, `handle.hpp`: These files are likely involved in communication and
+  * `CMakeLists.txt`: Similar to Tensile, update this file for your new architecture.
+  * `handle.cpp`, `tensile_host.cpp`, `handle.hpp`: These files are likely involved in communication and
 interactions between rocBLAS and the GPU.
 
 **Caution:**

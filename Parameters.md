@@ -142,7 +142,7 @@ Controls the models and methods used to interpret the text prompt.
 
 | Parameter | Type | Default | Details / Syntax | Description | UI Label |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `restore_faces` | `bool` | `False, ` | `Values: False, codeformer, gfpgan` <br> `Syntax: restore_faces: True` | Apply face restoration post-processing using Codeformer or GFPGAN neural network. Automatically detects and enhances faces in the image for better facial details. *Not* the same as detailer, generally inferior, legacy option. | |
+| `restore_faces` | `bool` | `False,` | `Values: False, codeformer, gfpgan` <br> `Syntax: restore_faces: True` | Apply face restoration post-processing using Codeformer or GFPGAN neural network. Automatically detects and enhances faces in the image for better facial details. *Not* the same as detailer, generally inferior, legacy option. | |
 | `face_restoration_model` | `str` | `"None"` | `Values: 'None', 'CodeFormer', 'GFPGAN', etc.` | Selects the model to use for the face restoration post-processing step. | |
 | `code_former_weight` | `float` | `0.2` | `Range: 0.0 to 1.0` | Blending strength for CodeFormer. `0` shows the original, `1` shows the fully restored face. | CodeFormer weight parameter |
 
@@ -286,7 +286,7 @@ TODO
 
 ## Notes
 
-1.  **Memory Considerations**: Higher batch_size, steps, and resolution require more GPU memory
-2.  **Quality vs Speed**: More steps generally improve quality but increase generation time
-3.  **Compatibility**: Some parameters may not work with all models or samplers
-4.  **Defaults**: Default values are optimized for SDXL models at 1024x1024 resolution
+1. **Memory Considerations**: Higher batch_size, steps, and resolution require more GPU memory
+2. **Quality vs Speed**: More steps generally improve quality but increase generation time
+3. **Compatibility**: Some parameters may not work with all models or samplers
+4. **Defaults**: Default values are optimized for SDXL models at 1024x1024 resolution

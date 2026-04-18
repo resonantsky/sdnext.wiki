@@ -13,7 +13,7 @@ See [models overview](Models) for details on each model, including their archite
 - [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Kontext-Dev  
 - [Black Forest Labs FLUX.2](https://bfl.ai/blog/flux-2) Dev and Klein  
 - [lodestones Chroma](https://huggingface.co/lodestones/Chroma) Standard, Detail Calibrated and Flash  
-- [FreePik F-Lite](https://huggingface.co/Freepik/F-Lite) Standard, Texture and 7B   
+- [FreePik F-Lite](https://huggingface.co/Freepik/F-Lite) Standard, Texture and 7B
 - [NVLabs Sana](https://nvlabs.github.io/Sana/) 1.0 and 1.5  
 - [nVidia Cosmos-Predict2 T2I](https://research.nvidia.com/labs/dir/cosmos-predict2/) 2B and 14B  
 - [AuraFlow](https://huggingface.co/fal/AuraFlow) 0.3 and 0.2  

@@ -12,7 +12,7 @@ which means that each operation needs to be upcasted to the original precision b
 
 > [!IMPORTANT]
 > Quantization considerations
- 
+
 Before deciding which quantization method to use, you need to consider the following:
 
 - Compatibility with your platform  
@@ -52,7 +52,7 @@ You can specify quantization for each model component:
 - **LLM**  
   Applies to VLM models during captioning and interrogate and prompt enhance features  
 - **Control**  
-  Applies to ControlNets    
+  Applies to ControlNets
 - **VAE**  
   Applies to VAE, quantization of VAE module is not recommended  
   
@@ -108,7 +108,7 @@ Limitations:
 - `bitsandbytes` relies on `triton` packages which are not available on windows unless manually compiled/installed  
   without them, performance is significantly reduced  
 - for nVidia: automatically installed as needed  
-- for AMD/ROCm: [link](https://huggingface.co/docs/bitsandbytes/main/en/installation?backend=AMD+ROCm#amd-gpu) 
+- for AMD/ROCm: [link](https://huggingface.co/docs/bitsandbytes/main/en/installation?backend=AMD+ROCm#amd-gpu)
 - for Intel/IPEX: [link](https://huggingface.co/docs/bitsandbytes/main/en/installation?backend=Intel+CPU+%2B+GPU#multi-backend)  
 
 ### Optimum-Quanto

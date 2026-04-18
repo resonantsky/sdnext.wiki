@@ -42,13 +42,13 @@ Control images are *required* for ControlNet to work: you can't use it without o
 
 ### Generate control images on the fly
 
-SD.Next can generate the appropriate control image from any input image you supply using a "preprocessor", which, depending on the model used, turns your input image in way suitable for use in ControlNet. There are as many preprocessors as ControlNet models, so use the model choice section to guide yourself. 
+SD.Next can generate the appropriate control image from any input image you supply using a "preprocessor", which, depending on the model used, turns your input image in way suitable for use in ControlNet. There are as many preprocessors as ControlNet models, so use the model choice section to guide yourself.
 
 Note that preprocessors are additional models, so using them *consumes more VRAM* (you can choose to unload or move them to the CPU after use in the SD.Next options, if this is a concern). Also, depending on the data they have been trained on, the accuracy of the resulting image vary.
 
-Canny, Depth, Segmentation and Lineart preprocessors are recommended in case you do not have control images at hand. 
+Canny, Depth, Segmentation and Lineart preprocessors are recommended in case you do not have control images at hand.
 
-### Use a pre-existing control image 
+### Use a pre-existing control image
 
 In particular for Openpose, the accuracy of the preprocessor may not be enough, or you know how to generate images yourself, so you can supply a pre-made image. You will not require the additional VRAM for preprocessing, but of course you need to know how to make one.
 
@@ -64,15 +64,15 @@ Several examples of the available software that can be used to generate controln
 > Following step-by-step guide is created using SD.Next ModernUI  
 > Same options exist in StandardUI as well althrough their location in the UI may differ  
 
-First, enable **Control** by clicking on the "Control" checkbox near the preview area. 
+First, enable **Control** by clicking on the "Control" checkbox near the preview area.
 
 ![](https://github.com/user-attachments/assets/da580910-6c4a-4ad4-b310-b2dc564a37c9)
 
-A new tab will appear, make sure "ControlNet" is selected. 
+A new tab will appear, make sure "ControlNet" is selected.
 
 ![](https://github.com/user-attachments/assets/15232b45-3158-4257-ae99-d512dc9a449d)
 
-Now you have to decide how many "units" (ControlNet models) to use. For most uses one is sufficient, but for particularly complex scenarios you may need more than one. You can control the number of units by increasing the "Units" number. This guide assumes you use one unit. The workflow is the same the more units you add. Bear in mind that the more units you use, the more VRAM will be used. 
+Now you have to decide how many "units" (ControlNet models) to use. For most uses one is sufficient, but for particularly complex scenarios you may need more than one. You can control the number of units by increasing the "Units" number. This guide assumes you use one unit. The workflow is the same the more units you add. Bear in mind that the more units you use, the more VRAM will be used.
 
 ![immagine](https://github.com/user-attachments/assets/204af4ff-07f0-442a-874d-4037c35a15f0)
 
@@ -80,7 +80,7 @@ Ensure the unit is enabled by checking if the checkbox under "ControlNet Unit 1"
 
 ![](https://github.com/user-attachments/assets/18caf392-1001-4b97-8da5-d622457d3a2f)
 
-Now you have to select the ControlNet model you want to use. Click on the "reload" icon to load the available ControlNet models and select the one you want from the list. It will be automatically downloaded and made available to SD.Next. You can check the console output or the log for progress information. 
+Now you have to select the ControlNet model you want to use. Click on the "reload" icon to load the available ControlNet models and select the one you want from the list. It will be automatically downloaded and made available to SD.Next. You can check the console output or the log for progress information.
 
 ![](https://github.com/user-attachments/assets/04a347e7-c5c4-49c1-bc83-dfdaa6ecf434)
 
@@ -116,4 +116,4 @@ Specific preprocessor settings can be changed in the Control settings section.
 > [!TIP]
 > If you have messed up, hit the "Reset" icon and the values will be all reset to default.  
 
-Once everything is set up, write your prompt, set your image parameters, and hit Generate. You will get a preview of your control image and generation will begin. 
+Once everything is set up, write your prompt, set your image parameters, and hit Generate. You will get a preview of your control image and generation will begin.

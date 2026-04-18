@@ -106,6 +106,7 @@ Finished processing dependencies for nunchaku==0.2.0+torch2.6
 ```
 
 > python
+
 ```shell
 >>> import sys
 >>> import platform

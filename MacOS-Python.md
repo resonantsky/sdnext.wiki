@@ -10,7 +10,7 @@ Homebrew's Python is there to support other packages.  Importantly, Homebrew del
 
 The solution is to use another way to manage the Python version(s) that you use on your own.  I use [asdf](https://asdf-vm.com/), which has a [Python plugin](https://github.com/asdf-community/asdf-python), but there are others if you prefer something else.
 
-Sources / Further Reading: 
+Sources / Further Reading:
 - <https://justinmayer.com/posts/homebrew-python-is-not-for-you/>
 - <https://hackercodex.com/guide/python-development-environment-on-mac-osx/>
 - <https://github.com/asdf-community/asdf-python>
@@ -29,20 +29,20 @@ brew update --force --quiet
 chmod -R go-w "$(brew --prefix)/share/zsh"
 ```
 
-2. Install asdf and python build dependencies:
+1. Install asdf and python build dependencies:
 
 ```zsh
 brew install asdf openssl readline sqlite3 xz zlib
 ```
 
-3. Add asdf to `.zshrc` to use it immediately and persistently:
+1. Add asdf to `.zshrc` to use it immediately and persistently:
 
 ```zsh
 . $(brew --prefix asdf)/asdf.sh
 echo -e "\n. $(brew --prefix asdf)/asdf.sh" >> ~/.zshrc
 ```
 
-4. Add the python asdf plugin:
+1. Add the python asdf plugin:
 
 ```zsh
 asdf plugin add python
@@ -54,8 +54,8 @@ asdf install python 3.10.14
 asdf install python latest
 ```
 
-5. Set the default global version of python:
- 
+1. Set the default global version of python:
+
 Since you will always want 3.10 for SD.Next, you will want to always specifically use that version.
 You will probably want to use the command `python` in most contexts, and `python3.10` for version-specific uses.
 
@@ -64,7 +64,7 @@ asdf global python 3.12.2
 # or whatever version you installed
 ```
 
-6. Run SD.Next using python3.10:
+1. Run SD.Next using python3.10:
 
 ```zsh
 export PYTHON=$(which python3.10)

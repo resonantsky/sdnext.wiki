@@ -101,7 +101,7 @@ export PYTHON=python3.12
 
 Install ROCm SDK:  
 > [!NOTE]
-> ROCm SDK is optional. Only required for building flash atten or similar custom kernels.  
+> ROCm SDK is optional. It is only required for building flash attention or similar custom kernels.  
 > ROCm SDK uses 26 GB of disk space.  
 
 ```shell
@@ -133,7 +133,7 @@ Then run SD.Next with this command:
 
 ## Running SD.Next with Docker for ROCm  
 
-Checkout the [Docker wiki](https://github.com/vladmandic/sdnext/wiki/Docker) if you want to build a custom Docker image.  
+Check out the [Docker wiki](https://github.com/vladmandic/sdnext/wiki/Docker) if you want to build a custom Docker image.  
 
 > [!NOTE]
 > Installing ROCm on your system is not required when using Docker as Docker has no access to it anyway.  

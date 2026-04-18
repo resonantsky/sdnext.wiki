@@ -142,8 +142,8 @@ Use *remove* to delete the currently selected object.
 Kanvas keeps a history of stage edits and supports both toolbar and keyboard undo/redo:
 - Use toolbar buttons: *Undo* (`⟲`) and *Redo* (`⟳`)
 - Keyboard:
-	- Undo: `Ctrl+Z` (or `Cmd+Z` on macOS)
-	- Redo: `Ctrl+Shift+Z`, `Cmd+Shift+Z`, or `Ctrl+Y`
+ 	- Undo: `Ctrl+Z` (or `Cmd+Z` on macOS)
+ 	- Redo: `Ctrl+Shift+Z`, `Cmd+Shift+Z`, or `Ctrl+Y`
 
 History tracks structural edits (for example upload, remove, resize, filters, text, outpaint, stage operations),
 as well as paint and wand operations.

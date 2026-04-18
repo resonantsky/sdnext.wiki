@@ -26,7 +26,7 @@
 - `api-interrogate.py`: interrogate images using clip
 
 - `run-benchmark.py`: run benchmark tests
-- 
+-
 
 ## JavaScript
 

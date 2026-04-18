@@ -24,7 +24,7 @@ This will automatically create folder structure as expected by sdnext for huggin
 > [!NOTE]
 > `hf` command [cli guide](https://huggingface.co/docs/huggingface_hub/guides/cli)
 
-> [!IMPORTANT] 
+> [!IMPORTANT]
 > You must set folder to a correct `Diffusers` folder as specified in your SD.Next config  
 
 *Example*:  
@@ -42,7 +42,7 @@ For example: browser, `git lfs`, `wget`, `curl`, `hf` cli, etc.
 
 - > `hf download --local-dir /sdnext/models/Diffusers/noobai-XL-Vpred-1.0 Laxhar/noobai-XL-Vpred-1.0`
 
-> [!IMPORTANT] 
+> [!IMPORTANT]
 > In this case, you specify full path to the model folder directly and that name is what SD.Next will use to identify the model  
 > Model folder should not be prefixed with `models--<author>--` as per standard HuggingFace folder structure as to indicate to SD.Next that this is a manually downloaded model and should be treated as such  
 > Folder name MUST contain original model name as on HuggingFace to allow SD.Next to match model type and select correct loader for it

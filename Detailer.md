@@ -90,7 +90,7 @@ Models from different families such as Mediapipe are not supported
 
 List of models is typically presented as drowpdown list where one or more models can be selected  
 Alternatively, you can use button next to list to convert it to a text box which allows manual inputs of models and (optionally) their parameters  
-Text is parsed as list of models which can be separated by comma `,`, newline `\n` or semicolon `;` 
+Text is parsed as list of models which can be separated by comma `,`, newline `\n` or semicolon `;`
 Each model can have parameters added with colon `:` character
 
 Example:

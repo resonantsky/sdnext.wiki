@@ -193,7 +193,7 @@ which have not been updated in several years and compatibility with latest versi
 
 You may try to manually install DWPose dependencies using following procedure:  
 - Install full [CUDA Toolkit](https://developer.nvidia.com/cuda-toolkit) as mmengine requires nvidia compiler (nvcc)  
-  *note*: CUDA version should match version of CUDA that comes with `torch` in in the SD.Next log: 
+  *note*: CUDA version should match version of CUDA that comes with `torch` in in the SD.Next log:
   > Torch: torch==2.6.0+cu126 torchvision==0.21.0+cu126  
   here `cu126` means CUDA version 12.6  
 - Install build tools for your platform

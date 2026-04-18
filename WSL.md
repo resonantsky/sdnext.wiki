@@ -148,7 +148,7 @@ Start from Windows using WSL shortcut or from command prompt:
 And then from *bash*:
 
 > cd  
-> git clone https://github.com/vladmandic/sdnext/ sdnext  
+> git clone <https://github.com/vladmandic/sdnext/> sdnext  
 > cd sdnext  
 > ./webui.sh --debug  
 
@@ -223,7 +223,7 @@ Optionally install SMB client (`samba`) in Ubuntu, export models folder from Win
 
 > sudo apt install cifs-utils
 
-3. Create credentials file `.cred` in your home folder (e.g. `/home/myuser/.cred`) with the following content:
+1. Create credentials file `.cred` in your home folder (e.g. `/home/myuser/.cred`) with the following content:
 
 ```shell
 touch .cred
@@ -235,7 +235,7 @@ echo "password=yourwindowspassword" >> .cred
 > [!TIP] How to get internal-loopback IP of your Window host?
 > `ip route show | grep -i default | awk '{ print $3}'`
 
-4. Then mount the folder in WSL:
+1. Then mount the folder in WSL:
 
 ```shell
 sudo mount -t cifs -o async,noatime,rw,mfsymlinks,iocharset=utf8,uid=1000,vers=3.1.1,cache=loose,nostrictsync,resilienthandles,cred=/home/myuser/.cred //$HOST_IP/Models /mnt/models

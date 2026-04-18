@@ -6,7 +6,7 @@ Any standard SD.Next installation already includes cloned copy of wiki repo, sim
 
 If you want to create separate copy, [SD.Next Wiki](https://github.com/vladmandic/sdnext/wiki) is a sub-repository to main SD.Next Github repo and can be cloned by simply adding `.wiki` to the end of the URL  
 
-> git clone https://github.com/vladmandic/sdnext.wiki  
+> git clone <https://github.com/vladmandic/sdnext.wiki>  
 
 Standard format for all Wiki/Docs documents is [Markdown](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github)  
 

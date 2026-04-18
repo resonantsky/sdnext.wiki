@@ -184,6 +184,7 @@ Same as `Quantization type` but for the Text Encoders.
 
 
 ## Quantized MatMul type  
+
 Overrides the Quantized MatMul type.  
 Default is `auto` which will use INT8 MatMul with INT and UINT types, FP8 MatMul with FP types below 16 bits and Quantized FP16 MatMul with FP types above 16 bits.  
 This option has no effect if `Use Quantized MatMul` options is disabled.  
@@ -207,6 +208,7 @@ For example, `minimum_6bit` will quantize the specified modules to `int6` if you
 Default is empty.  
 
 An example dict:  
+
 ```json
 {
 "int8": ["transformer_blocks.0.img_mod.1.weight", "transformer_blocks.0.*"],
@@ -228,18 +230,21 @@ Using Quantized MatMul will disable group sizes if the number of bits is a 6 or 
 
 
 ### SVD rank size
+
 The rank size to use for SVD quantization.  
 Higher values have better quality but with less performance and more memory usage.  
 Default is `32`.  
 
 
 ### SVD steps  
+
 The number of steps to use in the lowrank SVD estimation.  
 Higher values have better quality but takes longer to quantize.  
 Default is `8`.  
 
 
 ### Dynamic loss threshold
+
 The target threshold to use with `Dynamic quantization`.  
 SDNQ uses STD normalized MSE loss to calculate its quantization loss and this option will be used as the loss target for it.  
 
@@ -258,14 +263,15 @@ Some recommended target presets are:
 2 bit: `1e-1`  
 
 These targets are not set in stone and might require some trial and error depending on the model.  
-Default is `None` 
+Default is `None`
 
 
 ### Use SVD quantization
+
 Enabling this option will apply SVD quantization on top of SDNQ quantization.  
 SVD has much higher quality but runs slower.  
 SVD also makes Loras usable with 4 bit quantization.  
-More info on SVD quantization: https://arxiv.org/abs/2411.05007  
+More info on SVD quantization: <https://arxiv.org/abs/2411.05007>  
 Disabled by default.  
 
 Note: SVD lowrank used by SDNQ is not deterministic.  
@@ -273,6 +279,7 @@ Meaning that you will get slightly different quantization results every time.
 
 
 ### Use Dynamic quantization
+
 Enabling this option will dynamically select a per layer quantization type based on the `Dynamic loss threshold`.  
 And the current `Quantization type` will be used as the minimum allowed quantization type when this option is enabled.  
 This option takes longer to quantize but has much higher quality depending on your settings.  
@@ -309,7 +316,7 @@ Enabled by default if Triton is available.
 ### Use Quantized MatMul
 
 Enabling this option will use quantized INT8 or FP8 MatMul instead of BF16 / FP16 when running the model.  
-Has significantly higher performance on GPUs with INT8 or FP8 support.   
+Has significantly higher performance on GPUs with INT8 or FP8 support.
 Requires Triton. Disabled by default.  
 
 **Supported GPUs**  

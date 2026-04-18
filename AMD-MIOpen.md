@@ -138,12 +138,14 @@ Controls *when* MIOpen is allowed to update the cache:
 ### Commands
 
 **Linux — temporary (current session only):**
+
 ```bash
 export MIOPEN_FIND_MODE=3
 export MIOPEN_FIND_ENFORCE=3
 ```
 
 **Linux — permanent (add to `~/.bashrc` or `~/.profile`):**
+
 ```bash
 echo 'export MIOPEN_FIND_MODE=3' >> ~/.bashrc
 echo 'export MIOPEN_FIND_ENFORCE=3' >> ~/.bashrc
@@ -151,12 +153,14 @@ source ~/.bashrc
 ```
 
 **Windows — Command Prompt (temporary):**
+
 ```cmd
 set MIOPEN_FIND_MODE=3
 set MIOPEN_FIND_ENFORCE=3
 ```
 
 **Windows — PowerShell (temporary):**
+
 ```powershell
 $env:MIOPEN_FIND_MODE = "3"
 $env:MIOPEN_FIND_ENFORCE = "3"
@@ -170,6 +174,7 @@ $env:MIOPEN_FIND_ENFORCE = "3"
 4. Add `MIOPEN_FIND_MODE` = `3`, then repeat for `MIOPEN_FIND_ENFORCE` = `3`
 
 **Windows — Alternatively, edit `webui.bat`** and add the `set` lines before the launch command:
+
 ```bat
 set MIOPEN_FIND_MODE=3
 set MIOPEN_FIND_ENFORCE=3
@@ -177,6 +182,7 @@ set MIOPEN_FIND_ENFORCE=3
 ```
 
 Then launch SD.Next as normal. On Windows with ROCm:
+
 ```powershell
 .\webui.bat --use-rocm
 ```
@@ -196,6 +202,7 @@ The cache contains two file types:
 - **`.ufdb`** (User Find Database) — stores full benchmark results for all tested solvers. Used for analysis.
 
 **You can override the cache location** with:
+
 ```bash
 export MIOPEN_USER_DB_PATH=/path/to/your/cache
 ```

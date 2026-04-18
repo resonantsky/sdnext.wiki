@@ -12,17 +12,20 @@
 ### Running SD.Next on Windows
 
 Open the CMD in a folder you want to install SD.Next and install SD.Next from Github with this command:  
+
 ```shell
 git clone https://github.com/vladmandic/sdnext
 ```
 
 Then enter into the sdnext folder:  
+
 ```shell
 cd sdnext
 ```
 
 Then run SD.Next with this command:  
-```
+
+```shell
 .\webui.bat --use-ipex
 ```
 
@@ -32,16 +35,19 @@ Then run SD.Next with this command:
 ## Install Guide for Linux or WSL
 
 > [!NOTE]
-> #### Don't use Linux Kernel 6.8 or 6.9 with Linux!  
+>
+> **Do not use Linux Kernel 6.8 or 6.9 with Linux.**  
+>
 > <https://github.com/intel/compute-runtime/issues/726>  
 > Update your kernel to at least 6.10 or update to the latest available kernel.  
-> 
-> *Updating kernel is not necessary for WSL as it is using the Windows GPU drivers instead.  
+>
+> *Updating the kernel is not necessary for WSL because it uses Windows GPU drivers instead.*  
 
 ### Install Guide for Ubuntu Linux or Ubuntu with WSL
 
 Following Ubuntu instructions are for Ubuntu 24.04.  
 Install the base packages:
+
 ```shell
 sudo apt update && sudo apt install -y software-properties-common build-essential ca-certificates wget gpg git
 ```
@@ -69,6 +75,7 @@ sudo pacman -S intel-compute-runtime level-zero-headers level-zero-loader base-d
 ```
 
 Install Python 3.12 (or anything between 3.10 and 3.13):
+
 ```shell
 git clone https://aur.archlinux.org/python312.git
 cd python312
@@ -80,16 +87,19 @@ export PYTHON=python3.12
 ### Running SD.Next on Linux
 
 Open the terminal in a folder you want to install SD.Next and install SD.Next from Github with this command:  
+
 ```shell
 git clone https://github.com/vladmandic/sdnext
 ```
 
 Then enter into the sdnext folder:  
+
 ```shell
 cd sdnext
 ```
 
 Then run SD.Next with this command:  
+
 ```shell
 ./webui.sh --use-ipex
 ```
@@ -98,11 +108,12 @@ Then run SD.Next with this command:
 > It will install the necessary libraries at the first run so it will take a while depending on your internet.  
 
 ## Running SD.Next with Docker
-Checkout the [Docker wiki](https://github.com/vladmandic/sdnext/wiki/Docker) if you want to build a custom Docker image.  
+
+Check out the [Docker wiki](https://github.com/vladmandic/sdnext/wiki/Docker) if you want to build a custom Docker image.  
 
 Using Docker with a prebuilt image:  
 
-```
+```shell
 export SDNEXT_DOCKER_ROOT_FOLDER=~/sdnext
 sudo docker run -it \
   --name sdnext-ipex \
