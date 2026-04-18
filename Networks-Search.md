@@ -92,7 +92,7 @@ One more thing to watch out for, is file paths. For the normal search the Window
 
 Considering the RegEx search, the field which is searched is structured in the following way:
 
-```JS
+```js
 `filename: ${filename}|name: ${name}|tags: ${tags}`
 ```
 
@@ -108,7 +108,7 @@ For example a negative lookahead can be used to exclude certain tags from the se
 
 An example RegEx would be the following for this use case:
 
-```RegEx
+```regex
 r#^(?!.*\|tags:.*(1girl|woman|girl)).*$
 ```
 
@@ -117,7 +117,7 @@ This search excludes every network which has tags which contain either `1girl`, 
 Another usecase would be searching in just the filename, but not in the entire path.
 For example requiring the network to contain `SDXL`, with it not mattering whether it is in a folder called `SDXL` or not:
 
-```RegEx
+```regex
 r#^.*\|name:[^|]*([^\/\\]*SDXL[^\/\\]*)$(?<![\/\\]).*$
 ```
 

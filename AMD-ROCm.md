@@ -1,16 +1,16 @@
 # AMD ROCm
 
-To use **AMD ROCm** with **SD.Next** you need to 
+To use **AMD ROCm** with **SD.Next** you need to
 1. Install ROCm libraries first.  
 2. Run SD.Next with `--use-rocm` flag to force it to install appropriate version of `torch`.  
 
 > [!IMPORTANT]  
 > AMD ROCm is officially supported for specific AMD GPUs.  
-
+>
 > [!IMPORTANT]  
 > Currently, PyTorch support on Windows is not officially maintained by PyTorch team.  
 > See [AMD's announcement](https://www.amd.com/en/resources/support-articles/release-notes/RN-AMDGPU-WINDOWS-PYTORCH-PREVIEW.html) for more information.  
-
+>
 > [!WARNING]  
 > Unofficial support for other platforms is provided by the community and **SD.Next** does not guarantee it will work.  
 > Use of any third-party libraries is at your own risk.  
@@ -23,7 +23,8 @@ To use **AMD ROCm** with **SD.Next** you need to
 ### Install Guide for Ubuntu 24.04
 
 Install ROCm:
-```
+
+```shell
 sudo apt update
 wget https://repo.radeon.com/amdgpu-install/6.4.3/ubuntu/noble/amdgpu-install_6.4.60403-1_all.deb
 sudo apt install ./amdgpu-install_6.4.60403-1_all.deb
@@ -32,6 +33,7 @@ sudo usermod -a -G render,video $LOGNAME
 ```  
 
 Install git and python:
+
 ```shell
 sudo apt install git python3 python3-dev python3-venv python3-pip
 ```
@@ -43,17 +45,20 @@ Simply change the wget line from "noble" to "jammy" if using Ubuntu 22.04.
 ### Install Guide for openSUSE Tumbleweed
 
 Install prerequisites:
+
 ```shell
 sudo zypper in python312-devel python312-virtualenv python312-pip patterns-devel-base-devel_basis
 ```
 
 Add the [ROCm repository](https://build.opensuse.org/project/show/science:GPU:ROCm) (not official, but maintained by AMD employees):
-```shell 
+
+```shell
 sudo zypper ar obs://science:GPU:ROCm/openSUSE_Factory ROCm
 sudo zypper ref # Answer "ultimately trust"
-``` 
+```
 
 Install the relevant packages (there is no pattern so you must install them all manually):
+
 ```shell
 sudo zypper in rocm-runtime \
     miopen rccl rocblas amdsmi \
@@ -70,16 +75,18 @@ sudo zypper in rocm-runtime \
 
 This procedure should also work for Leap based distributions and Slowroll (change the relevant lines for the distribution, check the repository page for details), but they haven't been tested.
 
-**NOTE**: This installs also the build dependencies for flash-attention. 
+**NOTE**: This installs also the build dependencies for flash-attention.
 
 ### Install Guide for Arch Linux
 
 Install ROCm and git:  
+
 ```shell
 sudo pacman -S rocm-hip-runtime git
 ```
 
 Install Python 3.12 (or anything between 3.10 and 3.13):  
+
 ```shell
 sudo pacman -S base-devel python-pip python-virtualenv
 git clone https://aur.archlinux.org/python312.git
@@ -96,23 +103,27 @@ Install ROCm SDK:
 > [!NOTE]
 > ROCm SDK is optional. Only required for building flash atten or similar custom kernels.  
 > ROCm SDK uses 26 GB of disk space.  
+
 ```shell
 sudo pacman -S rocm-hip-sdk libxml2-legacy gcc14 gcc14-libs
 ```
 
-### Running SD.Next with ROCm locally
+## Running SD.Next with ROCm locally
 
 Open the terminal in a folder you want to install SD.Next and install SD.Next from Github with this command:  
+
 ```shell
 git clone https://github.com/vladmandic/sdnext
 ```
 
 Then enter into the sdnext folder:  
+
 ```shell
 cd sdnext
 ```
 
 Then run SD.Next with this command:  
+
 ```shell
 ./webui.sh --use-rocm
 ```
@@ -129,7 +140,7 @@ Checkout the [Docker wiki](https://github.com/vladmandic/sdnext/wiki/Docker) if 
 
 Using Docker with a prebuilt image:  
 
-```
+```shell
 export SDNEXT_DOCKER_ROOT_FOLDER=~/sdnext
 sudo docker run -it \
   --name sdnext-rocm \
@@ -155,19 +166,20 @@ For more details, see [AMD-MIOpen Guide](AMD-MIOpen.md) page.
 ### MIOpen database tuning
 
 On first use, when using a resolution for the first time, or when upgrading Pytorch versions, ROCm runs a series of benchmarks to select the most efficient approach. This can lead to slow (up to 5-8 minutes) startup times, in particular if you use a refine pass at high resolution, but it only happens once per resolution (subsequent runs are much faster). If for any case this is undesirable, you can set the environment variable `MIOPEN_FIND_MODE` to `FAST`. This will reduce a lot the startup time on first use at the price of worse performance when generating.
-On the other hand, for best performance during generation (but slower startup on first use), you can set the variable `MIOPEN_FIND_ENFORCE` to `SEARCH`. 
+On the other hand, for best performance during generation (but slower startup on first use), you can set the variable `MIOPEN_FIND_ENFORCE` to `SEARCH`.
 
 ### Reduce VRAM consumption
 
-If you use the `bf16` data type (*Settings > Compute Settings > Execution Precision > Device precision type*), which is autodetected on RDNA3 and newer cards, there is the chance that VRAM usage will be very high (16+ GB) when decoding the final image and when upscaling with non-latent upscalers. To workaround the problem, ensure to set `Device precision type` as `fp16`, and disable VAE upcasting in *Variational Auto Encoder > VAE upcasting*. 
-Setting `fp16` has also a noticeable improvement on performance. 
+If you use the `bf16` data type (*Settings > Compute Settings > Execution Precision > Device precision type*), which is autodetected on RDNA3 and newer cards, there is the chance that VRAM usage will be very high (16+ GB) when decoding the final image and when upscaling with non-latent upscalers. To workaround the problem, ensure to set `Device precision type` as `fp16`, and disable VAE upcasting in *Variational Auto Encoder > VAE upcasting*.
+Setting `fp16` has also a noticeable improvement on performance.
 
 ### Composable Kernel (CK) Flash attention
 
-On RDNA3 hardware (RX 7000 series), you can set the option to use CK Flash Attention for improved performance in *Compute Settings > Cross Attention > SDP Options* by toggling `CK Flash attention` and restarting SD.Next. Notice that enabling this option requires `rocm-hip-sdk` installed as it will download and compile an additional Python package from source on startup. 
- 
+On RDNA3 hardware (RX 7000 series), you can set the option to use CK Flash Attention for improved performance in *Compute Settings > Cross Attention > SDP Options* by toggling `CK Flash attention` and restarting SD.Next. Notice that enabling this option requires `rocm-hip-sdk` installed as it will download and compile an additional Python package from source on startup.
+
 In case you want to install it manually, activate the virtual environment then run `pip`:  
-```
+
+```shell
 pip install --no-build-isolation git+https://github.com/Disty0/flash-attention@navi_rotary_fix
 ```
 
@@ -175,18 +187,25 @@ pip install --no-build-isolation git+https://github.com/Disty0/flash-attention@n
 
 1. Install [Git](https://git-scm.com/downloads/win) and [Python 3.12](https://www.python.org/downloads/release/python-31210/).
 2. Open the terminal in a folder you want to install SD.Next and install SD.Next from GitHub with this command:
+
 ```shell
 git clone https://github.com/vladmandic/sdnext
 ```
-3. Enter into the sdnext folder:
+
+1. Enter into the sdnext folder:
+
 ```shell
 cd sdnext
 ```
-4. Make sure that you are up to date.
+
+1. Make sure that you are up to date.
+
 ```shell
 git pull
 ```
-5. Run SD.Next with this command:
+
+1. Run SD.Next with this command:
+
 ```shell
 ./webui.bat --use-rocm
 ```

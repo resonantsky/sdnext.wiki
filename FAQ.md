@@ -1,43 +1,43 @@
 # FAQ: Frequently asked Questions
 
-### Where is the "PNG Info" tab?
+## Where is the "PNG Info" tab?
 
 *The functionality is integrated into the "Process Image" tabs, removing the need for a separate "PNG Info" tab.*
 
-### Where are the command-line flags like --xformers?
+## Where are the command-line flags like --xformers?
 
 *Most command-line flags have been moved to UI → Settings. For a complete list, start the web UI with the --help flag.*
 
-### How can I get more information about what’s happening with my app?
+## How can I get more information about what’s happening with my app?
 
 *Launch the app with the --debug flag and review the setup.log file for detailed insights.*
 
-### How do I add command-line options to webui.bat in Windows?
+## How do I add command-line options to webui.bat in Windows?
 
 *1. Right-click on webui.bat and select "Create Shortcut".
 2. Right-click the shortcut and open "Properties".
 3. Add the options at the end of the "Target" field after a space. Example:
-``"C:\path\to\webui.bat" --medvram --autolaunch``
+`"C:\path\to\webui.bat" --medvram --autolaunch`
 4. Click OK and use this shortcut to start the app.*
 
-### How do I use an AMD GPU on Windows?
+## How do I use an AMD GPU on Windows?
 
 *Add the --use-zluda command-line flag when starting the app.*  
 Checkout the [Zluda wiki](ZLUDA) for more info.  
 
-### How can I create large images (e.g., 2048x2048) with limited VRAM?
+## How can I create large images (e.g., 2048x2048) with limited VRAM?
 
 *Render a smaller image (e.g., 512x512) and upscale it using the "Process Image" tab with an upscaler like SwinIR_4x. This method tiles the image to minimize VRAM usage.*
 
-### Why are my images dull or have incorrect colors?
+## Why are my images dull or have incorrect colors?
 
 *Try a different VAE file. Add ,sd_vae to the Settings → User Interface → Quicksettings list to enable quick VAE selection. Place new VAE files in the models\VAE folder.*
 
-### How do I update to the latest version?
+## How do I update to the latest version?
 
 *Run webui.bat --upgrade. This pulls the latest updates and applies them to your installation.*
 
-### Something broke. How do I restore my SD.Next installation?
+## Something broke. How do I restore my SD.Next installation?
 
 *Use webui.bat --reinstall to reinstall required components or webui.bat --reset to reset to the latest version.*
 

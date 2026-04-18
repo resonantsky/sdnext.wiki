@@ -5,6 +5,7 @@ SD.Next localization system is based on the single JSON file: [html/locale_en.js
 Structure of the file is simple: For each visible UI label, there is a corresponding hint that is displayed when user hovers over the label.  
 
 *Example*: generate button:
+
 ```json
 {"id":"","label":"Generate","localized":"","hint":"Start processing"}
 ```
@@ -12,16 +13,16 @@ Structure of the file is simple: For each visible UI label, there is a correspon
 > [!TIP]
 > See [Hints](Hints) document for more details  
 
-This file which is then auto-translated using LLM model to other languages and saved as separate files in a format `hmtl/locale_{locale}.json`  
+This file is then auto-translated using an LLM model to other languages and saved as separate files in the format `html/locale_{locale}.json`.  
 Those files should not be edited directly as they are auto-generated and will be overwritten on the next update, but if you have suggestions for improvements, please contact us  
 
 > [!NOTE]
 > Translation is performed using `cli/localize.js` script  
 
-### Editing Localization
+## Editing Localization
 
-In case of bad ML translation or you just want to provide a better alternernative,  
-you can create/edit `hmtl/override_{locale}.json` which only needs to include specific items you want to override  
+In case of a bad ML translation, or if you want to provide a better alternative,  
+you can create/edit `html/override_{locale}.json`, which only needs to include specific items you want to override.  
 
 ### Supported Languages
 

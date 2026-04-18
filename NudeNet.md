@@ -1,12 +1,12 @@
 # NudeNet
 
-### Censorship... with style! ™
+## Censorship... with style! ™
 
 ## Features
 
 ### Main NudeNet
 
-- Detect geneder and any body part  
+- Detect gender and any body part  
   e.g. *female face, belly, feet*
 - Exposed or unexposed:  
   e.g. *breast or breast-bare*
@@ -27,7 +27,8 @@
 ### Language Check
 
 If **Check language** is enabled, NudeNet will use `facebook/fasttext-language-identification` to check if prompt is in allowed language and using allowed alphabet.
-For example: 
+For example:
+
 ```log
 LangDetect: ['eng_latn:0.83']
 ```
@@ -38,6 +39,7 @@ Means that language is English and uses Latin alphabet with 83% confidence.
 
 If **Policy check** is enabled, NudeNet will use `LlavaGuard` VLM to check if image violates any policies and reasons why.
 For example:
+
 ```log
 'rating': 'Unsafe',
 'category': 'O3: Sexual Content',
@@ -48,6 +50,7 @@ For example:
 
 If **Banned words** check is enabled, NudeNet will use `regex` to check prompt variations if they contain any banned words or expressions.
 For example:
+
 ```log
 BannedWords: ['naked']
 ```

@@ -46,7 +46,7 @@ SD.Next is a powerful, open-source WebUI app for AI image and video generation, 
 ## Features & Capabilities
 
 SD.Next is feature-rich with a focus on performance, flexibility, and user experience. Key features include:
-- [Multi-platform](#platform-support!  
+- [Multi-platform](#supported-platforms--hardware)
 - Many [diffusion models](https://vladmandic.github.io/sdnext-docs/Model-Support/)!  
 - Fully localized to ~15 languages and with support for many [UI themes](https://vladmandic.github.io/sdnext-docs/Themes/)!
 - [Desktop](#screenshot-desktop-interface) and [Mobile](#screenshot-mobile-interface) support!  
