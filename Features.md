@@ -170,11 +170,11 @@ Currently supported models:
 <br>
 <br>
 
-# LCM
+## LCM
 
 LCM (Latent Consistency Model) is a new feature that provides support for SD 1.5 and SD-XL models.
 
-## Installation
+### LCM Installation
 
 Download the LCM LoRA models and place them in your LoRA folder (models/lora or custom):
 
@@ -183,7 +183,7 @@ Download the LCM LoRA models and place them in your LoRA folder (models/lora or 
 
 As they have the same name, we recommend doing them one at a time and then renaming it before downloading the next.  
 
-## Usage
+### LCM Usage
 
 1. Load your preferred SD 1.5 or SD-XL model that you want to use LCM with
 2. Load the correct **LCM lora** (**lcm-lora-sdv1-5 or lcm-lora-sdxl**) into your prompt, ex: `<lora:lcm-lora-sdv1-5:1>`
@@ -194,7 +194,7 @@ As they have the same name, we recommend doing them one at a time and then renam
 7. ???
 8. Generate!
 
-## Notes
+### LCM Notes
 
 - This also works with latent upscaling, as a second pass/hires fix.
 - LCM scheduler does not support steps higher than 50
@@ -204,9 +204,9 @@ As they have the same name, we recommend doing them one at a time and then renam
 <br>
 <br>
 
-# LoRa
+## LoRa
 
-## Introduction
+### LoRa Introduction
 
 LoRA models are small Stable Diffusion models that apply tiny changes to standard checkpoint models. They are usually 10 to 100 times smaller than checkpoint models. That makes them very attractive to people who have an extensive collection of models.
 
@@ -219,7 +219,7 @@ You can either access your LoRA models by clicking on Networks and then on Lora 
 
 The weight indicates the amount of effect it has on your image generation.
 
-## Notes
+### LoRa Notes
 
 - Some LoRa's are for different diffusers pipelines, for example you have SD1.5 LoRa's and you have SDXL LoRa's, if you try to use one of these while using the wrong type diffusers pipeline it will give an error.
 
@@ -227,24 +227,24 @@ The weight indicates the amount of effect it has on your image generation.
 <br>
 <br>
 
-# HiDiffusion
+## HiDiffusion
 
-## Introduction
+### HiDiffusion Introduction
 
 Diffusion models are great for high-resolution image synthesis but struggle with object duplication and longer generation times at higher resolutions. HiDiffusion, a solution with two key components: Resolution-Aware U-Net (RAU-Net), which prevents object duplication by adjusting feature map sizes, and Modified Shifted Window Multi-head Self-Attention (MSW-MSA), which reduces computation time. HiDiffusion can be added to existing models to generate images up to 4096×4096 pixels at 1.5-6 times faster speeds. Experiments show that HiDiffusion effectively tackles these issues and sets new standards for high-resolution image synthesis.
 
-### Reference
+#### Reference
 
 You can read more about HiDiffusion in the link below:
 
 - <https://hidiffusion.github.io/>
 
-### Benefits of using HiDiffusion
+#### Benefits of using HiDiffusion
 
 - Increases the resolution and speed of pretrained diffusion models.
 - Supports txt2image, img2img, inpainting and more.
 
-## How to enable
+### How to enable
 
 Check the HiDiffusion checkbox in the SD.NEXT webUI in either the Text, Image or Control tab.
 
@@ -254,7 +254,7 @@ Check the HiDiffusion checkbox in the SD.NEXT webUI in either the Text, Image or
 <br>
 <br>
 
-## Detailer
+### Detailer
 
 Face Hires is a feature that aims to improve the details of faces in generated images. It draws inspiration from the popular Adetailer extension, but simplifies the workflow to a single checkbox, making it easy to enable or disable.
 
@@ -267,7 +267,7 @@ Here's what Face Hires does:
 
 This process addresses the common issue where models fail to perfectly resolve details in images, especially for faces that are not front and center.
 
-### Parameters
+#### Parameters
 
 Face hires will use secondary prompt for face restore step if its present. if its not, it will use normal primary prompt.
 
@@ -285,13 +285,13 @@ Face hires has number of tunable paramteters in settings in the postprocessing t
 <br>
 <br>
 
-# Second pass
+## Second pass
 
-## Introduction
+### Second pass Introduction
 
 Second pass means that after an image is finished with it's first pass, it has the function to do another pass, Second pass.
 
-## Usage
+### Second pass Usage
 
 You can enable the second pass on the refine tab in ther generation settings. <br>
 
@@ -307,7 +307,7 @@ You can customize the second pass to your needs: <br>
 - **Refiner steps**: How much steps you want your Refiner pass to take.
 - **Secondary prompts**: You can also add an secondary positive and negative prompt to your HiRes fix, so you can make a base with the first pass and add the details in the second pass.
 
-### Refiner
+#### Refiner
 
 Refiner will only start if you have selected a refiner model in "Execution & Models" tab in the settings:
 <!-- Add image here -->
@@ -316,18 +316,18 @@ Refiner will only start if you have selected a refiner model in "Execution & Mod
 <br>
 <br>
 
-# Styles
+## Styles
 
-## Introduction
+### Styles Introduction
 
 Styles are prompt presets you can enable, it saves both headaches and time, because it adds a specific style to your prompt without you having to type it yourself.
 
-## Usage
+### Styles Usage
 
 You can select a style under the generation controls:
 <!-- Add image here -->
 
-## Adding your own styles
+### Adding your own styles
 
 You can add your own styles in `.\*Your SD.NEXT directory*\models\styles`
 
@@ -335,13 +335,13 @@ You can add your own styles in `.\*Your SD.NEXT directory*\models\styles`
 <br>
 <br>
 
-# Clip skip
+## Clip skip
 
-## Introduction
+### Clip skip Introduction
 
 Clip Skip plays a significant role in stable diffusion models. It is a technique used to improve the performance of image and video compression in stable diffusion algorithms. By allowing the skipping of certain pixels or blocks, Clip Skip reduces the amount of data that needs to be processed, resulting in faster and more efficient compression. This technique also helps to reduce artifacts and enhance the overall quality of compressed images and videos.
 
-## Usage
+### Clip skip Usage
 
 You can enable clip skip in the advanced tab in the image generation settings. The default is 1, but also a very popular value is 2 and lots of models are compatible with it. <br>
 <!-- Add image here -->
@@ -350,19 +350,19 @@ You can enable clip skip in the advanced tab in the image generation settings. T
 <br>
 <br>
 
-# Embedding
+## Embedding
 
-## Introduction
+### Embedding Introduction
 
 Embedding, also called textual inversion, is an alternative way to control the style of your images in Stable Diffusion. Embedding is the result of textual inversion, a method to define new keywords in a model without modifying it. The method has gained attention because its capable of injecting new styles or objects to a model with as few as 3 -5 sample images.
 
-## Usage
+### Embedding Usage
 
 You can either access the embedding in the networks menu or you can type it yourself by writing the embedding name without the file extensions.<br>
 (You can also edit the weight of the embedding by writing `(*Embedding name*:*desired weight*)`). <br>
 <!-- Add Image Here -->
 
-## Add embeddings
+### Add embeddings
 
 You can add your embeddings in `.\*Your SD.NEXT directory*\models\embeddings`
 
@@ -370,13 +370,13 @@ You can add your embeddings in `.\*Your SD.NEXT directory*\models\embeddings`
 <br>
 <br>
 
-# Upscaling
+## Upscaling
 
-## Introduction
+### Upscaling Introduction
 
 Upscaling is when an image is upscaled using stable diffusion, the algorithm analyzes the image's pixel values to determine the diffusion rate. The rate calculated is then used to expand the pixels in higher resolution, resulting in a sharper and clearer image without compromising its quality.
 
-## Usage
+### Upscaling Usage
 
 In SD.NEXT there are 2 ways to use upscaling, you can either enable it in the second pass(**this will not upscale the end results from the second pass, it will only upscale the image or latent from the first pass**) or you can use it in the process tab under the upscaling menu in the image generation settings.
 <!-- Add image here -->
@@ -384,7 +384,7 @@ In SD.NEXT there are 2 ways to use upscaling, you can either enable it in the se
 <!-- Add image here -->
 <br>
 
-## Custom upscale models
+### Custom upscale models
 
 You can also add your own upscale models to SD.NEXT in the directories below:
 
@@ -399,7 +399,7 @@ You can also add your own upscale models to SD.NEXT in the directories below:
 <br>
 You can find these directories in `.\*Your SD.NEXT directory*\models`
 
-## Most used
+### Most used
 
 General:
 
@@ -415,9 +415,9 @@ Anime:
 <br>
 <br>
 
-# Samplers
+## Samplers
 
-## Introduction
+### Samplers Introduction
 
 To produce an image, Stable Diffusion first generates a completely random image in the latent space. The noise predictor then estimates the noise of the image. The predicted noise is subtracted from the image. This process is repeated a dozen times. In the end, you get a clean image.
 
@@ -437,15 +437,15 @@ Below is a screenshot of all the samplers SD.Next provides:
 <br>
 <br>
 
-# PAG
+## PAG
 
-## Introduction
+### PAG Introduction
 
 PAG or Pertubed Attention Guidance is like a modern/better version of CFG scale, although less universal as it cannot be applied in all circumstances. If it's applied, it will be added to image metadata and you'll see it in the log as `StableDiffusionPAGPipeline`. <br>
 
 You can find more information about PAG by clicking on [this](https://github.com/KU-CVLAB/Perturbed-Attention-Guidance).
 
-## Usage
+### PAG Usage
 
 You can enable PAG by setting the attention guidance slider above 0. The attention guidance slider is located in the advanced tab of the image generation settings.  <br>
 <!-- Add image here -->
@@ -454,13 +454,13 @@ You can enable PAG by setting the attention guidance slider above 0. The attenti
 <br>
 <br>
 
-# Interrogate
+## Interrogate
 
-## Introduction
+### Interrogate Introduction
 
 Interrogation, or captioning helps us refine the prompts we use, enabling us to see how the AI system tags and classifies, and what terms it uses. By looking at these we can further refine our images to attain the concept we have in mind, or remove them via negative prompts.
 
-## Usage
+### Interrogate Usage
 
 You can find the interrogate option on the process tab under "Interrogate image" or "Interrogate batch" if you want to interrogate a batch of images, then select the CLIP Model you want to use to interrogate the image(s).
 <br>
@@ -470,16 +470,16 @@ You can find the interrogate option on the process tab under "Interrogate image"
 <br>
 <br>
 
-# VAE
+## VAE
 
-## Introduction
+### VAE Introduction
 
 VAE or Variational Auto Encoder encodes an image into a latent space, which is a lower-dimensional representation of the image. The latent space is then decoded into a new image, which is typically of higher quality than the original image.
 <br>
 <br>
 There are two main types of VAEs that can be used with Stable Diffusion: exponential moving average (EMA) and mean squared error (MSE).  EMA is generally considered to be the better VAE for most applications, as it produces images that are sharper and more realistic. MSE can be used to produce images that are smoother and less noisy, but it may not be as realistic as images generated by EMA.
 
-## Usage
+### VAE Usage
 
 You can change the VAE in the settings in "Execution & Models". <br>
 <br>
@@ -489,16 +489,16 @@ You can add the VAE's in `.\*Your SD.NEXT directory*\models\VAE`.
 <br>
 <br>
 
-# CFG scale
+## CFG scale
 
-## Introduction
+### CFG scale Introduction
 
 the CFG scale (classifier-free guidance scale) or guidance scale is a parameter that controls how much the image generation process follows the text prompt. The higher the value, the more the image sticks to a given text input.
 <br>
 <br>
 But this does not mean that the value should always be set to maximum, as more guidance means less diversity and quality.
 
-## Usage
+### CFG scale Usage
 
 Simply use the CFG scale slider in the image generation settings. <br>
 <!-- Add image here -->
@@ -507,13 +507,13 @@ Simply use the CFG scale slider in the image generation settings. <br>
 <br>
 <br>
 
-# Live Preview
+## Live Preview
 
-## Introduction
+### Live Preview Introduction
 
 The live preview feature allows you to see the image before it is fully generated, so in other words you can see the progress of the image while it is generating.
 
-## Usage
+### Live Preview Usage
 
 You can modify the live preview settings to your liking in settings > Live Previews. <br>
 <!-- Add image here -->
@@ -522,21 +522,21 @@ You can modify the live preview settings to your liking in settings > Live Previ
 **Live preview display period**: The amount of steps it has to take before requesting a preview image.
 **Live preview method**: The method you want SD.NEXT to use to display preview images.
 
-### Methods
+#### Methods
 
-#### Simple
+##### Simple
 
 Very cheap approximation. Very fast compared to VAE, but produces pictures with 8 times smaller horizontal/vertical resolution and extremely low quality.
 
-#### Approximate
+##### Approximate
 
 Cheap neural network approximation. Very fast compared to VAE, but produces pictures with 4 times smaller horizontal/vertical resolution and lower quality.
 
-#### TAESD
+##### TAESD
 
 TAESD is very tiny autoencoder which uses the same "latent API" as Stable Diffusion's VAE*. TAESD can decode Stable Diffusion's latents into full-size images at (nearly) zero cost.
 
-#### Full VAE
+##### Full VAE
 
 Uses the entire VAE to decode the full resolution image as preview during the generation, this is by far the slowest of the other 3 options.
 

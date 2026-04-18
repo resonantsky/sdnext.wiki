@@ -108,8 +108,8 @@ Limitations:
 - `bitsandbytes` relies on `triton` packages which are not available on windows unless manually compiled/installed  
   without them, performance is significantly reduced  
 - for nVidia: automatically installed as needed  
-- for AMD/ROCm: [link](https://huggingface.co/docs/bitsandbytes/main/en/installation?backend=AMD+ROCm#amd-gpu)
-- for Intel/IPEX: [link](https://huggingface.co/docs/bitsandbytes/main/en/installation?backend=Intel+CPU+%2B+GPU#multi-backend)  
+- for AMD/ROCm: [BitsAndBytes AMD ROCm installation guide](https://huggingface.co/docs/bitsandbytes/main/en/installation?backend=AMD+ROCm#amd-gpu)
+- for Intel/IPEX: [BitsAndBytes Intel backend installation guide](https://huggingface.co/docs/bitsandbytes/main/en/installation?backend=Intel+CPU+%2B+GPU#multi-backend)  
 
 ### Optimum-Quanto
 
@@ -236,7 +236,7 @@ If your installation fails, you can try building `triton` from sources or find p
 A Triton fork is available for Windows and can be installed on Nvidia GPUs.  
 Open a CMD window from your SD.Next installation folder and install Triton Windows with these commands:
 
-```
+```shell
 venv\Scripts\activate
 pip install triton-windows
 ```

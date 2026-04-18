@@ -251,7 +251,7 @@ Additional docker commands that may be useful
 > [!TIP]
 > Inspect image
 
-```
+```shell
 docker image inspect sdnext/sdnext-cuda  
 ```
 

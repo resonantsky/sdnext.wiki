@@ -17,7 +17,7 @@ All Public API endpoints start with `/sdapi/`
 > [!WARNING]
 > Internal API endpoints are not intended for public use and are subject to change without notice  
 
-## Examples
+## Control Examples
 
 SD.Next includes several examples of how to use the API via `Python` or `JavaScript`  
 All examples are located in `/cli/` folder:

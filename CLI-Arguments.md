@@ -209,22 +209,16 @@ When setting up TLS, it's important to use valid certificates from a trusted CA 
 
   Example:
 
-  ```bash
-  --tls-keyfile /path/to/private-key.pem
-  ```
+    --tls-keyfile /path/to/private-key.pem
 
 - `--tls-certfile`: Enable TLS and specify the cert file. Along with the private key, you need to specify the TLS certificate file. The certificate file contains the public key and information about the server. It should be in PEM format.
 
   Example:
 
-  ```bash
-  --tls-certfile /path/to/certificate.pem
-  ```
+    --tls-certfile /path/to/certificate.pem
 
 - `--tls-selfsign`: Enable TLS with self-signed certificates. If you don't have a certificate issued by a Certificate Authority (CA), you can enable this option to create self-signed certificates. Self-signed certificates are useful for development and testing but should not be used in production environments where security is crucial.
 
   Example:
 
-  ```bash
-  --tls-selfsign /path/to/self-signed-certificate.pem
-  ```
+    --tls-selfsign /path/to/self-signed-certificate.pem

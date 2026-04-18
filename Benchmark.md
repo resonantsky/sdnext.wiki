@@ -72,16 +72,16 @@ Basic tests using UI:
   including loading Lora weights on top of a model  
 - [stable-fast](https://github.com/chengzeyi/stable-fast) compile backend requires that package is manually installed on the system
 
-# Intel ARC
+## Intel ARC
 
-## Environment
+### Intel ARC Environment
 
 - Hardware: Intel ARC 770 LE 16GB with R7 5800X3D & MSI B350M Mortar (PCI-E 3.0) & 48 GB 3200 MHz CL18 RAM  
 - OS: Arch Linux with this Docker environment: <https://github.com/Disty0/docker-sdnext-ipex>
 - Packages: Torch 2.1.0a0+cxx11.abi with IPEX 2.1.10+xpu and MKL / DPCPP 2024.0.0
 - Params: model=SD15 | batch-size=1 | batch-count=1 | steps=40 | resolution=512px | sampler=Euler a | CFG 6
 
-## Results
+### Intel ARC Results
 
 | Diffusers | Original                     |       |      |
 | --------- | ---------------------------- | ----- | ---- |
@@ -96,7 +96,7 @@ Basic tests using UI:
 | BF16      | VAE no-slicing, no-tiling    | 8.67  |      |
 | BF16      | Sequential offload (lowvram) | 1.60  | 0.67 |
 
-## API Benchmarks
+### Intel ARC API Benchmarks
 
 ```log
 2024-02-07 22:52:56,406 INFO: {'run-benchmark'}
@@ -117,23 +117,23 @@ Basic tests using UI:
 2024-02-07 23:01:09,184 INFO: {'batch': 32, 'its': 22.82, 'img': 2.19, 'wall': 70.12, 'peak': 4.06, 'oom': False}
 ```
 
-# OpenVINO
+## OpenVINO
 
-## Environment
+### OpenVINO Environment
 
 - Hardware: Intel ARC 770 LE 16GB with R7 5800X3D & MSI B350M Mortar (PCI-E 3.0) & 48 GB 3200 MHz CL18 RAM  
 - OS: Arch Linux  
 - Packages: Torch 2.1.2+cpu and OpenVINO 2023.2.0
 - Params: model=SD15 | batch-size=1 | batch-count=1 | steps=20 | resolution=512px | sampler=Euler a | CFG 6
 
-## GPU Results
+### GPU Results
 
 | Diffusers |         |      |
 | --------- | ------- | ---- |
 | Precision | Params  | it/s |
 | Default   | Default | 9.21 |
 
-## CPU Results
+### CPU Results
 
 | Diffusers |                         |      |
 | --------- | ----------------------- | ---- |
@@ -146,7 +146,7 @@ Basic tests using UI:
 | NF4       | Default                 | 5.25 |
 | FP32      | Diffusers & No OpenVINO | 4.20 |
 
-# DirectML
+## DirectML
 
 - Hardware: Intel Core i9-14900K, SAPPHIRE AMD Radeon RX 7900 XTX NITRO+ Vapor-X 24GB, SAMSUNG DDR5 32GBx4
 - Operating System: Windows 11 Build 22631
@@ -175,7 +175,7 @@ Possible max batch size: 12 (Slow with 12, OOM with 16)
 2024-02-08 20:15:24,164 INFO: {'batch': 16, 'its': 1150.12, 'img': 0.04, 'wall': 0.7, 'peak': 0.0, 'oom': False}
 ```
 
-# ONNX Runtime
+## ONNX Runtime
 
 - Hardware: Intel Core i9-14900K, SAPPHIRE AMD Radeon RX 7900 XTX NITRO+ Vapor-X 24GB, SAMSUNG DDR5 32GBx4
 - Operating System: Windows 11 Build 22631
@@ -202,7 +202,7 @@ Possible max batch size: 8 (Not OOM, but very slow with 12 or higher)
 2024-02-08 19:40:08,391 INFO: {'batch': 16, 'its': 2.77, 'img': 18.05, 'wall': 288.86, 'peak': 0.0, 'oom': False}
 ```
 
-## With optimized model using Olive
+### With optimized model using Olive
 
 - Package: olive-ai 0.4.0
 
@@ -226,7 +226,7 @@ Possible max batch size: Unknown (at least 48)
 2024-02-08 18:53:51,700 INFO: {'batch': 16, 'its': 54.08, 'img': 0.92, 'wall': 14.79, 'peak': 0.0, 'oom': False}
 ```
 
-## API Benchmarks
+### ONNX Runtime API Benchmarks
 
 Using latest version of **SD.Next** with **Torch 2.2.0**, **CUDA 12.1**  
 *Note*: Usage of SD.Next via API is faster than via UI due to lower overhead.

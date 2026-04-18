@@ -58,7 +58,7 @@ gfx1031: RX 6700, RX 6700 XT, RX 6750 XT
 gfx1032: RX 6600, RX 6600 XT, RX 6650 XT  
 gfx1103: Radeon 780M  
 gfx803: RX 570, RX 580  
-[More...](https://llvm.org/docs/AMDGPUUsage.html#processors)
+[AMD GPU processor list](https://llvm.org/docs/AMDGPUUsage.html#processors)
 4. Open the zip file.
 5. Drag and drop the `library` folder from zip file into `%HIP_PATH%bin\rocblas` (The folder you opened in step 1).
 6. Reboot PC
@@ -117,7 +117,7 @@ However, you can enable it with a custom build of MIOpen.
 This section describes how to enable cuDNN.
 
 1. Install HIP SDK 6.2. If you already have older HIP SDK, uninstall it before installing 6.2.  
-2. Download and install HIP SDK extension from [here](https://github.com/lshqqytiger/ZLUDA/releases).  
+2. Download and install HIP SDK extension from the [ZLUDA releases page](https://github.com/lshqqytiger/ZLUDA/releases).  
 (unzip and paste folders upon `path/to/AMD/ROCm/6.2`)  
 3. Remove `.zluda` folder if exists.  
 4. Launch WebUI with command line arguments `--use-zluda --use-nightly`.  
@@ -140,7 +140,7 @@ However, there're unofficial builds available.
 This section describes how to enable cuBLASLt.
 
 1. Install HIP SDK 6.2. If you already have older HIP SDK, uninstall it before installing 6.2.  
-2. Download and install HIP SDK extension from [here](https://github.com/lshqqytiger/ZLUDA/releases).  
+2. Download and install HIP SDK extension from the [ZLUDA releases page](https://github.com/lshqqytiger/ZLUDA/releases).  
 (unzip and paste folders upon `path/to/AMD/ROCm/6.2`)  
 3. Remove `.zluda` folder if exists.  
 4. Launch WebUI with command line arguments `--use-zluda --use-nightly`.  
@@ -153,11 +153,11 @@ Stability: ★★★★☆
 Compatible with: Navi cards
 
 1. Prepare Python 3.11 (or 3.12) environment.  
-2. Download a triton wheel that matches your Python version from [here](https://github.com/lshqqytiger/triton/releases).  
+2. Download a triton wheel that matches your Python version from the [Triton releases page](https://github.com/lshqqytiger/triton/releases).  
    (cp312 is Python 3.12, cp311 is Python 3.11 and cp310 is Python 3.10)  
 3. Open a PowerShell Windows in the SDNext folder and install via pip.  
 
-```
+```shell
 venv\scripts\python -m pip install --upgrade setuptools
 venv\scripts\python -m pip install --upgrade path/to/downloaded/triton.whl
 ```
@@ -188,17 +188,17 @@ Using triton, you can enable `torch.compile`.
 
 ## Comparison (DirectML)
 
-|                 | DirectML      | ZLUDA       |
-| --------------- | ------------- | ----------- |
-| Speed           | Slower        | Faster      |
-| VRAM Usage      | More          | Less        |
-| VRAM GC         | ❌             | ✅           |
-| Traning         | *             | ✅           |
-| Flash Attention | ❌             | ✅           |
-| FFT             | ✅             | ⚠️          |
-| DNN             | ❓             | ✅           |
-| RTC             | ❓             | ✅           |
-| Source Code     | Closed-source | Open-source |
+| Feature | DirectML | ZLUDA |
+| --- | --- | --- |
+| Speed | Slower | Faster |
+| VRAM Usage | More | Less |
+| VRAM GC | ❌ | ✅ |
+| Training | * | ✅ |
+| Flash Attention | ❌ | ✅ |
+| FFT | ✅ | ⚠️ |
+| DNN | ❓ | ✅ |
+| RTC | ❓ | ✅ |
+| Source Code | Closed-source | Open-source |
 
 ❓: unknown  
 ⚠️: partially supported  
@@ -206,18 +206,18 @@ Using triton, you can enable `torch.compile`.
 
 ## Compatibility
 
-| DTYPE |     |
-| ----- | --- |
-| FP64  | ✅   |
-| FP32  | ✅   |
-| FP16  | ✅   |
-| BF16  | ✅   |
-| LONG  | ✅   |
-| INT8  | ✅   |
-| UINT8 | ✅*  |
-| INT4  | ❓   |
-| FP8   | ⚠️  |
-| BF8   | ⚠️  |
+| DTYPE | Support |
+| --- | --- |
+| FP64 | ✅ |
+| FP32 | ✅ |
+| FP16 | ✅ |
+| BF16 | ✅ |
+| LONG | ✅ |
+| INT8 | ✅ |
+| UINT8 | ✅* |
+| INT4 | ❓ |
+| FP8 | ⚠️ |
+| BF8 | ⚠️ |
 
 *: Not tested.
 
@@ -304,7 +304,7 @@ essential.  The script `rdeps.py` will automatically download any missing depend
 1. **rocBLAS:** Download the latest version ([https://github.com/ROCm/rocBLAS](https://github.com/ROCm/rocBLAS/releases)).
    * **ROCm 5.7.0:**  Download `rocBLAS 3.1.0`
 [rocBLAS 3.1.0 for ROCm 5.7.0](https://github.com/ROCm/rocBLAS/releases/tag/rocm-5.7.0)
-    * **ROCm 6.1.2:** Download `rocBLAS 4.1.2`
+   * **ROCm 6.1.2:** Download `rocBLAS 4.1.2`
 [rocBLAS 4.1.2 for ROCm 6.1.2](https://github.com/ROCm/rocBLAS/releases/tag/rocm-6.1.2)
 
 2. **Tensile:** Download the appropriate version:([https://github.com/ROCm/Tensile](https://github.com/ROCm/Tensile/releases))
@@ -367,7 +367,7 @@ patch content to `TensileCreateLibrary.py`.
 
 Note: edit the line 41 in file rdeps.py for rocBLAS  ,The old repo has an outdated vckpg, which will lead to fail build.update the vcpkg ,by replace with the following line
 
-```
+```shell
 git clone -b 2024.02.14 https://github.com/microsoft/vcpkg
 ```
 
@@ -375,7 +375,7 @@ to udpate the vckpg version.
 
 * **vcpkg Version:** If your vcpkg version was built after April 2023, replace `CMakeLists.txt` in
 `Tensile/tree/develop/Tensile/Source/lib/CMakeLists.txt` with this
-[version](https://github.com/ROCm/Tensile/tree/develop/Tensile/Source/lib/CMakeLists.txt) and place it in the same
+[Tensile CMakeLists.txt replacement](https://github.com/ROCm/Tensile/tree/develop/Tensile/Source/lib/CMakeLists.txt) and place it in the same
 folder (e.g., `rocm`).
   * For more information, see the [official ROCm
 guide](https://rocmdocs.amd.com/projects/rocBLAS/en/latest/install/Windows_Install_Guide.html#windows-install).
@@ -385,8 +385,8 @@ guide](https://rocmdocs.amd.com/projects/rocBLAS/en/latest/install/Windows_Insta
 1. Navigate to the `rocm/rocBLAS` directory in your terminal.
 2. Run `python rdeps.py`. This script will configure your environment and download necessary packages.
 
- ```
-  python rdeps.py
+```shell
+python rdeps.py
 ```
 
 ( using `install.sh -d` in linux , if you encounter any mistakes , try to google and fix with it or try it again  )
@@ -394,7 +394,7 @@ after done . try next step
 
 1. After `rdeps.py` completes, run
 
-```
+```shell
 
 python rmake.py -a "gfx1101;gfx1103" --lazy-library-loading--no-merge-architectures -t "C:\rocm\Tensile-rocm-5.7.0"
 
@@ -518,7 +518,7 @@ Guide](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/wiki/Ten
 
 More detail can be found in [tuning](https://github.com/ROCm/Tensile/tree/develop/tuning) ,
 and tensile [tuning .tex](https://github.com/ROCm/Tensile/blob/develop/tuning_docs/tensile_tuning.tex) ,
-A pdf version available in [here](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/tensile_tuning.pdf)
+A PDF version is available in the [tensile tuning guide](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/tensile_tuning.pdf)
 
 Please feel welcome to edit this post and contribute optimized logic links. Remember to carefully consider the
 impact of any edits or additions.

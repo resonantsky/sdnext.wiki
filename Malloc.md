@@ -27,7 +27,7 @@ This is especially noticeable when frequently loading/unloading large objects su
     export LD_PRELOAD=libjemalloc.so.2  
     ./webui.sh --debug
 
-### mimalloc
+### Linux mimalloc
 
     sudo apt install libmimalloc2.0
     sudo ldconfig  
@@ -40,7 +40,7 @@ This is especially noticeable when frequently loading/unloading large objects su
 > For Windows deployments you can switch out memory allocator to `mimalloc`  
 > which is more efficient and has better memory management  
 
-### mimalloc
+### Windows mimalloc
 
 `mimalloc` for windows requires custom compiled library  
 Full instructions can be found here: <https://microsoft.github.io/mimalloc/index.html>  

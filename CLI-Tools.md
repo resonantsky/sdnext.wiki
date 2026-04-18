@@ -1,6 +1,6 @@
 # Stable-Diffusion Productivity Scripts
 
-## Generate
+## Generate Example
 
 - `api-txt2img.py`: run generate using text-to-image
 - `api-img2img.py`: run generate using image-to-image

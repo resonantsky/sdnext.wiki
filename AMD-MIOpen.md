@@ -10,7 +10,7 @@ MIOpen is AMD's open-source library for deep learning primitives — AMD's equiv
 
 When SD.Next generates an image, it doesn't talk to your GPU directly. The request travels through several layers:
 
-```
+```text
 ┌─────────────────────────────────┐
 │   SD.Next                       │  ← User Interface
 └────────────┬────────────────────┘
@@ -45,7 +45,7 @@ The "right" choice depends on your specific GPU, the tensor dimensions, and the 
 
 ### The Solver Selection Flow
 
-```
+```text
                  You generate an image
                           │
                           ▼
