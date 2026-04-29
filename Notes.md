@@ -23,9 +23,9 @@ SD.Next is a powerful, open-source WebUI app for AI image and video generation, 
 ## Table of contents
 
 - [Documentation](https://vladmandic.github.io/sdnext-docs/)
-- [Features and Capabilities](#features-and-capabilities)
+- [Features & Capabilities](#features-and-capabilities)
 - [Supported AI Models](#supported-ai-models)
-- [Supported Platforms and Hardware](#supported-platforms-and-hardware)
+- [Supported Platforms & Hardware](#supported-platforms-and-hardware)
 - [Getting started](#getting-started)
 
 ### Screenshot: Desktop interface
@@ -46,7 +46,7 @@ SD.Next is a powerful, open-source WebUI app for AI image and video generation, 
 ## Features and Capabilities
 
 SD.Next is feature-rich with a focus on performance, flexibility, and user experience. Key features include:
-- [Multi-platform](#supported-platforms-and-hardware)
+- [Multi-platform](#platform-support!  
 - Many [diffusion models](https://vladmandic.github.io/sdnext-docs/Model-Support/)!  
 - Fully localized to ~15 languages and with support for many [UI themes](https://vladmandic.github.io/sdnext-docs/Themes/)!
 - [Desktop](#screenshot-desktop-interface) and [Mobile](#screenshot-mobile-interface) support!  
@@ -106,7 +106,7 @@ webui.ps1  # PowerShell
 > If you run into issues, check out [troubleshooting](https://vladmandic.github.io/sdnext-docs/Troubleshooting/) and [debugging](https://vladmandic.github.io/sdnext-docs/Debug/) guides  
 
 
-## Community & Support
+## Community and Support
 
 If you're unsure how to use a feature, best place to start is [Docs](https://vladmandic.github.io/sdnext-docs/) and if its not there,  
 check [ChangeLog](https://vladmandic.github.io/sdnext-docs/CHANGELOG/) for when feature was first introduced as it will always have a short note on how to use it  
