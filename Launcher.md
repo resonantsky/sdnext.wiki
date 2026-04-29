@@ -32,7 +32,7 @@ Download: <https://github.com/vladmandic/sdnext-launcher/releases>
 > **Exe** and **Zip** versions are the same under the hood  
 > **Exe** self-extracts before running which may take a few seconds before app starts  
 > **Zip** requires manual extraction but once extracted it's fully ready, so it may start faster  
->
+
 > [!NOTE]
 > The entire process takes 10-30 minutes depending on your internet speed and hardware.
 
