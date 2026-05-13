@@ -10,10 +10,9 @@ will present a full list of them to you. There are likely options you have at yo
 
 ## 2. UI Config
 
-If your `ui-config.json` file is larger than a few (1-20) kb, delete it. The way the UI config file works has  
-changed, now it only saves the differences between SD.Next's defaults and what you have set rather than the older  
-bloated file that contained everything. Issues arise from new settings and defaults being overridden by the existing  
-old settings that are no longer valid, this can even lead to non-functional buttons.
+If your `ui-config.json` file is larger than a few KB (1–20 KB is normal), delete it.
+
+The file now saves only the differences from SD.Next's defaults rather than the full configuration. Stale entries from older versions can override new defaults and cause issues, including non-functional buttons.
 
 ## 3. Config
 
@@ -25,10 +24,7 @@ SD.Next back up with your previous settings, or undo the rename entirely if it d
 
 ## 4. Use Debug Mode
 
-If you're encountering errors of any kind, unexpected process terminations, or other issues, start up SD.Next with the `--debug`  
-argument. This will allow you to see with greater detail what's going on, often exposing obvious fixes or indicating what the  
-source of the errors are. In general we advise with running `--debug` all the time, but some users find it annoying to see it  
-updating so often.
+If you're encountering errors, unexpected terminations, or other issues, start SD.Next with the `--debug` argument. This provides more detailed log output, which often exposes the root cause. Running with `--debug` at all times is generally recommended, though some users prefer to omit it to reduce log verbosity.
 
 ## 5. Safe Mode
 

@@ -22,22 +22,22 @@
 - Adjustable sensitivity
 - Can be used for **txt2img**, **img2img** or **process**  
 - FAST!  
-  Uses `CV2` and `ONNX` backend and typically executes in <0.1sec  
+  Uses `CV2` and `ONNX` backend and typically executes in under 0.1 sec.  
 
 ### Language Check
 
-If **Check language** is enabled, NudeNet will use `facebook/fasttext-language-identification` to check if prompt is in allowed language and using allowed alphabet.
+If **Check language** is enabled, NudeNet uses `facebook/fasttext-language-identification` to check whether a prompt uses an allowed language and alphabet.
 For example:
 
 ```log
 LangDetect: ['eng_latn:0.83']
 ```
 
-Means that language is English and uses Latin alphabet with 83% confidence.
+This means the detected language is English using the Latin alphabet with 83% confidence.
 
 ### Image-Guard
 
-If **Policy check** is enabled, NudeNet will use `LlavaGuard` VLM to check if image violates any policies and reasons why.
+If **Policy check** is enabled, NudeNet uses `LlavaGuard` VLM to check whether an image violates policy and why.
 For example:
 
 ```log
@@ -48,7 +48,7 @@ For example:
 
 ### Banned Words
 
-If **Banned words** check is enabled, NudeNet will use `regex` to check prompt variations if they contain any banned words or expressions.
+If **Banned words** check is enabled, NudeNet uses `regex` to check prompt variations for banned words or expressions.
 For example:
 
 ```log
@@ -57,7 +57,7 @@ BannedWords: ['naked']
 
 ## Settings
 
-Should be self-explanatory...
+Settings are straightforward and self-explanatory.
 
 <img width="524" height="470" alt="settings" src="https://github.com/user-attachments/assets/211f1f9d-b5f3-408c-b029-2437e1e47a61" />
 

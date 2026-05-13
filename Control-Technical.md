@@ -2,34 +2,35 @@
 
 ![screenshot-processors](https://github.com/user-attachments/assets/7bccb82b-366e-4bdb-ae57-cc53fac95d3c)
 
-Native control module for SD.Next for Diffusers backend  
-Can be used for Control generation as well as Image and Text workflows  
+Native control module for SD.Next on the Diffusers backend.
 
-For a guide on the options and settings, as well as explanations for the controls themselves, see the [Control Howto](Control-HowTo) and [Control Settings](Control-Settings) pages.
+It supports control-guided generation plus image and text workflows.
 
-## Supported Control Models  
+For option and setting details, see [Control Howto](Control-HowTo) and [Control Settings](Control-Settings).
+
+## Supported Control Models
 
 - [lllyasviel ControlNet](https://github.com/lllyasviel/ControlNet) for **SD 1.5** and **SD-XL** models  
-  Includes ControlNets as well as Reference-only mode and any compatible 3rd party models  
-  Original ControlNets for SD15 are 1.4GB each and for SDXL its at massive 4.9GB  
+  Includes ControlNets, Reference-only mode, and compatible third-party models.
+  Original SD 1.5 ControlNets are about 1.4 GB each, and SDXL models are about 4.9 GB each.
 - [VisLearn ControlNet XS](https://vislearn.github.io/ControlNet-XS/) for **SD-XL** models  
-  Lightweight ControlNet models for SDXL at 165MB only with near-identical results  
+  Lightweight SDXL ControlNet models at about 165 MB with near-identical results.
 - [TencentARC T2I-Adapter](https://github.com/TencentARC/T2I-Adapter) for **SD 1.5** and **SD-XL** models  
-  T2I-Adapters provide similar functionality at much lower resource cost at only 300MB each  
+  Provides similar control functionality at lower resource cost, about 300 MB each.
 - [Kohya Control LLite](https://huggingface.co/kohya-ss/controlnet-lllite) for **SD-XL** models  
-  LLLite models for SDXL at 46MB only provide lightweight image control  
+  Lightweight image control for SDXL, about 46 MB each.
 - [TenecentAILab IP-Adapter](https://github.com/tencent-ailab/IP-Adapter) for **SD 1.5** and **SD-XL** models  
-  IP-Adapters provides great style transfer functionality at much lower resource cost at below 100MB for SD15 and 700MB for SDXL  
-  IP-Adapters can be combined with ControlNet for more stable results, especially when doing batch/video processing  
+  Style transfer with lower resource cost, below 100 MB for SD 1.5 and about 700 MB for SDXL.
+  Can be combined with ControlNet for more stable batch or video workflows.
 - [CiaraRowles TemporalNet](https://huggingface.co/CiaraRowles/TemporalNet) for **SD 1.5** models  
-  ControlNet model designed to enhance temporal consistency and reduce flickering for batch/video processing  
+  Improves temporal consistency and reduces flicker in batch/video processing.
 
-All built-in models are downloaded upon first use and stored stored in:  
+All built-in models are downloaded on first use and stored in:
   `/models/controlnet`, `/models/adapter`, `/models/xs`, `/models/lite`, `/models/processor`
 
 Listed below are all models that are supported out-of-the-box:
 
-### ControlNet  
+### ControlNet
 
 - **SD15**:  
   Canny, Depth, IP2P, LineArt, LineArt Anime, MLDS, NormalBae, OpenPose,  
@@ -37,8 +38,8 @@ Listed below are all models that are supported out-of-the-box:
 - **SDXL**:  
   Canny Small XL, Canny Mid XL, Canny XL, Depth Zoe XL, Depth Mid XL
 
-Note: only models compatible with currently loaded base model are listed  
-Additional ControlNet models in safetensors can be downloaded manually and placed into corresponding folder: `/models/control/controlnet`  
+Note: only models compatible with the currently loaded base model are listed.
+Additional ControlNet models in safetensors can be downloaded manually and placed in: `/models/control/controlnet`
 
 ## ControlNet XS
 
@@ -50,29 +51,33 @@ Additional ControlNet models in safetensors can be downloaded manually and place
 - **SDXL**:  
   Canny, Canny anime, Depth anime, Blur anime, Pose anime, Replicate anime
 
-Note: control-lllite is implemented using unofficial implementation and its considered experimental  
-Additional ControlNet models in safetensors can be downloaded manually and placed into corresponding folder: `/models/control/lite`  
+Note: Control-LLLite uses an unofficial implementation and is considered experimental.
+Additional ControlNet models in safetensors can be downloaded manually and placed in: `/models/control/lite`
 
-### T2I-Adapter
+## T2I-Adapter
 
-    'Segment': 'TencentARC/t2iadapter_seg_sd14v1',
-    'Zoe Depth': 'TencentARC/t2iadapter_zoedepth_sd15v1',
-    'OpenPose': 'TencentARC/t2iadapter_openpose_sd14v1',
-    'KeyPose': 'TencentARC/t2iadapter_keypose_sd14v1',
-    'Color': 'TencentARC/t2iadapter_color_sd14v1',
-    'Depth v1': 'TencentARC/t2iadapter_depth_sd14v1',
-    'Depth v2': 'TencentARC/t2iadapter_depth_sd15v2',
-    'Canny v1': 'TencentARC/t2iadapter_canny_sd14v1',
-    'Canny v2': 'TencentARC/t2iadapter_canny_sd15v2',
-    'Sketch v1': 'TencentARC/t2iadapter_sketch_sd14v1',
-    'Sketch v2': 'TencentARC/t2iadapter_sketch_sd15v2',
+Built-in aliases include:
+
+```text
+'Segment': 'TencentARC/t2iadapter_seg_sd14v1'
+'Zoe Depth': 'TencentARC/t2iadapter_zoedepth_sd15v1'
+'OpenPose': 'TencentARC/t2iadapter_openpose_sd14v1'
+'KeyPose': 'TencentARC/t2iadapter_keypose_sd14v1'
+'Color': 'TencentARC/t2iadapter_color_sd14v1'
+'Depth v1': 'TencentARC/t2iadapter_depth_sd14v1'
+'Depth v2': 'TencentARC/t2iadapter_depth_sd15v2'
+'Canny v1': 'TencentARC/t2iadapter_canny_sd14v1'
+'Canny v2': 'TencentARC/t2iadapter_canny_sd15v2'
+'Sketch v1': 'TencentARC/t2iadapter_sketch_sd14v1'
+'Sketch v2': 'TencentARC/t2iadapter_sketch_sd15v2'
+```
 
 - **SD15**:  
   Segment, Zoe Depth, OpenPose, KeyPose, Color, Depth v1, Depth v2, Canny v1, Canny v2, Sketch v1, Sketch v2  
 - **SDXL**:  
   Canny XL, Depth Zoe XL, Depth Midas XL, LineArt XL, OpenPose XL, Sketch XL  
 
-*Note*: Only models compatible with currently loaded base model are listed
+*Note*: Only models compatible with the currently loaded base model are listed.
 
 ### Processors
 
@@ -82,11 +87,11 @@ Additional ControlNet models in safetensors can be downloaded manually and place
 - **Segmentation style**: SegmentAnything
 - **Other**: MLSD, Shuffle
 
-*Note*: Processor sizes can vary from none for built-in ones to anywhere between 200MB up to 4.2GB for ZoeDepth-Large
+*Note*: Processor sizes range from built-in options with no extra size up to about 4.2 GB for ZoeDepth-Large.
 
 ### Segmentation Models
 
-There are 8 Auto-segmentation models available:  
+There are 8 auto-segmentation models available:
   
 - Facebook SAM ViT Base (357MB)  
 - Facebook SAM ViT Large (1.16GB)
@@ -99,7 +104,7 @@ There are 8 Auto-segmentation models available:
 
 ### Reference
 
-Reference mode is its own pipeline, so it cannot have multiple units or processors  
+Reference mode uses its own pipeline, so it cannot use multiple units or processors.
 
 ## Workflows
 
@@ -118,14 +123,14 @@ Reference mode is its own pipeline, so it cannot have multiple units or processo
 
 - Unit is: **input** plus **process** plus **control**
 - Pipeline consists of any number of configured units  
-  If unit is using using control modules, all control modules inside pipeline must be of same type  
+  If a unit uses control modules, all control modules in that pipeline must be the same type.
   e.g. **ControlNet**, **ControlNet-XS**, **T2I-Adapter** or **Reference**
 - Each unit can use primary input or its own override input  
-- Each unit can have no processor in which case it will run control on input directly  
-  Use when you're using predefined input templates  
+- Each unit can have no processor, in which case control runs directly on input.
+  Use this when using predefined input templates.
 - Unit can have no control in which case it will run processor only  
 - Any combination of input, processor and control is possible  
-  For example, two enabled units with process only will produce compound processed image but without control  
+  For example, two enabled units with processor only produce a compound processed image without control.
 
 ### What-if?
 
@@ -133,9 +138,9 @@ Reference mode is its own pipeline, so it cannot have multiple units or processo
   Can be freely used instead of standard `txt2img`  
 - If none of units have control or adapter, pipeline will run in **img2img** mode using input image  
   Can be freely used instead of standard `img2img`  
-- If you have processor enabled, but no controlnet or adapter loaded,  
+- If you have processor enabled, but no ControlNet or adapter loaded,
   pipeline will run in **img2img** mode using processed input
-- If you have multiple processors enabled, but no controlnet or adapter loaded,  
+- If you have multiple processors enabled, but no ControlNet or adapter loaded,
   pipeline will run in **img2img** mode on *blended* processed image  
 - Output resolution is by default set to input resolution,  
   Use resize settings to force any resolution  
@@ -162,15 +167,14 @@ Reference mode is its own pipeline, so it cannot have multiple units or processo
 ### Outpaint
 
 - Outpaint workflow is triggered when input image is provided in **outpaint** mode
-- Outpaint mode can be used with image-to-image or controlnet workflows
+- Outpaint mode can be used with image-to-image or ControlNet workflows
 - Other unit types such as T2I, XS or Lite do not support outpaint mode
-- Recommendation is to increase denoising strength to at least 0.8 since outpained area is blank and needs to be filled with noise
-- Outpaint following input image can be controled by overlap setting - higher overlap and more of original image will be part of the outpaint process
+- Recommended denoising strength is at least 0.8 because outpainted area starts blank and needs noise.
+- Influence from the original image can be controlled with overlap. Higher overlap includes more of the original image in outpaint processing.
 
 ## Logging  
 
-To enable extra logging for troubleshooting purposes,  
-set environment variables before running **SD.Next**
+To enable extra logging for troubleshooting, set environment variables before running **SD.Next**.
 
 - Linux:
   > export SD_CONTROL_DEBUG=true  
@@ -182,20 +186,20 @@ set environment variables before running **SD.Next**
   > set SD_PROCESS_DEBUG=true  
   > webui.bat --debug  
 
-*Note*: Starting with debug info enabled also enables **Test** mode in Control module
+*Note*: Starting with debug enabled also enables **Test** mode in the Control module.
 
 ## Known issues
 
 ### DWPose
 
-DWPose preprocessor internally uses `openmin/mmengine/mmpose/mmdet` packages  
-which have not been updated in several years and compatibility with latest versions of `torch` and other system packages is limited  
+DWPose preprocessor internally uses `openmin/mmengine/mmpose/mmdet` packages.
+These packages have not been updated in several years, so compatibility with newer `torch` and system packages can be limited.
 
-You may try to manually install DWPose dependencies using following procedure:  
+You can try installing DWPose dependencies manually:
 - Install full [CUDA Toolkit](https://developer.nvidia.com/cuda-toolkit) as mmengine requires nvidia compiler (nvcc)  
-  *note*: CUDA version should match version of CUDA that comes with `torch` in in the SD.Next log:
+  *note*: CUDA version should match the CUDA version bundled with `torch` shown in SD.Next logs:
   > Torch: torch==2.6.0+cu126 torchvision==0.21.0+cu126  
-  here `cu126` means CUDA version 12.6  
+  here `cu126` means CUDA version 12.6.
 - Install build tools for your platform
   Linux: `build-essentials/gcc/make` or Windows: `Visual Studio Build Tools`  
 - Activate your `venv`

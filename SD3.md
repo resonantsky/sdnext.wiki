@@ -11,12 +11,12 @@ StabilityAI's Stable Diffusion 3 family consists of:
 
 > [!IMPORTANT]
 > Allow gated access  
-> This is a gated model, you need to accept the terms and conditions to use it  
+> This is a gated model; you must accept terms and conditions to use it.  
 > For more information see [Gated Access Wiki](Gated)
 >
 > [!IMPORTANT]
 > Set offloading  
-> Set appropriate offloading setting before loading the model to avoid out-of-memory errors  
+> Set an appropriate offloading mode before loading the model to avoid out-of-memory errors.  
 > For more information see [Offloading Wiki](Offload)  
 >
 > [!IMPORTANT]
@@ -25,13 +25,13 @@ StabilityAI's Stable Diffusion 3 family consists of:
 > For more information see [Quantization Wiki](Quantization)  
 >
 > [!WARNING]
-> Regardless of offloading settings, the entire model must be loaded into RAM before it can be used
-> Look at the total model size in the table and make sure you have enough RAM to load the model  
+> Regardless of offloading settings, the full model must load into RAM before use.
+> Check total model size in the table and make sure your system has enough RAM.  
 >
 > [!TIP] Use reference models  
-> Use of reference models is recommended over manually downloaded models!  
+> Use of reference models is recommended over manually downloaded models.  
 > Simply select it from *Networks -> Models -> Reference*  
-  and model will be auto-downloaded on first use  
+> and model will be auto-downloaded on first use.  
 
 ## Components
 
@@ -43,22 +43,22 @@ StabilityAI's Stable Diffusion 3 family consists of:
 - Text encoder 3: [T5-XXL Version 1.1](https://huggingface.co/google/t5-v1_1-xxl)  
 - VAE
 
-When using reference models, all components will be loaded as needed.  
-If using manually downloaded model, you need to ensure that all components are correctly configured and available.  
-Note that majority of available downloads are not actually all-in-one models and are instead just a part of the full model with individual components.
+When using reference models, all components are loaded as needed.  
+If using a manually downloaded model, ensure all components are correctly configured and available.  
+Note that most available downloads are not all-in-one models; they are individual components of the full model.
 
 > [!IMPORTANT]
 > Do not attempt to assemble a full model by loading all individual components  
 > That may be how some other apps are designed to work, but it is not how SD.Next works.  
-> Always load full model and then replace individual components as needed  
+> Always load a full model first, then replace individual components as needed.  
 >
 > [!WARNING]
 > If you're getting error message during model load: `file=xxx is not a complete model`  
-> It means exactly that - you're trying to load a model component instead of full model  
+> It means exactly that: you are trying to load a model component instead of a full model.  
 >
 > [!TIP]
 > For convenience, you can add settings that allow quick replacement of model components to your  
-> **quicksettings** by adding *Settings -> User Interface -> Quicksettings  list -> sd_unet, sd_vae, sd_text_encoder*
+> **quicksettings** by adding *Settings -> User Interface -> Quicksettings list -> sd_unet, sd_vae, sd_text_encoder*.
 
 ![image](https://github.com/user-attachments/assets/37a6b28f-2b80-4981-bf98-29290352733e)
 
@@ -72,15 +72,15 @@ N/A: Currently there are no known diffusers fine-tunes of SD3.0 or SD3.5 models
 
 SD.Next includes support for SD3 LoRAs  
 
-Since LoRA keys vary significantly between tools used to train LoRA as well as LoRA types,  
-support for additional LoRAs will be added as needed - please report any non-functional LoRAs!
+Since LoRA keys vary significantly across training tools and LoRA types,  
+support for additional LoRAs will be added as needed. Please report any non-functional LoRAs.
 
-Also note that compatibility of LoRA depends on the quantization type!
-If you have issues loading LoRA, try switching your SD3 base model to different quantization type  
+Also note that LoRA compatibility depends on quantization type.  
+If you have issues loading LoRA, try switching your SD3 base model to a different quantization type.  
 
 ### All-in-one
 
-Since text encoders and VAE are same between all SD3 models, *using all-in-one safetensors is not recommended* due to large duplication of data  
+Since text encoders and VAE are the same across SD3 models, *using all-in-one safetensors is not recommended* due to large data duplication.  
 
 ### Unet/Transformer
 
@@ -95,16 +95,16 @@ To load a Unet/Transformer safetensors file:
 
 ### Text Encoder
 
-SD.Next allows changing optional text encoder on-the-fly  
+SD.Next allows changing optional text encoders on-the-fly.  
 
-Go to *Settings -> Models -> Text encoder* and select the desired text encoder  
+Go to *Settings -> Models -> Text encoder* and select the desired text encoder.  
 T5 enhances text rendering and some details, but it is otherwise lightly used and optional.  
-Loading lighter T5 will greatly decrease model resource usage, but may not be compatible with all offloading modes  
+Loading a lighter T5 can greatly reduce model resource usage, but may not be compatible with all offloading modes.  
 
 ### VAE
 
-SD.Next allows changing VAE model used by SD3 on-the-fly  
-There are no alternative VAE models released, so this setting is mostly for future use  
+SD.Next allows changing the VAE used by SD3 on-the-fly.  
+There are no alternative VAE models released, so this setting is mostly for future use.  
 
 > [!TIP]
 > To enable **image previews** during generate, set *Settings -> Live Preview -> Method to **TAESD***  

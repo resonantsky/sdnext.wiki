@@ -1,23 +1,24 @@
 # Styles
 
-Styles are powerful feature in SD.Next that allow to apply various modifications to your generation parameters:
+Styles are a powerful SD.Next feature that can apply reusable changes to generation settings:
 
-- Prompt: both postive and negative  
+- Prompt: both positive and negative
 - Parameters: all generation parameters  
 - Wildcards  
 
 ![image](https://github.com/user-attachments/assets/9b147274-24db-4dbc-a27a-75072a6d2aaa)
 
 > [!NOTE]
-> Styles wildcards are separate feature that standard [wildcards](Wildcards) which can also be used in parallel
+> Style wildcards are separate from standard [wildcards](Wildcards), and both can be used together.
 
-Styles can be selected via Networks interface -> Styles  
-or via shortcut combo-box control below generate buttons  
+Styles can be selected through Networks -> Styles,
+or from the shortcut combo box below the Generate buttons.
 
-There can be any number of styles selected and each style will be applied in order they are selected.
+You can select any number of styles, and they are applied in selection order.
 
 Each style is a separate JSON file that can be edited manually or via UI.
-Location of styles is specified in Settings -> System Paths -> Styles folder, default is `models\styles`  
+Set style location in *Settings -> System Paths -> Styles folder*.
+Default path: `models\styles`.
 
 > [!TIP]
 > Button ↶ "*Apply selected style to prompt*" will apply currently selected styles to current prompt as-is and remove style from being applied during runtime
@@ -27,25 +28,26 @@ Location of styles is specified in Settings -> System Paths -> Styles folder, de
 
 ## Migration
 
-Old A1111 style concept was a flat file in CSV format and SD.Next supports migration of such styles to new JSON format  
-Simply put a full path to the CSV file in *Settings -> System Paths -> Styles* and restart server at which point  
-server will migrate found styles into individual JSON files.
+Legacy A1111 styles use a single CSV file, and SD.Next can migrate them to JSON.
+Set the full CSV path in *Settings -> System Paths -> Styles* and restart the server.
+SD.Next migrates discovered styles into individual JSON files.
 
 ## Prompt
 
-Prompt specified in style will be either used to replace a placeholder `{prompt}` in the current prompt or if there is no placeholder, it will be appeneded at the end of the current prompt  
+The style prompt either replaces the `{prompt}` placeholder in the current prompt,
+or is appended to the end when no placeholder is present.
 
 Example:
 > "national geographic style photo shot on sony a7 camera"  
 
 ## Parameters
 
-In addition to prompt, you can also specify any generation parameters in the style  
-List of parameters is comma-separated and each parameter is a key-value pair indicated by colon `:`  
+In addition to prompt text, a style can define generation parameters.
+Parameters are comma-separated key-value pairs using `:`.
 
 > [!NOTE]
 > Recognized parameters are all parameters that can be typically found in image metadata,  
-> but they can also include and of the generation parameters and any of the server settings!  
+> but they can also include any generation parameters and any server settings.
 
 Example:
 
@@ -53,9 +55,9 @@ Example:
 
 ## Wildcards
 
-Both prompt and parameters can be modified using wildcards section inside the style  
-List of wildcards is comma-separated and each wildcard is a key-value pair indicated by `=`  
-Multiple wildcards can be listed and separated by semi-colon `;`  
+Both prompt and parameters can be modified using the style wildcards section.
+Wildcards are key-value pairs using `=`.
+Multiple wildcard entries are separated by `;`.
 
 Example#1:
 > Prompt: "a woman wearing a {color} dress"  

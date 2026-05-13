@@ -2,9 +2,9 @@
 
 SD.Next localization system is based on the single JSON file: [html/locale_en.json](https://github.com/vladmandic/sdnext/blob/dev/html/locale_en.json)  
 
-Structure of the file is simple: For each visible UI label, there is a corresponding hint that is displayed when user hovers over the label.  
+The structure is simple: for each visible UI label, there is a corresponding hint displayed when the user hovers over the label.
 
-*Example*: generate button:
+*Example*: Generate button:
 
 ```json
 {"id":"","label":"Generate","localized":"","hint":"Start processing"}
@@ -13,16 +13,14 @@ Structure of the file is simple: For each visible UI label, there is a correspon
 > [!TIP]
 > See [Hints](Hints) document for more details  
 
-This file is then auto-translated using an LLM model to other languages and saved as separate files in the format `html/locale_{locale}.json`.  
-Those files should not be edited directly as they are auto-generated and will be overwritten on the next update, but if you have suggestions for improvements, please contact us  
+This file is auto-translated using an LLM model to create separate files in the format `html/locale_{locale}.json`. These auto-generated files should not be edited directly as they will be overwritten on the next update. For translation improvements, contact the maintainers.
 
 > [!NOTE]
-> Translation is performed using `cli/localize.js` script  
+> Translation is performed using the `cli/localize.js` script
 
 ## Editing Localization
 
-In case of a bad ML translation, or if you want to provide a better alternative,  
-you can create/edit `html/override_{locale}.json`, which only needs to include specific items you want to override.  
+For poor translations or to provide better alternatives, create or edit `html/override_{locale}.json`. This file should include only the specific items you want to override.
 
 ### Supported Languages
 
@@ -42,10 +40,14 @@ If you want to add additional language, you can create a new file with the same 
 
 ### Selecting Locale
 
-Default locale is auto selected based on browser's language settings,  
+The default locale is auto-selected based on the browser's language settings.
 
-You can manually select it in *settings -> user interface -> language*  
-Or by using CLI parameter `--locale`, for example  
-> `./webui.sh --debug --locale hr`  
+You can manually select the locale in *Settings → User Interface → Language*.
+
+Or use the CLI parameter `--locale`, for example:
+
+```bash
+./webui.sh --debug --locale hr
+```
 
 For testing purposes, quick-switch is also available by clicking near the top-right corner of the page  

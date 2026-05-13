@@ -1,27 +1,43 @@
 # Kanvas
 
 [Kanvas](https://github.com/vladmandic/sdnext-kanvas) is an advanced image editing module for [SD.Next](https://github.com/vladmandic/sdnext)  
-with tools for upload, paste, paint, resize, crop, filters, text, outpaint, masking, and multi-stage workflows.
+with tools for upload, paste, paint, resize, crop, filters, text, outpainting, masking, and multi-stage workflows.
 
 ## At a Glance
 
 - Edit on either the **image layer** or **mask layer**.
 - Work in up to 10 stages, each with independent image and mask content.
-- Export/processing always uses the **currently active stage**.
-- SD.Next workflow is chosen automatically from available inputs (text/image/mask).
+- Export and processing use the **currently active stage**.
+- SD.Next automatically selects the workflow based on available inputs (text, image, mask).
 
 ## Quick Navigation
 
-- [Stages](#stages)
-- [Working with Objects](#working-with-objects)
-- [Text vs Image vs Inpaint](#text-vs-image-vs-inpaint)
-- [Toolbar](#toolbar)
-- [Overlay](#overlay)
-- [Magic Wand](#magic-wand)
-- [Outpaint](#outpaint)
-- [Settings](#settings)
-- [Server-side Masking](#server-side-masking)
-- [Disable Kanvas](#disable-kanvas)
+- [Kanvas](#kanvas)
+  - [At a Glance](#at-a-glance)
+  - [Quick Navigation](#quick-navigation)
+    - [Stages](#stages)
+    - [Working with Objects](#working-with-objects)
+    - [Shapes List](#shapes-list)
+    - [Text vs Image vs Inpaint](#text-vs-image-vs-inpaint)
+    - [Toolbar](#toolbar)
+    - [Overlay](#overlay)
+    - [Layer Selection](#layer-selection)
+    - [Upload / Paste / Remove / Reset](#upload--paste--remove--reset)
+    - [Undo / Redo](#undo--redo)
+    - [Opacity](#opacity)
+    - [Move / Resize](#move--resize)
+    - [Crop](#crop)
+    - [Paint](#paint)
+    - [Magic Wand](#magic-wand)
+    - [Outpaint](#outpaint)
+    - [Filters](#filters)
+    - [Text](#text)
+    - [Zoom / Scale](#zoom--scale)
+    - [Practical Tips](#practical-tips)
+    - [Settings](#settings)
+    - [Server-side Masking](#server-side-masking)
+    - [Disable Kanvas](#disable-kanvas)
+    - [Implementation](#implementation)
 
 ![Image](https://github.com/user-attachments/assets/6a857a2c-313a-4bf6-9f64-b2f2b716e2fe)
 
@@ -86,16 +102,16 @@ Example:
 
 ### Shapes List
 
-Kanvas shows a live shapes list for the active layer:
-- Title shows active layer and shape count
-- Every shape entry shows type and size
-- Click a shape entry to select it on canvas
+Kanvas displays a live shapes list for the active layer:
+- The title shows the active layer and shape count
+- Each entry displays the shape type and size
+- Click an entry to select it on the canvas
 
 This is useful when shapes overlap and are hard to select directly.
 
 ### Text vs Image vs Inpaint
 
-When processing starts, Kanvas rasterizes the **active stage** layers and SD.Next picks workflow by available inputs:
+When processing starts, Kanvas rasterizes the **active stage** layers, and SD.Next selects the workflow based on available inputs:
 - If image is empty, SD.Next uses *text-to-image*
 - If image exists, SD.Next uses *image-to-image*
 - If mask contains content, SD.Next uses *inpainting*
@@ -130,24 +146,21 @@ Use *image layer* or *mask layer* button to choose the active editing layer.
 
 ### Upload / Paste / Remove / Reset
 
-Use *upload* to add images to the active layer.  
-Use *paste* to insert image content from clipboard.  
-You can also drag-and-drop image files onto Kanvas.
+Use **Upload** to add images to the active layer or drag and drop image files onto Kanvas. Each uploaded image becomes a separate object.
 
-Each uploaded image becomes a separate object.
+Use **Paste** to insert content from the clipboard.
 
-Use *remove* to delete the currently selected object.
+Use **Remove** to delete the selected object.
 
 ### Undo / Redo
 
-Kanvas keeps a history of stage edits and supports both toolbar and keyboard undo/redo:
-- Use toolbar buttons: *Undo* (`⟲`) and *Redo* (`⟳`)
-- Keyboard:
-	- Undo: `Ctrl+Z` (or `Cmd+Z` on macOS)
-	- Redo: `Ctrl+Shift+Z`, `Cmd+Shift+Z`, or `Ctrl+Y`
+Kanvas maintains edit history and supports both toolbar and keyboard undo/redo:
+- **Toolbar**: Undo (`⟲`) and Redo (`⟳`)
+- **Keyboard**:
+  - Undo: `Ctrl+Z` (or `Cmd+Z` on macOS)
+  - Redo: `Ctrl+Shift+Z`, `Cmd+Shift+Z`, or `Ctrl+Y`
 
-History tracks structural edits (for example upload, remove, resize, filters, text, outpaint, stage operations),
-as well as paint and wand operations.
+History tracks structural edits (upload, remove, resize, filters, text, outpainting, stage operations) and paint/wand operations.
 
 > [!TIP]
 > Magic wand drag is treated as a single history step, so one continuous drag can be undone in one action.
@@ -160,30 +173,27 @@ Use the opacity slider to change opacity of the selected object.
 
 ### Move / Resize
 
-Use *Move/Resize* to transform selected objects.
-
-> [!TIP]
-> If you move objects and leave large empty space, double-click an empty canvas area to fit stage size to content bounds.
+Use **Move/Resize** to transform selected objects. Double-click an empty canvas area to fit the stage size to content bounds.
 
 ### Crop
 
-Use *crop* to crop selected image objects.
+Use **Crop** to crop selected image objects.
 
 ### Paint
 
-Use *free paint* to draw on the active layer with brush settings.
+Use **Free Paint** to draw on the active layer with customizable brush settings.
 
 ### Magic Wand
 
-Use *Magic Wand* to fill contiguous regions in the active layer based on color similarity:
+Use **Magic Wand** to fill contiguous regions based on color similarity:
 - Works in both image and mask layers
 - Uses the current brush color, opacity, and blend mode
 - For mask layer painting, color is converted to grayscale
 - Tolerance controls how broadly similar pixels are included
 
-Wand matching source:
-- Default: samples colors from the active layer
-- Optional: enable *merged* to sample from combined image+mask view
+Wand matching sources:
+- **Default**: Samples from the active layer
+- **Merged** (optional): Samples from the combined image and mask view
 
 Typical flow:
 1. Select active layer (*image* or *mask*).
@@ -210,32 +220,30 @@ Typical outpaint flow:
 
 ### Filters
 
-Use *Filters* on selected objects:
-1. Select object.
-2. Click *Filters*.
-3. Pick filter and adjust value.
-4. Click *Filters* again to apply.
+Use **Filters** on selected objects:
+1. Select the object
+2. Click **Filters**
+3. Choose a filter and adjust its value
+4. Click **Filters** again to apply
 
 ### Text
 
-Use *Text* by setting font and text value, then dragging a text box on the stage.  
-Text is created on the active layer.
+Use **Text** to add text: Set the font and value, then drag to create a text box on the active layer.
 
 ### Zoom / Scale
 
-Zoom with mouse wheel, touch gestures, or toolbar buttons.  
-*Zoom lock* toggles auto-fit behavior to keep manual zoom/1:1 workflow.
+Zoom using the mouse wheel, touch gestures, or toolbar buttons. **Zoom Lock** toggles auto-fit to enable manual zoom and 1:1 workflows.
 
 ### Practical Tips
 
-- Deselect active transform handles before processing to avoid accidental edits.
-- Use *Zoom lock* for precise 1:1 work.
-- Hold *Ctrl* and drag to pan when zoomed in.
-- For outpainting, set SD.Next *Input -> Denoising strength* appropriately (typically 0.65-0.85).
+- Deselect active transform handles before processing to avoid accidental edits
+- Use **Zoom Lock** for precise 1:1 work
+- Hold `Ctrl` and drag to pan while zoomed in
+- For outpainting, set SD.Next **Input → Denoising Strength** appropriately (typically 0.65–0.85)
 
 ### Settings
 
-Use *Settings* to tune Kanvas behavior and UI defaults. Settings are stored in browser local storage and reused across sessions.
+Use **Settings** to customize Kanvas behavior and UI defaults. Settings persist in browser local storage across sessions.
 
 Available options:
 - **Toolbar size**: changes toolbar icon/button size.
@@ -249,31 +257,32 @@ Available options:
 - **Show messages**: enables/disables status toast messages.
 - **Message timeout**: controls how long status messages stay visible.
 
-Use *Reset* in the settings panel to return all settings to default values.
+Click **Reset** in settings to restore all defaults.
 
 <img width="318" height="356" alt="Image" src="https://github.com/user-attachments/assets/1453e193-3108-4833-94fc-09359c75b68a" />
 
 ### Server-side Masking
 
-SD.Next can generate masks server-side from input image (for example *Auto-segment* or *Auto-mask*), even when Kanvas mask layer is empty.
+SD.Next can generate masks server-side from input images (e.g., Auto-Segment or Auto-Mask) even when the Kanvas mask layer is empty.
 
 Example auto-mask using `BEN2` model:
 
 <img width="1024" alt="Image" src="https://github.com/user-attachments/assets/85d44d3e-9a6f-4d7c-b88d-c8ebc61f8d41" />
 
-Additionally, server options can post-process Kanvas masks:
-- Blur: Gaussian blur
-- Dilate/Erode: expand or shrink mask
+Server options can also post-process Kanvas masks:
+- **Blur**: Apply Gaussian blur
+- **Dilate/Erode**: Expand or shrink the mask
 
 These options can be previewed before processing.
 
 ### Disable Kanvas
 
-> [!TIP]
-> To disable Kanvas and use standard Gradio image handling, set:  
-> `SD_DISABLE_KANVAS=true`
+To disable Kanvas and use standard Gradio image handling:
+
+```bash
+SD_DISABLE_KANVAS=true
+```
 
 ### Implementation
 
-Kanvas is maintained in [sdnext-kanvas](https://github.com/vladmandic/sdnext-kanvas) and included as a submodule in SD.Next.  
-It is built with [TypeScript](https://www.typescriptlang.org/) and [Konva.js](https://konvajs.org/) for canvas operations.
+Kanvas is maintained in the [sdnext-kanvas](https://github.com/vladmandic/sdnext-kanvas) repository and included as a submodule in SD.Next. It uses [TypeScript](https://www.typescriptlang.org/) and [Konva.js](https://konvajs.org/) for canvas operations.

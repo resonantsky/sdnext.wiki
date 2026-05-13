@@ -1,84 +1,81 @@
-# Stable-Diffusion Productivity Scripts
+# Stable Diffusion CLI Tools
 
-## Generate Example
+## Generation Examples
 
-- `api-txt2img.py`: run generate using text-to-image
-- `api-img2img.py`: run generate using image-to-image
-- `api-control.py`: run generate using control-interface
-- `api-faceid.py`: run generate using face id
-- `api-pulid.js`: run generate using pulid
-- `api-grid.py`: run generate using text-to-image  
-  while allowing to vary parameters for x and y to create an image grid  
+- `api-txt2img.py`: text-to-image generation
+- `api-img2img.py`: image-to-image generation
+- `api-control.py`: generation with control interface
+- `api-faceid.py`: generation with Face ID flow
+- `api-pulid.js`: generation with PuLID flow
+- `api-grid.py`: text-to-image generation with X/Y parameter variation for grid output
 
-## Information
+## Information and Status
 
-- `api-progress.py`: get progress of a job
-- `api-info.py`: get image metadata
+- `api-progress.py`: check job progress
+- `api-info.py`: read image metadata
+- `api-history.py`: query generation history
 
-## Other API examples
+## Other API Examples
 
-- `api-upscale.py`: run image upscaling
-- `api-detect.py`: detect faces in images
-- `api-json.py`: send json to any api endpoint
-- `api-mask.py`: run image masking with advanced options
-- `api-preprocess.py`: run image preprocessing
-- `api-vqa.py`: run visual question answering
-- `api-interrogate.py`: interrogate images using clip
+- `api-upscale.py`: image upscaling
+- `api-detect.py`: face detection in images
+- `api-json.py`: send raw JSON to any API endpoint
+- `api-mask.py`: image masking with advanced options
+- `api-preprocess.py`: image preprocessing
+- `api-vqa.py`: visual question answering
+- `api-caption.py`: image captioning
+- `api-checkpoint.py`: checkpoint operations
+- `api-enhance.py`: image enhancement flow
+- `api-samplers.py`: sampler listing and sampler-related calls
+- `api-xyz.py`: X/Y/Z plotting helper
+- `api-xyzenum.py`: X/Y/Z parameter enumeration helper
 
-- `run-benchmark.py`: run benchmark tests
--
+## JavaScript API Examples
 
-## JavaScript
+- `api-txt2img.js`: text-to-image generation
+- `api-model.js`: model loading
 
-- `api-txt2img.js`: run generate using text-to-image
-- `api-model.js`: load model
+## Benchmark and Processing
 
-## Helper scripts
-
-- `validate-locale.py`: validate locale files
-- `lcm-convert.py`: convert lcm models
-- `video-extract.py`: extract frames from video files
-- `install-sf.py`: install stablefast
-- `zluda-python.py`: install zluda
-
-## Utilities
-
-- `nvidia-smi.py`: get GPU information
-- `image-grid.py`: create image grid
-- `image-exif.py`: extract exif data from images
-- `image-palette.py`: extract color palette from images
-- `image-watermark.py`: create invisible image watermark
-- `gen-styles.py`: generate styles from lines in text file
-- `model-metadata.py`: get model metadata
-
-<br>
-
-## API Examples
-
-## Generate
-
-Text-to-image with all of the possible parameters  
-Supports upsampling, face restoration and grid creation  
-> python cli/generate.py
-
-By default uses parameters from  `generate.json`
-
-Parameters that are not specified will be randomized:
-
-- Prompt will be dynamically created from template of random samples: `random.json`
-- Sampler/Scheduler will be randomly picked from available ones
-- CFG Scale set to 5-10
-
-<br>
+- `run-benchmark.py`: benchmark tests
+- `process.py`: processing helper script
+- `process_options.py`: processing options helper
 
 ## Utility Scripts
 
+- `nvidia-smi.py`: GPU information
+- `image-grid.py`: create image grids
+- `image-exif.py`: extract EXIF metadata
+- `image-encode.py`: image encoding helper
+- `image-search.py`: image search helper
+- `image-palette.py`: extract color palette from images
+- `image-watermark.py`: create invisible image watermark
+- `gen-styles.py`: generate styles from lines in a text file
+- `model-metadata.py`: model metadata inspection
+- `model-keys.py`: model key inspection
+- `load-unet.py`: load and inspect UNet-related artifacts
+- `download-file.py`: file download helper
+- `git-clone.py`: repository clone helper
+- `hf-info.py`: Hugging Face model info helper
+- `hf-search.py`: Hugging Face model search helper
+- `search-docs.py`: docs search helper
+- `civitai-search.py`: CivitAI search helper
+- `tags-fetch.py`: tags fetch helper
+- `tags-manifest.py`: tags manifest helper
+- `tags-prune.py`: tags prune helper
+- `video-extract.py`: extract video frames
+- `install-stablefast.py`: install Stable-Fast support
+- `zluda-python.py`: install ZLUDA Python components
+
+## API Helper Module
+
 ### SDAPI
 
-Utility module that handles async communication to Automatic API endpoints  
-Note: Requires SD API  
+`sdapi.py` is a helper module for async communication with Automatic API endpoints.
+It can be used to run commands manually. Requires SD API.
 
-Can be used to manually execute specific commands:
-> python sdapi.py progress  
-> python sdapi.py interrupt
-> python sdapi.py shutdown
+```bash
+python cli/sdapi.py progress
+python cli/sdapi.py interrupt
+python cli/sdapi.py shutdown
+```

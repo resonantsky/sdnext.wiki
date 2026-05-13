@@ -2,118 +2,120 @@
 
 ![screenshot-control](https://github.com/user-attachments/assets/cdad2722-ae7c-4c9c-94d6-5ea35a4b1356)
 
-SDNext's Control tab is our effort to bring ControlNet, IP-Adapters, T2I Adapter, ControlNet XS, and ControlNet LLLite to our users.  
+SD.Next's Control tab combines ControlNet, IP-Adapter, T2I-Adapter, ControlNet-XS, and ControlNet-LLLite in one place.
 
-**Note that this document is a work in progress, it's all quite complex and will take some time to write up a bit more as well as smooth out the rough edges and correct any issues and bugs that pop up, expect frequent updates!**  
-
-This guide will attempt to explain how to use it so that anyone can understand it and put it to work for themselves.  
+This guide explains the available settings in practical terms.
 
 ## Controls
 
 ### Input
 
-The Input control is exactly what it sounds like, it controls what input images (or videos) are contributing to your image generation, by default that is just the image in the Control input pane, however if you select `Separate init image`, another image pane will appear below, allowing you to use that as well.  
+Input controls define which images or videos are used for generation. By default, only the image in the Control input pane is used. If you select `Separate init image`, an additional Init input pane appears.
 
-**Note:** When using a Control input image as well as a Init input image, the Init input dominates. Adjusting denoise to >=0.9 is recommended, as that will allow the Control input to balance with the Init input. Higher values will increase the strength of Control input further, giving it dominance.  
+**Note:** If both Control input and Init input are used, Init input is dominant. Denoising strength at `>= 0.9` helps rebalance influence toward Control input. Higher values increase Control input influence further.
 
 ![Input control](https://github.com/vladmandic/sdnext/assets/108482020/abe4a404-e0ff-42c8-813a-2355b39c4f2e)
 
-`Show Preview` is simple, it controls the visibility of the preview window in the far right of the middle row. You'll want this on if you're doing any kind of masking or manipulations that you would want to preview before generating.
+`Show Preview` toggles the preview pane on the right side. Keep it enabled when doing masking or other pre-generation adjustments.
 
-There are 3 different Input types:
+There are 3 input types:
 
-- `Control only`: This uses only the Control input below as a source for any ControlNet or IP Adapter type tasks based on any of our various options.  
-- `Init image same as control`: This option will additionally treat any image placed into the `Control input` pane as a source for img2img type tasks, an image to modify for example.  
-- `Separate init image`: This option creates an additional window next to `Control input` labeled `Init input`, so you can have a separate image for both Control operations and an init source.
+- `Control only`: Uses only `Control input` as the source for ControlNet and IP-Adapter workflows.
+- `Init image same as control`: Reuses `Control input` as an img2img init image.
+- `Separate init image`: Adds a separate `Init input` pane so control guidance and init image can differ.
 
-`Denoising strength` is the same as if you were doing any img2img operation. The higher the value, the more denoising that will take place, and the greater any source image will be modified.
+`Denoising strength` works the same as in img2img. Higher values apply more denoising and allow stronger changes to source images.
 
 ### Size
 
-This can be a little confusing at first because of the `Before` and `After` subtabs, however it's really quite simple and extremely powerful.  
-The Control size menu allows you to manipulate the size of your input images before and after inference takes place.  
+The Size section has two subtabs, `Before` and `After`. They control resizing before and after inference.
 
 ![Size control](https://github.com/vladmandic/sdnext/assets/108482020/97102d4b-03d4-4aa8-85de-d6a8c2fa928d)
 
 The `Before` subtab does 2 things:
 
-- If you do not select any `Resize method`, it is only controlling the output image size width and height in pixels as it would in any text2img or img2img operation.
+- If no `Resize method` is selected, it only sets output width and height, like standard text2img or img2img.
 
-- However, if you do select a `Resize method`, Nearest for example, you can upscale *or* downscale the `Control input` image before any other operations take place. This will be the size of any image used in further operations. Second Pass is not entirely functional yet, but will be part of this.
+- If you select a `Resize method` (for example, Nearest), you can upscale or downscale `Control input` before other operations. That resized image is then used by later steps. Second Pass is not fully functional yet.
 
-For example, you might have a much larger image, such as 2048x3072, that you want to use with canny or depth map, but you do not want an image that large to manipulate or guide your generation, that would be prohibitive, slower, and possibly cause an OOM.  
+For example, if you start with a large image (such as 2048x3072), you may want to reduce it before Canny or Depth processing to lower memory use and avoid OOM.
 
-This is where `Resize method` comes in, you would simply select a resize method, typically Nearest or Lanczos, and then either set the pixel width or height you want to resize to under Fixed, or switch over to Scale and select a number below 1. A setting of 0.5 would make your input image effectively 1024x1536 pixels, which would be used as input for later operations.  
+Select a resize method (typically Nearest or Lanczos), then either:
 
-The `After` subtab controls any upscaling or downscaling that would take place **at the end of your image generation process**, most commonly this would either be latent upscaling, and ESRGAN model such as 4x Ultrasharp, or one of the various chaiNNer models we provide. This is the same as it would be in a standard upscaling via text2img or img2img.
+- set target width or height under Fixed, or
+- switch to Scale and use a value below 1.
+
+For example, scale `0.5` changes a 2048x3072 input to 1024x1536 for later processing.
+
+The `After` subtab controls upscaling or downscaling at the end of generation. Typical choices are latent upscaling, ESRGAN models such as 4x Ultrasharp, or chaiNNer models. This matches standard text2img/img2img upscaling behavior.
 
 ### Mask
 
-The Mask controls are where we start getting into the real meat of Control, not only does it allow a plethora of different options to mask, segment, and control the view of your masking with various preview types, but it comes with **22 different colormaps for your viewing pleasure!** (And I think vlad made some of those words up 🤫)  
+Mask controls handle masking and segmentation behavior, plus preview display options.
 
 ![Mask controls](https://github.com/vladmandic/sdnext/assets/108482020/e56bb906-02e3-4a5f-869d-6d0d274dc6a5)
 
-- `Live update`: With this checked, your masking will update as you make changes to it, if this is off, you will need to hit the `Refresh` button to the right to have your preview pane update, making more changes to it while it is processing may lead to it being desynchronized, just hit the refresh button if it does not look correct.
+- `Live update`: Updates mask preview as you edit. If disabled, use `Refresh`. If preview gets out of sync during processing, refresh again.
 
 - `Inpaint masked only`: Inpainting will apply only to areas you have masked if this is checked. You must actually inpaint something, otherwise it's just img2img.
 
 - `Invert mask`: Inverts the masking, things you mark with the brush will be excluded from a full mask of the image.
 
-- `Auto-mask`: There are three options here, Threshold, Edge, and Greyscale. Each provides a different method of auto-masking your images.
+- `Auto-mask`: Three options are available: Threshold, Edge, and Greyscale.
 
-- `Auto-segment`: Just like Auto-mask, we have provided an extensive list of [Auto-segmentation models](Control-Technical#segmentation-models), they don't require ControlNet to handle the process, but may take a few seconds to process, depending on your GPU.  
+- `Auto-segment`: Provides multiple [Auto-segmentation models](Control-Technical#segmentation-models). These models do not require ControlNet, but can take a few seconds depending on GPU.
 
-- `Preview`: You can select the preview type here, we have provided 5 modes, Masked, Binary, Greyscale, Color, and Composite, which is the default.
+- `Preview`: Select preview mode: Masked, Binary, Greyscale, Color, or Composite (default).
 
-- `Colormap`: You can select the style/color scheme of the preview here. There are 22 fantastic color schemes!
+- `Colormap`: Select the preview color scheme (22 options).
 
-- `Blur`: This blurs the edges of what you have masked, to allow some flexibility. Play with it.
+- `Blur`: Softens mask edges.
 
-- `Erode`: This slider controls the reduction of your auto-masking or auto-segmentation border.
+- `Erode`: Shrinks auto-mask or auto-segmentation borders.
 
-- `Dilate`: This slider controls the expansion of your auto-masking or auto-segmentation border.
+- `Dilate`: Expands auto-mask or auto-segmentation borders.
 
 ### Video
 
-The Video controls are quite exciting and fun to play with, with our tools now you can, if you wished, turn any video into an anime version for example, frame by frame. There are three output options, GIF, PNG, and MP4. You must select one of these to have video output.  
-With these simple controls, you can tweak your video output with surprising flexibility.  
-Some video output methods provide more controls, try them all.
+Video controls let you process video frame by frame. Output formats are GIF, PNG, and MP4. You must select one to generate video output.
+
+Some output modes expose additional options.
 
 ![Video controls](https://github.com/vladmandic/sdnext/assets/108482020/a2ad0a15-1284-4bbf-87f7-b109011448c3)
 
-- `Skip input frames`: This setting controls how many frames are processed from input instead of every frame. Setting it to 0 would mean processing every frame, a setting of 1 would process every other frame, a setting of 2 would process every third frame, cutting the number of total frames by 2/3rds, and so on.
+- `Skip input frames`: Controls sampling interval. `0` processes every frame, `1` every other frame, `2` every third frame, and so on.
 
-- `Video file`: You select the type of output you want here, animated GIF (not JIF!), animated PNG, or MP4 video, all provided via FFMPEG of course.  
+- `Video file`: Select output type: animated GIF, animated PNG, or MP4 (via FFMPEG).
 
 - `Duration`: The length in seconds you want your output video to be.  
 
 - `Pad frames`: Determine how many frames to add to the beginning and end of the video. This feature is particularly useful when used with interpolation.
 
-- `Interpolate frames`: The number of frames you want interpolated (via RIFE) between existing frames (filtered by skip input frames) in a video sequence. This smoothens the video output, especially if you're skipping frames to avoid choppy motion or low frame rates.
+- `Interpolate frames`: Number of RIFE-interpolated frames inserted between processed frames. Useful to smooth motion when skipping input frames.
 
 - `Loop`: This is purely for animated GIF and PNG output, it enables the classic looping that you would expect.
 
-When you're using interpolation, the software also detects scene changes. If the scene changes significantly, it will insert pad frames instead of interpolating between two unrelated frames. This ensures a seamless transition between scenes and maintains the overall quality of the video output.
+When interpolation is enabled, scene changes are also detected. If a scene changes significantly, pad frames are inserted instead of interpolating between unrelated frames.
 
 ## Extensions
 
-These are some nice goodies that we have cooked up so that no actual installed extensions are necessary, you may even find that our version works better!
+These built-in integrations are available without separate extension installs.
 
 ### IP-Adapter
 
-This is our IP Adapter implementation, with 10 available models for your image or face cloning needs!
+Built-in IP-Adapter includes 10 models for style and face guidance workflows.
 
 ![IP-Adapter controls](https://github.com/vladmandic/sdnext/assets/108482020/fa473529-228b-441b-811d-d5c4c8cda6a1)
 
 ## Image Panes
 
-You may notice small icons above the image panes that look like pencils, these are Interrogate buttons. The left one is BLIP, and the right one is DeepBooru. Click one of the buttons to interrogate the image in the pane below it. The results will appear in your prompt area.
+Small icons above image panes are Interrogate buttons. The left button runs BLIP and the right button runs DeepBooru. Click one to analyze the image in that pane. Results appear in the prompt area.
 
 ![Interrogate buttons](https://github.com/vladmandic/sdnext/assets/108482020/6c391a1f-0999-44b6-8363-98c53d576c88)
 
 ### Control Input
 
-This is the heart of Control, you may put any image or even video here to be processed by our system, that means any and all scripts, extensions, even the various Controlnet variants below, though you can individually add guidance images to each of those. If an image is placed here, the system will assume you are performing an img2img process of some sort. If you upload a video to SDNext via the Control input pane, you will see that you can play the video, both input and resultant output. Batching and folders should work as expected.
+Control input is the primary source pane. You can load an image or video here for processing by scripts, extensions, and control modules. If an image is present, the system assumes an img2img-style workflow. If a video is uploaded, input and output playback are available. Batch and folder processing work as expected.
 
 Note below there are 2 other buttons, Inpainting and Outpainting, below.
 
@@ -121,7 +123,6 @@ Note below there are 2 other buttons, Inpainting and Outpainting, below.
 
 ## ControlNet+
 
-At the very bottom of the Control page, we have what you've all been waiting for, full ControlNet! I do mean full too, we have it all!
-This includes SD and SD-XL. at last! You won't ever need the ControlNet extension ever again.  
+At the bottom of the Control page, full ControlNet support is available for SD and SD-XL.
 
-This will take a bit more work to document example workflows, but there are tooltips, and if you've used ControlNet before, you shouldn't have any problems! However if you do, hop on by our Discord server and we're happy to help.
+Example workflows are still being expanded, but tooltips are available throughout the UI. If you need help, ask on the SD.Next Discord server.

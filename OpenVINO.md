@@ -1,17 +1,18 @@
-# OpenVINO  
+# OpenVINO
 
-OpenVINO is an open-source toolkit for optimizing and deploying deep learning models.  
-* Compiles models for your hardware.  
-* Supports **Linux and Windows**  
-* Supports *CPU* / *GPU* / *iGPU* / *NPU*  
-* Supports **INTEL** dGPUs, iGPUs and NPUs.  
-* Supports **AMD** dGPUs and iGPUs on **Windows** with **FP16** support.  
-* Supports **NVIDIA** GPUs.  
-* Supports any **GPU** with **OpenCL** support.  
-* Supports **CPUs** with **BF16**, **FP16** or **FP32** support.  
-* Supports multiple devices at the same time using **Hetero Device**.  
+OpenVINO is an open-source toolkit for optimizing and deploying deep learning models.
 
-It is basically a TensorRT / Olive competitor that works with any hardware.  
+- Compiles models for your hardware.
+- Supports Linux and Windows.
+- Supports CPU, GPU, iGPU, and NPU targets.
+- Supports Intel dGPUs, iGPUs, and NPUs.
+- Supports AMD dGPUs and iGPUs on Windows with FP16 support.
+- Supports NVIDIA GPUs.
+- Supports any GPU with OpenCL support.
+- Supports CPUs with BF16, FP16, or FP32 support.
+- Supports multi-device execution using HETERO mode.
+
+In practice, it is an alternative to TensorRT or Olive that can run on a wide range of hardware.
 
 
 ## Installation
@@ -26,7 +27,7 @@ It is basically a TensorRT / Olive competitor that works with any hardware.
 
 ### Running SD.Next with OpenVINO
 
-Open CMD / Terminal in a folder you want to install SD.Next and install SD.Next from Github with this command:  
+Open a terminal in the folder where you want to install SD.Next, then clone the repository:
 
 ```shell
 git clone https://github.com/vladmandic/sdnext
@@ -57,10 +58,9 @@ Linux:
 
 ## Running SD.Next with Docker
 
-Check out the [Docker wiki](https://github.com/vladmandic/sdnext/wiki/Docker) if you want to build a custom Docker image.  
+See the [Docker wiki](https://github.com/vladmandic/sdnext/wiki/Docker) if you want to build a custom image.
 
-
-Using Docker with a prebuilt image:  
+To run a prebuilt Docker image:
 
 ```shell
 export SDNEXT_DOCKER_ROOT_FOLDER=~/sdnext
@@ -77,7 +77,7 @@ sudo docker run -it \
 ```
 
 > [!NOTE]
-> It will install the necessary libraries at the first run so it will take a while depending on your internet.  
+> It installs required libraries on first run, so startup can take a while depending on your connection.
 > Resulting docker image will use 1.1 GB disk space (uncompressed) for the docker image and 2.5 GB for the venv.
 
 
@@ -85,20 +85,21 @@ sudo docker run -it \
 
 ### Limitations
 
-- Same limitations with TensorRT / Olive applies here too.  
+- Most TensorRT/Olive limitations also apply here.
 - Compilation takes a few minutes and using LoRas will trigger recompilation.
 - Attention Slicing and HyperTile will not work.  
 
 
 ## Custom Devices
 
-Use the `OpenVINO devices` option in `Backend Settings` if you want to specify a device.  
-Selecting multiple devices will use multiple devices as a single `HETERO` device.  
+Use the `OpenVINO devices` option in `Backend Settings` to select a device.
+Selecting multiple devices combines them into a single `HETERO` device.
 
-If no device is specified, then the default device will be auto selected by OpenVINO.  
+If no device is specified, OpenVINO auto-selects the default device.
 
 ## Model Caching
 
-OpenVINO can save compiled models to cache folder so you won't have to compile them again.  
-`OpenVINO disable model caching` option in **Backend Settings** will disable caching. Disable this option to enable caching.  
-`Directory for OpenVINO cache` option in **System Paths** will set a new location for saving OpenVINO caches.  
+OpenVINO can save compiled models to a cache folder so they do not need to be compiled again.
+
+- `OpenVINO disable model caching` in **Backend Settings** turns caching off.
+- `Directory for OpenVINO cache` in **System Paths** sets the cache location.

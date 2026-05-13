@@ -1,15 +1,15 @@
 # ZLUDA
 
-**ZLUDA** is a CUDA Wrapper that allows to run applications using normally unsupported GPUS such as AMD GPUs in Windows.  
+**ZLUDA** is a CUDA wrapper that allows CUDA-based applications to run on otherwise unsupported GPUs, such as AMD GPUs on Windows.  
 
 > [!IMPORTANT]
 > If you are looking for the official ROCm support through AMD's [TheRock](https://github.com/ROCm/TheRock) project, please refer to [ROCm on Windows](https://github.com/vladmandic/sdnext/wiki/AMD-ROCm#rocm-on-windows) section of [AMD ROCm](https://github.com/vladmandic/sdnext/wiki/AMD-ROCm) page.
 
 ## Warning
 
-ZLUDA support is unofficial and support is limited at this time.  
+ZLUDA support is unofficial and currently limited.  
 
-- For unofficial instructions on how to manually build ROCm libraries, see [ROCm Custom Build](#rocm-custom-build) section  
+- For unofficial instructions on how to manually build ROCm libraries, see the ROCm Custom Build section below.  
 - For unofficial instructions on how to install ROCm for older GPUs such as Polaris and Vega, see [ROCm for Polaris and Vega](https://github.com/vladmandic/sdnext/issues/3898) post  
 
 ## Installing ZLUDA for AMD GPUs in Windows
@@ -25,19 +25,19 @@ ZLUDA support is unofficial and support is limited at this time.
 ### Install Visual C++ Runtime
 
 > [!NOTE]
-> Most everyone would have this anyway, since it comes with a lot of games, but there's no harm in trying to install it.
+> Many systems already have this because it is bundled with many apps and games, but reinstalling is safe.
 
-Grab the latest version of Visual C++ Runtime from <https://aka.ms/vs/17/release/vc_redist.x64.exe> (this is a direct download link) and then run it.  
-If you get the options to Repair or Uninstall, then you already have it installed and can click Close. Otherwise, install it.  
+Download the latest Visual C++ Runtime from <https://aka.ms/vs/17/release/vc_redist.x64.exe> and run it.  
+If you see Repair or Uninstall, it is already installed. Otherwise, install it.  
 
 ### Install ZLUDA
 
-ZLUDA is now auto-installed, and automatically added to PATH, when starting webui.bat with `--use-zluda`.
+ZLUDA is auto-installed and added to `PATH` when you start `webui.bat` with `--use-zluda`.
 
 ### Install HIP SDK
 
 Install HIP SDK 6.2 (or 6.4) from <https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html>  
-So long as your regular AMD GPU driver is up to date, you don't need to install the PRO driver HIP SDK suggests.
+If your regular AMD GPU driver is up to date, you do not need the PRO driver suggested by HIP SDK.
 
 > [!IMPORTANT]
 > HIP SDK 7.x is NOT supported at the moment.
@@ -45,13 +45,13 @@ So long as your regular AMD GPU driver is up to date, you don't need to install 
 ### Replace HIP SDK library files for unsupported GPU architectures
 
 Go to <https://rocm.docs.amd.com/projects/install-on-windows/en/develop/reference/system-requirements.html> and find your GPU model.  
-If your GPU model has a ✅ in both columns then skip to [Install SD.Next](#install-sdnext).  
+If your GPU model has a ✅ in both columns, skip to [Install SD.Next](#install-sdnext).  
 If your GPU model has an ❌ in the HIP SDK column, or if your GPU isn't listed, follow the instructions below;  
 
 1. Open Windows Explorer and copy and paste `C:\Program Files\AMD\ROCm\6.2\bin\rocblas` into the location bar.  
    *(Assuming you've installed the HIP SDK in the default location and Windows is located on C:)*
 2. Make a copy of the `library` folder, for backup purposes.  
-3. Download one of [the unofficial rocBLAS library](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.2.4), and unzip them in the original library folder, overwriting any files there.  
+3. Download one of [the unofficial rocBLAS libraries](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/releases/tag/v0.6.2.4), then unzip into the original `library` folder and overwrite files.  
 gfx1010: RX 5700, RX 5700 XT  
 gfx1012: RX 5500, RX 5500 XT  
 gfx1031: RX 6700, RX 6700 XT, RX 6750 XT  
@@ -63,7 +63,7 @@ gfx803: RX 570, RX 580
 5. Drag and drop the `library` folder from zip file into `%HIP_PATH%bin\rocblas` (The folder you opened in step 1).
 6. Reboot PC
 
-If your GPU model not in the HIP SDK column or not available in the above list, follow the instructions in [ROCm Support guide](AMD-ROCm#rocm-on-windows) to build your own RocblasLibs.  
+If your GPU model is not in the HIP SDK column or not in the list above, follow [ROCm Support guide](AMD-ROCm#rocm-on-windows) to build your own RocblasLibs.  
 
 > [!WARNING]
 > Building your own libraries is not for the faint of heart
@@ -72,7 +72,7 @@ If your GPU model not in the HIP SDK column or not available in the above list, 
 
 Using Windows Explorer, navigate to a place you'd like to install SD.Next. This should be a folder which your user account has read/write/execute access to. Installing SD.Next in a directory which requires admin permissions may cause it to not launch properly.  
 
-Note: Refrain from installing SD.Next into the Program Files, Users, or Windows folders, this includes the OneDrive folder or on the Desktop, or into a folder that begins with a period; (eg: `.sdnext`).  
+Note: Do not install SD.Next into Program Files, Users, Windows folders, OneDrive, Desktop, or a dot-prefixed folder (for example `.sdnext`).  
 
 The best place would be on an SSD for model loading.  
 
@@ -80,7 +80,7 @@ In the Location Bar, type `cmd`, then hit [Enter]. This will open a Command Prom
 
 ![image](https://github.com/vladmandic/sdnext/assets/1969381/8a24ff53-4fe9-4260-8674-badcdc3d5aa5)
 
-Copy and paste the following commands into the Command Prompt window, one at a time;  
+Run these commands in Command Prompt, one at a time:  
 
 > `git clone https://github.com/vladmandic/sdnext`  
 > `cd sdnext`  
@@ -88,18 +88,18 @@ Copy and paste the following commands into the Command Prompt window, one at a t
 
 ### Compilation and First Generation
 
-Now, try to generate something. This should take a fair while to compile (10-15mins, or even longer; some reports state over an hour), but this compilation should only need to be done once.  
-Note: The text `Compilation is in progress. Please wait...` will repeatedly appear, just be patient. Eventually your image will start generating.  
+Generate a test image. First-time compilation can take 10-15 minutes, and sometimes longer.  
+The text `Compilation is in progress. Please wait...` may appear repeatedly. This is expected.  
 Subsequent generations will be significantly quicker.  
 
 ### Upgrading ZLUDA
 
-If you have problem with ZLUDA after updating SD.Next, upgrading ZLUDA may help.
+If ZLUDA stops working after an SD.Next update, reinstalling ZLUDA may help.
 
 1. Remove `.zluda` folder.
 2. Launch WebUI. The installer will download and install newer ZLUDA.
 
-※ You may have to wait for a while to compile as the first generation.
+You may need to wait for recompilation on the first generation after reinstall.
 
 ## Experimental features
 
@@ -110,7 +110,7 @@ VRAM: ★★★★☆
 Stability: ★★★☆☆  
 Compatible with: Navi cards
 
-MIOpen, the equivalent of cuDNN for AMDGPUs, hasn't been released on Windows yet.
+MIOpen, the equivalent of cuDNN for AMD GPUs, has not been released on Windows yet.
 
 However, you can enable it with a custom build of MIOpen.
 
@@ -135,7 +135,7 @@ Compatible with: gfx1100, or CDNA accelerators
 
 hipBLASLt, the equivalent of cuBLASLt for AMDGPUs, hasn't been released on Windows yet.
 
-However, there're unofficial builds available.
+However, unofficial builds are available.
 
 This section describes how to enable cuBLASLt.
 
@@ -223,15 +223,14 @@ Using triton, you can enable `torch.compile`.
 
 ## Building rocBLAS for unsupported architectures
 
-This is a guide to build rocBLAS based on the ROCm Official Documentations.
+This section explains how to build rocBLAS based on official ROCm documentation.
 
 You may have an AMD GPU without official support on ROCm [HIP SDK](https://www.amd.com/en/developer/resources/rocm-hub/hip-sdk.html)
-OR if you are using integrated AMD GPU (iGPU), and want it to be supported by HIP SDK on Windows.
-You may follow the guide below to build your rocBLAS.
+If you use an integrated AMD GPU (iGPU) and want HIP SDK support on Windows, you can also use this process.
 
 *If you do not need to build ROCmLibs or already have the library, please skip this.*
 
-Make sure you have the following software available on your PC. Otherwise, you may fail to build the ROCmLibs:
+Make sure the following software is available on your PC. Otherwise, ROCmLibs build may fail:
 1. Visual Studio 2022
 2. Python
 3. Strawberry Perl
@@ -240,7 +239,7 @@ Make sure you have the following software available on your PC. Otherwise, you m
 6. HIP SDK (Mentioned in the first step)
 7. Download [rocBLAS](https://github.com/ROCm/rocBLAS) and [Tensile](https://github.com/ROCm/Tensile) (Download Tensile 4.38.0 for ROCm 5.7.0 (latest) on Windows)
 
-Edit line 41 in file rdeps.py for rocBLAS. The old repo has an outdated vckpg, which will lead to failed build. Update the vcpkg by entering the following line in the terminal:
+Edit line 41 in `rdeps.py` for rocBLAS. The old repo has an outdated `vcpkg`, which can cause build failures. Update `vcpkg` with:
 
 ```shell
 git clone -b 2024.02.14 https://github.com/microsoft/vcpkg
@@ -254,9 +253,9 @@ Enter the following line in the terminal opened in `Tensile-rocm-5.7.0`:
 
 ```shell
 git apply Tensile-fix-fallback-arch-build.patch
-```
+```text
 
-if your vckpkg version is built later than April, 2023, please replace the `CMakeLists.txt` in `Tensile/tree/develop/Tensile/Source/lib/CMakeLists.txt` with this [CMakeLists.txt](https://github.com/ROCm/Tensile/tree/develop/Tensile/Source/lib/CMakeLists.txt), and put in same folder. (For more information, please access [ROCm Official Guide](https://rocmdocs.amd.com/projects/rocBLAS/en/latest/install/Windows_Install_Guide.html#windows-install))
+If your `vcpkg` was built after April 2023, replace `Tensile/tree/develop/Tensile/Source/lib/CMakeLists.txt` with this [CMakeLists.txt](https://github.com/ROCm/Tensile/tree/develop/Tensile/Source/lib/CMakeLists.txt). For details, see the [ROCm Official Guide](https://rocmdocs.amd.com/projects/rocBLAS/en/latest/install/Windows_Install_Guide.html#windows-install).
 
 In `C:\ROCm\rocBLAS-rocm-5.7.0`, run:
 
@@ -270,7 +269,7 @@ Once done, run:
 
 ```shell
 python rmake.py -a "gfx906;gfx1012" --lazy-library-loading --no-merge-architectures -t "C:\ROCm\Tensile-rocm-5.7.0"
-```
+```text
 
 Change `gfx906;gfx1012` to your GPU LLVM Target. If you want to build multiple ones at a time, make sure to separate with `;`.
 
@@ -327,7 +326,7 @@ If you already have optimized logic for your GPU architecture, you may skip thes
 
 ### Patches for Tensile
 
-#### For hip 5.7.0
+### For hip 5.7.0
 
 1. Download
 [Tensile-fix-fallback-arch-build.patch](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/Tensile-fix-fallback-arch-build.patch).
@@ -342,10 +341,9 @@ If you already have optimized logic for your GPU architecture, you may skip thes
    git apply Tensile-fix-fallback-arch-build.patch
    ```
 
-   * If nothing appears after applying, it's patched successfully. Otherwise, you may need to manually add the
-patch content to `TensileCreateLibrary.py`, you may also skip this steps if you have optimized logic available.
+   If nothing appears after applying, the patch succeeded. Otherwise, you may need to manually add the patch content to `TensileCreateLibrary.py`. You can also skip this step if you already have optimized logic.
 
-#### For hip 6.1.2
+### For hip 6.1.2
 
 1. Download
 [Tensile-fix-fallback-arch-build-hip-6.1.2.patch](https://github.com/likelovewant/ROCmLibs-for-gfx1103-AMD780M-APU/blob/main/Tensile-fix-fallback-arch-build-hip-6.1.2.patch).
@@ -360,8 +358,7 @@ patch content to `TensileCreateLibrary.py`, you may also skip this steps if you 
    git apply Tensile-fix-fallback-arch-build-hip-6.1.2.patch
    ```
 
-   * If nothing appears after applying, it's patched successfully. Otherwise, you may need to manually add the
-patch content to `TensileCreateLibrary.py`.
+   If nothing appears after applying, the patch succeeded. Otherwise, you may need to manually add the patch content to `TensileCreateLibrary.py`.
 
 ### ( Skip this step for ROCm 6.1.2 )
 
@@ -387,7 +384,7 @@ guide](https://rocmdocs.amd.com/projects/rocBLAS/en/latest/install/Windows_Insta
 
 ```shell
 python rdeps.py
-```
+```text
 
 ( using `install.sh -d` in linux , if you encounter any mistakes , try to google and fix with it or try it again  )
 after done . try next step

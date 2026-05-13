@@ -1,45 +1,46 @@
 # Custom Model Loader
 
-- in *Models -> Loader*
-- Can be used to load any known diffusion model with default or custom model components
+The custom model loader is available in *Models -> Loader*.
+You can use it to load any supported diffusion model with default or custom components.
 
 ## Model Type
 
-- Can be any currently supported model type  
-- **Autodetect** can be used to attempt loading repo for any model  
-  e.g. there is a new model on huggingface that is not yet added to predefined list - well, try it out ;)
-- **Current** can be used to replace selected components without reloading model itself  
+- Can be any currently supported model type.
+- **Autodetect** attempts to load a repo for any model.
+  This is useful for new Hugging Face models that are not yet in the predefined list.
+- **Current** replaces selected components without reloading the model itself.
 
 ## Model Repo
 
-Valid model repo on huggingface is required to access base model config
+A valid model repo on Hugging Face is required to access the base model config.
 - Default model repo is provided for common models
-- Model repo can be overriden to any valid repo on huggingface
+- Model repo can be overridden to any valid repo on Hugging Face
 
 ## Loadable Components
 
 > [!NOTE]
-> Any model component that is marked as loadable can be overriden  
-> If neither local or remote values are set, default from model repo will be used  
-> Any loadable model component with set value will be loaded from that value  
+> Any model component marked as loadable can be overridden.
+> If neither local nor remote values are set, the default from the model repo is used.
+> Any loadable component with a set value is loaded from that value.
 
 ### Local vs Remote
 
-- Can use local or remote models  
-- Local model can be any valid path to safetensors file or folder with hf-style structure  
-- Remote model can be any valid huggingface repo, with or without subfolder or full url to file hosted on huggingface  
+- You can use local or remote models.
+- A local model can be a valid path to a safetensors file or a folder with HF-style structure.
+- A remote model can be any valid Hugging Face repo, with or without a subfolder, or a full URL to a Hugging Face-hosted file.
 
 ### Dtype
 
-- Can be used to override torch compute dtype when loading each individual component
+- Overrides Torch compute dtype when loading each component.
 
 ### Quant
 
-- Can be used to enable quantization when loading each individual component
-- Quant settings will be used from *settings -> quantization*  
+- Enables quantization when loading each component.
+- Quant settings are taken from *Settings -> Quantization*.
 
-## Receipe
+## Recipe
 
-Model receipe can be saved to JSON file for later use
+Model recipes can be saved to a JSON file for later use.
 
-> [!WARNING] Load/Save receipe is not yet implemented
+> [!WARNING]
+> Load/save recipe is not yet implemented.

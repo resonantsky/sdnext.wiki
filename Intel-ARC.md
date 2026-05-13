@@ -1,6 +1,5 @@
 # IPEX and Intel GPUs
 
-
 ## Install Guide for Windows
 
 ### Preparations
@@ -11,19 +10,19 @@
 
 ### Running SD.Next on Windows
 
-Open the CMD in a folder you want to install SD.Next and install SD.Next from Github with this command:  
+Open CMD in the folder where you want to install SD.Next, then run:  
 
 ```shell
 git clone https://github.com/vladmandic/sdnext
-```
+```bash
 
-Then enter into the sdnext folder:  
+Then enter the `sdnext` folder:  
 
 ```shell
 cd sdnext
 ```
 
-Then run SD.Next with this command:  
+Then start SD.Next with:  
 
 ```shell
 .\webui.bat --use-ipex
@@ -86,19 +85,19 @@ export PYTHON=python3.12
 
 ### Running SD.Next on Linux
 
-Open the terminal in a folder you want to install SD.Next and install SD.Next from Github with this command:  
+Open a terminal in the folder where you want to install SD.Next, then run:  
 
 ```shell
 git clone https://github.com/vladmandic/sdnext
-```
+```bash
 
-Then enter into the sdnext folder:  
+Then enter the `sdnext` folder:  
 
 ```shell
 cd sdnext
 ```
 
-Then run SD.Next with this command:  
+Then start SD.Next with:  
 
 ```shell
 ./webui.sh --use-ipex
@@ -134,13 +133,13 @@ sudo docker run -it \
 
 ## Environment Variables
 
-- `IPEX_SDPA_SLICE_TRIGGER_RATE`: Specify when dynamic attention slicing for Scaled Dot Product Attention should get triggered for Intel ARC. This environment variable allows you to set the trigger rate in gigabytes (GB). The default is `1`.
+- `IPEX_SDPA_SLICE_TRIGGER_RATE`: Trigger threshold for dynamic attention slicing in SDPA on Intel ARC, in GB. Default: `1`.
 
-- `IPEX_ATTENTION_SLICE_RATE`: Specify the dynamic attention slicing rate for 32 bit GPUs. This environment variable allows you to set the slicing rate in gigabytes (GB). The default is `0.5`.
+- `IPEX_ATTENTION_SLICE_RATE`: Dynamic attention slicing rate for 32-bit GPUs, in GB. Default: `0.5`.
 
-- `IPEX_FORCE_ATTENTION_SLICE`: Specify to enable or disable Dynamic Attention. The default is `1`.
+- `IPEX_FORCE_ATTENTION_SLICE`: Enables or disables dynamic attention slicing. Default: `1`.
   - `1` will force enable dynamic attention slicing even if the GPU supports 64 bit.
   - `-1` will force disable dynamic attention slicing even if the GPU doesn't support 64 bit.
   - `0` will automatically enable or disable dynamic attention based on the GPU.
 
-- `IPEXRUN`: Specify to launch the webui with ipexrun. Set it to `True` to use ipexrun. The default is unset.
+- `IPEXRUN`: Launches the web UI with ipexrun when set to `True`. Default: unset.

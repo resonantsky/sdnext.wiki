@@ -1,7 +1,7 @@
 # Nunchaku
 
-[Nunchaku](https://github.com/mit-han-lab/nunchaku/blob/main/README.md) is a high-performance inference engine from [MIT-Han-Lab](https://github.com/mit-han-lab) optimized for 4-bit neural networks
-Nunchaku uses novel 4-bit [SVDQuant](https://github.com/mit-han-lab/deepcompressor/tree/main/examples/diffusion) quantization via [DeepCompressor](https://github.com/mit-han-lab/deepcompressor)
+[Nunchaku](https://github.com/mit-han-lab/nunchaku/blob/main/README.md) is a high-performance inference engine from [MIT-Han-Lab](https://github.com/mit-han-lab), optimized for 4-bit neural networks.
+It uses 4-bit [SVDQuant](https://github.com/mit-han-lab/deepcompressor/tree/main/examples/diffusion) quantization via [DeepCompressor](https://github.com/mit-han-lab/deepcompressor).
 
 Nunchaku can speed up inference by **2-5x** compared to standard 16-bit or 8-bit models!
 
@@ -10,24 +10,25 @@ Nunchaku can speed up inference by **2-5x** compared to standard 16-bit or 8-bit
 > Nunchaku requires Python **3.11** or **3.12**  
 >
 > [!NOTE]
-> On Blackweel GPUs, Nunchaku will default to `FP4` methods  
-> while on other GPU generations it will use `INT4` methods
+> On Blackwell GPUs, Nunchaku defaults to `FP4` methods.  
+> On other GPU generations, it uses `INT4` methods.
 
 ## Install
 
-SD.Next will attempt to auto-install pre-built wheels when possible,  
-but if you encounter issues, see [Manual build](#manual-build) section  
+SD.Next attempts to auto-install prebuilt wheels when possible.
+If that fails, use the [Manual build](#manual-build) section.
 
 ## Configure
 
-To enable Nunchaku support, set appropriate quantization options in *Settings -> Quantization*  
-- **Enable for modules**:  
-  Enable or disable Nunchaku for specific modules  
-  Currently supports Transformers and TE  
-- **Nunchaku attention**:  
-  Overrides current attention module with Nunchaku's custom fp16 attention mechanism  
-- **Nunchaku offloading**:  
-  Overrides current offloading method with Nunchaku's custom offloading method  
+To enable Nunchaku support, set quantization options in *Settings -> Quantization*:
+
+- **Enable for modules**:
+  Enable or disable Nunchaku for specific modules.
+  Currently supports Transformers and TE.
+- **Nunchaku attention**:
+  Replaces the current attention module with Nunchaku's custom FP16 attention.
+- **Nunchaku offloading**:
+  Replaces the current offloading method with Nunchaku's custom offloading.
 
 ### Support
 
@@ -40,11 +41,11 @@ At the moment, Nunchaku supports following models:
 
 > [!IMPORTANT]
 > SD.Next will auto-download Nunchaku's prequantized modules as needed on first access  
-> Nunchaku replaces model's DiT module with a custom pre-quantized one,  
-> Any model fine-tune will be ignored  
+> Nunchaku replaces a model's DiT module with a custom pre-quantized module.  
+> Any model fine-tune is ignored.  
 >
 > [!NOTE]
-> For FLUX.1 Nunchaku supports multiple base modeles:
+> For FLUX.1, Nunchaku supports multiple base models:
 > - Black-Forrest FLUX.1 Dev and Schnell  
 > - Shuttle Jaguar finetune  
 
@@ -55,7 +56,7 @@ At the moment, Nunchaku supports following models:
 
 Nunchaku is compatible with some advanced features like:
 - **LoRA** loading  
-  however, Nunchaku uses custom LoRA loader so not all LoRAs may be supported  
+  however, Nunchaku uses a custom LoRA loader, so not all LoRAs may be supported  
 - **Para-attention** first-block-cache  
   enable in *Settings -> Pipeline modifiers*  
 

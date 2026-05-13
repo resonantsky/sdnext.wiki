@@ -7,8 +7,8 @@ Quantization is a process of:
 - Compute-optimization  
   speed up the inference process by providing optimized kernels for native execution in quantized precision  
 
-For storage-only quantization, the model is quantized to lower precision but the operations are still performed in the original precision  
-which means that each operation needs to be upcasted to the original precision before execution resulting in a performance overhead  
+For storage-only quantization, model weights are stored at lower precision, but operations still run at the original precision.
+That means weights are upcast before execution, which adds performance overhead.
 
 > [!IMPORTANT]
 > Quantization considerations
@@ -65,7 +65,7 @@ SD.Next supports multiple quantization engines, each with multiple quantization 
 
 - `SDNQ` 19 int-based and 69 float-based quantization schemes  
 - `BitsAndBytes` 3 float-based quantization schemes  
-- `Optimium.Quanto` 3 int-based and 2 float-based quantization schemes  
+- `Optimum.Quanto` 3 int-based and 2 float-based quantization schemes  
 - `TorchAO`: 4 int-based and 3 float-based quantization schemes  
 - `Layerwise` 2 float8-based quantization schemes  
 - `GGUF` with pre-quantized weights  
@@ -76,7 +76,7 @@ SD.Next supports multiple quantization engines, each with multiple quantization 
 > Restart SD.Next and try again if you encounter any issues  
 >
 > [!TIP]
-> If you're on Windows with a compatible GPU, you may try **WSL2** for broader feature compatibiliy  
+> If you're on Windows with a compatible GPU, you may try **WSL2** for broader feature compatibility.  
 > See [WSL Wiki](WSL) for more details
 
 ### SDNQ
@@ -99,7 +99,7 @@ SD.Next Quantization provides full cross-platform quantization for any device an
 Typical models pre-quantized with `bitsandbytes` would have look like `*nf4.safetensors` or `*fp8.safetensors`
 
 > [!NOTE]
-> BnB is allows for usage of balanced offload as well as fast quantization on-the-fly during load but it is not available on all platforms.
+> BnB supports balanced offload and fast on-the-fly quantization during load, but it is not available on all platforms.
 
 Limitations:
 
@@ -113,7 +113,7 @@ Limitations:
 
 ### Optimum-Quanto
 
-Typical models pre-quantized with `optimum.quanto` would have look like `*qint.safetensors`.
+Typical models pre-quantized with `optimum.quanto` usually look like `*qint.safetensors`.
 
 > [!NOTE]
 > OQ is efficient with its qint8/qint4 quantization types, but it cannot be used with broad offloading methods
@@ -135,7 +135,7 @@ Limitations:
 
 **GGUF** is a binary file format used to package pre-quantized models.  
 
-**GGUF** is originally desiged by `llama.cpp` project and intended to be used with its **GGML** execution runtime.  
+**GGUF** was originally designed by the `llama.cpp` project and intended for its **GGML** runtime.  
 However, without GGML, GGUF provides storage-only quantization which means that every operation needs to be upcast to current device precision before execution (typically FP16 or BF16) which comes with a significant performance overhead.
 
 > [!WARNING]
@@ -153,8 +153,8 @@ Limitations:
 
 ## Benchmarks
 
-Comparing performance of different quantization methods on the FLUX.1-Dev model  
-This is not a comprehensive benchmark, but rather a quick overview of the performance of different quantization methods  
+Comparing performance of different quantization methods on the FLUX.1-Dev model.
+This is a quick overview, not a comprehensive benchmark.
 
 ### Environment
 
@@ -212,7 +212,7 @@ For CUDA environments
 `BitsAndBytes` is another versatile option and `nf4` is an efficient quantization type from both memory and compute perspective  
 
 For ROCm, ZLUDA or IPEX environments  
-`Optimum.Quanto` is another option if you can fit the model into VRAM either using **Model offload** or without using any offload as its not compatible with the default **Balanced offload**  
+`Optimum.Quanto` is another option if the model fits in VRAM, either with **Model offload** or with no offload, since it is not compatible with default **Balanced offload**.  
 
 ### Errors
 
@@ -228,8 +228,8 @@ For ROCm, ZLUDA or IPEX environments
 
 ## Triton
 
-Many quantization schemes rely on [Triton](https://github.com/triton-lang/triton/) compiler for Torch which is not available on all platforms
-If your installation fails, you can try building `triton` from sources or find pre-build binary wheels
+Many quantization schemes rely on the [Triton](https://github.com/triton-lang/triton/) compiler for Torch, which is not available on all platforms.
+If installation fails, try building `triton` from source or using a prebuilt wheel.
 
 ### Triton for Windows
 

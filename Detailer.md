@@ -1,13 +1,14 @@
 # Detailer
 
-Detailer is an extra workflow task that can be enabled for any text/image/control generation by selecting it from the menu
+Detailer is an optional workflow step that can be enabled from the menu for text, image, and control generation.
 
-*What does detailer do?*
+## What Detailer does
 
 ## Detect objects  
 
-Using specified model(s) and following the specified settings, detect objects in the image
-Settings that apply are:
+Using selected model(s) and settings, Detailer detects objects in the image.
+
+Settings:
 - Minimum confidence of detected object
 - Maximum number of detected objects
 - Max overlap between detected objects
@@ -15,11 +16,11 @@ Settings that apply are:
 
 ## Detail object
 
-1. Crops detected object from the image and resizes it to resolution ideal for loaded model  
-2. Runs inpaint operation for each cropped object using specified rules  
-3. Resizes inpainted object to original size and places it back in the original image  
+1. Crop each detected object and resize it to a resolution suitable for the loaded model.
+2. Run inpaint for each cropped object using configured rules.
+3. Resize the result back to original size and place it into the original image.
 
-Settings that apply are:
+Settings:
 - Prompt and Negative prompt  
 - Steps and Strength of inpaint operation  
 - Edge padding and Edge blur  
@@ -37,7 +38,7 @@ For example, `[prompt]. blue eyes`
 
 ### Separating prompts
 
-If detailer prompt is specified and contains multiple lines with linebreaks, each line will be used separately:
+If Detailer prompt contains multiple lines, each line is used separately:
 - For each detailer model (in order)
 - For each detected object (in order)
 
@@ -52,46 +53,44 @@ Detailer prompt:
   blue eye contacts  
 ```
 
-And if you have 2 models and 3 detected objects, first model will use first 3 lines of the prompt (one per object) and second model will use next 3 lines of the prompt (one per object)  
+If you have 2 models and 3 detected objects, the first model uses the first 3 lines (one per object), and the second model uses the next 3 lines (one per object).
 
-Same goes for negative prompts.
+The same rule applies to negative prompts.
 
 ### Segmentation
 
-Some detailer models can detect segmentation mask of the detected object, not just bounding box  
-To use segmentation mask, enable **Use segmentation** option  
-If selected detailer model does not have segmentation capabilities,  
-SD.Next will automatically fall-back to using normal bounding boxes for detected objects
+Some Detailer models can output segmentation masks, not just bounding boxes.
+To use segmentation masks, enable **Use segmentation**.
+If the selected model does not support segmentation, SD.Next falls back to normal bounding boxes.
 
 > [!TIP]
 > Models that have segmentation capabilities often have `seg` in the name  
 
 ### Multi-class models
 
-Most object detection models are trained on a single class of objects, e.g. *face* or *hands*  
-Some models are trained on multiple classes in which case you can specify which **classes** to detect  
-Example multi-class model is `yolo11m` model  
-When using multi-class model, available classes will be displayed in the log when you run the model  
+Most object detection models are trained on one class, for example *face* or *hands*.
+Some models support multiple classes, and you can choose which **classes** to detect.
+`yolo11m` is one example of a multi-class model.
+When using a multi-class model, available classes are listed in logs at runtime.
 
 ## Models
 
-SD.Next comes with several pre-defined detailer single-class models:  
+SD.Next includes several pre-defined single-class Detailer models:
   `face-yolo8n`, `hand_yolov8n`, `person_yolov8n-seg`, `eyes-v1`, `eyes-full-v1`  
-And one multi-class model:  
+And one multi-class model:
   `yolo11m`
 
-Additional models can be added by downloading pretrained model and placing it into folder  
-specified in *Settings -> System paths -> Yolo models* (default: `models/yolo`
+Additional models can be added by downloading a pretrained model and placing it in the folder specified in *Settings -> System paths -> Yolo models* (default: `models/yolo`).
 
-Compatible models are any from Yolo model family  
-Models from different families such as Mediapipe are not supported  
+Compatible models are from the YOLO model family.
+Models from other families, such as MediaPipe, are not supported.
 
 ## Expert Mode
 
-List of models is typically presented as drowpdown list where one or more models can be selected  
-Alternatively, you can use button next to list to convert it to a text box which allows manual inputs of models and (optionally) their parameters  
-Text is parsed as list of models which can be separated by comma `,`, newline `\n` or semicolon `;`
-Each model can have parameters added with colon `:` character
+The model list is usually shown as a dropdown where one or more models can be selected.
+You can also use the button next to the list to switch to a text box for manual model input and optional parameters.
+Text is parsed as a model list separated by comma `,`, newline `\n`, or semicolon `;`.
+Each model can include parameters separated by colon `:`.
 
 Example:
 
@@ -102,5 +101,5 @@ Example:
 For full list of parameters, see [Parameters](Parameters) page
 
 > [!WARNING]
-> Expert mode is indended for advanced use and SD.Next does not validate the input  
+> Expert mode is intended for advanced use and SD.Next does not validate the input.
 > Overriding some parameter values may result in unexpected behavior or errors  

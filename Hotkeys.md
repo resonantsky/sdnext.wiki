@@ -1,13 +1,15 @@
 # Hotkeys
 
-- `escape`: stop/interrupt generate
-- `ctrl + enter`: generate
-- `ctrl + up/down`: change weight of the highlighted section of prompt up/down
-- `ctrl + n` or `ctrl + space`: show/hide networks panel
-- `ctrl + s` or `ctrl + insert`: save image
-- `ctrl + i`: reprocess image
-- `ctrl + d`: delete image
-- `ctrl + m`: model selector
-- `ctrl + e`: enqueue (agent scheduler add to queue)
-- `left/right`: cycle through images
-- `+/-`: image viewer zoom in/out
+Common keyboard shortcuts in SD.Next:
+
+- `Escape`: Stop/interrupt generation
+- `Ctrl + Enter`: Generate image
+- `Ctrl + Up/Down`: Adjust weight of highlighted prompt section
+- `Ctrl + N` or `Ctrl + Space`: Toggle networks panel
+- `Ctrl + S` or `Ctrl + Insert`: Save image
+- `Ctrl + I`: Reprocess image
+- `Ctrl + D`: Delete image
+- `Ctrl + M`: Open model selector
+- `Ctrl + E`: Enqueue job (add to scheduler queue)
+- `Left/Right`: Cycle through images
+- `+` / `-`: Zoom in/out in image viewer

@@ -14,11 +14,10 @@
 
 ## How do I add command-line options to webui.bat in Windows?
 
-*1. Right-click on webui.bat and select "Create Shortcut".
+1. Right-click `webui.bat` and select "Create Shortcut".
 2. Right-click the shortcut and open "Properties".
-3. Add the options at the end of the "Target" field after a space. Example:
-`"C:\path\to\webui.bat" --medvram --autolaunch`
-4. Click OK and use this shortcut to start the app.*
+3. Add your options at the end of the "Target" field after a space. Example: `"C:\path\to\webui.bat" --medvram --autolaunch`
+4. Click OK and use this shortcut to start the app.
 
 ## How do I use an AMD GPU on Windows?
 
@@ -41,41 +40,44 @@ Check out the [Zluda wiki](ZLUDA) for more info.
 
 *Use webui.bat --reinstall to reinstall required components or webui.bat --reset to reset to the latest version.*
 
-### My image folder is too large. How do I manage storage?
+## My image folder is too large. How do I manage storage?
 
 *In Settings → Image Options, switch from PNG to JPG for smaller file sizes and disable "Always save all generated images." Save only desired images manually.*
 
-### I keep getting out-of-memory errors. What can I do?
+## I keep getting out-of-memory errors. What can I do?
 
-*1. Render smaller images (512x512) and upscale later.
-2. In Settings → Compute Settings, enable FP16 precision.
-3. Use memory-efficient Cross-Attention Optimization methods like Sub-quadratic attention. Disable "SDP disable memory attention" if enabled.*
+1. Render smaller images (512×512) and upscale later.
+2. In **Settings → Compute Settings**, enable FP16 precision.
+3. Use a memory-efficient attention method (e.g., Sub-quadratic attention). Disable "SDP disable memory attention" if it is enabled.
 
-### Why are my images distorted (e.g., two heads, merged people)?
+## Why are my images distorted (e.g., two heads, merged people)?
 
 *Stable Diffusion models are typically trained on 512x512 images. Rendering at different aspect ratios or sizes may cause artifacts. Stick to standard sizes or upscale afterward.*
 
-### What does the "Hires Fix" option do?
+## What does the "Hires Fix" option do?
 
 *"Hires Fix" upscales images during generation, avoiding post-generation artifacts from traditional upscalers. It complements, but does not replace, external upscalers.*
 
-### What is CLIP Skip?
+## What is CLIP Skip?
 
-*CLIP Skip adjusts how detailed image generation becomes. Higher skip values can result in less specific but potentially higher-quality images. Some models benefit from specific settings. PS: CLIP skip is not needed while using SDXL in most cases.*
+CLIP Skip adjusts how detailed image generation becomes. Higher skip values produce less text-specific but sometimes higher-quality images. Some models are trained for a specific CLIP Skip value; check the model's documentation for the recommended setting.
 
-### What is the best sampler to use?
+> [!NOTE]
+> CLIP Skip is generally not needed when using SDXL models.
+
+## What is the best sampler to use?
 
 *There isn’t a definitive best, but "DPM++ 2M" with "Karras" is commonly recommended as a reliable general-purpose sampler.*
 
-### How do I organize checkpoint (ckpt) files?
+## How do I organize checkpoint (ckpt) files?
 
 *Create subfolders in the models directory and move ckpt files there. Restart the UI for changes to take effect. Use meaningful categories like "Photorealistic" or "Anime".*
 
-### How do I enable auto-updates on startup?
+## How do I enable auto-updates on startup?
 
 *Add the --upgrade flag to your webui.bat launch parameters to automatically update on every startup.*
 
-### Why do I get an error related to typing-extensions when running SD.Next for the first time?
+## Why do I get an error related to typing-extensions when running SD.Next for the first time?
 
 *This error is caused by a recent upstream Python library conflict.*
 
@@ -83,7 +85,7 @@ Check out the [Zluda wiki](ZLUDA) for more info.
 Simply re-run webui.bat or webui.sh.
 The issue will resolve automatically, and SD.Next will work as expected.
 
-### Why is my clip-interrogator not working or causing errors?
+## Why is my clip-interrogator not working or causing errors?
 
 *The old clip-interrogator is incompatible with the newer transformers package required by SD.Next.*
 
@@ -91,11 +93,13 @@ The issue will resolve automatically, and SD.Next will work as expected.
 If you manually installed clip-interrogator as an extension, remove it.
 SD.Next now includes an updated version of clip-interrogator for new installations.
 To manually update, run:
-``git submodule set-url extensions-builtin/clip-interrogator-ext Dahvikiin/clip-interrogator-ext.git
-webui.bat --upgrade``
+```bash
+git submodule set-url extensions-builtin/clip-interrogator-ext Dahvikiin/clip-interrogator-ext.git
+webui.bat --upgrade
+```
 Then, re-launch SD.Next.
 
-### Why do I get an error: 'StableDiffusionXLPipeline' object has no attribute 'decode_first_stage'?
+## Why do I get an error: 'StableDiffusionXLPipeline' object has no attribute 'decode_first_stage'?
 
 *This issue is related to the Image Previews feature.*
 
@@ -103,14 +107,14 @@ Then, re-launch SD.Next.
 Ensure the preview method is not set to Full VAE.
 If the error persists, disable previews.
 
-### What does this error mean: `module 'diffusers' has no attribute 'StableDiffusionXLPipeline'?
+## What does this error mean: `module 'diffusers' has no attribute 'StableDiffusionXLPipeline'`?
 
 *This happens when an extension has downgraded the required diffusers package.*
 
 **Solution:**
 Disable all user-installed extensions and re-launch SD.Next.
 
-### Why do I see errors with xyz_grid.py or 'Options' object has no attribute 'uni_pc_order'?
+## Why do I see errors with xyz_grid.py or 'Options' object has no attribute 'uni_pc_order'?
 
 *These errors occur because some legacy variables are not initialized when using specific --backend arguments.*
 

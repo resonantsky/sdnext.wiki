@@ -1,77 +1,70 @@
 # Models Tab
 
-[Current](#current) | [Convert](#convert) | [Merge](#merge) | [Validate](#validate) | [Huggingface](#huggingface) | [CivitAI](#civitai) | [Update](#update) | [Extract LoRa](#extract-lora)
+[Current](#current) | [Convert](#convert) | [Merge](#merge) | [Validate](#validate) | [Hugging Face](#hugging-face) | [CivitAI](#civitai) | [Update](#update) | [Extract LoRA](#extract-lora)
 
 ## Current
 
-### Analyze current model
+### Analyze Current Model
 
-Analyze the current model to understand its characteristics, training data, and details at a deeper technical level.
+Analyze the active model's characteristics, training data, and technical details.
 
 ## Convert
 
-### Convert current model
+### Convert Current Model
 
-Convert the current model to make it have a different name, a different precision, a different format, make it pruned or non pruned and etc.
+Convert the active model's name, precision, format, pruning state, and other properties.
 
 ## Merge
 
-### Simple merge
+### Simple Merge
 
-Simple merge allows you to merge 2 models with each other in a non advanced way, so there are basic options are available.  
+Merge two models with basic options.
 
-**Alpha Ratio**: The alpha ratio standard value is 0.5 that means the merged model will be 50% primary model and 50% secondary model. 0.2 would be 80% primary and 20% secondary model.  
-
-**Overwrite model**: If you check this the merged model will overwrite the primary model.  
-
-**Save Metadata**: Saves the metadata of both the primary and secondary model into merged one.  
-
-**Weights clip**: Forces merged weights to be no heavier than the original model, preventing burn in and overly saturated models.  
-
-**ReBasin**: Performs multiple merges with permutations in order to keep more features from both models.  
-
-**Model precision**: lets you choose what precision you want the merged model to have.  
-
-**Merge device**: Which device to use for the merge.  
-
-**Replace VAE**: Allows you to replace the VAE of the merged model with your preferred VAE.
+- **Alpha Ratio**: Blend ratio (default 0.5 = 50% primary, 50% secondary; 0.2 = 80% primary, 20% secondary)
+- **Overwrite model**: Replace the primary model with the merged result
+- **Save Metadata**: Include metadata from both source models
+- **Weights Clip**: Limit merged weights to prevent saturation and artifacts
+- **ReBasin**: Use multiple merge permutations to retain more features from both models
+- **Model Precision**: Set the output precision (e.g., FP32, FP16)
+- **Merge Device**: Choose which device to use (CPU, GPU, etc.)
+- **Replace VAE**: Optionally use a different VAE in the merged model
 
 ### Preset Block Merge
 
-Similar to the simple merge tab, only here you can check the SDXL checkbox if your models are SDXL models and no need to change the alpha ratio by yourself, instead you can select one of the many presets available.
+Merge models using presets. Check the SDXL option for SDXL models and choose from preset alpha ratios instead of setting them manually.
 
 ## Validate
 
-### List model details
+### List Model Details
 
-Lists all the details(not as much as in current) of all the checkpoint models.
+Display details of all checkpoint models.
 
-### Calculate hash for all models
+### Calculate Hash for All Models
 
-Calculates a hash for each checkpoint model. The hash makes it easier to identify the model used, even if it has been renamed.
+Generate a hash for each checkpoint model to identify models by content, independent of filename.
 
-## Huggingface
+## Hugging-Face
 
-Search models on Huggingface and download them into SD.NEXT with this sub tab.
+Search and download models from Hugging Face directly into SD.Next.
 
 ## CivitAI
 
-### Fetch information
+### Fetch Information
 
-Fetches preview and metadata information for all models with missing information. Models with existing previews and information are not updated.
+Download preview images and metadata for models missing them. Models with existing data are skipped.
 
-### Search for models
+### Search for Models
 
-Allows you to search for models on CivitAI. Just select the type of model you want, a keyword and optionally some tags. After that click on search and you results will show below.
+Find models on CivitAI by type, keyword, and optional tags.
 
-### Download model
+### Download Model
 
-To download a model you need to click on the desired model in searched models then the model version and lastly the variant.
+Select a model from search results, then choose the version and variant to download.
 
 ## Update
 
-Checks for updates for all checkpoint models.
+Check for updates to all checkpoint models.
 
-## Extract LoRa
+## Extract LoRA
 
-Allows you to tweak a lora to the preferred strength.
+Adjust LoRA strength to a preferred value.

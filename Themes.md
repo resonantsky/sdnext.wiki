@@ -1,34 +1,29 @@
 # Themes
 
-SD.Next supports two native theme engines plus option to disable it completely to use external themes:
+SD.Next supports two native theme engines and an option to disable theming entirely for external themes.
 
 ## Set Themes
 
-**Set theme via UI**: *settings -> user interface*
+**Via UI**: Go to *Settings > User Interface*
 
-- theme type: **modern**, **standard**, **none**  
-  *note*: **none** disables native theme engine and is used  
-  for *gradio* built-in themes, *huggingface* 3rd party themes and custom *extension* based themes  
-- theme name  
-- theme mode  
-  to force light/dark or leave it as os-default (auto)  
+- **Theme type**: `modern`, `standard`, or `none`  
+  *Note*: `none` disables native theming for Gradio, Hugging Face, and custom extension themes
+- **Theme name**: Select the specific theme
+- **Theme mode**: Force light/dark or use OS default (auto)  
 
-**Set theme via CLI**: `--theme theme-type/theme-name`  
+**Via CLI**: Use `--theme type/name`
 
-- theme `default` defaults to **modern/default**
-- optional theme types: **standard**, **modern**, **gradio**, **huggingface**  
-  if theme type is not specified, it will default to **standard**  
-- if theme name is not specified, it will default to:  
-  - **default** for modern
-  - **black-teal** for standard
-  - **gradio/default** for gradio
-  - **huggingface/none** for huggingface
-- theme param can additionally be used to enable to specific theme extension:
-  - **lobe**
-  - **cozy-next**
+- Default theme: `modern/default`
+- Available types: `standard`, `modern`, `gradio`, `huggingface`
+- If type is omitted, defaults to `standard`
+- If name is omitted, defaults to:
+  - `default` for modern
+  - `black-teal` for standard
+  - `gradio/default` for gradio
+  - `huggingface/none` for huggingface
+- Extensions can also provide themes: `lobe`, `cozy-next`
 
-Selected theme type and name will be shown in the log on startup  
-example:
+The selected theme appears in startup logs. For example:
 
     11:41:37-649897 DEBUG    UI themes available: type=Standard themes=12
     11:41:37-650510 INFO     UI theme: type=Standard name="black-teal" style=Auto
@@ -40,9 +35,9 @@ or:
     11:42:42-947313 INFO     UI theme: type=Modern name="sdxl_alpha" style=Auto
     11:42:42-948546 DEBUG    UI theme: css="extensions-builtin/sdnext-modernui/themes/sdxl_alpha.css" base="base.css" user="None"
 
-### Switching themes
+### Switching Themes
 
-Once you set theme type, themes of type **standard** and **modern** can be switched on the fly without restarts  
+After setting a theme type, `standard` and `modern` themes can be switched live without restarts.  
 
 ## Creating Custom Themes
 
@@ -52,13 +47,13 @@ See [User Themes](Theme-User) for details on creating custom themes
 
 ### Standard Themes
 
-SD.Next comes with number of built-in themes:
+SD.Next includes built-in themes:
 
-- Black teal, Light teal, Simple dark, Simple light, Black orange
+- Black Teal, Light Teal, Simple Dark, Simple Light, Black Orange
 
-Following community created themes are included in SD.Next:
+Community-created themes:
 
-- Invoked, Amethisyt nightfall, Emerald paradise, Midnight barbie, Orchid dreams, Timeless beige
+- Invoked, Amethyst Nightfall, Emerald Paradise, Midnight Barbie, Orchid Dreams, Timeless Beige
 
 Example screenshots can be found at: [Standard Themes](https://github.com/vladmandic/sdnext/issues/4173)
 
@@ -69,21 +64,16 @@ Example screenshots can be found at: [Standard Themes](https://github.com/vladma
 
 ### Gradio Themes
 
-List of built-in Gradio themes:
+Built-in Gradio themes:
 
-- Gradio default, Gradio base, Gradio soft, Gradio glass, Gradio monochrome
+- Gradio Default, Gradio Base, Gradio Soft, Gradio Glass, Gradio Monochrome
 
-Use of Gradio themes disables built-in theme engine and uses Gradio theme engine instead  
-Gradio themes are not optimized for SDNext and will likely cause some UI components to look out of place  
+Gradio themes disable the native theme engine. Note that these themes are not optimized for SD.Next and may cause UI components to appear misaligned.  
 
-### Huggingface Themes
+### Hugging Face Themes
 
-When you refresh list of themes using System -> Settings -> User Interface -> Themes -> Refresh  
-SD.Next will download list of 3rd party Gradio themes hosted on Huggingface  
-
-Note that formatting of UI components in that case depends on theme itself and is outside of SD.Next control  
+Click *System > Settings > User Interface > Themes > Refresh* to download third-party Gradio themes from Hugging Face. Component formatting depends on each theme and is not controlled by SD.Next.  
 
 ### Extensions
 
-SDNext also supports custom themes via extensions  
-Currently listed are **cozy-next** and **lobe** themes, however those themes are not updated for recent SDNext releases - please contact extension authors for updates  
+SD.Next supports custom themes via extensions. Available options include `cozy-next` and `lobe`, though these may not be updated for recent releases—contact the authors for updates.  

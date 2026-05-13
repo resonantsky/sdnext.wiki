@@ -1,6 +1,7 @@
 # Offload
 
-Offload is a method of moving model or parts of the model between the GPU memory (VRAM) and system memory (RAM) in order to reduce the memory footprint of the model and allow it to run on GPUs with lower VRAM.
+Offload moves a model, or model parts, between GPU memory (VRAM) and system memory (RAM).
+This reduces VRAM usage and helps run larger models on lower-VRAM GPUs.
 
 ## Offload Mode
 
@@ -11,13 +12,13 @@ Offload is a method of moving model or parts of the model between the GPU memory
 
 Balanced offload works differently than all other offloading methods as it performs offloading only when the VRAM usage exceeds the user-specified threshold.
 
-- Recommended for compatible high VRAM GPUs  
-- Faster but requires compatible platform and sufficient VRAM  
-- Balanced offload moves parts of the model depending on the user-specified threshold allowing to control how much VRAM is to be used  
-- High threshold will set the maximum memory usage allowed for the model weights of a single model component  
-- Low threshold will decide when to offload unused models back to RAM  
-   If the VRAM usage is higher than the low threshold, it will offload, otherwise it will do nothing  
-- Configure threshold in *Settings -> Models & Loading -> Balanced offload GPU high / low watermark*
+- Recommended for compatible high-VRAM GPUs.
+- Faster than other offload modes, but requires platform compatibility and enough VRAM.
+- Moves model parts based on user-defined thresholds, so you can control VRAM usage.
+- The high threshold sets the maximum memory usage allowed for weights of a single model component.
+- The low threshold controls when unused model parts are offloaded back to RAM.
+  If VRAM usage is above the low threshold, offloading runs. Otherwise, it does nothing.
+- Configure thresholds in *Settings -> Models & Loading -> Balanced offload GPU high / low watermark*.
 
 Balanced offloading default behavior is based on detected GPU memory:
 - **default**: offload=balanced gpu-min=0.2 gpu-max=0.6 gc-threshold=0.7  
@@ -30,24 +31,24 @@ Balanced offloading default behavior is based on detected GPU memory:
 
 ### Sequential
 
-Works on layer-by-layer basis of each model component that is marked as offload-compatible  
+Works layer by layer for each model component marked as offload-compatible.
 
-- Recommended for low VRAM GPUs
-- Much slower but allows to run large models such as FLUX even on GPUs with 2-4GB VRAM  
+- Recommended for low-VRAM GPUs.
+- Much slower, but can run large models such as FLUX on GPUs with 2-4GB VRAM.
 
 > [!WARNING]
 > Not compatible with Quanto `qint` or BitsAndBytes `nf4` quantization  
 >
 > [!NOTE]
-> Use of `--lowvram` automatically triggers use of sequenential offload
+> Using `--lowvram` automatically enables sequential offload.
 
-## Model
+### Model
 
-Works on model component level by offloading components that are marked as offload-compatible  
-For example, VAE, text-encoder, etc.
+Works at the model-component level by offloading components marked as offload-compatible.
+Examples include VAE and text encoder.
 
-- Recommended for medium when balanced offload is not compatible  
-- Higher compatibility than either balanced and sequential, but lesser savings  
+- Recommended for medium VRAM when balanced offload is not compatible.
+- More compatible than balanced or sequential, but with lower memory savings.
 
 Limitations: N/A
 
@@ -55,12 +56,12 @@ Limitations: N/A
 
 - Tested using SDXL with 2 large LoRA models  
 - Sequential offload is default for GPUs with 4GB or less
-- Balanced offload is default for GPUs with more than 4GB  
-  Balanced offload is slower than no offload, but allows using large models such as SD35 and FLUX.1 out-of-the-box
+- Balanced offload is default for GPUs with more than 4GB.
+  Balanced offload is slower than no offload, but it enables large models such as SD35 and FLUX.1 out of the box.
 - Balanced offload set to default values  
 - LoRA overhead is measured in sec for first and subsequent iterations  
-- LoRA mode=backup can use up to 2x system memory  
-  Using backup can be prohibitive on large models such as SD35 or FLUX.1
+- LoRA mode=backup can use up to 2x system memory.
+  On large models such as SD35 or FLUX.1, this can be prohibitive.
 
 | Offload mode | LoRA type | LoRA mode | LoRA overhead | End-to-end it/s | Note                 |
 | ------------ | --------- | --------- | ------------- | --------------- | -------------------- |

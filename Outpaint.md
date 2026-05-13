@@ -1,27 +1,30 @@
 # Outpainting
 
-Following guide is based on **Control tab** functionality  
+This guide is based on **Control tab** functionality.
 
 > [!NOTE]
 > Screenshots are using Standard UI, but functionality using Modern UI is the same  
 
-## How does it work?
+## How it works
 
-Outpaint is combination of expand image + use original image as mask area + trigger inpaint  
-Result is that newly expanded area is now *outpainted* while original image remains unchanged  
+Outpaint combines three steps:
+
+- expand the image canvas,
+- use the original image as protected mask area,
+- run inpaint on newly added regions.
+
+The expanded area is outpainted while the original image area is preserved.
 
 ## Select what to outpaint
 
-There are several ways to use outpainting:  
+There are several ways to use outpainting:
 
-- If you know exactly by how much you want to outpaint,  
-  Easiest is to simply specify outpaint size using [resizing method](#resize-outpaint)  
-- If you want to experiment interactively,  
-  You can zoom in/out and/or move input image using [interactive method](#interactive-outpaint)  
-  *Note*: this method is very powerful, but can be finicky due to Gradio image control usability limitations  
+- If you know target size, use the [resizing method](#resize-outpaint).
+- If you want to experiment interactively, use the [interactive method](#interactive-outpaint) to zoom and reposition input.
+  *Note*: interactive editing can be finicky due to current Gradio image-control limits.
 
 > [!NOTE]  
-> Settings noted at the bottom apply to both methods  
+> Settings at the bottom apply to both methods.
 
 ### Resize Outpaint
 
@@ -33,27 +36,22 @@ There are several ways to use outpainting:
 - In **Size settings**  
   Select **Before** -> **Mode** -> **Outpaint**  
   Select desired size  
-  *Note*: Size can be either fixed resolution or scale-by  
+  *Note*: Size can be fixed resolution or scale-by.
 
 > [!NOTE]
-> Resize outpaint mode is different than normal resize since it does not resize input image directly  
-> Instead it creates new image and places original image in the center of newly created larger image with remaining areas marked for outpainting  
+> Resize outpaint mode is different from normal resize. It does not resize input directly.
+> It creates a larger image, places original image in the center, and marks remaining area for outpainting.
 
 #### Image vs Inpaint Method
 
-With **resize outpaint**, you again have two options:
+With **resize outpaint**, there are two options:
 
-- By uploading input image to **Select** tab  
-  You will be using *Image-to-Image* outpaint mode  
-  Which will perform seamless integration of outpainted area,  
-  but will also allow modifications input content as well  
-  *Note*: when using this mode, you must use prompt that includes description of the original image  
-  to allow it to be blended and avoid replacing it completely  
-- By uploading input image to **Outpaint** tab  
-  You will be using *Inpaint-with-Mask* outpaint mode  
-  Which will maintain input image,  
-  but will make it more difficult to blend outpainted area  
-  *Note*: when using this mode, experiment with mask blur/errode/dilate values  
+- Upload input image to **Select** tab:
+  Uses *Image-to-Image* outpaint mode. It blends new area more seamlessly, but can also alter original image content.
+  *Note*: include original image description in prompt to improve blending and reduce replacement risk.
+- Upload input image to **Outpaint** tab:
+  Uses *Inpaint-with-Mask* outpaint mode. It preserves original image better, but blending outpainted areas can be harder.
+  *Note*: experiment with mask blur/erode/dilate values.
 
 **Example**:  
 ![Image](https://github.com/user-attachments/assets/cc211750-aa18-4619-b1fe-f12c59503c1d)  
@@ -62,7 +60,7 @@ With **resize outpaint**, you again have two options:
 
 - Select **Control** tab  
 - In **Input panel**, select **Outpaint tab**  
-  Interactive outpaint is only available when using outpaint tab  
+  Interactive outpaint is available only in Outpaint tab.
 - Upload image  
   ![Image](https://github.com/user-attachments/assets/56705c1c-4ca9-4057-b934-239526f0ae81)  
   *Note*: Status bar will display image details:  
@@ -81,13 +79,13 @@ With **resize outpaint**, you again have two options:
   > Control input | Image | Size 929x929 | Mode RGB  
 >
 > [!NOTE]
-> Instead of uploading image to outpaint tab,  
-> you can use *send to* feature to transfer generated image from Text/Image/Control tabs  
+> Instead of uploading image to Outpaint tab,
+> you can use *send to* to transfer generated image from Text/Image/Control tabs.
 >
 > [!TIP]
-> Note that after confirming expand/zoom/reposition with the mouse click  
-> image may look the same so pay attention to the status bar!  
-> *This is the limitation of current Gradio and we're looking at possible replacements for native canvas*  
+> After confirming expand/zoom/reposition, image may look unchanged.
+> Check status bar dimensions to verify updates.
+> *This is a limitation of current Gradio. We are evaluating native canvas replacements.*
 
 **Example**  
 ![Image](https://github.com/user-attachments/assets/255807b4-da58-4ebd-b42f-9edd81b622c4)
@@ -98,18 +96,18 @@ With **resize outpaint**, you again have two options:
 
 In **Input settings**  
 set denoising strength to a high value (at least 0.55 or higher)  
-so outpaint can freely create new content  
+so outpaint can create new content more freely.
 
 ![Image](https://github.com/user-attachments/assets/e589af63-9a3f-46ae-9d23-b2bcbaa0c579)
 
 > [!WARNING]
-> using low denoising strength will result in expanded image, but not actually outpainted  
+> Using low denoising strength expands the image but often does not outpaint new content.
 > ![Image](https://github.com/user-attachments/assets/5b196d1b-4499-4050-b36e-cb038e83635d)  
 
 ### Mask
 
 In **Mask settings**  
-you can control amount of edge blur/erode/dilate between original image and outpained section  
+you can control blur/erode/dilate edge overlap between original image and outpainted section.
 
 > [!TIP]
 > Start with 0 for blur/erode/dilate and increase as needed  

@@ -1,84 +1,76 @@
 # StableDiffusion Training Methods
 
-## fine-tuning
+## Fine-tuning
 
-- retrains parts of the hypernetwork with new data thus modifying original weights  
-  requires large and precisely labelled dataset
-- size is same as original model size, ~2-7gb
-- verdict: prohibitive due to large dataset and effort required
+- Retrains hypernetwork layers with new data, modifying original weights
+- Requires large, precisely labeled datasets
+- Model size: ~2–7 GB (same as original)
+- **Status**: Not practical; prohibitive dataset and effort requirements
 
-## model merge
+## Model Merge
 
-- combines weights from multiple models according to specified rules
-- verdict: highly desired to create pre-set models for specific use-case
+- Combines weights from multiple models using specified algorithms
+- **Status**: Highly desired for creating use-case-specific model variants
 
-## textual inversion
+## Textual Inversion
 
-- assign vector to a new concept with originally one vector per embedding, hacks to enable multi-vector embeddings  
-  works by expanding vocabulary of a model, but majority of learned content is actually assembled from existing concepts  
-  can be considered as a formula on which already learned weights should be combined to achieve learned concept  
-- size 768/1024b per vector
-- verdict: best currently viable short-term training solution
+- Assigns vectors to new concepts by expanding the model's vocabulary
+- Learned content is assembled from existing concept combinations rather than new features
+- Can be viewed as a formula for combining existing weights to represent new concepts
+- Model size: 768–1024 bytes per vector
+- **Status**: Best current short-term training solution
 
-## aesthetic gradient
+## Aesthetic Gradient
 
-- uses low-precision trained embeddings to steer clip using classifier guidance  
-  training is very cheap, but classifier guidance sloes down image generation  
-  result is basic transfer of style from learned image to generated image  
-- size is same as embedding
-- origin: independent work
-- verdict: inconsistent results with minimal value
+- Uses low-precision embeddings to steer CLIP via classifier guidance
+- Training is cheap, but classifier guidance slows generation
+- Results in basic style transfer from learned images to generated output
+- Model size: Same as embedding
+- **Status**: Inconsistent results; limited practical value
 
-## custom diffusion
+## Custom Diffusion
 
-- fine-tuning specific model matrices with textual inversion  
-  similar speed and memory requirements to embedding training and supposedly gives better results in less steps
-- size ~50mb
-- origin: cmu
-- verdict: possibly promising, requires further investigation, surprisingly low chatter on this topic
+- Fine-tunes specific model matrices using textual inversion techniques
+- Similar memory and speed to embedding training; reportedly better results in fewer steps
+- Model size: ~50 MB
+- **Status**: Promising but requires further investigation; limited community discussion
 
-## hypernetwork
+## Hypernetwork
 
-- similar to model fine-tuning, but adds small a small neural network that on-the-fly modifies weights of the last two layers of the main model  
-  works like adaptive head that steers model in a learned direction so primary use-case is style transfer, not concept transfer
-- size is limited to learned layers, ~100-200mb
-- origin: leaked from novel.ai
-- verdict: lower priority as concept transfer is more important than style transfer
+- Similar to fine-tuning but adds a small neural network that dynamically modifies weights in the model's final layers
+- Acts as an adaptive layer for style steering rather than concept transfer
+- Model size: ~100–200 MB (limited to learned layers)
+- **Status**: Lower priority; concept transfer is more useful than style transfer
 
-## null-text inversion
+## Null-Text Inversion
 
-- similar concept to textual inversion, but trains unconditional embedding that is used for classifier free guidance instead of text embedding  
-  resulting embedding is apparently more detailed than standard textual embedding
-- size is larger but comparable to textual inversion
-- origin: google
-- verdict: possibly promising, requires further investigation, but no working prototype as of yet
+- Similar to textual inversion but trains an unconditional embedding for classifier-free guidance
+- Reportedly more detailed than standard text embeddings
+- Model size: Larger than textual inversion but comparable
+- **Status**: Promising but requires further investigation; no working prototype yet
 
-## clip inversion
+## CLIP Inversion
 
-- similar concept to textual inversion, but uses clip embedding instead of text embedding  
-- size is same as textual inversion
-- origin: google
-- verdict: prohibitive due to requirement of specially fine-tuned model as a starting point
+- Similar to textual inversion but uses CLIP embeddings instead of text embeddings
+- Model size: Same as textual inversion
+- **Status**: Prohibitive; requires a specially fine-tuned model as the starting point
 
-## dream artist
+## Dream Artist
 
-- variation on ti training where both positive and negative embeddings are created
-- size is same as textual inversion
-- origin: independent work
-- verdict: skip for now as solution does not appear to be sufficiently maintained
+- Variation of textual inversion training that creates both positive and negative embeddings
+- Model size: Same as textual inversion
+- **Status**: Skip for now; maintenance appears insufficient
 
-## dreambooth
+## DreamBooth
 
-- similar to model fine-tuning except it adds information on top of model instead of forgetting/overwriting existing concepts  
-- size is equal to original model size, ~2-7gb
-- origin: google, but heavily modified by independent work
-- verdict: prohibitive due to resulting size and requirement to load full model on-demand
+- Similar to fine-tuning but adds information on top of the model without overwriting existing concepts
+- Model size: ~2–7 GB (same as original model)
+- **Status**: Prohibitive; requires loading full model and generates large output
 
-## lora
+## LoRA
 
-- "low-rank adaptation of large language models"  
-  injects trainable layers to steer cross attention layers  
-  very flexible, but memory intensive so limited training opportunities on normal gpu  
-  multiple incompatible implementations: should choose which implementation to use  
-- size varies from ~5mb to full-model size, average ~150-300mb
-- origin: microsoft
+"Low-Rank Adaptation of Large Language Models" — injects trainable layers into cross-attention layers.
+
+- Highly flexible but memory-intensive; limits training on typical GPUs
+- Multiple incompatible implementations; choose one carefully
+- Model size: ~5 MB to full model size; typical: ~150–300 MB

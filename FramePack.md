@@ -1,16 +1,16 @@
 # FramePack
 
-Implementation of **Lllyasviel** [FramePack](https://lllyasviel.github.io/frame_pack_gitpage/) for **Tencent** [HunyuanVideo](https://huggingface.co/tencent/HunyuanVideo) I2V  
-With some major differences and improvements:
+Implementation of **Lllyasviel** [FramePack](https://lllyasviel.github.io/frame_pack_gitpage/) for **Tencent** [HunyuanVideo](https://huggingface.co/tencent/HunyuanVideo) I2V,  
+with major differences and improvements:
 - [T2V, I2V & FLF2V](#modes) modes support  
 - [Bi-directional and Forward-only](#variants) *(F1)* model variants  
-- [Resolution and frame-rate scaling](#resolution-scaling): output resolution in any aspect ration and/or resolution  
+- [Resolution and frame-rate scaling](#resolution-scaling): output resolution in any supported aspect ratio and target resolution  
 - [Prompt enhancer](#prompt-enhancer): use LLM to enhance your short prompts  
 - [Complex actions](#complex-actions): modify prompt each section of the video  
 - [Video encode](#video-encode): multiple video codecs, raw export, frame export, frame interpolation  
 - [LoRA](#lora): support for LoRA models  
 - [Offloading and quantization](#offloading-and-quantization): support for offloading and quantization  
-- [API](#api): support for use via HTTPRest API calls  
+- [API](#api): support for use via HTTP REST API calls  
 - [Custom model](#custom-model): support for custom model loading  
 
 > Screenshot:
@@ -51,7 +51,7 @@ Supports 3 modes of operation:
 
 ## Variants
 
-Both FramePack variants are based on HunyuanVideo model, but with different approach to video generation:  
+Both FramePack variants are based on the HunyuanVideo model, but use different generation approaches:  
 - **Bi-directional** model: *default*  
   Runs generation in reverse order and assembles video  
 - **Forward-only** model: *F1*  
@@ -59,28 +59,28 @@ Both FramePack variants are based on HunyuanVideo model, but with different appr
 
 ## Resolution Scaling
 
-Video model is trained on 640p resolution, but can be used to generate video at different resolutions  
-However, the resolution must be within exact supported aspect rations  
-Given any input image, the model will first find the closest aspect ratio and then scale it to the desired resolution  
-As a result, the output resolution will be the closest supported aspect ratio to the desired resolution  
+The video model is trained at 640p, but can generate at other resolutions.  
+Resolution must still match a supported aspect ratio.  
+Given any input image, the model first finds the closest supported aspect ratio, then scales to the target resolution.  
+As a result, output resolution is the closest supported ratio to your requested size.  
 
 > [!NOTE]
 > Resolution is directly proportional to VRAM usage, so if you have low VRAM, use lower resolution  
 
-Frame rate can be set to any value and is used to calculate the number of frames to be generated as well as the playback speed of the encoded video  
+Frame rate can be set to any value. It controls both generated frame count and encoded playback speed.  
 
 ## Prompt Enhancer
 
-Uses VLM to enhance your short prompts, for example you can enter just `dancing` or `jumping` as a prompt and it will be expanded to a longer prompt  
-VLM first analyzes the input image (if provided) and then generates a longer prompt based on the short prompt to incorporate both the input image and the short prompt  
+Uses VLM to expand short prompts. For example, `dancing` or `jumping` can be expanded into a detailed prompt.  
+VLM first analyzes the input image (if provided), then generates a longer prompt that combines image context and your short prompt.  
 
 ## Complex Actions
 
-When changing **duration** or **FPS** parameters, model will print number of sections that will be generated  
+When changing **duration** or **FPS**, the model prints how many sections will be generated.  
 Each video section can have its own prompt suffix, which can be used to change the prompt over time  
 Prompt suffix is a string that will be added to the end of the prompt  
-Each line of **section prompts** will be used as a separate prompt suffix  
-For example, if you have 3 sections and 3 lines in the prompt suffix, each section will use a different line of the prompt suffix  
+Each line in **section prompts** is used as a separate prompt suffix.  
+For example, with 3 sections and 3 lines, each section uses one different line.  
 
 *Example*:  
 - main prompt: *astronaut on the moon*  
@@ -88,57 +88,57 @@ For example, if you have 3 sections and 3 lines in the prompt suffix, each secti
   - line-1: *walking*  
   - line-2: *jumping*  
 
-Note that number of lines in sections prompts does not have to match the number of sections  
-If there are less lines than sections, sections will be interpolated to strech duration of the entire video  
-For example, video with 4 sections and 2 lines in the section prompts will result in first line being used for the first 2 sections and second line being used for the last 2 sections  
+The number of lines in section prompts does not need to match the number of sections.  
+If there are fewer lines than sections, prompts are interpolated to stretch across the full video duration.  
+For example, with 4 sections and 2 lines, the first line is used for sections 1-2 and the second line for sections 3-4.  
 
-Use of section prompts is optional, but can be used to create more complex videos  
-Section prompts are compatible with [Prompt Enhancer](#prompt-enhancer) and in that case, each combine prompt (base prompt plus per-section prompt) will be enhanced separately  
+Section prompts are optional, but useful for more complex videos.  
+They are compatible with [Prompt Enhancer](#prompt-enhancer). In that mode, each combined prompt (base prompt plus section suffix) is enhanced separately.  
 
 ## Video Encode
 
-Video location is set in *settings -> image paths -> video*  
+Video output location is set in *Settings -> Image paths -> Video*.  
 
-Video is encoded using selected codec and codec options  
-Default codec is `libx264`, to see codecs available on your system, use refresh  
-By default, model will not create image files, but can be enabled in video settings  
+Video is encoded with the selected codec and codec options.  
+The default codec is `libx264`. To see codecs available on your system, use refresh.  
+By default, the model does not save image files, but this can be enabled in video settings.  
 
 > [!TIP]
 > Hardware-accelerated codecs (e.g. `hevc_nvenc`) will be at the top of the list  
 > Use hardware-accelerated codecs whenever possible  
 >
 > [!WARNING]
-> Video encoding can be very memory intensive depending on codec and number of frames  
+> Video encoding can be memory-intensive depending on codec and frame count.  
 
 ### Advanced Video Options
 
-Any specified video options will be sent to `ffmpeg` as-is  
-For example, default `crf:16` specifies the quality of the video vs compression rate, lower is better  
+Any specified video options are passed to `ffmpeg` as-is.  
+For example, default `crf:16` controls quality versus compression; lower values mean higher quality.  
 For details, see <https://trac.ffmpeg.org/wiki#Encoding>  
 
 ### Interpolation
 
-Video can optionally have additional interpolated frames added using [RIFE](https://arxiv.org/abs/2011.06294) interpolation method  
-For example, if you render 10sec 30fps video with 0 interpolated frames, its 300 frames that need to be generated  
-But if you set 3 interpolated frames, video fps and duration do not change, but only 100 frames need to be generated and additional 200 interpolated frames are added in-between generated frames  
+Video can optionally add interpolated frames using [RIFE](https://arxiv.org/abs/2011.06294).  
+For example, a 10-second 30 fps video with 0 interpolation requires 300 generated frames.  
+If you set 3 interpolated frames, fps and duration stay the same, but only 100 frames are generated and 200 interpolated frames are inserted between them.  
 
 ### CLI Video Encode
 
 Video encoding can be skipped by setting codec to `none`  
-In which case, you may want to save raw video frames as `safetensors` file and use command line utility to encode video later  
+In that case, you may want to save raw frames as a `safetensors` file and use a command-line utility to encode video later.  
 
 > `python encode-video.py`
 
-Allows to:  
-- Export frames from `safetensors` file as individual images  
-  Those can be used for further processing or to manually create video using `ffmpeg` from-image-sequence  
-- Encode frames from `safetensors` file into video using `cv2`  
-- Encode frames from `safetensors` file into video using `torchvision/ffmpeg`  
+Allows you to:  
+- Export frames from a `safetensors` file as individual images.  
+  These can be used for further processing or to manually create a video from an image sequence with `ffmpeg`.  
+- Encode frames from a `safetensors` file into video using `cv2`.  
+- Encode frames from a `safetensors` file into video using `torchvision/ffmpeg`.  
 
 ### LoRA
 
-Limited support for any HunyuanVideo LoRAs  
-Effects will be limited unless LoRA is trained on FramePack itself  
+Limited support for HunyuanVideo LoRAs.  
+Effects are limited unless the LoRA is trained on FramePack itself.  
 Uses standard syntax: `<lora:filename:weight>`  
 
 > [!NOTE]
@@ -146,30 +146,30 @@ Uses standard syntax: `<lora:filename:weight>`
 
 ## Offloading and Quantization
 
-Implementation replaces **lllyasviel offloading** with SD.Next **Balanced offloading**  
-Balanced offload will use more resources, but unless you have a low-end GPU, it should also be much faster especially when used together with quantization  
+Implementation replaces **lllyasviel offloading** with SD.Next **Balanced offloading**.  
+Balanced offload uses more resources, but on most GPUs it is significantly faster, especially with quantization.  
 
-Add support for **LLM** and **DiT/Video** modules on-the-fly quantization **quantization**  
-Only available when using native offloading, configure as usual in *settings -> quantization*  
+Adds on-the-fly quantization support for **LLM** and **DiT/Video** modules.  
+Available only with native offloading; configure it in *Settings -> Quantization*.  
 
 > [!TIP]  
-> Its recommended to enable quantization for `Model`, `TE`, `LLM` modules  
+> It is recommended to enable quantization for `Model`, `TE`, and `LLM` modules.  
 
-See docs for for more details on [offloading](https://vladmandic.github.io/sdnext-docs/Offload/) and [quantization](https://vladmandic.github.io/sdnext-docs/Quantization/)  
+See docs for more details on [offloading](https://vladmandic.github.io/sdnext-docs/Offload/) and [quantization](https://vladmandic.github.io/sdnext-docs/Quantization/).  
 
 ### API
 
-Extension supports API calls: `/sdapi/v1/framepack`  
-Only required params are base64-encoded init-image and prompt, all other parameters are optional  
-Once video has been generated, you can download it using `/file={path-to-file}` endpoint  
+Extension supports API calls at `/sdapi/v1/framepack`.  
+The only required parameters are base64-encoded init image and prompt; all others are optional.  
+After video generation, download it using endpoint `/file={path-to-file}`.  
 For example, see `create-video.py`  
 
 > `python create-video.py --help`
 
 ### Custom Model
 
-You can get current receipe to see which modules would be loaded and change them if desired  
-For example, changing original **llama** to different one can be done with:  
+You can get the current recipe to see which modules are loaded and adjust them if needed.  
+For example, changing the original **llama** to a different one can be done with:  
 
 ```log
 text_encoder: Kijai/llava-llama-3-8b-text-encoder-tokenizer/

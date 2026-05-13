@@ -2,55 +2,52 @@
 
 ## Downloading SD-XL
 
-You can simply download these two files from Huggingface and place them into your normal checkpoint directory, though we recommend a subfolder.
+Download these two files from Hugging Face and place them in your checkpoint directory (a subfolder is recommended).
 
 * [SD-XL Base](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/sd_xl_base_1.0.safetensors)
 * [SD-XL Refiner](https://huggingface.co/stabilityai/stable-diffusion-xl-refiner-1.0/blob/main/sd_xl_refiner_1.0.safetensors)
 
 ## Setup for SD-XL
 
-To facilitate easy use of SD-XL and swapping between refiners, backends, and pipelines, we recommend selecting the  
-following items in your Settings Tab, on the User Interface page:
+To make SD-XL and refiner/backend/pipeline switching easier, select the following items in Settings -> User Interface:
 
 ![image](https://github.com/vladmandic/sdnext/assets/108482020/59688e46-7056-42b6-a8bd-3a53008c9663)
 
-Once you select them, hit Apply settings, and then Restart server.
-When the server returns to being active and your browser page reloads, the Quicksettings  
-at the top of your screen should look like this (assuming you were using SDXL):
+After selecting them, click Apply settings, then Restart server.
+When the server is active again and the page reloads, the Quicksettings bar should look like this (assuming SDXL is selected):
 
 ![image](https://github.com/vladmandic/sdnext/assets/108482020/82b78692-47e8-4604-bf66-df0d90409d65)
 
 ## VRAM Optimization
 
-There are now 3 methods of memory optimization with the Diffusers backend, and consequently SDXL: Model Shuffle, Medvram, and Lowvram.  
-Choose one based on your GPU, VRAM, and how large you want your batches to be.
+There are 3 memory optimization methods for the Diffusers backend (and SDXL): Model Shuffle, Medvram, and Lowvram.  
+Choose one based on your GPU, VRAM, and target batch size.
 
-**Note: `VAE Tiling` can be enabled to save additional VRAM if necessary, but it is recommended to use `VAE Slicing` if you do not have  
-abundant VRAM.**  
+**Note: `VAE Tiling` can save additional VRAM, but `VAE Slicing` is generally recommended when VRAM is limited.**  
 **`Enable attention slicing`** should generally not be used, as the performance impact is significant.
 
 ### Option 1: Model Shuffle
 
-"Model Shuffle" is a memory optimization feature that dynamically moves different parts of the model between the GPU and CPU to  
-efficiently utilize VRAM. This is enabled when the following 3 options are Enabled in the Diffusers settings page:
+"Model Shuffle" dynamically moves model parts between GPU and CPU to use VRAM more efficiently.  
+Enable it by turning on these 3 options in Diffusers settings:
 
 * Move the base model to CPU when using the refiner.
 * Move the refiner model to CPU when not in use.
 * Move the UNet to CPU during VAE decoding.
 
-To use `Model Shuffling` do not have `--medvram` or `--lowvram` active, then use the following settings:
+To use `Model Shuffling`, do not enable `--medvram` or `--lowvram`, then apply the following settings:
 
 ![image](https://github.com/vladmandic/sdnext/assets/108482020/cfe8daed-ec4d-4bb2-bc50-ec72a38e8c66)
 
-The important parts are the 3 Move checkboxes.
+The key options are the 3 Move checkboxes.
 
-Note that if you activate either `CPU model offload` or `Sequential CPU offload`, they will deactivate and ignore Model Shuffling.  
+If you activate either `CPU model offload` or `Sequential CPU offload`, Model Shuffling is deactivated and ignored.  
 **VRAM Usage**: "Model Shuffle" will work in 8 GB of VRAM.
 
 ### Option 2: MEDVRAM
 
-If you have a GPU with 6GB VRAM or require larger batches of SD-XL images without VRAM constraints, you can use the `--medvram` command line argument.  
-This option significantly reduces VRAM requirements at the expense of inference speed.  
+If you have a 6GB VRAM GPU, or need larger SD-XL batches, use `--medvram`.  
+This significantly reduces VRAM requirements at the cost of inference speed.  
 **Cannot be used with `--lowvram/Sequential CPU offloading`**  
 **Note: Until some upstream fixes go in, this will not work with DML or MAC.**
 
@@ -64,30 +61,27 @@ Alternatively, you can enable the `Enable model CPU offload` checkbox in the `Se
 
 **VRAM Usage**: "Model CPU Offload" can work in 6 GB of VRAM.
 
-**Note**: `--medvram` supersedes the `Model Shuffle` option (e.g., Move base model, refiner model, UNet), and is mutually exclusive  
-and cannot be used together with `--lowvram/Sequential CPU offload`
+**Note**: `--medvram` supersedes `Model Shuffle` options (Move base model, refiner model, UNet), and cannot be used with `--lowvram/Sequential CPU offload`.
 
 ### Option 3: LOWVRAM
 
-If your GPU has as low as 2GB of VRAM, start your SD.Next session with `--lowvram` as a command line argument to **vastly** reduce  
-VRAM requirements at the cost of even more inference speed. This is essentially the `Enable Sequential CPU offload` setting.
+If your GPU has as little as 2GB VRAM, start SD.Next with `--lowvram` to **vastly** reduce VRAM requirements at an even larger speed cost.  
+This is effectively `Enable Sequential CPU offload`.
 
 ![image](https://github.com/vladmandic/sdnext/assets/108482020/ff56b38e-7aaf-4a04-92db-087aa3ebc63e)
 
 Note: VAE slicing, VAE tiling, and Attention slicing are all enabled by `--lowvram` regardless of the checkboxes.
 
-Using this setting with a GPU that has higher VRAM, your generations will take even longer, but you will be able to do *ridiculously* large  
-batches of SD-XL images, up to and including 24 on a 12GB GPU.
+Using this setting on higher-VRAM GPUs makes generation slower, but allows very large SD-XL batches, up to 24 on a 12GB GPU.
 
 **Note: Until some upstream fixes go in, this will not work with SDXL LoRA's and SD 1.5.**
 
-We look forward to seeing how large your batches can get, do let us know on the Discord server, and we **HIGHLY RECOMMEND** that  
-you continue down this guide and configure your SD.Next with the Fixed FP16 VAE!
+For further gains, continue below and configure SD.Next with the Fixed FP16 VAE.
 
 ## Fixed FP16 VAE
 
-It is currently recommended to use a **Fixed FP16 VAE** rather than the ones built into the SD-XL base and refiner for  
-significant reductions in VRAM (from 6GB of VRAM to <1GB VRAM) and a doubling of VAE processing speed.
+It is currently recommended to use a **Fixed FP16 VAE** instead of built-in SD-XL base/refiner VAEs.  
+This can significantly reduce VRAM usage (from ~6GB to <1GB for VAE work) and roughly double VAE processing speed.
 
 Below are the instructions for installation and use:
 
@@ -95,20 +89,20 @@ Below are the instructions for installation and use:
 - In your `Settings` tab, go to `Diffusers settings` and set `VAE Upcasting` to `False` and hit Apply.  
 - Select the your VAE and simply `Reload Checkpoint` to reload the model or  hit `Restart server`.
 
-You should be good to go, Enjoy the huge performance boost!
+You should be good to go.
 
 ## Using SD-XL
 
-* Then select Autodetect or Stable Diffusion XL from the Pipeline dropdown.
-* Next select the sd_xl_base_1.0.safetensors file from the Checkpoint dropdown.
-* (optional) Finally select the sd_xl_refiner_1.0.safetensors file from the Refiner dropdown.  
+- Select Autodetect or Stable Diffusion XL from the Pipeline dropdown.
+- Select `sd_xl_base_1.0.safetensors` from the Checkpoint dropdown.
+- Optional: select `sd_xl_refiner_1.0.safetensors` from the Refiner dropdown.  
 
 ## Using SD-XL Refiner
 
-To use **refiner**, it first needs to be loaded and then it can be enabled using `Second pass` option in the UI.
-Note that use of **refiner** is not necessary as **base** model can produce very good results on its own.
+To use **refiner**, load it first, then enable it with `Second pass` in the UI.
+Using **refiner** is optional; the **base** model can already produce very good results.
 
-Refiner can be used in two-modes: as in traditional workflow or with early handover from base to refiner.  
+Refiner can be used in two modes: traditional workflow, or early handover from base to refiner.  
 In either case, refiner will use calculated number of steps based on `Refiner steps`.
 
 If `denoise start` is set to `0` or `1`, then traditional workflow is used:
@@ -116,7 +110,7 @@ If `denoise start` is set to `0` or `1`, then traditional workflow is used:
 * Base model runs from `0` -> `100%` using Sampling steps.
 * Refiner model runs from `0` -> `100%` using Refiner steps.
 
-However, in this mode, refiner may not produce much better result and will likely only smoothen the image as base model already reached 100% and there is insufficient remaining noise for refiner to do anything else.
+In this mode, refiner may not improve quality much and often only smooths the image, because the base model already reached 100% and little noise remains.
 
 If `refiner start` is set to any other value, then handover mode is used:
 
@@ -125,7 +119,8 @@ If `refiner start` is set to any other value, then handover mode is used:
 * Refiner model runs from `denoise_start%` -> `100%`  
   Exact number is calculated internally to be Refiner steps.
 
-In this mode, using different ratio of steps for primary and refiner is allowed, but may result in unexpected results as base and refiner operations will not be perfectly aligned.
+In this mode, different primary/refiner step ratios are allowed, but may produce unexpected results because base and refiner operations are not perfectly aligned.
 
-Note on steps vs timesteps: steps do not refer directly do operations internally executed. Steps are used to calculate actual values at which operations will be executed. For example, steps=6 roughly means execute denoising at 0% -> 20%  -> 40%  -> 60%  -> 80%  -> 100%.
-For that reason, specifying steps above 99 is meaningless.
+Note on steps vs timesteps: steps do not directly equal internal operations.  
+Steps are used to calculate execution points. For example, `steps=6` roughly means denoising at 0% -> 20% -> 40% -> 60% -> 80% -> 100%.
+For that reason, values above 99 are not meaningful.

@@ -21,11 +21,11 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 * Supports nearly all model types  
 * Supports compute optimizations using Triton via `torch.compile`  
 * Supports Quantized MatMul with significant speedups on INT8, FP8 or FP16 supported GPUs  
-* Supports on the fly quantization during model load with little to no overhead (called as `pre` mode)  
+* Supports on-the-fly quantization during model load with little to no overhead (`pre` mode)  
 * Supports quantization for the convolutional layers with UNet models  
 * Supports quantization for the embedding layers with Text models  
 * Supports post load quantization for any model  
-* Supports on the fly usage of LoRa models  
+* Supports on-the-fly usage of LoRA models  
 * Supports SVD Quantization  
 * Supports balanced offload  
 
@@ -48,7 +48,8 @@ Benchmarks are available in the [Quantization Wiki](Quantization#benchmarks).
 
 Triton enables the use of optimized kernels for much better performance.  
 Triton is not required for SDNQ but it is highly recommended for much better performance.  
-SDNQ will use Triton by default via torch.compile if Triton is available. You can override this with dequantize using torch.compile option.  
+SDNQ uses Triton by default via `torch.compile` when Triton is available.
+You can override this with the `Dequantize using torch.compile` option.  
 
 ### Triton with Nvidia  
 
@@ -82,7 +83,7 @@ Used to decide which parts of the model will get quantized.
 Recommended options are `Model` and `TE`.  
 Default is none.  
 
-- `Model` is used quantize the Diffusion Models.  
+- `Model` is used to quantize Diffusion models.  
 - `TE` is used to quantize the Text Encoders.  
 - `LLM` is used to quantize the LLMs with Prompt Enhance.  
 - `Control` is used to quantize ControlNets.  
@@ -113,13 +114,13 @@ Default is `int8`.
 
 INT8 quants have very similar quality to the full 16 bit precision while using 2 times less memory.  
 INT6 quants are the middle ground. Similar quality to to the full 16 bit precision while using 2.7 times less memory.  
-UINT4 quants have lower quality and less performance but uses 3.6 times less memory.  
+UINT4 quants have lower quality and lower performance but use 3.6 times less memory.  
 FP8 quants have similar quality to INT6 but with the same memory usage as INT8.  
 
 Unsigned quants have the extra `u` added to the start of their name while the symmetric quants don't have any prefix.  
 
-Asymmetric quants uses unsigned integers, meaning they can't store negative values and will use another variable called zero point for this purpose.  
-Symmetric quants can store negative and positive values meaning they don't have extra zero point value and they run faster than unsigned quants because of this.  
+Asymmetric quants use unsigned integers, so they cannot store negative values directly and rely on an extra zero-point value.  
+Symmetric quants can store negative and positive values, so they do not need a zero-point value and usually run faster than unsigned quants.  
 
 Quality difference between asymmetric and symmetric quantization is very small for 8 to 6 bits but you should use asymmetric methods below 5 bits.  
 
@@ -203,7 +204,7 @@ Default is empty.
 A JSON dictionary of quantization types and module names list used to quantize the model with mixed quantization types.  
 
 Quantization types can be any valid quantization type supported by SDNQ or it can also be `minimum_Xbit`.  
-`minimum_Xbit` will quantize the specified modules into the specifed bit if the main quantization dtype has less precision.  
+`minimum_Xbit` quantizes specified modules to the specified bit width if the main quantization dtype has lower precision.  
 For example, `minimum_6bit` will quantize the specified modules to `int6` if you are using `int5` or below but won't do anything if you are using `int6` or above.  
 Default is empty.  
 
@@ -219,7 +220,7 @@ An example dict:
 
 ### Group size
 
-Used to decide how many elements of a tensor will share the same quantization group.  
+Used to set how many tensor elements share the same quantization group.  
 Higher values have better performance and less memory usage but with less quality.  
 Default is `0`, meaning it will decide the group size based on your quantization type setting.  
 Linear layers will use this formula to find the group size: `2 ** (2 + number_of_bits)`  
@@ -270,7 +271,7 @@ Default is `None`
 
 Enabling this option will apply SVD quantization on top of SDNQ quantization.  
 SVD has much higher quality but runs slower.  
-SVD also makes Loras usable with 4 bit quantization.  
+SVD also makes LoRAs usable with 4-bit quantization.  
 More info on SVD quantization: <https://arxiv.org/abs/2411.05007>  
 Disabled by default.  
 
@@ -284,7 +285,7 @@ Enabling this option will dynamically select a per layer quantization type based
 And the current `Quantization type` will be used as the minimum allowed quantization type when this option is enabled.  
 This option takes longer to quantize but has much higher quality depending on your settings.  
 
-Simplified version of what this option does is:  
+In simplified terms:  
 If the minimum allowed quantization type can't achieve good quantization loss on a specific layer, then it will increase the quantization type just for that layer until it achieves a good quantization loss.  
 This will take time to test on quantization and the end model might be slightly larger but the resulting model will have much higher quality.  
 
@@ -315,7 +316,7 @@ Enabled by default if Triton is available.
 
 ### Use Quantized MatMul
 
-Enabling this option will use quantized INT8 or FP8 MatMul instead of BF16 / FP16 when running the model.  
+Enabling this option uses quantized INT8 or FP8 MatMul instead of BF16/FP16 during model execution.  
 Has significantly higher performance on GPUs with INT8 or FP8 support.
 Requires Triton. Disabled by default.  
 

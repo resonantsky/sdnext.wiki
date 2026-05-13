@@ -1,9 +1,9 @@
 # Benchmark
 
-To run standardized benchmark, you can use UI -> System -> Benchmark feature
-or via CLI using `cli/run-benchmark.py` script.
+To run a standardized benchmark, use **UI -> System -> Benchmark**
+or run `cli/run-benchmark.py` from the CLI.
 
-It runs identical tests, but often CLI is faster due to lower overhead.
+Both paths run the same test logic, but the CLI is often faster because it has lower UI overhead.
 
 ## Environment
 
@@ -30,24 +30,22 @@ Basic tests using UI:
 
 ### Notes: Options
 
-- All numbers are in **it/s** and higher is better  
-- Test matrix is not full as some options can be combined together *(e.g. cuDNN + HyperTile)*  
-  while others cannot *(e.g. HyperTile + ToMe)*
-- Results may differ on different GPU/CPU combinations  
-  For example, pairing better CPU with older GPU may benefit from more processing done on CPU and leaving GPU to do only core ML tasks while paring high-end GPU with older CPU may result in lower results since CPU cannot feed enough tasks to GPU
-- Running quick tasks such as single image generate at low steps may not be sufficient to fully saturate high-end GPU so results will be lower
-- xFormers have a slight performance advantage over SDP  
-  However, SDP is a built-in in Torch and "just works" while xFormers needs manual install and its highly version dependent  
-- Some extensions can add significant overhead to pre/post processing even if they are not used
+- All numbers are in **it/s**. Higher is better.
+- The test matrix is not exhaustive. Some options can be combined *(for example, cuDNN + HyperTile)*, while others cannot *(for example, HyperTile + ToMe)*.
+- Results vary by CPU/GPU pairing. A stronger CPU can help feed an older GPU, while a weaker CPU can bottleneck a high-end GPU.
+- Short runs (single image, low step count) may not saturate high-end GPUs, so reported throughput can be lower.
+- xFormers usually has a small performance edge over SDP.
+  SDP is built into Torch and usually works out of the box, while xFormers requires manual install and is version-sensitive.
+- Some extensions add measurable pre/post-processing overhead even when not actively used.
 - Not worth consideration: *cuDNN*, *NHWC*, *inference mode*, *eval*
   - cuDNN full bench finds best math algorithm for specific GPU, but default is nearly identical
-  - channels-last should better trigger utilization of tensor cores, but in practise result is nearly identical
-  - inference-mode should have more optimizations than default no_grad, but in practise result is nearly identical
-  - eval mode should allow for removal of some params in the model, but in pracise result is nearly identical
-- Benefit of *BF16* vs *FP16* is not performance as much, its ability to run higher numerical ranges so it can perform calculations where *FP16* may result in *NaN*
-- Running in *FP32* results in 60% performance drop - if you need *FP32*, you're leaving a lot on the table
-- Cost of using lowvram is very high as it needs to swap parts of model in-memory. Even using medvram comes at noticeable cost
-- Best: xFormers, FP16, HyperTile, no-model-move, no-slicing/tiling
+  - channels-last should better trigger tensor core utilization, but in practice results are nearly identical
+  - inference mode should offer more optimization than default `no_grad`, but in practice results are nearly identical
+  - eval mode should allow removal of some model parameters, but in practice results are nearly identical
+- The main benefit of *BF16* over *FP16* is numerical range, not raw performance. BF16 can avoid cases where FP16 produces *NaN*.
+- Running in *FP32* causes a large performance drop (about 60%).
+- `lowvram` has a high cost because model parts are swapped in memory. `medvram` also has a noticeable cost.
+- Best observed setup: xFormers, FP16, HyperTile, no-model-move, no-slicing/tiling.
 
 ## Compile
 
@@ -65,11 +63,11 @@ Basic tests using UI:
 
 ### Notes: Compile
 
-- Performance numbers is in **it/s** and higher is better  
-- Overhead is time in seconds needed to optimize a model with specific params and lower is better  
-  Model needs compile on initial generate, but it may also need a recompile if params such as resolution of batch size change
-- Model compile may not be compatible with any method that modifies underlying model,  
-  including loading Lora weights on top of a model  
+- Performance numbers are in **it/s**. Higher is better.
+- Overhead is the time in seconds needed to optimize a model with specific parameters. Lower is better.
+  A model is compiled on first generation and may require recompilation when parameters change (for example, resolution or batch size).
+- Model compilation may not be compatible with methods that modify underlying model weights,
+  including loading LoRA weights on top of a model.
 - [stable-fast](https://github.com/chengzeyi/stable-fast) compile backend requires that package is manually installed on the system
 
 ## Intel ARC
@@ -228,12 +226,12 @@ Possible max batch size: Unknown (at least 48)
 
 ### ONNX Runtime API Benchmarks
 
-Using latest version of **SD.Next** with **Torch 2.2.0**, **CUDA 12.1**  
-*Note*: Usage of SD.Next via API is faster than via UI due to lower overhead.
+Using latest version of **SD.Next** with **Torch 2.2.0** and **CUDA 12.1**.
+*Note*: API usage is faster than UI usage because of lower overhead.
 
-Environment: **Intel i9-13900KF** platform with **nVidia RTX 4090 GPU**  
+Environment: **Intel i9-13900KF** with **NVIDIA RTX 4090**.
 
-As you can see, we're reaching peak performance of **~110 it/s** using simple settings:  
+With simple settings, peak performance reaches about **110 it/s**:
 
 ```log
 vlado@wsl:~/dev/sdnext-dev $ python cli/run-benchmark.py --maxbatch 32
@@ -253,10 +251,10 @@ vlado@wsl:~/dev/sdnext-dev $ python cli/run-benchmark.py --maxbatch 32
 2024-02-07 11:20:46,236 INFO: {'batch': 16, 'its': 110.37, 'img': 0.45, 'wall': 7.25, 'peak': 7.18, 'oom': False}
 2024-02-07 11:21:09,338 INFO: {'batch': 24, 'its': 109.75, 'img': 0.46, 'wall': 10.93, 'peak': 7.18, 'oom': False}
 2024-02-07 11:21:39,623 INFO: {'batch': 32, 'its': 111.38, 'img': 0.45, 'wall': 14.37, 'peak': 7.18, 'oom': False}
-```
+```text
 
-With a full optimizations and custom compiled **Stable-Fast**:  
-We're reaching peak performance of **~150 it/s** (and **~165 it/s** using *TAESD* instead of full *VAE*):  
+With full optimizations and custom-compiled **Stable-Fast**,
+peak performance reaches about **150 it/s** (and about **165 it/s** with *TAESD* instead of full *VAE*):
 
 ```log
 vlado@wsl:~/dev/sdnext-dev $ python cli/run-benchmark.py --maxbatch 32
@@ -278,5 +276,5 @@ vlado@wsl:~/dev/sdnext-dev $ python cli/run-benchmark.py --maxbatch 32
 2024-02-07 11:30:56,914 INFO: {'batch': 32, 'its': 150.59, 'img': 0.33, 'wall': 10.63, 'peak': 7.11, 'oom': False}
 ```
 
-Additional performance may be reached by experimenting with different settings, but combination of such may lead to unstable results  
-For example: *channels-last, hyper-tile, tomesd, fused-projections*  
+Additional gains are possible by combining more settings, but some combinations can become unstable.
+Examples: *channels-last, hyper-tile, tomesd, fused-projections*.

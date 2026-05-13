@@ -1,12 +1,12 @@
 # Making Your SD.Next Faster with MIOpen Tuning
 
-If you're running SD.Next on an AMD GPU, this guide will help you unlock speed improvements that make your image generation noticeably faster. It also explains what MIOpen is and how it works under the hood, so the tuning process makes sense rather than feeling like magic.
+If you're running SD.Next on an AMD GPU, this guide helps you improve generation speed. It also explains what MIOpen does, so tuning is easier to understand.
 
 ---
 
 ## What is MIOpen?
 
-MIOpen is AMD's open-source library for deep learning primitives — AMD's equivalent of NVIDIA's cuDNN. It provides optimized implementations of the operations that neural networks rely on: convolutions, pooling, normalization, activations, and more.
+MIOpen is AMD's open-source deep-learning primitive library, similar in role to NVIDIA cuDNN. It provides optimized implementations of operations such as convolutions, pooling, normalization, and activations.
 
 When SD.Next generates an image, it doesn't talk to your GPU directly. The request travels through several layers:
 
@@ -85,7 +85,7 @@ The "right" choice depends on your specific GPU, the tensor dimensions, and the 
          └─────────────────────────────┘
 ```
 
-**This is why the first run is slow.** MIOpen has to benchmark every solver for every unique convolution it encounters — and a single image generation touches hundreds of different convolution configurations across the text encoder, U-Net, and VAE. Each benchmark takes a fraction of a second, but they add up.
+**This is why the first run is slow.** MIOpen benchmarks every solver for each unique convolution shape. A single generation can touch hundreds of shapes across the text encoder, U-Net, and VAE. Each benchmark is short, but together they add up.
 
 Once the cache is built, every subsequent run skips benchmarking entirely and jumps straight to the winner.
 
@@ -137,14 +137,14 @@ Controls *when* MIOpen is allowed to update the cache:
 
 ### Commands
 
-**Linux — temporary (current session only):**
+**Linux (temporary, current session only):**
 
 ```bash
 export MIOPEN_FIND_MODE=3
 export MIOPEN_FIND_ENFORCE=3
 ```
 
-**Linux — permanent (add to `~/.bashrc` or `~/.profile`):**
+**Linux (persistent, add to `~/.bashrc` or `~/.profile`):**
 
 ```bash
 echo 'export MIOPEN_FIND_MODE=3' >> ~/.bashrc
@@ -179,7 +179,7 @@ $env:MIOPEN_FIND_ENFORCE = "3"
 set MIOPEN_FIND_MODE=3
 set MIOPEN_FIND_ENFORCE=3
 .\python_embeded\python.exe -m streamlit run ...
-```
+```text
 
 Then launch SD.Next as normal. On Windows with ROCm:
 
@@ -207,7 +207,7 @@ The cache contains two file types:
 export MIOPEN_USER_DB_PATH=/path/to/your/cache
 ```
 
-This is useful if you want to share a pre-built cache across multiple installs, or keep it on a fast drive.
+This is useful if you want to share a prebuilt cache across multiple installs or keep it on a faster drive.
 
 **To reset the cache** (forces re-tuning from scratch), delete the `.udb` and `.ufdb` files in the cache directory.
 

@@ -1,55 +1,59 @@
 # SD.Next API
 
-SD.Next has a rich HTTPRest API interface that allows to interact with the server and perform any operations  
+SD.Next provides a full HTTP REST API for interacting with the server and running operations.
 
 ## Docs
 
-API documentation is dynamically generated if server is started with `--docs` command line flag  
-and can be accessed at `/docs` or `/redocs` endpoints  
+API documentation is generated when the server starts with the `--docs` flag.
 
-Both endpoints provide the same information, but in different formats - use one that you prefer  
+Use either endpoint:
+- `/docs`
+- `/redocs`
+
+Both endpoints expose the same API information in different formats.
 
 ## Internal vs Public API
 
-The API is divided into two parts - internal and public  
-All Public API endpoints start with `/sdapi/`  
+The API has two groups: internal and public.
+All public API endpoints start with `/sdapi/`.
 
 > [!WARNING]
 > Internal API endpoints are not intended for public use and are subject to change without notice  
 
 ## Control Examples
 
-SD.Next includes several examples of how to use the API via `Python` or `JavaScript`  
-All examples are located in `/cli/` folder:
+SD.Next includes API examples in both Python and JavaScript.
+All examples are in the `/cli/` folder:
 
 - Generate endpoints  
   `api-txt2img.js api-txt2img.py api-img2img.py api-control.py api-faceid.py api-pulid.js`
 - Status endpoints  
   `api-progress.py api-history.py api-json.py`
 - Utility endpoints  
-  `api-detect.py api-grid.py api-info.py api-interrogate.py api-mask.py api-model.js api-preprocess.py api-upscale.py api-vqa.py`
+  `api-detect.py api-grid.py api-info.py api-mask.py api-model.js api-preprocess.py api-upscale.py api-vqa.py`
 
 ## Authentication  
 
-If SD.Next server is started with `--auth` command line flag, then all API endpoints require authentication  
-This is highly recommended if your server is exposed over a public network  
-API endpoints use **HTTP Basic authentication**, which means you need to provide encoded `username` and `password` in the request  
-See examples for both `Python` and `JavaScript` on how to do this  
+If the SD.Next server starts with `--auth`, all API endpoints require authentication.
+This is strongly recommended when the server is exposed to a public network.
+
+SD.Next uses **HTTP Basic authentication**, so requests must include encoded `username` and `password` credentials.
+See the Python and JavaScript examples for request format details.
 
 ## Immediate vs Deferred Results
 
-Most of SD.Next API endpoints are synchronous and only return when the operation is completed with actual result of the operation in the response object  
-For example, using `/sdapi/v1/txt2img` endpoint will return the generated image in the response object encoded with `base64`  
+Most SD.Next API endpoints are synchronous and return only after the operation finishes.
+For example, `/sdapi/v1/txt2img` returns generated images in the response as `base64`.
 
-However, if you want to perform long running operations, you can trigger them using standard endpoints, but not wait for the result  
-Instead either monitor server for real-time progress or for historical results  
-- monitor the live progress of the operation using `/sdapi/v1/progress` endpoint  
-- get the result of any operation using `/sdapi/v1/history/id={id}` endpoint  
- *note*: history endpoint will also return the list of files that may have been created as a result of the operation  
-And once you have the filename, you can download it using `/file={filename}` endpoint  
+For long-running tasks, you can submit the request and track progress separately:
+- Monitor live progress with `/sdapi/v1/progress`.
+- Get completed task results with `/sdapi/v1/history/id={id}`.
+
+The history endpoint also returns files created by the operation.
+After you have a filename, download it with `/file={filename}`.
 
 > [!NOTE]
-> For security reason access and download of files is only allowed within sdnext folder structure and any folders marked as output folders within sdnext settings  
+> For security reasons, file access and downloads are only allowed inside the SD.Next folder structure and folders marked as output folders in SD.Next settings.
 > Request for files outside of these folders will be rejected with `403 Forbidden` error  
 > If you want to allow access to other folders, use `--allowed-paths` command line flag  
 
@@ -57,23 +61,28 @@ And once you have the filename, you can download it using `/file={filename}` end
 
 ## Progress Reporting
 
-While you have a task running, you can query the `/sdapi/v1/progress` endpoint using a `GET` request to see what the server is doing (since endpoints like `txt2img` block the call until the generation is completed). Optionally you can specify the paramerer `skip_current_image=true`: if not set, the server will send the preview image for the step of the generation it is at.
+While a task runs, query `/sdapi/v1/progress` with a `GET` request to check current status.
+This is useful because endpoints such as `txt2img` block until generation completes.
+
+Optionally set `skip_current_image=true`.
+If not set, the server includes the current step preview image in the response.
 
 You will get back a JSON dictionary with these keys:
 
 - `progress`: a number ranging from 0 (idle / generation not started) to 1 (generation completed)
 - `eta_relative`: an indication of time remaining relative to the current step of the generation
-- `images`: A list of base64-encoded images, one or more depending how many you generate in a single batch (if `skip_current_image` is `true`, this list is empty)
-- `state`: A JSON dictionary with the following keys.
-  - `job_count`: The number of jobs running, if 0, the server is idle; if > 1, the server is running one or more job
-  - `sampling_step`: The current sampling step of the current job
-  - `sampling_steps`: The number of sampling steps in the current job
-  - `skipped`: A boolean value, `true` if the current generation was skipped
-  - `interrupted`: A boolean value, `true` if the current generation was interrupted
-  - `job`: A string with the current job ID
-  - `job_no`: The current job number
+- `images`: A list of base64-encoded images. The list can contain multiple images for batch generation. If `skip_current_image` is `true`, this list is empty.
+- `state`: A JSON object with these keys:
+  - `job_count`: Number of active jobs. `0` means idle.
+  - `sampling_step`: Current sampling step.
+  - `sampling_steps`: Total sampling steps for the current job.
+  - `skipped`: `true` if the current generation was skipped.
+  - `interrupted`: `true` if the current generation was interrupted.
+  - `job`: Current job ID.
+  - `job_no`: Current job number.
 
-A typical use of this API would be to poll the progress endpoint while a generation is running, collecting information, and stopping while `progress` is 1. You may want also to check that `job_count` is 0, but you must be aware that it might be 0 right before a task starts.
+A common usage pattern is to poll the progress endpoint while generation is running and stop when `progress` reaches `1`.
+You can also check that `job_count` is `0`, but note it may briefly be `0` right before a new task starts.
 
 ## Examples
 
@@ -81,23 +90,25 @@ A typical use of this API would be to poll the progress endpoint while a generat
 
 The `/sdapi/v1/control` endpoint supports the same operations as `txt2img` and `img2img` (with slightly different parameters), but it also supports ControlNet-specific operations. A common pattern is to generate an image with txt2img while using ControlNet units and their specific images (called `override images` in SD.Next parlance) to condition the generation.
 
-To do so with the API, you will first need:
-    - The number of ControlNet units to use (minimum 1)
-    - For each unit, the naeme of the specific ControlNet model to use (you can obtain a list by querying the `/sdapi/v1/controlnets` endpoint)
-    - The override image to use for each unit
-    - For each unit, the name of the specific preprocessor to apply to the image (a list can be obtained by querying the `/sdapi/v1/preprocessors` endpoint), or `None` if no preprocessing is required
+To do this with the API, prepare:
+- Number of ControlNet units to use (minimum `1`)
+- For each unit, the specific ControlNet model name (query `/sdapi/v1/controlnets` for available models)
+- Override image for each unit
+- For each unit, the preprocessor name (query `/sdapi/v1/preprocessors`), or `None` when preprocessing is not needed
 
-Then you need to prepare your payload to be sent via POST to the `/sdapi/v1/control` endpoint. You can refer to the documentation of the `/sdapi/v1/txt2img` endpoint for most of the parameters like sampler, steps, hires, and so on. Here are the ones that are specific of this one:
+Then build a POST payload for `/sdapi/v1/control`.
+Most fields are shared with `/sdapi/v1/txt2img` (sampler, steps, hires, and others).
+Control-specific fields are:
 
-    - `width_before`: The width of the generated image (use instead of `width`)
-    - `height_before`: The height of the generated image (use instead of `height`)
-    - `input_type`: The type of input you are supplying, set it to 0, which corresponds to "Control only" (aka txt2img + ControlNet)
-    - `control`: This is a list of your ControlNet units, each one as follows:
-        - `process`: The ControlNet preprocessor to use, or `None`
-        - `model`: The name of the ControlNet model to use
-        - `strength`: The strength of the conditioning, ranging from 0 to 1
-        - `start`: A value ranging from 0 (generation start) to 1 (generation end), indicating when conditioning will be applied
-        - `end`: A value from ranging from 0 (generation start) to 1 (generation end), indicating when conditioning will be stopped
-        - `override`: A base64-encoded string of the image to be used as override image
-        
+- `width_before`: Output width (use instead of `width`)
+- `height_before`: Output height (use instead of `height`)
+- `input_type`: Input mode. Set to `0` for "Control only" (txt2img + ControlNet)
+- `control`: List of ControlNet units, where each unit contains:
+  - `process`: ControlNet preprocessor, or `None`
+  - `model`: ControlNet model name
+  - `strength`: Conditioning strength from `0` to `1`
+  - `start`: When conditioning starts, from `0` (start) to `1` (end)
+  - `end`: When conditioning stops, from `0` (start) to `1` (end)
+  - `override`: Base64-encoded override image
+
 After that, submit the entire request as POST to the server, and generation will start.

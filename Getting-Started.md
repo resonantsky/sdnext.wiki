@@ -1,30 +1,35 @@
-# Getting started
+# Getting Started
 
-This section describes how to use sdnext with assumption of basic knowledge of stable Diffusion. This section will show you how easy it is to generate images with SDNext with a few clicks. As a user only adjust and click the settings highlighted and noted in red ink
+This guide covers the basics of generating images with SD.Next, assuming the application is already installed.
 
-On running the `./webui.bat` the main page will load up which looks like the following below:
- <!-- image here -->
+Open the web interface by running `webui.bat` (Windows) or `./webui.sh` (Linux/Mac). The main page loads with the **Text** tab active by default.
 
-The following sections are important and need to be modified by the user for an image to be generated. All red sections selected with red ink are sections the user must adjust and implement.
+The following settings are required before generating an image:
 
-**Base Model**
-This is the base model you are going to use to generate an image with. This is also called a checkpoint. From the civitAi website there are hundreds if not thousands of models you can download and use. Note that models are typically very large typically in the range of ~2Gb to 30Gb of space.
-these models are typically stored in the models/stable-diffusion folder of your sdnext directory.
+### Base Model
 
-**Positive Prompt**
-There are two prompts positive and negative. The positive prompts is where you write and describe the image and picture you wish to generate.
+The base model (also called a checkpoint) determines the visual style and capabilities of image generation. Models are available on [CivitAI](https://civitai.com) and [Hugging Face](https://huggingface.co), and typically range from 2 GB to 30 GB. Place downloaded models in the `models/stable-diffusion/` folder inside your SD.Next directory.
 
-**Negative Prompt**
-This is the section where you write descriptions and components you DON'T want in your image. For example if your are drawing an anime girl sitting on a desk, typical negative prompts can and could be making sure you have a detailed face or not having several hand and legs. Note that there are also embeddings you can use such as bad hands which will be written and placed here.
+### Positive Prompt
 
-**Width and Height**
-are the image size you wish to work with. For SD1.5 image typically you start with 512x512 or 512x768 images. Using images larger then the training size do not help in image generation and result in poor or horrible images generated. Typically the following image resolutions are used and desired based on the following
+Describe what you want in the image. Be specific about subjects, style, lighting, and composition.
 
-**Sampling Types:**
-The sampler is the method used to generate the image, along with the number of steps it uses. Increasing the step count does not always improve image quality. It only consumes more resources and may even degrade the result, so it is best to choose an appropriate number of steps. For example, Euler A can typically generate good images in about 24 steps. See the Sampler section for more information.
+### Negative Prompt
 
-**CFG Scale:**
-This controls how closely the AI follows your prompt. Again, an appropriate value should be chosen. If the CFG value is too low, the AI is given more freedom. If it is too high, you restrict the AI and force it to follow the prompt more closely. Typical CFG values are between 6 and 9. Values much lower or higher often produce worse results.
+Describe what you do *not* want in the image. Common entries include anatomy issues (e.g., extra limbs, distorted faces) and style elements to avoid. Negative embeddings such as `bad-hands-5` can also be placed here.
 
-**Seed:**
-The seed is the number. An unique number for every image that is generated. Setting it to -1 you will get a random new image everytime. If you wish to upload or use a pre-existing image say from civitAI, use the process tab and import the settings and you will see the seed value will be the number of the existing generated image.
+### Width and Height
+
+Set the output image dimensions. For SD 1.5 models, start with 512×512 or 512×768. Generating at sizes significantly larger than a model's training resolution often degrades quality.
+
+### Sampler
+
+The sampler controls the algorithm and number of steps used during generation. More steps do not always improve quality and always increase generation time. `Euler A` typically produces good results in around 24 steps. See the [Samplers](Samplers) page for details.
+
+### CFG Scale
+
+Controls how closely the output follows your prompt. Values between 6 and 9 are typical. Too low gives the model more creative freedom; too high can produce over-saturated or distorted results.
+
+### Seed
+
+A unique number assigned to each generated image. Set to `-1` for a random seed on every run. To reproduce settings from an image found online, use the **Process** tab to import its metadata — the seed will be included.

@@ -2,17 +2,9 @@
 
 ## Control
 
-SDNext's Control tab is our long awaited effort to bring ControlNet, IP-Adapters, T2I Adapter, ControlNet XS, and ControlNet LLLite to our users.  
+The SD.Next Control tab brings ControlNet, IP-Adapters, T2I Adapter, ControlNet XS, and ControlNet LLLite together in one place. It gives you fine-grained control over image and video generation with as little effort and as much power as possible.
 
-After doing that, we decided that we would add everything else under the sun that we could squeeze in there, and place it directly into your hands with greater options and flexibility than ever before, to allow you to **Control** your image and video generation with as little effort, as as much power, as possible.
-
-**Note that this document is a work in progress, it's all quite complex and will take some time to write up a bit more as well as smooth out the rough edges and correct any issues and bugs that pop up, expect frequent updates!**  
-
-This guide will attempt to explain how to use it so that anyone can understand it and put it to work for themselves.  
-
-Be sure to also check out [the Control resource page](Control-Technical) which has more technical information as well as some general tips and suggestions. Its usage information will be merged into this page soon™️.
-
-We'll start with the... Control Controls!
+Be sure to also check out [the Control resource page](Control-Technical) for more technical information and general tips.
 
 ### Controls
 
@@ -57,7 +49,7 @@ The `After` subtab controls any upscaling or downscaling that would take place *
 
 #### Mask
 
-The Mask controls are where we start getting into the real meat of Control, not only does it allow a plethora of different options to mask, segment, and control the view of your masking with various preview types, but it comes with **22 different colormaps for your viewing pleasure!** (And I think vlad made some of those words up 🤫)  
+The Mask controls provide a wide range of options for masking, segmenting, and previewing your selection — including **22 different colormaps**.
 
 ![Mask controls](https://github.com/vladmandic/sdnext/assets/108482020/e56bb906-02e3-4a5f-869d-6d0d274dc6a5)
 
@@ -111,7 +103,7 @@ These are some nice goodies that we have cooked up so that no actual installed e
 
 This is the new home of our Vlad-created implementation of the AnimateDiff extension. Now with **FREE** FreeInit!  
 
-***I honestly don't know how to use this, so I'll update this when I do. My apologies! But if you already do, enjoy!***
+*Full documentation for AnimateDiff is coming soon.*
 
 ![AnimateDiff controls](https://github.com/vladmandic/sdnext/assets/108482020/233bc583-2449-4b6c-8ee5-9d4a8f1316c3)
 
@@ -190,9 +182,8 @@ As they have the same name, we recommend doing them one at a time and then renam
 3. Set your **sampler** to **LCM**
 4. Set number of steps to a low number, e.g. **4-6 steps** for SD 1.5, **2-8 steps** for SD-XL
 5. Set your **CFG Scale to 1 or 2** (or somewhere between, play with it for best quality)
-6. Optionally, turning on **Hypertile and/or FreeU** will greatly increase speed and quality of output images
-7. ???
-8. Generate!
+6. Optionally, enable **Hypertile** and/or **FreeU** to increase generation speed and output quality.
+7. Generate!
 
 ### LCM Notes
 
@@ -204,24 +195,24 @@ As they have the same name, we recommend doing them one at a time and then renam
 <br>
 <br>
 
-## LoRa
+## LoRA
 
-### LoRa Introduction
+### LoRA Introduction
 
 LoRA models are small Stable Diffusion models that apply tiny changes to standard checkpoint models. They are usually 10 to 100 times smaller than checkpoint models. That makes them very attractive to people who have an extensive collection of models.
 
-This is a tutorial for beginners who haven’t used LoRA models before. You will learn what LoRA models are, where to find them, and how to use them in the SD.NEXT WebUI.
+This is a tutorial for beginners who haven't used LoRA models before. You will learn what LoRA models are, where to find them, and how to use them in SD.Next.
 
-You can place your LoRA models in `./*Your SD.NEXT directory*/models/Lora`. (You can change the path of the LoRa directory in your settings in the system paths tab)
+You can place your LoRA models in `./*Your SD.Next directory*/models/Lora`. (You can change the LoRA directory path in **Settings → System Paths**.)
 
-You can either access your LoRA models by clicking on Networks and then on Lora and select the lora model you want to add to your prompt or by typing: <br>
+You can access LoRA models by clicking **Networks → LoRA** and selecting a model, or by typing:
 `<lora:*lora file name*:*preferred weight*>`
 
 The weight indicates the amount of effect it has on your image generation.
 
-### LoRa Notes
+### LoRA Notes
 
-- Some LoRa's are for different diffusers pipelines, for example you have SD1.5 LoRa's and you have SDXL LoRa's, if you try to use one of these while using the wrong type diffusers pipeline it will give an error.
+- LoRAs are pipeline-specific. SD 1.5 LoRAs are not compatible with SDXL pipelines and vice versa; using the wrong type will produce an error.
 
 <br>
 <br>
@@ -231,7 +222,12 @@ The weight indicates the amount of effect it has on your image generation.
 
 ### HiDiffusion Introduction
 
-Diffusion models are great for high-resolution image synthesis but struggle with object duplication and longer generation times at higher resolutions. HiDiffusion, a solution with two key components: Resolution-Aware U-Net (RAU-Net), which prevents object duplication by adjusting feature map sizes, and Modified Shifted Window Multi-head Self-Attention (MSW-MSA), which reduces computation time. HiDiffusion can be added to existing models to generate images up to 4096×4096 pixels at 1.5-6 times faster speeds. Experiments show that HiDiffusion effectively tackles these issues and sets new standards for high-resolution image synthesis.
+Diffusion models are capable of high-resolution image synthesis but can struggle with object duplication and slow generation at larger resolutions. HiDiffusion addresses this with two key components:
+
+- **Resolution-Aware U-Net (RAU-Net)** — prevents object duplication by adjusting feature map sizes.
+- **Modified Shifted Window Multi-head Self-Attention (MSW-MSA)** — reduces computation time.
+
+HiDiffusion can be applied to existing models to generate images up to 4096×4096 pixels at 1.5–6× faster speeds.
 
 #### Reference
 
@@ -335,13 +331,13 @@ You can add your own styles in `.\*Your SD.NEXT directory*\models\styles`
 <br>
 <br>
 
-## Clip skip
+## CLIP Skip
 
-### Clip skip Introduction
+### CLIP Skip Introduction
 
-Clip Skip plays a significant role in stable diffusion models. It is a technique used to improve the performance of image and video compression in stable diffusion algorithms. By allowing the skipping of certain pixels or blocks, Clip Skip reduces the amount of data that needs to be processed, resulting in faster and more efficient compression. This technique also helps to reduce artifacts and enhance the overall quality of compressed images and videos.
+CLIP Skip controls how many layers of the CLIP text encoder are skipped when processing your prompt. Skipping more layers makes the output less tied to specific prompt wording, which can improve image quality for certain models. Many models are trained with a particular CLIP Skip value; check the model's documentation for the recommended setting.
 
-### Clip skip Usage
+### CLIP Skip Usage
 
 You can enable clip skip in the advanced tab in the image generation settings. The default is 1, but also a very popular value is 2 and lots of models are compatible with it. <br>
 <!-- Add image here -->
@@ -378,7 +374,7 @@ Upscaling in Stable Diffusion analyzes an image's pixel values to determine the 
 
 ### Upscaling Usage
 
-In SD.NEXT there are 2 ways to use upscaling, you can either enable it in the second pass(**this will not upscale the end results from the second pass, it will only upscale the image or latent from the first pass**) or you can use it in the process tab under the upscaling menu in the image generation settings.
+In SD.Next there are two ways to use upscaling: enable it in the second pass (this upscales the first-pass output before the second pass, not the final result), or use it in the **Process** tab under the upscaling menu.
 <!-- Add image here -->
 <br>
 <!-- Add image here -->
@@ -386,7 +382,7 @@ In SD.NEXT there are 2 ways to use upscaling, you can either enable it in the se
 
 ### Custom upscale models
 
-You can also add your own upscale models to SD.NEXT in the directories below:
+You can also add your own upscale models to SD.Next in the directories below:
 
 - ESRGAN
 - LDSR

@@ -56,7 +56,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - [Wildcards](Wildcards) how-to: use them to your advantage  
 - [Outpainting](Outpaint) step-by-step  
 - [Reprocess](Reprocess) workflow: why and how to use it  
-- [XYZ grid](XYZ-Grid) how-to: expertiment with different parameters  
+- [XYZ grid](XYZ-Grid) how-to: experiment with different parameters  
 - [Image processing](Process) overview: postprocess your existing images  
 - [Image captioning and interrogation](Caption) overview: caption and interrogate your existing images  
 - What is [CLiP skip](CLiP-Skip) and how to use it  

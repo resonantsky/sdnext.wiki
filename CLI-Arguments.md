@@ -1,8 +1,8 @@
 # Command Line Arguments
 
 > [!TIP]
-> All command line arguments can also be set as environment flags, for example `--debug` is equivalent to `SD_DEBUG=True`  
-> All options listed here are available as arguments to use from the command line or as environment variables, there's no need to do both.
+> All command-line arguments can also be set as environment variables. For example, `--debug` is equivalent to `SD_DEBUG=True`.
+> Use either CLI arguments or environment variables for an option. You do not need both.
 
 ## List
 
@@ -88,14 +88,14 @@
 
 ### General Options
 
-- `--config`: Specify the server configuration file. This option allows you to use a specific server configuration file. The default is set to `<path to data>/config.json`. You can customize this by providing a different file path or by setting the environment variable `SD_CONFIG`.
-- `--ui-config`: Specify the UI configuration file. This option allows you to use a specific UI configuration file. The default is set to `<path to data>/ui-config.json`. You can customize this by providing a different file path or by setting the environment variable `SD_UICONFIG`.
-- `--autolaunch`: Open the UI URL in the system's default browser upon launch. Enabling this flag (`True`) automatically opens the UI URL in the system's default browser upon launch. The default is `False`, and you can set it to `True` using the environment variable `SD_AUTOLAUNCH`.
-- `--upgrade`: Upgrade the main repository to the latest version. Use this option when you want to ensure that you are using the most recent version of the application. Enabling this flag (`True`) upgrades the main repository to the latest version.  The default is `False`, and you can set it to `True` using the environment variable `SD_UPGRADE`.  
+- `--config`: Use a specific server configuration file. Default: `<path to data>/config.json`. Environment variable: `SD_CONFIG`.
+- `--ui-config`: Use a specific UI configuration file. Default: `<path to data>/ui-config.json`. Environment variable: `SD_UICONFIG`.
+- `--autolaunch`: Open the UI URL in the default browser on startup. Default: `False`. Environment variable: `SD_AUTOLAUNCH`.
+- `--upgrade`: Upgrade the main repository to the latest version. Default: `False`. Environment variable: `SD_UPGRADE`.  
 **This is relatively safe to use with master branch. Dev branch is another story, be wary.**
-- `--debug`: Run SDNext with debug logging to the console. Enabling this flag (`True`) runs SDNext with debug logging. The default is `False`, and you can set it to `True` using the environment variable `SD_DEBUG`.  
-**The sdnext.log files always show debug output for troubleshooting purposes.**
-- `--test`: Run the tests only and exit. This is useful for checking the integrity of the application without starting the actual service. Also useful for doing installation or reinstallation activities. Enabling this flag (`True`) runs the application in test mode, executing tests and exiting without launching the full application.  The default is `False`, and you can set it to `True` using the environment variable `SD_TEST`.  
+- `--debug`: Enable debug logging in the console. Default: `False`. Environment variable: `SD_DEBUG`.  
+**`sdnext.log` always includes debug output for troubleshooting.**
+- `--test`: Run tests only and exit. Useful for install or reinstall checks without starting the service. Default: `False`. Environment variable: `SD_TEST`.  
 **Be careful setting this option as an environment variable as it will only test on every startup, you will never get inside SDNext.**  
 
 ### Skip Options
@@ -141,7 +141,7 @@
 
 ### Troubleshooting Options  
 
-**Also see [Troubleshooting Wiki page](Troubleshooting)**
+Also see [Troubleshooting Wiki page](Troubleshooting).
 
 - `--safe`: Run in safe mode with no user extensions. Safe mode can be useful when troubleshooting or when you want to restrict the execution of potentially unsafe user-provided code. Enabling this flag (`True`) runs the application in safe mode, disabling user extensions.  The default is `False`, and you can set it to `True` using the environment variable `SD_SAFE`.  
 **Try this first.**
@@ -195,29 +195,29 @@
 
 #### CORS in depth
 
-These CORS options are important for controlling which domains are permitted to access the resources of your server. It helps in enhancing the security of your web application by preventing unauthorized cross-origin requests. When configuring these options, ensure that you only allow origins that you trust to interact with your server, as allowing any origin (`*`) can introduce security vulnerabilities. Always specify the origins explicitly or using a secure regular expression pattern.
+CORS options control which domains can access your server resources. Restrict them to trusted origins. Allowing any origin (`*`) can introduce security risks.
 
-- `--cors-origins`: Allowed CORS origins as a comma-separated list. CORS is a security feature implemented by web browsers that restricts web pages from making requests to a different domain than the one that served the web page. This option allows you to specify a list of origins (domains) that are allowed to access resources on your server. For example, if your application is hosted on `http://example.com`, and you want to allow access from `http://client.example.com`, you would set `--cors-origins http://client.example.com`.  
+- `--cors-origins`: Allowed CORS origins as a comma-separated list. For example, if your app is hosted on `http://example.com` and you want to allow access from `http://client.example.com`, set `--cors-origins http://client.example.com`.  
 **For local network use, often with other tools, you can just set `--cors-origins *`.**
-- `--cors-regex`: Allowed CORS origins as a regular expression. This option provides more flexibility by allowing you to specify CORS origins using a regular expression. The regular expression should match the origin(s) you want to allow. This is useful when you have a dynamic set of origins that follow a certain pattern. For instance, if you want to allow any subdomain under `example.com`, you could set `--cors-regex "^https?://[a-z0-9-]+\.example\.com$"`.
+- `--cors-regex`: Allowed CORS origins as a regular expression. Use this when you need a dynamic origin pattern. For example, to allow any subdomain under `example.com`, set `--cors-regex "^https?://[a-z0-9-]+\.example\.com$"`.
 
 #### TLS in depth
 
-When setting up TLS, it's important to use valid certificates from a trusted CA in a production environment to ensure secure and encrypted communication. In a development or testing environment, self-signed certificates can be used, but users should be cautious when accessing the application as browsers may show security warnings due to the self-signed nature. Always ensure that your TLS setup meets security best practices.
+For production, use certificates issued by a trusted CA. Self-signed certificates are suitable for development or testing, but browsers will show warnings.
 
-- `--tls-keyfile`: Enable TLS and specify the key file. TLS is a cryptographic protocol that ensures the secure transmission of data over a network. Enabling TLS in your application secures the communication between the client and the server. The `--tls-keyfile` option allows you to specify the path to the private key file used for encryption. This private key file should be in PEM format.
+- `--tls-keyfile`: Enable TLS and specify the private key file path (PEM format).
 
   Example:
 
     --tls-keyfile /path/to/private-key.pem
 
-- `--tls-certfile`: Enable TLS and specify the cert file. Along with the private key, you need to specify the TLS certificate file. The certificate file contains the public key and information about the server. It should be in PEM format.
+- `--tls-certfile`: Enable TLS and specify the certificate file path (PEM format).
 
   Example:
 
     --tls-certfile /path/to/certificate.pem
 
-- `--tls-selfsign`: Enable TLS with self-signed certificates. If you don't have a certificate issued by a Certificate Authority (CA), you can enable this option to create self-signed certificates. Self-signed certificates are useful for development and testing but should not be used in production environments where security is crucial.
+- `--tls-selfsign`: Enable TLS with self-signed certificates. Useful for development and testing when no CA-issued certificate is available.
 
   Example:
 

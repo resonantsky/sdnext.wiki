@@ -1,16 +1,21 @@
-# MacOS and Python
+# macOS and Python
 
 [TL;DR: Installation Instructions](#installation-instructions)
 
-The MacOS operating system requires Python, so it is installed by default.  However, if you are going to start using Python on your own, it is likely that you'll want to install new packages, perform package updates, and so on -- which can be a problem for MacOS -- it's important to let the operating system handle its own Python.
+macOS includes Python because the operating system needs it.
+If you want to manage your own Python packages and versions, do not rely on the system Python.
 
-Most sources online will tell you to use Homebrew as a package manager for MacOS, so it is a natural conclusion to consider using Homebrew for Python -- and it's common to discover that you already have Python installed through Homebrew as a dependency for something else.  However, this isn't the correct solution either -- it's really the same problem as the MacOS problem, but with a coat of paint.
+Many guides suggest Homebrew for Python. That is convenient, but it is still not ideal for project-pinned Python versions.
+Homebrew Python mainly exists to support Homebrew packages.
 
-Homebrew's Python is there to support other packages.  Importantly, Homebrew deletes old versions of packages after 30 days.  So, if you are using, say, python 3.12 for random scripting and other tasks, but need version 3.10 for, say, SD.Next, Homebrew will delete 3.10, since it doesn't know that you need it for something (since you didn't install SD.Next via Homebrew).  
+Homebrew also removes old package versions over time.
+For example, you might need Python 3.10 for SD.Next while using 3.12 elsewhere.
+Homebrew can remove 3.10 because it does not track your SD.Next dependency.
 
-The solution is to use another way to manage the Python version(s) that you use on your own.  I use [asdf](https://asdf-vm.com/), which has a [Python plugin](https://github.com/asdf-community/asdf-python), but there are others if you prefer something else.
+Use a dedicated version manager for user-managed Python installs.
+This guide uses [asdf](https://asdf-vm.com/) with the [Python plugin](https://github.com/asdf-community/asdf-python), but equivalent tools are fine.
 
-Sources / Further Reading:
+Sources / Further reading:
 - <https://justinmayer.com/posts/homebrew-python-is-not-for-you/>
 - <https://hackercodex.com/guide/python-development-environment-on-mac-osx/>
 - <https://github.com/asdf-community/asdf-python>
@@ -56,8 +61,8 @@ asdf install python latest
 
 1. Set the default global version of python:
 
-Since you will always want 3.10 for SD.Next, you will want to always specifically use that version.
-You will probably want to use the command `python` in most contexts, and `python3.10` for version-specific uses.
+Since SD.Next needs 3.10, call that version explicitly for SD.Next.
+For general use, keep your preferred default Python version.
 
 ```zsh
 asdf global python 3.12.2 

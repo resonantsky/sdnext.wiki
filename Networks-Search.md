@@ -1,24 +1,25 @@
 # Networks Search
 
 Search input for the extra networks accepts additional search syntax.
-This allows to do more complicated searches, in addition to the searches which were previously available.
+This allows more advanced queries in addition to basic search.
 
 ## Search Syntax
 
-In a normal search, there are 3 special symbols which can be used to modify the search:
+In a normal search, three special symbols can modify the query:
 
-* `|` - *Or*, it allows to search for one of multiple terms at once (or exclude multiple terms, if prefixed with `-`)
-* `-` - *Exclude*, terms or phrases prefixed with this symbol will be excluded from the search
+* `|` - *Or*, search for one of multiple terms at once (or exclude multiple terms when prefixed with `-`)
+* `-` - *Exclude*, terms or phrases prefixed with this symbol are excluded from the search
 * `&` - *And*, require all terms to be present (or not present, if prefixed with `-`) in the search results
 
-These symbols are parsed in the order of `|`, `&`, `-`. This means that `a|b&c` is equivalent to "*a* or [*b* and *c*]" and `a&b|c` is equivalent to "[*a* and *b*] or *c*".
+These symbols are parsed in this order: `|`, `&`, `-`.
+That means `a|b&c` is equivalent to "*a* or [*b* and *c*]" and `a&b|c` is equivalent to "[*a* and *b*] or *c*".
 It is not possible to modify the order of operations with parentheses or other symbols.
 
-Whitespace (this means spaces, tabs, newlines, etc.) is trimmed from individual terms.
-This means that `a |    b` is equivalent to `a|b`.
-Also `a|-b` is equivalent to `a| -   b`.
+Whitespace (spaces, tabs, newlines, and so on) is trimmed from individual terms.
+So `a |    b` is equivalent to `a|b`.
+Also, `a|-b` is equivalent to `a| -   b`.
 
-Search is case-insensitive, this means that `a` is equivalent to `A`.
+Search is case-insensitive, so `a` is equivalent to `A`.
 
 However this concept might be clearer with a few examples based on a list of networks.
 
@@ -69,7 +70,7 @@ Below are some example queries, which are explained in detail afterwards.
 * `clothing & SDXL` - Search for everything which contains the word `clothing` and the word `SDXL`, meaning in this case all networks in the `Clothing` folder of the `SDXL` folder.
 * `-SD1.5` - Search for everything which does not contain the word `SD1.5`, meaning in this case all networks in the `SDXL` folder.
 * `gown | dress` - Search for everything which contains the word `gown` or the word `dress`, meaning in this case `Evening Gown.safetensor` in `SD1.5` and `Elegant Gown.safetensor, Summer Dress.safetensor` in `SDXL`.
-* `SDXL & gown | SDXL & dress` - Search for everything which contains the word `gown` or the word `dress` and the word `SDXL`, meaning in this just case `Elegant Gown.safetensor, Summer Dress.safetensor` in `SDXL`.
+* `SDXL & gown | SDXL & dress` - Search for everything which contains `gown` or `dress` and `SDXL`, meaning in this case `Elegant Gown.safetensor, Summer Dress.safetensor` in `SDXL`.
 * `clothing | - Casual Wear` - Search for everything which contains the word `clothing`, as long as it does not contain the phrase `Casual Wear`, meaning in this case `Casual Winter-Wear.safetensor, Elegant Gown.safetensor, Vintage Suit.safetensor, Summer Dress.safetensor, Sports Attire.safetensor` in `SDXL` and `Evening Gown.safetensor, Vintage Suit.safetensor, Winter Coat` in `SD1.5`.
 * `clothing | - Casual & Wear` - Search for everything which contains the word `clothing`, as long as it does not contain **both** the word `casual` and the word `wear`, meaning in this case `Elegant Gown.safetensor, Vintage Suit.safetensor, Summer Dress.safetensor, Sports Attire.safetensor` in `SDXL` and `Evening Gown.safetensor, Vintage Suit.safetensor, Winter Coat.safetensor` in `SD1.5` *(Note that `Casual Winter-Wear.safetensor` is excluded from the search results)*.
 * `clothing | -black | - gray | -white` - Search for everything which contains the word `clothing`, as long as it does not contain the words `black`, `gray` or `white`.
@@ -81,7 +82,6 @@ Below are some example queries, which are explained in detail afterwards.
 It is also possible to do a RegEx search instead of a normal search.
 To do so, the search term has to be prefixed with `r#`.
 Everything after that will be interpreted as a RegEx search.
-
 
 This means that `r#.*` will match everything, `r#^$` will match nothing and `r#a` will match everything which contains the letter `a`.
 Please watch out that valid RegEx syntax is used, otherwise the search will fail.
@@ -96,14 +96,13 @@ Considering the RegEx search, the field which is searched is structured in the f
 `filename: ${filename}|name: ${name}|tags: ${tags}`
 ```
 
-As of writing this, the fields represent the following:
+As of writing this, these fields represent:
 
 * `name` - The relative path to the network, not including filetype (also shows when hovering the network card for a longer time)
-* `filename` - The absolute path to the network. (This does not resolve symlinks, so the path shown is the path to the symlink if one is used, not the path to the file the symlink points to)
+* `filename` - The absolute path to the network. (This does not resolve symlinks, so if a symlink is used, the shown path is the symlink path, not the target file path)
 * `tags` - The tags the network has, separated by `|`. Not all networks necessarily have tags, and they can be either keywords used when prompting, or the keyword to trigger the network specifically.
 
-
-This allows to exclude (or include) certain strings only in specific fields.
+This allows you to exclude (or include) certain strings only in specific fields.
 For example a negative lookahead can be used to exclude certain tags from the search, while still searching for them in the title.
 
 An example RegEx would be the following for this use case:
@@ -114,8 +113,8 @@ r#^(?!.*\|tags:.*(1girl|woman|girl)).*$
 
 This search excludes every network which has tags which contain either `1girl`, `woman` or `girl`.
 
-Another usecase would be searching in just the filename, but not in the entire path.
-For example requiring the network to contain `SDXL`, with it not mattering whether it is in a folder called `SDXL` or not:
+Another use case is searching only in the filename, not the full path.
+For example, require the network name to contain `SDXL`, whether or not it is in an `SDXL` folder:
 
 ```regex
 r#^.*\|name:[^|]*([^\/\\]*SDXL[^\/\\]*)$(?<![\/\\]).*$

@@ -8,7 +8,7 @@
   - [Diffusers Library](#diffusers)
   - [SDNext Extensions](#sdnext)
   - [RES4LYF Custom Suite](#res4lyf)
-- [Table with Capabilities](#schedulers-capabilities)
+- [Table with Capabilities](#scheduler-capabilities)
 
 ## Introduction
 
@@ -37,11 +37,11 @@ For a scheduler to work correctly, it must match the **prediction type** the mod
 - **Flow Matching**: The modern standard for models like **Flux** and **SD3**. The model predicts a constant-speed linear path ("flow") between pure noise and pure data. This typically results in much faster convergence and higher detail retention  
 
 > [!IMPORTANT]
-> Using mismatched scheduler/precition-type will result in pure noise or artifacts
+> Using a mismatched scheduler and prediction type can result in pure noise or visible artifacts.
 
 ## List
 
-List of schedulers available in SD.Next is broken down into 3 groups:  
+Schedulers available in SD.Next are grouped into three categories:  
 
 - Schedulers present in core [Diffusers Library](#diffusers)  
 - Additional schedulers ported by [SDNext Extensions](#sdnext)  
@@ -232,9 +232,9 @@ Infrastructure for controlling noise profiles and driving the integration proces
 | **SigmaArcsineScheduler** | Arcsine-based profile for concentrated sampling near boundaries.                      | 1        |
 | **SigmaSmoothScheduler**  | Smoothstep-based profile for consistent noise transitions.                            | 1        |
 
-## Schedulers Capabilities
+## Scheduler Capabilities
 
-Following table lists all supported schedulers with their capabilities  
+The following table lists all supported schedulers and their capabilities.
 Legend:
 - *Epsilon*: supports model trained with epsilon prediction type
 - *VPred*: supports model trained with v-prediction prediction type

@@ -1,39 +1,34 @@
 ## Python
 
 > [!TIP]
-> Recommended Python version by SD.Next is `python==3.12`
+> The recommended Python version for SD.Next is `python==3.12`
 
-SD.Next supports pretty much all current versions of Python, but with some disclaimers:  
+SD.Next supports most current Python versions with some caveats:
 
-- `python==3.9` is end-of-life and no longer validated by SD.Next, so compatibility is limited  
-- `python==3.10` is end-of-support and not recommended  
-- `python==3.11` is fully supported  
-- `python==3.12` is fully supported and is the recommended version as most package dependencies come pre-compiled for it  
-- `python==3.13` is supported, but some packages used by specific features are not available  
-- `python==3.14` is in early stages of support and marked as experimental  
+- `python==3.9`: End-of-life; compatibility is limited and not validated
+- `python==3.10`: End-of-support; not recommended
+- `python==3.11`: Fully supported
+- `python==3.12`: Fully supported and recommended (most dependencies have pre-compiled wheels)
+- `python==3.13`: Supported, but some packages lack compatible wheels
+- `python==3.14`: Supported experimentally with limited package compatibility
 
-## Compile Required
+## Compilation Required
 
 > [!IMPORTANT]
-> Python 3.13 and 3.14 are not recommended for general use due to limited package compatibility
-
-Python 3.13 and 3.14 require many packages to be built from source which requires additional build tools and much longer installation times  
-At the very minimum, you will need a C++ compiler toolchain and Python development headers installed on your system  
+> Python 3.13 and 3.14 require many packages to be built from source, which requires additional build tools and much longer installation times.
+>
 
 ## Missing Features
 
-Known missing functionality with python 3.13 and 3.14 includes:
+Known missing features with Python 3.13 and 3.14:
 
-- `insightface` no longer maintained and only provides pre-compiled wheels for up to `python==3.12`,  
-   so all face swapping features will not work on `python==3.13` until a compatible version of `insightface` is released  
-- `rembg` background removal depends on number of packages that do not provide compatible wheels  
-- *beta sampling* when used with some samplers may fail due to incompatible `torchsde` package  
+- `insightface`: No longer maintained; only provides pre-compiled wheels up to `python==3.12`. Face swapping features are unavailable until a compatible version is released.
+- `rembg`: Background removal depends on packages without compatible wheels
+- **Beta sampling**: May fail with some samplers due to incompatible `torchsde` package
 
 ## Backend Compatibility
 
-Compute backends such as `torch` and `onnxruntime` also have varying levels of support for different Python versions  
+Compute backends like `torch` and `onnxruntime` have varying support for different Python versions:
 
-- For `cuda` and `rocm` which are under active development,  
-  support for all python versions is generally good  
-- For older and less actively developed backends such as `zluda` and `directml`,  
-  support for newer python versions is often delayed or non-existent  
+- **CUDA and ROCm**: Under active development; generally good support for all Python versions
+- **ZLUDA and DirectML**: Older and less actively maintained; support for newer Python versions is often delayed or unavailable

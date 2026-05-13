@@ -1,6 +1,6 @@
 # Black Forest Labs FLUX.1
 
-**FLUX.1** family consists of 3 variations:  
+The **FLUX.1** family has three variants:
 - [Pro](https://blackforestlabs.ai/announcing-black-forest-labs/)  
   Model weights are NOT released, model is available only via Black Forest Labs  
 - [Dev](https://huggingface.co/spaces/black-forest-labs/FLUX.1-dev)  
@@ -42,15 +42,15 @@
 
 ## Components
 
-**FLUX.1** model consists of:  
-- Unet/Transformer: MMDiT  
+**FLUX.1** models include:
+- UNet/Transformer: MMDiT
 - Text encoder 1: [CLIP-ViT/L](https://huggingface.co/openai/clip-vit-large-patch14),
 - Text encoder 2: [T5-XXL Version 1.1](https://huggingface.co/google/t5-v1_1-xxl)  
 - VAE
 
-When using reference models, all components will be loaded as needed.  
-If using manually downloaded model, you need to ensure that all components are correctly configured and available.  
-Note that majority of available downloads are not actually all-in-one models and are instead just a part of the full model with individual components.
+When using reference models, components load automatically as needed.
+If you use manually downloaded models, make sure all required components are configured and available.
+Most available downloads are not all-in-one models; they are usually individual components.
 
 > [!TIP]
 > For convenience, you can add settings that allow quick replacement of model components  
@@ -63,30 +63,30 @@ Note that majority of available downloads are not actually all-in-one models and
 
 ### Diffusers
 
-There are already many **FLUX.1** unofficial variations available  
-Any Diffuser-based variation can be downloaded and loaded into SD.Next using Models -> Huggingface -> Download  
-For example, interesting variation is a merge of Dev and Schnell variations by sayakpaul: [sayakpaul/FLUX.1-merged](https://huggingface.co/sayakpaul/flux.1-merged)  
+Many unofficial **FLUX.1** variants are already available.
+Any Diffusers-based variant can be downloaded in SD.Next from *Models -> Huggingface -> Download*.
+Example: a Dev/Schnell merge by sayakpaul: [sayakpaul/FLUX.1-merged](https://huggingface.co/sayakpaul/flux.1-merged)
 
 ### LoRAs
 
 SD.Next includes support for FLUX.1 LoRAs  
 
-Since LoRA keys vary significantly between tools used to train LoRA as well as LoRA types,  
-support for additional LoRAs will be added as needed - please report any non-functional LoRAs!
+LoRA key formats vary across training tools and LoRA types.
+Additional compatibility support is added as needed, so please report non-working LoRAs.
 
-Also note that compatibility of LoRA depends on the quantization type!
-If you have issues loading LoRA, try switching your FLUX.1 base model to different quantization type  
+LoRA compatibility also depends on quantization type.
+If loading fails, try a different FLUX.1 base model quantization.
 
 ### All-in-one
 
-Typical all-in-one safetensors file is over 20GB in size and contains full model with transformer, both text-encoders and VAE  
-Since text encoders and VAE are same between all FLUX.1 models, *using all-in-one safetensors is not recommended* due to large duplication of data  
+Typical all-in-one safetensors files are over 20 GB and include transformer, both text encoders, and VAE.
+Since text encoders and VAE are shared across FLUX.1 variants, *all-in-one safetensors are generally not recommended* due to duplicated data.
 
 ### Unet/Transformer
 
-Unet/Transformer component of FLUX.1 is a typical model fine-tune and is around 11GB in size  
+UNet/Transformer fine-tunes for FLUX.1 are typically around 11 GB.
 
-To load a Unet/Transformer safetensors file:  
+To load a UNet/Transformer safetensors file:
 1. Download `safetensors` or `gguf` file from desired source and place it in `models/UNET` folder  
    example: [FastFlux Unchained](https://civitai.com/models/671478?modelVersionId=751723)  
 2. Load FLUX.1 model as usual and then  
@@ -95,11 +95,11 @@ To load a Unet/Transformer safetensors file:
 
 ### Text Encoder
 
-SD.Next allows changing optional text encoder on-the-fly  
+SD.Next allows changing the optional text encoder on-the-fly.
 
 Go to *Settings -> Models -> Text encoder* and select the desired text encoder  
-T5 enhances text rendering and some details, but it is otherwise lightly used and optional.  
-Loading lighter T5 will greatly decrease model resource usage, but may not be compatible with all offloading modes  
+T5 can improve text rendering and some fine details, but it is optional.
+Using a lighter T5 can reduce resource usage, but may not be compatible with all offloading modes.
 
 > [!TIP]
 > To use **prompt attention** syntax with FLUX.1, set *Settings -> Execution -> Prompt attention to **xhinker***
@@ -109,8 +109,8 @@ Loading lighter T5 will greatly decrease model resource usage, but may not be co
 
 ### VAE
 
-SD.Next allows changing VAE model used by FLUX.1 on-the-fly  
-There are no alternative VAE models released, so this setting is mostly for future use  
+SD.Next allows changing the VAE used by FLUX.1 on-the-fly.
+There are currently no alternative VAE releases, so this setting is mostly future-facing.
 
 > [!TIP]
 > To enable **image previews** during generate, set *Settings -> Live Preview -> Method to **TAESD***  
@@ -118,12 +118,12 @@ There are no alternative VAE models released, so this setting is mostly for futu
 
 ### Scheduler
 
-Due to specifics of flow-matching methods, number of steps also has strong influence on the image composition, not just on the way how its resolved
+With flow-matching methods, step count strongly affects image composition, not only final refinement quality.
 
 *Example image at different steps*  
 ![flux-steps](https://github.com/user-attachments/assets/943b584d-40eb-4cde-abf3-0cbf1b7adb38)
 
-Additionally, sampler can be tuned with *shift* parameter which roughly modifies how long does model spend on composition vs actual diffusion  
+You can also tune the sampler with the *shift* parameter, which changes how long the model spends on composition versus diffusion.
 
 *Example image with different sampler shift values*
 ![flux-shift](https://github.com/user-attachments/assets/2c810977-a69a-4760-bad0-5e80abb3a1d6)
@@ -133,19 +133,19 @@ Additionally, sampler can be tuned with *shift* parameter which roughly modifies
 Support for all **InstantX/Shakker-Labs** models including [Union-Pro](https://huggingface.co/InstantX/FLUX.1-dev-Controlnet-Union)
 
 FLUX.1 ControlNets are large at over 6GB on top of already very large FLUX.1 model  
-as such, you may need to use offloading:sequential which is not as fast, but uses far less memory  
+As a result, you may need `offloading:sequential`, which is slower but uses much less memory.
 
-When using union model, you must also select control mode in the control unit  
+When using the Union model, also select a control mode in the Control unit.
 
 ## Flux Tools
 
 Link to [Flux Tools](https://blackforestlabs.ai/flux-1-tools/) announcement  
 - Redux is actually a tool  
 - Fill is inpaint/outpaint optimized version of Flux-dev  
-- Canny/Depth are optimized versions of Flux-dev for their respective tasks: they are *not* ControlNets that work on top of a model  
+- Canny/Depth are optimized Flux-dev variants for their tasks: they are *not* ControlNets that run on top of another model  
 
-To use, go to image or control interface and select *Flux Tools* in scripts  
-All models are auto-downloaded on first use  
+To use them, open the image or control interface and select *Flux Tools* in scripts.
+All models are auto-downloaded on first use.
 *note*: All models are [gated](Gated) and require acceptance of terms and conditions via web page  
 *recommended*: Enable on-the-fly [quantization](Quantization) to reduce resource usage  
 - [Redux](https://huggingface.co/black-forest-labs/FLUX.1-Redux-dev): ~0.1GB  
@@ -165,7 +165,7 @@ All models are auto-downloaded on first use
 Performance and memory usage of different **FLUX.1** variations:
 
 | dtype | time (sec) | performance | memory   | offload    | note |
-| ----- | ---------- | ----------- | -------- | ---------- | ---- |
+| :---- | :--------- | :---------- | :------- | :--------- | :--- |
 | bf16  |            |             | >32 GB   | none       | *1   |
 | bf16  | 50.47      | 0.40 it/s   |          | balanced   | *2   |
 | bf16  | 94.28      | 0.21 it/s   | 1.89 GB  | sequential |      |
@@ -180,5 +180,5 @@ Performance and memory usage of different **FLUX.1** variations:
 | qint4 |            |             |          | sequential | err  |
 
 **Notes**:
-- *1: Memory usage exceeeds 32GB and is not recommended  
-- *2: Balanced offload VRAM usage is not included since it depends on desired threshold  
+- *1: Memory usage exceeds 32 GB and is not recommended.
+- *2: Balanced offload VRAM usage is not included because it depends on the selected threshold.

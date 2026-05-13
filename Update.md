@@ -1,57 +1,62 @@
 # Updating SD.Next
 
-Recommended procedure to update SD.Next to latest release is to simply  
-add command line arg: `--update` or `--upgrade` (they are aliases)  
+Recommended update flow is to use `--update` or `--upgrade` (aliases).
 
-> ./webui.sh --update # linux/macos  
-> webui.bat --update # windows  
-> webui.ps1 --update # windows with powershell  
+```bash
+./webui.sh --update   # Linux/macOS
+webui.bat --update    # Windows
+webui.ps1 --update    # Windows PowerShell
+```
 
-Update under-the-hood uses standard git operations with some extras:  
+Under the hood, update uses standard Git operations plus extra checks:
 
-- verifies status of core repo and performs auto-repair as needed  
-- updates core SD.next repo  
-- updates all built-in submodules  
-- synchronizes levels of all submodules  
+- verifies core repo status and performs auto-repair if needed
+- updates the core SD.Next repo
+- updates built-in submodules
+- synchronizes submodule revisions
 
 ## Manual Update
 
-Instead of using automatic update using `--update` flag, you can update SD.Next manually using GIT:
+Instead of automatic update with `--update`, you can update SD.Next manually using Git:
 
-> git pull  
->
+```bash
+git pull
+```
+
 > [!NOTE]
-> In case you have any git conflicts, you must resolve then *before* running git pull or otherwise it will fail
+> If you have Git conflicts, resolve them before running `git pull`.
 
-Note that in this case, you're updating only core repo  
-Additionally, check status of submodules:  
+This updates only the core repo.
+Also check submodule status:
 
-> git submodule status  
-> git submodule update  
+```bash
+git submodule status
+git submodule update
+```
 
 ## Switching Branch
 
-SD.Next development is done in multiple branches on GitHub:  
+SD.Next development uses multiple GitHub branches:
 
-- Stable branch: [master](https://github.com/vladmandic/sdnext)  
-  Typically updated every several weeks after latest features have been tested  
-- Development branch: [dev](https://github.com/vladmandic/sdnext/tree/dev)  
-  Updated regularly (e.g. daily) with latest features, fixes and changes  
-  This branch always contains latest patches, but it is not fully tested  
-  Once we decide on release schedule and consider it as sufficiently stable and tested,  
-  code from `dev` is merged into `master`  
-- Feature branches:  
-  For larger features we create additional branches as needed  
-  Once feature work has completed, feature branch is merged to `dev` and removed  
+- Stable branch: [master](https://github.com/vladmandic/sdnext)
+  Typically updated every few weeks after feature testing.
+- Development branch: [dev](https://github.com/vladmandic/sdnext/tree/dev)
+  Updated regularly (often daily) with latest fixes and features.
+  This branch has the newest patches, but is not fully tested.
+  When a release is ready, `dev` is merged into `master`.
+- Feature branches:
+  Created as needed for larger features.
+  Merged into `dev` when complete, then removed.
 
-You can switch which branch of the SD.Next you are using at any point in time  
-You do not need a separate installation of SD.Next  
+You can switch branches at any time without a separate SD.Next installation:
 
-> git checkout master # to switch to master branch  
-> git checkout dev # to switch to dev branch  
->
+```bash
+git checkout master  # switch to master
+git checkout dev     # switch to dev
+```
+
 > [!TIP]
-> Before switching branches, it is recommended to perform update  
+> Run update before switching branches.
 >
-> [!WARNING]  
-> If differences between branches are significant, it may trigger installation of new requirements  
+> [!WARNING]
+> Large branch differences may trigger installation of additional requirements.

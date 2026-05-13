@@ -1,62 +1,52 @@
 # LTXVideo
 
 > [!NOTE]
-> This docs covers the optimized LTXVideo integration with SD.Next available in Video->LTX tab  
-> Other LTXVideo models are available under Generic integration in Video->Generic tab  
+> This document covers the optimized LTXVideo integration in the Video → LTX tab. Other LTXVideo models are available in Video → Generic tab.
 
-Optimized LTXVideo support is based on [LTXVideo 0.9.7 13B](https://huggingface.co/Lightricks/LTX-Video-0.9.7-dev) with size of 46.5GB  
-Model will be auto-downloaded on first use  
+The optimized LTXVideo support is based on [LTXVideo 0.9.7 13B](https://huggingface.co/Lightricks/LTX-Video-0.9.7-dev) at 46.5GB. The model will be auto-downloaded on first use.
 
 > [!WARNING]
-> Due to model size, quantization and offloading are highly recommended  
-> See docs for for more details on [offloading](https://vladmandic.github.io/sdnext-docs/Offload/) and [quantization](https://vladmandic.github.io/sdnext-docs/Quantization/)  
+> Due to model size, quantization and offloading are highly recommended.
+>
 
-## Parameters  
+## Parameters
 
-The model works best on resolutions under 1280x720 and number of frames below 257  
+The model works best at resolutions under 1280×720 with fewer than 257 frames.
 
 ## Conditions
 
-The model supports default text-to-video workflow, but can optionally use image-to-video and video-to-video conditioning  
-In video-to-video workflow, you can set maximum number of frames and option to skip every n-th frame from input video  
+The model supports default text-to-video workflow and can optionally use image-to-video or video-to-video conditioning. In video-to-video mode, you can set the maximum number of frames and skip every n-th frame from the input video.
 
 ## LoRA
 
-Support includes official LTXVideo LoRAs that can be downloaded from [HuggingFace](https://huggingface.co/Lightricks/models)  
-This includes LoRAs that can be used to change behavior of conditioning  
-For example, you can load *Canny/Pose/Depth* or LoRA and then use pre-processed image or video as conditioning input  
+Official LTXVideo LoRAs can be downloaded from [HuggingFace](https://huggingface.co/Lightricks/models). These include LoRAs to modify conditioning behavior, such as Canny/Pose/Depth LoRAs that work with pre-processed images or videos as conditioning input.
 
-Also provided in official repo is [Distilled LoRA](https://huggingface.co/Lightricks/LTX-Video/blob/main/ltxv-13b-0.9.7-distilled-lora128.safetensors)  
-which can be used to reduce required step count and improve quality of generated video  
+The official repo also provides a [Distilled LoRA](https://huggingface.co/Lightricks/LTX-Video/blob/main/ltxv-13b-0.9.7-distilled-lora128.safetensors) to reduce required step count and improve video quality.
 
-Third party LoRAs should work as well, but are not tested  
+Third-party LoRAs should work but are not tested.
 
-## Video Encode
+## Video Encoding
 
 > [!IMPORTANT]
-> Video support requires `ffmpeg` to be installed and available in the `PATH`  
+> Video support requires `ffmpeg` to be installed and available in the `PATH`
 
-Video location is set in *settings -> image paths -> video*  
+Video location is set in *Settings → Image Paths → Video*.
 
-Video is encoded using selected codec and codec options  
-Default codec is `libx264`, to see codecs available on your system, use refresh  
-By default, model will not create image files, but can be enabled in video settings  
+Video is encoded using the selected codec and codec options. Default codec is `libx264`. Use the refresh button to see codecs available on your system.
+By default, the model does not create image files, but this can be enabled in video settings.
 
 > [!TIP]
-> Hardware-accelerated codecs (e.g. `hevc_nvenc`) will be at the top of the list  
-> Use hardware-accelerated codecs whenever possible  
+> Hardware-accelerated codecs (e.g. `hevc_nvenc`) appear at the top of the list. Use them whenever possible.
 >
 > [!WARNING]
-> Video encoding can be very memory intensive depending on codec and number of frames  
+> Video encoding can be very memory intensive depending on the codec and number of frames.
 
 ### Advanced Video Options
 
-Any specified video options will be sent to `ffmpeg` as-is  
-For example, default `crf:16` specifies the quality of the video vs compression rate, lower is better  
-For details, see <https://trac.ffmpeg.org/wiki#Encoding>  
+Any specified video options are sent to `ffmpeg` as-is. For example, the default `crf:16` specifies video quality vs. compression ratio (lower is better).
+
+For details, see the [FFmpeg encoding documentation](https://trac.ffmpeg.org/wiki#Encoding).
 
 ### Interpolation
 
-Video can optionally have additional interpolated frames added using [RIFE](https://arxiv.org/abs/2011.06294) interpolation method  
-For example, if you render 10sec 30fps video with 0 interpolated frames, its 300 frames that need to be generated  
-But if you set 3 interpolated frames, video fps and duration do not change, but only 100 frames need to be generated and additional 200 interpolated frames are added in-between generated frames  
+Video can optionally have additional interpolated frames added using the [RIFE](https://arxiv.org/abs/2011.06294) interpolation method. For example, a 10-second 30fps video normally requires 300 frames. Setting 3 interpolated frames means only 100 frames are generated, with 200 additional frames interpolated between them. The final video fps and duration remain unchanged.

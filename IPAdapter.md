@@ -1,16 +1,16 @@
 # IP-Adapter
 
-The **IP-Adapter** is a tool designed for style transfer with minimal resource usage. It provides an efficient way to clone faces or apply image transformations. It supports both **SD 1.5** and **SD-XL** models, allowing for quick and cost-effective style transfer processes.
+**IP-Adapter** is a lightweight style-transfer tool for SD.Next. It can clone facial features and apply style guidance with lower resource usage. It supports both **SD 1.5** and **SD-XL** models.
 
 ## Key Features
 
-- **Low Resource Usage**: The IP-Adapter is lightweight, with memory requirements under **100MB** for SD 1.5 and **700MB** for SD-XL, making it an efficient choice for style transfer tasks.
-- **Style Transfer**: It offers powerful style transfer capabilities, allowing you to clone faces or apply various image styles.
-- **Integration with ControlNet**: IP-Adapter can be combined with **ControlNet** for more stable results, especially useful for batch processing or video tasks.
+- **Low resource usage**: Under **100 MB** for SD 1.5 and around **700 MB** for SD-XL.
+- **Style transfer**: Useful for face cloning and image style guidance.
+- **ControlNet integration**: Can be combined with **ControlNet** for more stable results, especially in batch and video workflows.
 
 ## Available Models
 
-The [TenecentAILab](https://github.com/tencent-ailab/IP-Adapter) IP-Adapter includes **10 models** for various image or face cloning needs, enabling flexibility and versatility in different scenarios.
+The [TencentAILab](https://github.com/tencent-ailab/IP-Adapter) IP-Adapter includes **10 models** for different image and face-guidance workflows.
 
 ## Examples
 

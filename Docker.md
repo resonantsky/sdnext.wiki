@@ -1,20 +1,20 @@
 # Docker
 
-SD.Next includes basic **Dockerfiles** for use with for use with following platforms:  
+SD.Next includes base Dockerfiles for these platforms:  
 - [nVidia CUDA](https://github.com/vladmandic/sdnext/blob/dev/configs/Dockerfile.cuda)  
 - [AMD ROCm](https://github.com/vladmandic/sdnext/blob/dev/configs/Dockerfile.rocm)  
 - [Intel IPEX](https://github.com/vladmandic/sdnext/blob/dev/configs/Dockerfile.ipex)  
 - [OpenVINO](https://github.com/vladmandic/sdnext/blob/dev/configs/Dockerfile.openvino)  
 
-Other system may require different configurations and base images, but principle remains the same  
+Other systems may require different base images or configuration, but the overall approach is the same.  
 
-Goal of containerized **SD.Next** is to provide a fully stateless environment that can be easily deployed and scaled  
+The goal of containerized **SD.Next** is a stateless environment that is easy to deploy and scale.  
 
-It is recommended to build your own docker image to include any customizations or extensions you may require
+It is recommended to build your own image if you need custom extensions or local changes.
 
-Build process is very simple and fast, typically around ~1min for initial build (plus time required to download base image and any dependencies which can take a while depending on your internet connection) to just couple of seconds for any incremental builds using previously cached images  
+The build process is usually fast: around 1 minute for incremental builds and longer for the first build while base images and dependencies download.  
 
-If you want to skip the build process, you can use [Prebuilt images](#prebuilt) provided by community members which are offered on best-effort basis  
+If you want to skip local builds, use [Prebuilt images](#prebuilt) from community members (best effort support).  
 
 ## Prerequisites
 
@@ -111,15 +111,13 @@ SD.Next community members have provided prebuilt docker images for various platf
 - [OpenVINO](https://hub.docker.com/r/disty0/sdnext-openvino/tags)  
   tag: `disty0/sdnext-openvino:latest` compressed size: 0.4GB  
 
-### Notes
-
 ### Operating System Support
 
 The SD.Next container can be run on any OS that supports Docker and provides GPU routing to the container  
 
 > [!TIP]
 > Note that some OS may further limit the access to hardware resources  
-> In which case, it is recommented to add `--priviledged` flag to provide docker container full access to system resources  
+> In that case, it is recommended to add `--privileged` to give the container full access to system resources.  
 
 #### Log Example
 
@@ -147,8 +145,8 @@ The SD.Next container can be run on any OS that supports Docker and provides GPU
 
 #### State
 
-As mentioned, the goal of SD.Next docker deployment is fully stateless operations.  
-By default, SD.Next docker containers is stateless: any data stored inside the container is lost when the container stops.  
+As noted above, SD.Next Docker deployment is designed for stateless operation.  
+By default, any data stored inside the container is lost when the container stops.  
 
 All state items and outputs will be read from and written to `/server/data`  
 This includes:
@@ -158,13 +156,13 @@ This includes:
 
 #### Persistence
 
-If you plan to customize SD.Next deployment with additional extensions,  
-you may want to create and map docker volume to avoid constaint reinstalls on each startup.  
+If you plan to customize SD.Next with additional extensions,  
+create and mount a Docker volume to avoid repeated reinstall steps on each startup.  
 
 #### Healthchecks
 
 By default, SD.Next docker container does not include *Docker healthchecks*, but they can be enabled.
-Simply remove comment from `HEALTHCHECK` line in `Dockerfile` and rebuild the image.  
+Remove the comment from the `HEALTHCHECK` line in `Dockerfile` and rebuild the image.  
 
 ## Run Local
 
@@ -205,18 +203,18 @@ docker run \
 > If you want troubleshoot startup and see logs in the console directly, remove `--detach` parameter  
 
 Typical SDNext container will start in ~6sec and will be ready to accept connections on port `7860`
+Typical SD.Next container startup is around 6 seconds, then it is ready on port `7860`.
 
 ## Publish
 
-If you want to share the containers with others or deploy it on some cloud compute platform,  
-you will need to publish the container to a container registry  
+If you want to share an image or deploy it on a cloud platform, publish it to a container registry.  
 
-There are many container registries with [Docker Hub](https://hub.docker.com/) being the most popular and widely used  
-Alternatively, check out [GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry), [AWS ECR](https://aws.amazon.com/ecr/), [Azure ACR](https://learn.microsoft.com/en-us/azure/container-registry/), [Google AR](https://cloud.google.com/artifact-registry/docs), [Quay](https://www.projectquay.io/), etc  
+There are many registries. [Docker Hub](https://hub.docker.com/) is the most common.  
+Other options include [GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry), [AWS ECR](https://aws.amazon.com/ecr/), [Azure ACR](https://learn.microsoft.com/en-us/azure/container-registry/), [Google AR](https://cloud.google.com/artifact-registry/docs), and [Quay](https://www.projectquay.io/).  
 
 Example using [Docker Hub](https://hub.docker.com/)
 1. Create an account on [Docker Hub](https://hub.docker.com/)
-2. Create a [peronal access token](https://hub.docker.com/settings/security) in your Docker Hub account  
+2. Create a [personal access token](https://hub.docker.com/settings/security) in your Docker Hub account  
 3. Login to Docker Hub from your terminal  
    > docker login --username <username> --password <token>  
 4. Tag your local container with your Docker Hub username and repository name  
@@ -229,8 +227,8 @@ Your container is now available on Docker Hub and can be seen on
 
 ## Run Cloud
 
-Once your container is published, you can run it on any cloud compute platform that supports Docker containers  
-For example [RunPod](https://runpod.io/) or [AWS ECS](https://aws.amazon.com/ecs/)
+Once your container is published, run it on any cloud platform that supports Docker containers,  
+for example [RunPod](https://runpod.io/) or [AWS ECS](https://aws.amazon.com/ecs/).
 
 Example using [RunPod](https://runpod.io/):  
 1. Login to RunPod  
@@ -246,7 +244,7 @@ Example using [RunPod](https://runpod.io/):
 
 ## Extra
 
-Additional docker commands that may be useful
+Additional Docker commands that may be useful:
 
 > [!TIP]
 > Inspect image
@@ -276,14 +274,14 @@ docker ps --all
 > View Log
 
 ```shell
-> docker container logs --follow <id>
+docker container logs --follow <id>
 ```
 
 > [!TIP]
 > Stop Container
 
 ```shell
-> docker container stop <id>
+docker container stop <id>
 ```
 
 > [!TIP]

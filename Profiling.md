@@ -1,27 +1,27 @@
 # Profiling
 
-SD.Next has built-in support for both Python and Torch profiling  
+SD.Next has built-in support for both Python and Torch profiling.
 
-Profiling can be started for the entire session using `--profile` command line flag  
-Or it can be started/stopped on-demand using *UI -> System -> Start/Stop profiling*  
+You can start profiling for the full session with the `--profile` command line flag.
+You can also start and stop profiling on demand from **UI -> System -> Start/Stop profiling**.
 
-When profiling is enabled, analysis is performed  
+When profiling is enabled, analysis runs:
 
-- As a last step of server startup to see performance and bottlenecks of the startup process  
-- As the last step of any generate workflow  
+- at the end of server startup, to identify startup bottlenecks
+- at the end of each generation workflow
 
 > [!WARNING]
 > Collecting profile information may take significant resources and time
 
 ## Saving
 
-Full `torch` profiling dump can be saved for analysis using external tools by setting env variable to location where to save profiling info:
+You can save a full `torch` profiling dump for external analysis by setting an environment variable with the output path:
 > `SD_PROFILE_FOLDER=/tmp/profile`
 
-Each profiling run will create a JSON file in the specified folder  
-File can be loaded for further analysis in tools such as:  
+Each profiling run creates a JSON file in the specified folder.
+You can open it in tools such as:
 
-- <chrome://tracing/>>
+- <chrome://tracing/>
 - <https://ui.perfetto.dev/>
 
 > [!WARNING]
@@ -29,7 +29,7 @@ File can be loaded for further analysis in tools such as:
 
 ## Advanced
 
-Profiling details can be further increased by setting additional environment variables:
+You can increase profiling detail with additional environment variables:
 
 - `SD_PROFILE_STACK=true`: enable torch stack information
 - `SD_PROFILE_FLOPS=true`: enable torch flops calculations

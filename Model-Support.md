@@ -8,9 +8,7 @@ See [models overview](Models) for details on each model, including their archite
 - [StabilityAI Stable Diffusion 3.0](https://stability.ai/news/stable-diffusion-3-medium) Medium
 - [StabilityAI Stable Diffusion 3.5](https://huggingface.co/stabilityai/stable-diffusion-3.5-large) Medium, Large, Large Turbo  
 - [StabilityAI Stable Cascade](https://github.com/Stability-AI/StableCascade) Full and Lite  
-- [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Dev and Schnell  
-- [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Fill and Depth  
-- [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Kontext-Dev  
+- [Black Forest Labs FLUX.1](https://blackforestlabs.ai/announcing-black-forest-labs/) Dev, Schnell, Fill, Depth, Kontext-Dev  
 - [Black Forest Labs FLUX.2](https://bfl.ai/blog/flux-2) Dev and Klein  
 - [lodestones Chroma](https://huggingface.co/lodestones/Chroma) Standard, Detail Calibrated and Flash  
 - [FreePik F-Lite](https://huggingface.co/Freepik/F-Lite) Standard, Texture and 7B

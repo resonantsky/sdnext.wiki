@@ -2,17 +2,13 @@
 
 ## Introduction
 
-Hi folks, it's your (moderately) friendly neighborhood Aptronym here!
+This guide covers practical ways to improve SD.Next throughput (**it/s**) across different hardware.
 
-People are always asking me how to get the most **it/s** out of their GPUs, now... this is a complicated subject due to the current GPU landscape, the wide range of GPUs that can do stable diffusion just within each manufacturer, going back years (nvidia 1080s, 1050s, or RX500 series), as well as varying and often limited amounts of VRAM, possibly inside of a laptop.
+Performance tuning is highly system-dependent. Results vary by GPU generation, VRAM size, OS, selected backend, and inference platform (CUDA, ROCm, ONNX Runtime/Olive, ZLUDA).
 
-That's not even counting the complicated selection of inference platforms SDNext has available, everything from plain everyday CUDA and ROCm to Onnxruntime/Olive, and now ZLUDA.
+Some combinations are unstable or incompatible on certain setups. Treat recommendations in this page as starting points, then test on your own system.
 
-I can't promise you'll be able to use all of these options, I can't promise they won't crash your instance (or be buggy for that matter), that's going to vary wildly from GPU, OS, RAM, VRAM, current chosen inference platform, and backend, and some of these options will not work together, or at all, on some platforms. You will have to test that yourselves, but we are hoping to build a matrix of sorts showing what is available and what works with what, but that's going to take some user testing and feedback.
-
-If you help us by providing feedback (issues w/logs, screenshots, etc.), which we never have enough of, we will do our best to correct what we can and ensure that the experience of using SDNext is as optimized as it can be. Some limitations we won't be able to overcome purely do to things beyond our control, such as conflicts caused by the nature of the inference platform.
-
-Just as an added ray of sunshine to give you hope, there are plans in motion to create a more self-optimizing system that will not only configure itself for optimal performance based on your setup, but also react to what you're doing, what model you have loaded (SD15 v. SDXL is a huge difference), and specified preferences, so that it is always as performant as possible while sacrificing minimal quality loss. We would welcome any assistance with this, recently-laid-off-due-to-AI developers (Curse you Devin!) or any developers, or people with coding experience, at all.
+Feedback is very helpful. If you report issues with logs and screenshots, the team can usually improve defaults and compatibility over time.
 
 ## Compute Settings
 
@@ -28,44 +24,49 @@ Bad settings:
 
 ![Bad-compute1](https://github.com/vladmandic/sdnext/assets/108482020/508d8da6-adf6-484e-a503-f640fa251e29)  
 
-In general, using any of these selected "bad" settings is considered a bad thing, you only want to use any of these if necessary to make your card work with SD. They're slower and use up a lot more memory. *Unless you're on OpenVINO, things show up as fp32 there anyway due to how it works. Leave that alone*
+In general, only use the selected "bad" settings when needed for compatibility. They are slower and usually use more memory.
+*OpenVINO is an exception: values often appear as fp32 there due to implementation details.*
 
-That being said, if you are having strange issues with squares and whatnot and you're on something other than a newer Nvidia GPU (2000s and up?), you may wish to try these settings. Upcast sampling is the better version of --no-half, use it if at all possible.  
-Try these one by one, unload the model, reload the model, then test generate, hopefully you will find one, or a combination that works.  
+If you see artifacts (for example square blocks), especially on older GPUs, try these settings.
+Prefer upcast sampling over `--no-half` when possible.
+Apply changes one at a time: unload model, reload model, then test generation.
 
 ![CopyQ lQSCVs](https://github.com/vladmandic/sdnext/assets/108482020/a9ef1145-8f51-4426-93d4-7ba621946417)
 
 ### Model Compile
 
-To use any of the model compile options, you must select via the checkboxes, at least one of these: Model, VAE, Text Encoder, Upscaler. It's probably pretty pointless to compile the text encoder, but Model and VAE will net you a large boost in speed. If you use upscalers a lot, by all means, select that too.
+To use model compile options, enable at least one target: Model, VAE, Text Encoder, or Upscaler.
+Compiling Text Encoder usually has limited benefit. Compiling Model and VAE typically gives the largest speed gains.
 
 #### Stable-fast
 
-Stable-fast is one of the model compiling options, and if you can use it with your setup (Nvidia GPUs, maybe Zluda), you should, as it's a big speed-up. First you will need to open a terminal, activate the venv for sdnext, and from the root sdnext folder (typically *automatic*), you will type `python cli\install-sf.py` and stand back while it hopefully works its magic, acquiring, or potentially compiling then installing the most recent version of stable-fast.  
+Stable-fast is one model compile option and can provide a significant speed-up on supported setups (typically NVIDIA, sometimes ZLUDA).
 
-Note that you can do the install of stable-fast while SDNext is already running in another terminal, it will attempt to load the library when you select it, so there is no need to shut down or restart.
+Install it from SD.Next root after activating your venv:
+`python cli\install-sf.py`
+
+You can install Stable-fast while SD.Next is already running in another terminal. SD.Next attempts to load it when selected, so a restart is not always required.
 
 ### OneDiff  
 
-Linux (and perhaps Mac) users may also use `OneDiff`, which should be better/faster/stronger than `Stable-Fast`, though you will need to manually execute a `pip install -U onediff` from a venv console to install the necessary libraries.  
+Linux (and possibly macOS) users can also try `OneDiff`, which may outperform `Stable-fast`.
+Install with `pip install -U onediff` from an active SD.Next venv.
 
-NOTE: Do NOT compile the Text Encoder with OneDiff, it makes things slower.  
+NOTE: Do not compile Text Encoder with OneDiff. It is typically slower.
 
 If you want to thank anyone for OneDiff support, hit up @aifartist on our Discord.  
 
 ## Inference options
 
-I'm skipping ahead here a bit since I want to get to the heart of the matter and expand later.
-
-These will be some of the easiest things you can do.
+These options are usually the fastest way to improve performance.
 
 ### Token Merging (ToMe)
 
 *Sadly ToMe does not work at the same time as Hypertile. It will be disabled if Hypertile is enabled because Hypertile is faster. If hypertile works for you right now, don't even bother touching this.*
 
-Token merging, aka ToMe, has been around for quite a while and still provides a performance gain if you desire to use it.  
-In short it merges tokens, saving memory and speeding up generations.
-You can easily use it at 0.3-0.4, performance goes up as the number does, going up higher is up to you but you can always do an xyz and test to see.
+Token Merging (ToMe) can still improve speed and memory use.
+Typical values are `0.3` to `0.4`; higher values can be faster but may reduce quality.
+Use XYZ testing to find a workable value for your workflow.
 
 **Default settings:**  
 
@@ -79,17 +80,18 @@ You can easily use it at 0.3-0.4, performance goes up as the number does, going 
 
 **Bear in mind that it does have a quality impact on your image, greater the higher the setting, and will make perfect reproduction from the same seed and prompt impossible afaik.**
 
-There is a new implementation along the same lines as ToMe, called ToDo, but works far better. That's in our queue for the near future!
+A newer implementation in the same space, ToDo, is planned for a future release.
 
 ### Hypertile
 
 *Overrides and is incompatible with ToMe, also can cause issues with some platforms, so if you get errors after turning this on, that might be why. Using Hypertile VAE might also cause issues, so try on and off. Hypertile is a much preferable option to `Token Merging` at the moment.*
 
-As long as you enable `Hypertile UNet` you're good to go, the default settings should suffice, as 0 is auto-adjusting the tile size, it adapts to be half the size of your shortest image side.  
+In most cases, enabling `Hypertile UNet` is enough. Default values are usually fine.
+When tile size is `0`, it auto-adjusts to half of the shortest image side.
 
-Just don't even mess with `Hypertile VAE`, tends to cause more issues than it could possibly be worth, which isn't much.
+`Hypertile VAE` can cause issues on some setups and is usually not worth enabling.
 
-You may of course screw with the `swap size` and `UNet depth` as you like, I did test them briefly but saw some little benefit.
+You can tune `swap size` and `UNet depth`, but observed gains are usually small.
 
 **Default settings:**  
 
@@ -103,7 +105,9 @@ You may of course screw with the `swap size` and `UNet depth` as you like, I did
 
 ### Other settings
 
-Parallel process images in batch is intended for img2img batch mode.  
-If you set batch size=n, typically it generates n images for each input, with this setting, it will generate 1 image for each input, but process n in parallel.  
+`Parallel process images in batch` is intended for img2img batch mode.
+
+Without it, `batch size = n` usually generates `n` images per input.
+With it, SD.Next generates one image per input and processes `n` inputs in parallel.
 
 ![CopyQ IARldt](https://github.com/vladmandic/sdnext/assets/108482020/dda83a13-a831-4a92-afed-c94a94ae7e0a)

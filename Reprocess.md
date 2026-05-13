@@ -1,23 +1,20 @@
 # Reprocess
 
-Reprocess is a new top-level option that allows to repeat the processing of a given image using different parameters.
+Reprocess is a top-level option that lets you run a previously generated image again with different parameters.
 
 ## Use cases
 
-Below are several examples where reprocess can be useful:
+Examples where Reprocess is useful:
 
-- You can generate an image at lower quality  
-  such as using lower step count or using fast vae instead of full  
-  and if you like the image, bump up step count and switch vae and reprocess it  
-- Or process as usual and if you like the results  
-  enable detailer, hires or refine workflows and reprocess  
-- Or if you don't like what hires did because you used too high of denoise strength  
-  you can go back and reprocess original image before hires, but now with different strength  
+- Generate quickly first (for example, fewer steps or fast VAE), then increase steps or switch VAE and reprocess if you like the result.
+- Run your normal workflow first, then enable Detailer, HiRes, or Refine and reprocess.
+- If HiRes used too much denoising, go back to the pre-HiRes latent and reprocess with adjusted strength.
 
-## How does it work
+## How it works
 
-Reprocess works at the latent level, meaning that any workflow that runs in latent space adds its latents to reprocess history.  
-For example, each of the following operations will add to reprocess history:  
+Reprocess works at latent level. Any workflow step that runs in latent space adds entries to Reprocess history.
+
+For example, these operations add history entries:
 
 - Generate
 - HiRes
@@ -25,6 +22,6 @@ For example, each of the following operations will add to reprocess history:
 - Refine
 
 > [!TIP]
-> Reprocess by default will take last known latent  
-> However, you can see entire history of latents in *Networks -> History* and pick one that you want to reprocess  
-> Length of maintained history is configuratble in *Settings -> Networks*  
+> Reprocess uses the most recent latent by default.
+> You can review full latent history in *Networks -> History* and choose a specific entry to reprocess.
+> History length is configurable in *Settings -> Networks*.

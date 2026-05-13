@@ -2,11 +2,11 @@
 
 > [!TIP]
 > These instructions assume that you already have **Git** and **Python** installed and available in your user `PATH`  
-> If you do not have both Git and Python installed, follow the instructions in [Install Python and Git](#install-python-and-git) to set those up **first**  
->
+> If you do not have both Git and Python installed, follow the instructions in [Install Python and Git](#install-python-and-git) to set those up **first**
+
 > [!TIP]
-> If you are on Windows platform, you can use All-in-One SD.Next Installer & Launcher which will set up everything for you and provide a convenient interface for launching SD.Next.
-> See [Launcher](Launcher) guide for more details and instructions.
+> If you are on Windows, you can use the All-in-One SD.Next Installer & Launcher, which will set up everything for you and provide a convenient interface for launching SD.Next.  
+> See the [Launcher](Launcher) guide for more details.
 
 ## Clone SD.Next
 
@@ -43,7 +43,7 @@ Clone the repository by running following command in your desired location and t
     --use-directml   Use DirectML  
 
 > [!NOTE]
-> nVidia CUIDA, AMD ROCm and Intel OneAPI XPU are autodetected when available  
+> nVidia CUDA, AMD ROCm, and Intel OneAPI XPU are autodetected when available  
 > all other compute backends require explicit selection on first startup  
 > For platform specific information, check out  
 > [nVidia CUDA](nVidia) | [AMD ROCm](AMD-ROCm) | [Intel Ipex](Intel-ARC) | [OpenVINO](OpenVINO) | [DirectML](DirectML) | [ONNX & Olive](ONNX-Runtime) | [ZLUDA](ZLUDA) | [MacOS](MacOS-Python) | [WSL](WSL)

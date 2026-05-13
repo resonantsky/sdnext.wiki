@@ -1,7 +1,7 @@
 # Debug
 
-To run **SD.Next** in debug mode, start it with `--debug` flag  
-This has no overhead and can be safely used in daily operations as it just prints additional information to logs  
+To run **SD.Next** in debug mode, start it with the `--debug` flag.
+This has negligible overhead and is safe for daily use. It adds more detail to logs.
 
 Example:
   > webui.bat --debug  
@@ -9,7 +9,7 @@ Example:
 
 ## Extra Debug
 
-Some debug information would be too much for regular use, so it can be enabled by use of environment variables:
+Some debug output is too verbose for regular use, so it is controlled through environment variables.
 
 ### Install & load
 
@@ -46,7 +46,7 @@ Some debug information would be too much for regular use, so it can be enabled b
 - `SD_SAVE_DEBUG`: report all params and metadata save operations as they happen
 - `SD_PASTE_DEBUG`: report all params paste and parse operations as they happen
 - `SD_HDR_DEBUG`: print HDR processing information
-- `SD_MASK_DEBUG`: reported detailed information on image masking operations as they happen  
+- `SD_MASK_DEBUG`: report detailed information on image masking operations as they happen  
 - `SD_DOWNLOAD_DEBUG`: report detailed information on model download operations as they happen
 - `SD_CALLBACK_DEBUG`: report each step as it executes with full details  
 - `SD_BROWSER_DEBUG`: report all gallery operations as they happen
@@ -63,12 +63,12 @@ Example *Linux*:
   > export SD_PROCESS_DEBUG=true  
   > webui.sh --debug  
 
-Additional information enabled via env variables will show in log with level `TRACE`
+Additional information enabled through environment variables appears in logs at `TRACE` level.
 
 ## Profiling
 
 To run **SD.Next** in profiling mode, start it with `--profile` flag  
-This does have overhead, both on processing and memory side, so its not recommended for daily use  
+This adds CPU/GPU and memory overhead, so it is not recommended for daily use.  
 SD.Next will collect profiling information from both Python, Torch and CUDA and print it upon completion of specific operations  
 
 Example:
@@ -78,7 +78,7 @@ Example:
 ## Monitoring
 
 SD.Next memory usage can be monitored using `--monitor PERIOD` flag in which case,  
-it will print detailed memory statistics for both CPU and GPU ever n seconds  
+it will print detailed memory statistics for both CPU and GPU every n seconds.  
 
 Example:
   > webui.sh --debug --monitor
@@ -86,7 +86,7 @@ Example:
 ## Crashes
 
 If **SD.Next** crashes during its code, it will produce traceback in the console output  
-If traceback is not present and process simply exited that typically means that process crashed on the system side and app-level traceback cannot be captured
+If traceback is not present and the process simply exits, that typically means the crash happened at the system level and app-level traceback could not be captured.
 
 In that case, please check system logs for more information:
 

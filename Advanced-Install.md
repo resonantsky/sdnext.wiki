@@ -13,7 +13,7 @@ This can be intentional when running **SD.Next** in a dedicated container where 
 ## VENV
 
 By default, SD.Next uses `venv` to install dependencies.  
-Using `venv` is optional, but recommended to avoid dependency conflicts with other applications.
+Using `venv` is optional, but recommended to avoid dependency conflicts with other apps.
 
 You can pre-create `venv` with specific options. For example:
 
@@ -25,7 +25,7 @@ This setup uses system site packages where available and installs only missing o
 
 ## Upgrades
 
-**SD.Next** includes a built-in upgrade path with the `--upgrade` flag, and manual upgrades with `git pull` are also supported.  
+**SD.Next** includes a built-in upgrade path with the `--upgrade` flag. Manual upgrades with `git pull` are also supported.  
 
 > [!IMPORTANT]
 > If you use manual upgrades with `git pull`, also update all **submodules**.

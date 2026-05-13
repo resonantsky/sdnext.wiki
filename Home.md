@@ -69,8 +69,9 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 ### Advanced model handling
 
 Some models may require additional access checks before they can be used: [Gated access](Gated)  
-Learn how to optimize your environemnt: [Performance tuning](Performance-Tuning)  
-Learn how you can manage your resources better:
+Learn how to optimize your environment: [Performance tuning](Performance-Tuning)
+
+Manage your resources better:
 
 - [Custom Loader](Loader)  
   how to load any known model with custom components  
@@ -80,7 +81,7 @@ Learn how you can manage your resources better:
 - [Variational Autoencoder](VAE)  
 - [Nunchaku](Nunchaku) how to use for faster inference  
 
-Plus collection of [Benchmarks](Benchmark) to highlight what to expect using different compile and/or device settings: - Compile/device settings  
+Plus a collection of [Benchmarks](Benchmark) showing what to expect with different compile and device settings.
 
 ### User interface
 
@@ -91,10 +92,11 @@ Plus collection of [Benchmarks](Benchmark) to highlight what to expect using dif
 
 ### Behind-the-scenes
 
-If you want to use SD.Next via API or via CLI, check out
+If you want to use SD.Next via API or CLI:
+
 - [Tools examples](CLI-Tools)
 
-If you want to understand more how Stable Diffusion works
+To understand how Stable Diffusion works:
 - [Diffusion Pipeline: How it Works](SD-Pipeline-How-it-Works)  
 - [List of Training Methods](SD-Training-Methods)  
 

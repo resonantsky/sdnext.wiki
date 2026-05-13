@@ -1,30 +1,21 @@
 # Stable Diffusion Pipeline
 
-This is probably the best end-to-end semi-technical article:  
-<https://stable-diffusion-art.com/how-stable-diffusion-work/>
+For comprehensive explanations, see:
+- [How Stable Diffusion Works](https://stable-diffusion-art.com/how-stable-diffusion-work/) (end-to-end overview)
+- [Understanding Diffusion Probabilistic Models](https://towardsdatascience.com/understanding-diffusion-probabilistic-models-dpms-1940329d6048) (technical deep dive)
 
-And a detailed look at diffusion process:
-<https://towardsdatascience.com/understanding-diffusion-probabilistic-models-dpms-1940329d6048>
+## Pipeline Steps
 
-But this is a short look at the pipeline:
+1. **Encoder / Conditioning** — Convert text (via tokenizer) or images (via vision model) into semantic maps (e.g., CLIP text encoder)
 
-1. Encoder / Conditioning
-   Text (via tokenizer) or image (via vision model) to semantic map  
-   (e.g CLiP text encoder)  
-2. Sampler
-   Generate noise which is starting point to map to content  
-   (e.g. k_lms)  
-3. Diffuser
-   Create vector content based on resolved noise + semantic map  
-   (e.g. actual stable diffusion checkpoint)  
-4. Autoencoder
-   Maps between latent and pixel space (actually creates images from vectors)  
-   (e.g. typically some image-database trained GAN)  
-5. Denoising
-   Get meaningful images from pixel signatures  
-   Basically, blends what autoencoder inserted using information from diffuser  
-   (e.g. U-NET)
-6. Loop and repeat
-   From step#3 with cross-attention to blend results  
-7. Run additional models as needed  
-   - Upscale (e.g. ESRGAN)  
+2. **Sampler** — Generate starting noise as the basis for content generation (e.g., K-LMS)
+
+3. **Diffuser** — Create vector content from noise and semantic map (e.g., Stable Diffusion checkpoint)
+
+4. **Autoencoder** — Map between latent and pixel space to generate actual images (e.g., VAE)
+
+5. **Denoising** — Refine pixel output using diffuser information and blend results (e.g., U-NET)
+
+6. **Iterative Refinement** — Repeat steps 3–5 with cross-attention to progressively blend and improve results
+
+7. **Optional Post-Processing** — Apply additional models as needed (e.g., ESRGAN for upscaling)  

@@ -2,14 +2,12 @@
 
 ## WSL: Windows Subsystem for Linux
 
-WSL is a way to run Linux inside Windows virtual machine thus having full Linux feature set without needing to have separate Linux installation
+WSL lets you run Linux inside Windows, so you can use a full Linux environment without a separate Linux installation.
 
-Step-by-step guide to install WSL2 distro on Windows 10/11 and configure it for SD.Next development  
+This guide covers installing a WSL2 distro on Windows 10/11 and configuring it for SD.Next.  
+It targets nVidia GPUs, where WSL support is available out of the box. Other GPU vendors may work, but are not covered here.
 
-Guide is targeted towards nVidia GPUs where WSL support is available out-of-the-box  
-Additional GPU vendors may be supported, but are not covered by this guide
-
-Assumption is that WSL requirements from OS side are already installed and GPU has recent drivers installed  
+It assumes WSL prerequisites are already enabled in Windows and that your GPU drivers are up to date.  
 
 ## WSL Installation
 
@@ -19,8 +17,7 @@ Assumption is that WSL requirements from OS side are already installed and GPU h
 > WSL requires virtualization to be enabled in BIOS  
 > Note that this is not compatible with some overclocking tools such as Intel's XTU  
 
-Make sure that wsl subsystem is installed:  
-From *command prompt*:  
+Make sure the WSL subsystem is installed. From *Command Prompt*:  
 > wsl --status  
 > wsl --version
 
@@ -35,7 +32,7 @@ From *command prompt*:
 
 ### Install WSL
 
-Pick Linux distro to use:
+Choose a Linux distro:
 
 > wsl --list --online
 
@@ -60,17 +57,17 @@ Pick Linux distro to use:
     OracleLinux_8_7                 Oracle Linux 8.7
     OracleLinux_9_1                 Oracle Linux 9.1
 
-Recommended is **Ubuntu-22.04 LTS**  
+Recommended: **Ubuntu-24.04 LTS**.  
 Install it:
 
 > wsl --install -d Ubuntu-24.04
 
     Installing: Ubuntu 24.04 LTS
 
-When prompted to create user and password, provide them (in this example we'll use `myuser`)  
-After installation completes you'll automatically be placed in the *bash* shell of the new distro  
+When prompted, create a user and password (this guide uses `myuser`).  
+After installation completes, WSL opens a `bash` shell in the new distro.  
 
-*Note*: WSL installation does not allow to pick distro friendly name or location, those can be changed later  
+*Note*: WSL install does not let you choose the distro friendly name or storage location. You can change those later.  
 
 ### Update WSL
 
@@ -78,8 +75,7 @@ From *bash*:
 > sudo apt update  
 > sudo apt dist-upgrade  
 
-**ubuntu 24.04** already comes with **python** and **git**, so no need to install them  
-but we do need to install **venv** tools:
+**Ubuntu 24.04** already includes Python and Git, but you still need venv tools:
 
 > sudo apt install python3.11-venv python3-pip  
 > python3 --version  
@@ -93,7 +89,7 @@ Also, required NV libs are already present and linked which makes using nVidia G
 ### Memory
 
 By default WSL allocates 50% of total memory on Windows  
-If you want to allow WSL to use more memory, increase its memory limits.  
+If you want WSL to use more memory, increase its memory limit.  
 
 For example, edit WSL configuration
 > `C:\Users\<username>\.wslconfig`
@@ -104,7 +100,7 @@ For example, edit WSL configuration
     debugConsole=false
     memory=51539607552
 
-This will allocate 48GB (48 * 1024^3) to WSL
+This allocates 48 GB ($48 \times 1024^3$) to WSL.
 
 > [!WARNING]
 > Keep in mind that WSL allocated memory should be  
@@ -113,11 +109,11 @@ This will allocate 48GB (48 * 1024^3) to WSL
 
 ### Move WSL
 
-This step is *optional* if you want to move WSL2 distro to another location  
+This step is *optional* if you want to move a WSL2 distro to another location.  
 Default installation path is `%USERPROFILE%\AppData\Local\Packages\<PackageName_with_ID>\LocalState\ext4.vhdx`  
 For example: `C:\Users\mandiv\AppData\Local\Packages\CanonicalGroupLimited.Ubuntu24.04LTS_79rhkp1fndgsc\LocalState\ext4.vhdx`  
 
-In this example we'll move it to `D:\WSL\` and use friendly name `MyUbuntu`  
+In this example, move it to `D:\WSL\` and use the friendly name `MyUbuntu`.  
 
 From command prompt:  
 Shutdown WSL
@@ -145,7 +141,7 @@ For advanced WSL settings, see original documentation: <https://learn.microsoft.
 Start from Windows using WSL shortcut or from command prompt:
 > wsl --distribution MyUbuntu --user myuser
 
-And then from *bash*:
+Then in `bash`:
 
 > cd  
 > git clone <https://github.com/vladmandic/sdnext/> sdnext  
@@ -168,25 +164,24 @@ And then from *bash*:
     ...
     Startup time: 10.98 torch=1.90 gradio=0.40 libraries=0.88 extensions=0.52 face-restore=6.00 ui-en=0.09 ui-control=0.06 ui-extras=0.13 ui-settings=0.13 ui-extensions=0.25 launch=0.21 api=0.05 app-started=0.12
 
-*Note*: This will install sdnext into `/home/myuser/sdnext`, but feel free to modify path as desired  
+*Note*: This installs SD.Next into `/home/myuser/sdnext`, but you can use any path you prefer.  
 
-Now just use your browser to navigate to specified url and that's it
+Open your browser and navigate to the shown URL.
 
 ### Configure SD.Next
 
 If you want to share entire configuration (config files, extensions, output folders, models, etc)  
-between different SD.Next installations, start SD.Next with `--data-dir` cmd flag  
+between different SD.Next installations, start SD.Next with `--data-dir`.  
 
 For example, to access previous Windows data on `C:\SDNext`, use `./webui.sh --data-dir /mnt/c/SDNext`
 
-or if you want to share just models, use `--model-dir` cmd flag, for example `./webui.sh --model-dir /mnt/c/SDNext/models`
+If you only want to share models, use `--model-dir`, for example `./webui.sh --model-dir /mnt/c/SDNext/models`.
 
 ## Additional Info
 
 ### Additional Packages
 
-If you're using some other distro than recommended one,  
-you may need to install additional packages such as:
+If you use a different distro, you may need extra packages such as:
 
 - upgrade Python (if it is below 3.9) or downgrade Python (if it is above 3.12)
 
@@ -203,12 +198,12 @@ See [Malloc](Malloc) for details on how to optimize memory usage
 
 ### Dev vs Master
 
-to switch to to use development version of SD.Next:
+To switch to the development branch:
 
 > git pull
 > git checkout dev
 
-to switch back to master:
+To switch back to `master`:
 
 > git checkout master
 
@@ -223,14 +218,14 @@ Optionally install SMB client (`samba`) in Ubuntu, export models folder from Win
 
 > sudo apt install cifs-utils
 
-1. Create credentials file `.cred` in your home folder (e.g. `/home/myuser/.cred`) with the following content:
+1. Create credentials file `.cred` in your home folder (for example `/home/myuser/.cred`) with the following content:
 
     touch .cred
     chmod 600 .cred
     echo "username=yourwindowsusername" >> .cred
     echo "password=yourwindowspassword" >> .cred
 
-> [!TIP] How to get internal-loopback IP of your Window host?
+> [!TIP] How to get internal-loopback IP of your Windows host?
 > `ip route show | grep -i default | awk '{ print $3}'`
 
 1. Then mount the folder in WSL:

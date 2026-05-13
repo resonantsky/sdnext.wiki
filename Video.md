@@ -20,16 +20,16 @@ SD.Next supports the following models out of the box:
 - [FramePack](https://lllyasviel.github.io/frame_pack_gitpage/): *I2V, FLF2V*
 
 > [!NOTE]
-> All models are auto-downloaded upon first use  
-> Download location uses the folder specified in: *Settings -> System paths -> Huggingface*  
+> All models are auto-downloaded on first use.  
+> Download location is defined in: *Settings -> System paths -> Huggingface*.  
 >
 > [!NOTE]
 > Optimized support for [FramePack](FramePack) based on **HunyuanVideo-I2V** is implemented in a separate tab  
-> FramePack allows generation high-quality videos with pretty much unlimited duration and with limited VRAM!  
+> FramePack supports high-quality generation with near-unlimited duration and limited VRAM.  
 >
 > [!NOTE]
 > Support for [LTXVideo](LTX) is implemented in a separate tab  
-> LTXVideo allows flexible video guidance using text, image and video prompts with optional upsampling and refining!  
+> LTXVideo supports flexible guidance with text, image, and video prompts, with optional upsampling and refining.  
 
 ### Reference list
 
@@ -74,17 +74,17 @@ SD.Next supports the following models out of the box:
 | Kandinsky    | [Kandinsky 5 Lite Steps-Distilled](https://huggingface.co/ai-forever/Kandinsky-5.0-T2V-Lite-sft-5s-Diffusers) | T2V           | 23.4GB      | 768x512            | Euler FlowMatch | Frames:121 Steps:16 CFG:1.0                  |                     | Apache 2.0                                                                                                  |
 
 > [!TIP]
-> Each model may require specific resolution or parameters to produce quality results  
-> This also includes advanced paramters such as *Sampler shift* which would during normal text-to-image be considered not required to tweak  
-> See individual model's original notes for recommendations on parameters  
+> Each model may require specific resolutions and parameters for best results.  
+> This includes advanced parameters such as *Sampler shift*, which are usually not critical for text-to-image.  
+> See each model's original notes for recommended settings.  
 >
 > [!NOTE]
-> Its recommended to use *Default* as sampler for all models unless you need to change specific sampler setting  
-> For example, to change *Sampler Shift*, you need to select appropriate sampler for that model  
+> It is recommended to use *Default* sampler unless you need a model-specific setting.  
+> For example, to change *Sampler Shift*, select the matching sampler for that model.  
 
 ### Legacy models
 
-Additional video models are available as individually selectable scripts in either text or image interfaces  
+Additional video models are available as individually selectable scripts in text or image interfaces.  
 
 - [Stable Video Diffusion](https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt), Base, XY 1.0 and XT 1.1
 - [VGen](https://huggingface.co/ali-vilab/i2vgen-xl)  
@@ -92,9 +92,9 @@ Additional video models are available as individually selectable scripts in eith
 
 ### LoRA
 
-SD.Next includes LoRA support for *Hunyuan, LTX, WAN, Mochi, Cog*  
+SD.Next includes LoRA support for *Hunyuan, LTX, WAN, Mochi, Cog*.  
 
-See [LoRA](LoRA) for more details  
+See [LoRA](LoRA) for more details.  
 
 ## Optimizations
 
@@ -103,14 +103,14 @@ See [LoRA](LoRA) for more details
 
 ### Memory
 
-Offloading helps by moving data between system RAM and GPU VRAM memory as needed  
-However, there is no way around requirement that entire model must be loaded into RAM before it can be used  
-Look at the total model size in the table and make sure you have enough RAM to load the model  
+Offloading helps by moving data between system RAM and GPU VRAM as needed.  
+However, the full model still must load into RAM before use.  
+Check total model size in the table and confirm your system has enough RAM.  
 
 ### Offloading  
 
-Enable offloading so model components can be moved in and out of VRAM as needed  
-Most models support all offloading types:  
+Enable offloading so model components can move in and out of VRAM as needed.  
+Most models support all offloading modes:  
 
 - **Balanced**: recommended, but may require extra tuning  
 - **Model**: simplest  
@@ -120,23 +120,23 @@ See [Offload](Offload) for more details
 
 ### Quantization
 
-Enable on-the-fly quantization during load in *Settings -> Quantization* for additional memory savings  
+Enable on-the-fly quantization during load in *Settings -> Quantization* for additional memory savings.  
 
 - **SDNQ**  
 - **BnB**  
 - **Optimum-Quanto**  
 - **TorchAO**  
 
-You can enable quantization for both or either **Transformers** and **Text-Encoder** separately  
+You can enable quantization for **Transformers** and **Text Encoder** together or separately.  
 
-- Most T2V and I2V models support on-the-fly quantization of transformers module  
-- Most T2V support quantization of text-encoder while I2V model may not due to inability to quantize image vectors  
+- Most T2V and I2V models support on-the-fly quantization of the transformer module.  
+- Most T2V models support text-encoder quantization, while many I2V models do not because image vectors cannot be quantized in the same way.  
 
 See [Quantization](Quantization) for more details
 
 ### Decoding
 
-Instead of using full VAE that is packaged with the model itself to decode final frames, SD.Next supports use of Tiny VAE as well as ability to use Remote VAE to decode video
+Instead of using only the full VAE packaged with the model to decode final frames, SD.Next also supports Tiny VAE and Remote VAE for video decoding.
 
 - **Tiny VAE**: support for *Hunyuan, WAN, Mochi*  
 - **Remote VAE**: support for *Hunyuan*  
@@ -145,7 +145,7 @@ See [VAE](VAE) for more details
 
 ### Processing
 
-SD.Next supports two types of optional processing acceleration:  
+SD.Next supports two optional acceleration methods:  
 
 - [FasterCache](https://huggingface.co/papers/2410.19355)  
   support for *Hunyuan, Mochi, Latte, Allegro, Cog, WanDB, LTX*  
@@ -154,9 +154,9 @@ SD.Next supports two types of optional processing acceleration:
 
 ## Interpolation
 
-For all video modules, SD.Next supports adding interpolated frames to video for smoother output  
-Interpolation (if enabled) is performed using [RIFE](https://github.com/vladmandic/rife) Real-Time Intermediate Flow Estimation  
+All video modules support optional frame interpolation for smoother output.  
+When enabled, interpolation uses [RIFE](https://github.com/vladmandic/rife) (Real-Time Intermediate Flow Estimation).  
 
 ## Issues/Limitations
 
-See [TODO](https://github.com/vladmandic/sdnext/blob/dev/TODO.md) for known issues and limitations  
+See [TODO](https://github.com/vladmandic/sdnext/blob/dev/TODO.md) for known issues and limitations.  

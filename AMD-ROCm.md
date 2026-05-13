@@ -1,8 +1,8 @@
 # AMD ROCm
 
-To use **AMD ROCm** with **SD.Next** you need to
-1. Install ROCm libraries first.  
-2. Run SD.Next with `--use-rocm` flag to force it to install appropriate version of `torch`.  
+To use **AMD ROCm** with **SD.Next**:
+1. Install ROCm libraries.
+2. Run SD.Next with `--use-rocm` so it installs a compatible `torch` build.
 
 > [!IMPORTANT]  
 > AMD ROCm is officially supported for specific AMD GPUs.  
@@ -30,7 +30,7 @@ wget https://repo.radeon.com/amdgpu-install/6.4.3/ubuntu/noble/amdgpu-install_6.
 sudo apt install ./amdgpu-install_6.4.60403-1_all.deb
 sudo amdgpu-install --usecase=rocm
 sudo usermod -a -G render,video $LOGNAME
-```  
+```
 
 Install git and python:
 
@@ -71,11 +71,11 @@ sudo zypper in rocm-runtime \
     libhipfft0-devel libhipsolver0-devel \
     libhipsparse1-devel rocthrust-devel \
     librocfft0 rocm-core rocrand rocsolver 
-```
+  ```
 
-This procedure should also work for Leap based distributions and Slowroll (change the relevant lines for the distribution, check the repository page for details), but they haven't been tested.
+This procedure should also work for Leap-based distributions and Slowroll (adjust the distro-specific lines), but it is not tested.
 
-**NOTE**: This installs also the build dependencies for flash-attention.
+**Note**: This also installs build dependencies for flash-attention.
 
 ### Install Guide for Arch Linux
 
@@ -110,19 +110,19 @@ sudo pacman -S rocm-hip-sdk libxml2-legacy gcc14 gcc14-libs
 
 ## Running SD.Next with ROCm locally
 
-Open the terminal in a folder you want to install SD.Next and install SD.Next from Github with this command:  
+Open a terminal in the folder where you want to install SD.Next, then run:  
 
 ```shell
 git clone https://github.com/vladmandic/sdnext
-```
+```bash
 
-Then enter into the sdnext folder:  
+Then enter the `sdnext` folder:  
 
 ```shell
 cd sdnext
 ```
 
-Then run SD.Next with this command:  
+Run SD.Next with:  
 
 ```shell
 ./webui.sh --use-rocm
@@ -133,12 +133,12 @@ Then run SD.Next with this command:
 
 ## Running SD.Next with Docker for ROCm  
 
-Check out the [Docker wiki](https://github.com/vladmandic/sdnext/wiki/Docker) if you want to build a custom Docker image.  
+See [Docker](https://github.com/vladmandic/sdnext/wiki/Docker) if you want to build a custom image.  
 
 > [!NOTE]
 > Installing ROCm on your system is not required when using Docker as Docker has no access to it anyway.  
 
-Using Docker with a prebuilt image:  
+To run a prebuilt Docker image:  
 
 ```shell
 export SDNEXT_DOCKER_ROOT_FOLDER=~/sdnext
@@ -161,21 +161,27 @@ sudo docker run -it \
 
 ## ROCm performance tuning on Linux
 
-For more details, see [AMD-MIOpen Guide](AMD-MIOpen.md) page.
+For details, see [AMD-MIOpen Guide](AMD-MIOpen.md).
 
 ### MIOpen database tuning
 
-On first use, when using a resolution for the first time, or when upgrading Pytorch versions, ROCm runs a series of benchmarks to select the most efficient approach. This can lead to slow (up to 5-8 minutes) startup times, in particular if you use a refine pass at high resolution, but it only happens once per resolution (subsequent runs are much faster). If for any case this is undesirable, you can set the environment variable `MIOPEN_FIND_MODE` to `FAST`. This will reduce a lot the startup time on first use at the price of worse performance when generating.
-On the other hand, for best performance during generation (but slower startup on first use), you can set the variable `MIOPEN_FIND_ENFORCE` to `SEARCH`.
+On first use, on first use of a new resolution, or after a PyTorch upgrade, ROCm runs benchmarks to pick efficient kernels.  
+This can make startup slow (up to 5-8 minutes), especially with high-resolution refine passes, but it usually happens once per resolution.
+
+If startup time is the priority, set `MIOPEN_FIND_MODE=FAST`.  
+If generation performance is the priority, set `MIOPEN_FIND_ENFORCE=SEARCH` and accept slower first-time startup.
 
 ### Reduce VRAM consumption
 
-If you use the `bf16` data type (*Settings > Compute Settings > Execution Precision > Device precision type*), which is autodetected on RDNA3 and newer cards, there is the chance that VRAM usage will be very high (16+ GB) when decoding the final image and when upscaling with non-latent upscalers. To workaround the problem, ensure to set `Device precision type` as `fp16`, and disable VAE upcasting in *Variational Auto Encoder > VAE upcasting*.
-Setting `fp16` has also a noticeable improvement on performance.
+If you use `bf16` (*Settings > Compute Settings > Execution Precision > Device precision type*), which is auto-detected on RDNA3 and newer cards, VRAM usage can become very high (16+ GB) during final decode and non-latent upscaling.  
+To reduce usage, set `Device precision type` to `fp16` and disable VAE upcasting in *Variational Auto Encoder > VAE upcasting*.
+
+Using `fp16` can also improve performance.
 
 ### Composable Kernel (CK) Flash attention
 
-On RDNA3 hardware (RX 7000 series), you can set the option to use CK Flash Attention for improved performance in *Compute Settings > Cross Attention > SDP Options* by toggling `CK Flash attention` and restarting SD.Next. Notice that enabling this option requires `rocm-hip-sdk` installed as it will download and compile an additional Python package from source on startup.
+On RDNA3 hardware (RX 7000 series), you can enable CK Flash Attention in *Compute Settings > Cross Attention > SDP Options* by toggling `CK Flash attention` and restarting SD.Next.  
+This requires `rocm-hip-sdk`, because SD.Next downloads and compiles an additional Python package at startup.
 
 In case you want to install it manually, activate the virtual environment then run `pip`:  
 

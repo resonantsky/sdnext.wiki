@@ -1,8 +1,10 @@
 # SDnext Parameters Guide
 
-This guide documents generation parameters available in SDnext. This guide does not cover mostly static system settings  
-Parameters listed can be used in the `extra` field of styles  
-Parameters from the "Settings" sections (like advanced sampler or postprocessing options) can be used in the `override_settings` dictionary for per-generation changes  
+This guide documents generation parameters available in SD.Next.
+It does not cover mostly static system settings.
+
+Parameters listed here can be used in the `extra` field of styles.
+Parameters from "Settings" sections (such as advanced sampler or postprocessing options) can be used in the `override_settings` dictionary for per-generation changes.
 
 ## Table of Contents
 
@@ -28,12 +30,12 @@ Parameters from the "Settings" sections (like advanced sampler or postprocessing
 - [Video Processing Parameters](#video-processing-parameters)
 - [CLiP Skip](#text-encoder-parameters)
 - [Resize modes](#resize-modes)
-- [Context aware scaling](#context-aware-scaling)
+- [Context-aware scaling](#context-aware-scaling)
 - [Notes](#notes)
 
 ## Understanding Parameter Terminology
 
-This section helps you understand the different **terms** used throughout the SDnext Processing Parameters Guide. Here’s a breakdown:
+This section explains the terms used throughout this SD.Next parameters guide.
 
 | Type    | Use For                                             | Example                        | UI Label |
 | :------ | :-------------------------------------------------- | :----------------------------- | :------- |
@@ -280,7 +282,7 @@ These settings control postprocessing operations that run after the main image g
 
 TODO
 
-### Context aware scaling
+## Context-aware scaling
 
 TODO
 

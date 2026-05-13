@@ -1,7 +1,6 @@
 # Enso
 
-Enso is an alternative UI for SD.Next built with React and an infinite canvas workspace.
-It builds upon the familiar layout of ModernUI improved to meet the intersection between power users and casual users, solving the user experience challenges in more advanced workflows without taking away functionality.
+Enso is an alternative UI for SD.Next built with React and an infinite canvas. It enhances ModernUI's familiar layout to serve both power users and casual users, improving advanced workflows without sacrificing functionality.
 
 > [!NOTE]
 > Enso is a work-in-progress alpha. Features, layout, and V2 APIs may change as development continues
@@ -11,32 +10,33 @@ It builds upon the familiar layout of ModernUI improved to meet the intersection
 
 <img width="1024" alt="Enso_hero" src="https://github.com/user-attachments/assets/807df5f6-32b6-44ad-8fd0-a4be0d72473a" />
 
-## What Makes It Different
+## Key Features
 
-- **Dense but friendly UI** - A fusion of dense, power-user controls familiar from ModernUI with enough QoL improvements and assists to be approachable for all. Full command palette, interactive tutorials, customizable shortcuts, prompt editor with autocomplete and visual aids, all with intuitiveness in mind.
-- **Infinite canvas** - Pan and zoom to level of detail you need, compose multiple image layers with free transforms (position, rotation, scale, opacity).
-- **WYSIWYG** - What you see in the canvas frames is exactly what gets sent to the backend - no resizing surprises.
-- **Layer compositing** - Stack multiple images, paint masks, and arrange ControlNet/IP-Adapter reference frames on one workspace with flexibility of infinite canvas to let you see what you want to see.
-- **Async job queue** - Generations are submitted as jobs, tracked in a queue, and can run in the background while you work.
-- **Presets and rich job history** - Save, export and import presets of settings and inputs, recall your prior jobs from the job history queue - both in full, including input images
-- **Real-time progress** - Per-job WebSocket channels push live preview frames and progress updates without polling.
+- **Dense but Friendly UI** — Power-user controls from ModernUI with QoL improvements, command palette, interactive tutorials, customizable shortcuts, and a prompt editor with autocomplete and visual aids
+- **Infinite Canvas** — Pan and zoom to any detail level; compose multiple image layers with free transforms (position, rotation, scale, opacity)
+- **WYSIWYG** — Canvas content matches backend output exactly; no resizing surprises
+- **Layer Compositing** — Stack images, paint masks, and arrange ControlNet/IP-Adapter reference frames on one workspace
+- **Async Job Queue** — Submit generations as jobs; run them in the background while continuing to work
+- **Presets and Job History** — Save and recall presets and prior jobs including input images
+- **Real-time Progress** — Live preview frames and progress updates via per-job WebSocket channels
 
 <img width="1024" alt="Enso_img2img" src="https://github.com/user-attachments/assets/d0637ee6-6db5-4999-a89e-1fbedb25ecd6" />
 
 ## Installation
 
-To enable Enso start SD.Next with the `--enso` flag.
+Start SD.Next with the `--enso` flag:
 
-> `./webui.bat --enso`
+```bash
+./webui.bat --enso
+```
 
-And access at `/enso` endpoint.
+Then access Enso at:
 
-> `localhost:7860/enso/`
+```plaintext
+localhost:7860/enso/
+```
 
-Enso runs as a SD.Next extension, downloaded and installed automatically with the flag and is updated with the usual `--upgrade` flag.
-
-> [!TIP]
-> Enso uses its own **v2 API** (`/sdapi/v2/`) and does not interfere with the existing v1 API or the Gradio UI
+Enso installs automatically as a SD.Next extension and updates with the `--upgrade` flag. It uses the **v2 API** (`/sdapi/v2/`) and does not interfere with the v1 API or Gradio UI.
 
 ## Layout Overview
 
@@ -68,33 +68,27 @@ Enso runs as a SD.Next extension, downloaded and installed automatically with th
 
 ## Command Palette
 
-One of the features that is principal to the ease of use of Enso is the Command Palette.
-
-It is a one shortcut key to find any functionality, setting or parameter withing the program.
-It uses semantic fuzzy search, so even if it receives a best-effort guess of the name of the item it is likely it will be able to find it.
-
-The default keybind of the Command Palette is `Ctrl + K`.
+The Command Palette is central to Enso's usability. Press `Ctrl + K` to open a searchable interface for all functionality, settings, and parameters. It uses semantic fuzzy search, so approximate names are likely to find what you need.
 
 <img width="864" alt="Enso_commandpalette" src="https://github.com/user-attachments/assets/75d6ffab-3a56-4fd9-acc0-b131a7d04773" />
 
-## Current status
+## Current Status
 
-Enso is under active development. Core functionality that is working:
+Enso is under active development. Working features:
 
-- Text-to-image and image-to-image generation is generally in fully useable state
+- Text-to-image and image-to-image generation
 - Mask painting and inpainting
 - ControlNet and IP-Adapter with visual canvas frames
 - Async job queue with live preview
 - Job history
 - Model and network browsing
-- Civitai browser
+- CivitAI browser
 - Image gallery
 - Captioning and prompt enhancement
 - Command palette
 
-Other features like video generation are under intense development, and they might or might not work at any given time unless explicitly noted above.
+Features like video generation are under active development and may not work consistently.
 
 <!-- PLACEHOLDER: 2-3 screenshots showing different workflows (e.g. inpainting, ControlNet, gallery) -->
 
-> [!NOTE]
-> For issues, feature requests, or feedback related to Enso, use the Enso repository rather than the main SD.Next issue tracker
+For issues, feature requests, or feedback, use the [Enso repository](https://github.com/vladmandic/sdnext-enso) rather than the main SD.Next tracker.

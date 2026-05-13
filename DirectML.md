@@ -3,8 +3,8 @@
 SD.Next includes support for PyTorch-DirectML.
 
 > [!IMPORTANT]
-> DirectML support is marked as End-of-Life (EOL) and will be removed in the future releases
-> `torch-directml` received no updates in over one year and is currently superseded by `rocm` or `zluda`.  
+> DirectML support is marked End-of-Life (EOL) and will be removed in a future release.
+> `torch-directml` has not received updates in over one year and is currently superseded by `ROCm` or `ZLUDA`.  
 
 ## How to
 
@@ -14,11 +14,11 @@ For details, go to [Installation](Installation#initial-installation).
 
 ## Performance
 
-The performance is quite bad compared to ZLUDA and ROCm.
+Performance is significantly lower than ZLUDA and ROCm.
 
-If your card is relatively new and you prefer Windows system, we recommend ZLUDA.
+If your card is relatively new and you prefer Windows, use ZLUDA.
 
-If you are familiar with Linux system, we recommend ROCm.
+If you are comfortable with Linux, use ROCm.
 
 ## FAQ
 
@@ -29,14 +29,17 @@ PyTorch-DirectML does not access graphics memory by indexing. Because PyTorch-Di
 ### An error occurs with no error message
 
 If you met `RuntimeError` with no error message (or empty), please report us via GitHub issue or Discord. (please check whether there's a duplicated issue)
+If you get `RuntimeError` with no error message, report it on GitHub or Discord after checking for duplicates.
 
 ### It does not work properly with FP16
 
 If it works with FP32, please report us via GitHub issue or Discord. (please check whether there's a duplicated issue)
+If it works with FP32 but not FP16, report it on GitHub or Discord after checking for duplicates.
 
 ### The terminal is suddenly frozen during generation
 
 Please report us via GitHub issue or Discord. (please check whether there's a duplicated issue)
+Please report it on GitHub or Discord after checking for duplicates.
 
 ## Olive (experimental support)
 
