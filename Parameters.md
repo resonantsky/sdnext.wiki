@@ -8,30 +8,31 @@ Parameters from "Settings" sections (such as advanced sampler or postprocessing 
 
 ## Table of Contents
 
-- [Understanding Parameter Terminology](#understanding-parameter-terminology)
-- [Base Parameters](#base-parameters)
-- [Sampler Parameters](#sampler-parameters)
-- [Guidance Parameters](#guidance-parameters)
-- [Text Encoder Parameters](#text-encoder-parameters)
-- [Style Parameters](#style-parameters)
-- [VAE Parameters](#vae-parameters)
-- [Enhancement Parameters](#enhancement-parameters)
-- [Face Restoration Parameters](#face-restoration-parameters)
-- [Detailer Parameters](#detailer-parameters)
-- [HDR Correction Parameters](#hdr-correction-parameters)
-- [Image-to-Image Parameters](#image-to-image-parameters)
-- [High-Resolution (HiRes) Parameters](#high-resolution-hires-parameters)
-- [Inpainting Parameters](#inpainting-parameters)
-- [Refiner Parameters](#refiner-parameters)
-- [Postprocessing Parameters](#postprocessing-parameters)
-- [Save Options](#save-options)
-- [Script Parameters](#script-parameters)
-- [Override Parameters](#override-parameters)
-- [Video Processing Parameters](#video-processing-parameters)
-- [CLiP Skip](#text-encoder-parameters)
-- [Resize modes](#resize-modes)
-- [Context-aware scaling](#context-aware-scaling)
-- [Notes](#notes)
+- [SDnext Parameters Guide](#sdnext-parameters-guide)
+  - [Table of Contents](#table-of-contents)
+  - [Understanding Parameter Terminology](#understanding-parameter-terminology)
+  - [Base Parameters](#base-parameters)
+  - [VAE Parameters](#vae-parameters)
+  - [Sampler Parameters](#sampler-parameters)
+  - [Guidance Parameters](#guidance-parameters)
+  - [Text Encoder Parameters](#text-encoder-parameters)
+  - [Style Parameters](#style-parameters)
+  - [Enhancement Parameters](#enhancement-parameters)
+  - [Face Restoration Parameters](#face-restoration-parameters)
+  - [Detailer Parameters](#detailer-parameters)
+  - [HDR Correction Parameters](#hdr-correction-parameters)
+  - [Image-to-Image Parameters](#image-to-image-parameters)
+  - [High-Resolution (HiRes) Parameters](#high-resolution-hires-parameters)
+  - [Inpainting Parameters](#inpainting-parameters)
+  - [Refiner Parameters](#refiner-parameters)
+  - [Postprocessing Parameters](#postprocessing-parameters)
+  - [Save Options](#save-options)
+  - [Script Parameters](#script-parameters)
+  - [Override Parameters](#override-parameters)
+  - [Video Processing Parameters](#video-processing-parameters)
+  - [Resize modes](#resize-modes)
+  - [Context-aware scaling](#context-aware-scaling)
+  - [Notes](#notes)
 
 ## Understanding Parameter Terminology
 
@@ -111,9 +112,9 @@ Controls the Variational Autoencoder (VAE) used for encoding and decoding images
 | :--------------------------- | :------ | :------ | :----------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------- |
 | `cfg_scale`                  | `float` | `6.0`   | `Range: 1.0 to 30.0` <br> `Syntax: cfg_scale: 7.5`                 | Classifier-Free Guidance scale. Higher values follow your prompt more closely but can cause oversaturation. 4-12 is typical for most uses.               | guidance scale     |
 | `cfg_end`                    | `float` | `1.0`   | `Range: 0.0 to 1.0` <br> `Syntax: cfg_end: 0.7`                    | When to stop applying CFG during generation (1.0 = full generation). Lower values can produce more creative results by reducing guidance in later steps. | Guidance End       |
-| `diffusers_guidance_rescale` | `float` | `0.0`   | `Range: 0.0 to 1.0` <br> `Syntax: diffusers_guidance_rescale: 0.3` | Rescale guidance for diffusers to prevent oversaturation when using high CFG values. Helps maintain color balance.                                       | Rescale guidance   |
-| `pag_scale`                  | `float` | `0.0`   | `Range: 0.0 to 5.0` <br> `Syntax: pag_scale: 2.0`                  | Perturbed Attention Guidance scale for enhanced details. Improves fine details without affecting overall composition.                                    | Attention guidance |
-| `pag_adaptive`               | `float` | `0.5`   | `Range: 0.0 to 1.0` <br> `Syntax: pag_adaptive: 0.8`               | Adaptive strength for PAG. Controls how much the guidance adapts to different image regions.                                                             | Adaptive scaling   |
+| `cfg_rescale` | `float` | `0.0`   | `Range: 0.0 to 1.0` <br> `Syntax: cfg_rescale: 0.3` | Rescale guidance for diffusers to prevent oversaturation when using high CFG values. Helps maintain color balance.                                       | Rescale guidance   |
+| `cfg_true`                  | `float` | `0.0`   | `Range: 0.0 to 5.0` <br> `Syntax: cfg_true: 2.0`                  | Perturbed Attention Guidance scale for enhanced details. Improves fine details without affecting overall composition.                                    | Attention guidance |
+| `cfg_adaptive`               | `float` | `0.5`   | `Range: 0.0 to 1.0` <br> `Syntax: cfg_adaptive: 0.8`               | Adaptive strength for PAG. Controls how much the guidance adapts to different image regions.                                                             | Adaptive scaling   |
 
 ## Text Encoder Parameters
 
@@ -121,7 +122,7 @@ Controls the models and methods used to interpret the text prompt.
 
 | Parameter           | Type   | Default     | Details / Syntax                                          | Description                                                                                                                                                                                                                    | UI Label           |
 | :------------------ | :----- | :---------- | :-------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------- |
-| `clip_skip`         | `int`  | `1`         | `Range: 1 to 12` <br> `Syntax: clip_skip: 2`              | Skip last N layers of CLIP model. Only affects models which use CLIP as their Text Encoder. Values 1 or 2 used with SD1.5, should be left at default 1 with SDXL and other models. More here: [CLiP skip in detail](CLiP-Skip) | Clip skip          |
+| `clip_skip`         | `int`  | `1`         | `Range: 1 to 12` <br> `Syntax: clip_skip: 2`              | Skip last N layers of CLIP model. Only affects models which use CLIP as their Text Encoder. Values 1 or 2 used with SD1.5, should be left at default 1 with SDXL and other models. More here: [CLiP skip in detail](CLiP-Skip) | CLiP-skip          |
 | `clip_skip_enabled` | `bool` | `False`     | `Values: True, False`                                     | Enables the `clip_skip` parameter, which skips final layers of the CLIP model.                                                                                                                                                 |                    |
 | `sd_text_encoder`   | `str`  | `'Default'` | `Values: List of available Text Encoder models.`          | Specifies a custom Text Encoder model instead of the one packaged with the base model.                                                                                                                                         | text encoder model |
 | `prompt_attention`  | `str`  | `"native"`  | `Values: "native", "compel", "xhinker", "a1111", "fixed"` | Selects the parser for handling prompt weighting and attention syntax.                                                                                                                                                         | prompt processor   |
@@ -198,7 +199,7 @@ Controls the models and methods used to interpret the text prompt.
 | `denoising_strength`       | `float` | `0.3`       | `Range: 0.0 to 1.0` <br> `Syntax: denoising_strength: 0.75`                                                                                          | How much to change the input image. 0 = no change, 1 = complete reimagining. 0.3-0.7 is typical for variations.                                                                                | Denoising strength           |
 | `scale_by`                 | `float` | `1.0`       | `Range: 0.1 to 8.0` <br> `Syntax: scale_by: 2.0`                                                                                                     | Scale factor for input image. 2.0 doubles the size, 0.5 halves it.                                                                                                                             | Scale by                     |
 | `img2img_background_color` | `str`   | `"#ffffff"` | `Syntax: "#RRGGBB"`                                                                                                                                  | Sets the background color used to fill transparent areas of an input image.                                                                                                                    | resize background color      |
-| `image_cfg_scale`          | `float` | `None`      | `Range: 0.0 to 3.0` <br> `Syntax: image_cfg_scale: 1.5`                                                                                              | Image conditioning strength (for ControlNet/IP-Adapter). Controls how closely to follow the input image structure.                                                                             | guidance scale               |
+| `cfg_image`          | `float` | `None`      | `Range: 0.0 to 3.0` <br> `Syntax: cfg_image: 1.5`                                                                                              | Image conditioning strength (for ControlNet/IP-Adapter). Controls how closely to follow the input image structure.                                                                             | guidance scale               |
 
 ## High-Resolution (HiRes) Parameters
 
