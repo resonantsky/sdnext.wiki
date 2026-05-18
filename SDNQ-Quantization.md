@@ -27,6 +27,7 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 * Supports post load quantization for any model  
 * Supports on-the-fly usage of LoRA models  
 * Supports SVD Quantization  
+* Supports Hadamard Rotations  
 * Supports balanced offload  
 
 Benchmarks are available in the [Quantization Wiki](Quantization#benchmarks).
@@ -229,6 +230,13 @@ Setting the group size to `-1` will disable grouping.
 
 Using Quantized MatMul will disable group sizes if the number of bits is a 6 or more and group size is set to 0.  
 
+### Hadamard group size
+
+Used to set how many tensor elements share the same Hadamard rotation matrix.  
+Or in other words, sets the size of the Hadamard rotation matrix.  
+Higher values have better quality but with less performance and more memory usage.  
+Default is `128`.  
+
 
 ### SVD rank size
 
@@ -270,13 +278,22 @@ Default is `None`
 ### Use SVD quantization
 
 Enabling this option will apply SVD quantization on top of SDNQ quantization.  
-SVD has much higher quality but runs slower.  
+SVD has much higher quality but runs much slower and takes much longer to quantize a model.  
 SVD also makes LoRAs usable with 4-bit quantization.  
 More info on SVD quantization: <https://arxiv.org/abs/2411.05007>  
+This option can stack together with Hadamard rotations.  
 Disabled by default.  
 
 Note: SVD lowrank used by SDNQ is not deterministic.  
 Meaning that you will get slightly different quantization results every time.  
+
+
+### Use Hadamard rotations
+
+Enabling this option will apply Hadamard rotations on top of SDNQ quantization.  
+Hadamard has much higher quality but runs slightly slower.  
+This option can stack together with SVD quantization.  
+Disabled by default.  
 
 
 ### Use Dynamic quantization
@@ -290,7 +307,7 @@ If the minimum allowed quantization type can't achieve good quantization loss on
 This will take time to test on quantization and the end model might be slightly larger but the resulting model will have much higher quality.  
 
 This option should be preferred over SVD first.  
-If you can't get good enough results with `Dynamic quantization` alone, then you can combine it with SVD too.  
+If you can't get good enough results with `Dynamic quantization` alone, then you can combine it with Hadamard and / or SVD too.  
 Disabled by default.  
 
 
