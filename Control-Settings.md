@@ -57,7 +57,7 @@ Mask controls handle masking and segmentation behavior, plus preview display opt
 
 - `Live update`: Updates mask preview as you edit. If disabled, use `Refresh`. If preview gets out of sync during processing, refresh again.
 
-- `Inpaint masked only`: Inpainting will apply only to areas you have masked if this is checked. You must actually inpaint something, otherwise it's just img2img.
+- `Focus mask`: Inpainting will apply only to areas you have masked if this is checked. You must actually inpaint something, otherwise it's just img2img.
 
 - `Invert mask`: Inverts the masking, things you mark with the brush will be excluded from a full mask of the image.
 

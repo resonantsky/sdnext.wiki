@@ -92,8 +92,8 @@ One more thing to watch out for, is file paths. For the normal search the Window
 
 Considering the RegEx search, the field which is searched is structured in the following way:
 
-```js
-`filename: ${filename}|name: ${name}|tags: ${tags}`
+```text
+filename: ${filename}|name: ${name}|tags: ${tags}
 ```
 
 As of writing this, these fields represent:
