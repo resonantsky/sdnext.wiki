@@ -1,6 +1,6 @@
 # Localization
 
-SD.Next localization system is based on the single JSON file: [html/locale_en.json](https://github.com/vladmandic/sdnext/blob/dev/html/locale_en.json)  
+SD.Next localization system is based on the single JSON file: [ui/locale/locale_en.json](https://github.com/vladmandic/sdnext/blob/dev/ui/locale/locale_en.json)  
 
 The structure is simple: for each visible UI label, there is a corresponding hint displayed when the user hovers over the label.
 
@@ -13,14 +13,14 @@ The structure is simple: for each visible UI label, there is a corresponding hin
 > [!TIP]
 > See [Hints](Hints) document for more details  
 
-This file is auto-translated using an LLM model to create separate files in the format `html/locale_{locale}.json`. These auto-generated files should not be edited directly as they will be overwritten on the next update. For translation improvements, contact the maintainers.
+This file is auto-translated using an LLM model to create separate files in the format `ui/locale/locale_{locale}.json`. These auto-generated files should not be edited directly as they will be overwritten on the next update. For translation improvements, contact the maintainers.
 
 > [!NOTE]
 > Translation is performed using the `cli/localize.js` script
 
 ## Editing Localization
 
-For poor translations or to provide better alternatives, create or edit `html/override_{locale}.json`. This file should include only the specific items you want to override.
+For poor translations or to provide better alternatives, create or edit `ui/locale/override_{locale}.json`. This file should include only the specific items you want to override.
 
 ### Supported Languages
 

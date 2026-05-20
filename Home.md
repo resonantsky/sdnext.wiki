@@ -8,7 +8,7 @@
 ## SD.Next: All-in-one WebUI for AI generative image and video creation
 
 <div align="center">
-<img src="https://github.com/vladmandic/sdnext/raw/master/html/logo-transparent.png" width=320 alt="SD.Next">
+<img src="https://github.com/vladmandic/sdnext/raw/dev/ui/assets/logo-transparent.png" width=320 alt="SD.Next">
 </div>
 
 ## Step 1: Installation
