@@ -41,7 +41,7 @@ After setting a theme type, `standard` and `modern` themes can be switched live 
 
 ## Creating Custom Themes
 
-See [User Themes](Theme-User) for details on creating custom themes  
+See [User Themes](Dev-Theme) for details on creating custom themes  
 
 ## Available Themes
 

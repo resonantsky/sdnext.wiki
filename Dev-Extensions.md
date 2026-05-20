@@ -1,4 +1,4 @@
-# Extensions Development
+# Dev: Script & Extensions Guide
 
 ## Common Mistakes
 

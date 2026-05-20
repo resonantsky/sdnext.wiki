@@ -11,7 +11,7 @@ Custom themes require only basic CSS knowledge—each theme is a single CSS file
 
 ## Standard UI
 
-- Themes are CSS files in the `/javascript` folder
+- Themes are CSS files in the `/ui/css` folder
 - Copy an existing theme (e.g., `black-teal.css` or `light-teal.css`) to a new file (e.g., `my-theme.css`)
 - Edit `my-theme.css` to customize colors, fonts, sizes, borders, padding, margins, etc.
 - The new theme will be selectable in the UI after a server restart
