@@ -74,3 +74,16 @@ To run development builds with watch mode that automatically rebuilds on file ch
 - **Core**: source `ui/` -> target `ui/dist/`
 - **ModernUI**: source `extensions-builtin/sdnext-modernui/src/` -> target `extensions-builtin/sdnext-modernui/javascript/`
 - **Kanvas**: source `extensions-builtin/sdnext-kanvas/src/` -> target `extensions-builtin/sdnext-kanvas/javascript/` & target `extensions-builtin/sdnext-kanvas/dist/`
+
+## Notes
+
+*Python-vs-TypeScript* UI method calls:
+
+When calling UI methods from **Python** using **Gradio** `_js=...` interface,  
+the method must be:
+1. Exposed in the `window` object
+2. Registered in `ui/globals.d.ts`
+
+When calling UI methods from **TypeScript** code,  
+do NOT use the `window` object as goal is to avoid global namespace pollution,  
+but import the method directly from the source file.
