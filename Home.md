@@ -87,7 +87,7 @@ Plus a collection of [Benchmarks](Benchmark) showing what to expect with differe
 
 - [Enso](Enso): alternative React-based UI with infinite canvas workspace *(work-in-progress)*
 - Changing look & feel using [Themes](Themes)
-- [Localization](Locale) information
+- [Localization](Dev-Locale) information
 - List of [Keyboard shortcuts](Hotkeys)
 
 ### Behind-the-scenes
@@ -104,7 +104,6 @@ And dig deep with advanced [Profiling](Profiling) how-to
 
 ## Step 4: Contribute
 
-- [Improving wiki articles and docs](Docs)
-- [Adding hints](Hints)  
-- [Building custom extensions](Extensions)  
-- [Create user themes](Theme-User)  
+Whether you're fixing a bug, adding a new feature, creating an extension, doing UI design, or improving documentation, you'll find everything you need to get started here:
+
+- [Development Home](Dev-Home)

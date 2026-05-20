@@ -24,7 +24,7 @@ Set the output image dimensions. For SD 1.5 models, start with 512×512 or 512×
 
 ### Sampler
 
-The sampler controls the algorithm and number of steps used during generation. More steps do not always improve quality and always increase generation time. `Euler A` typically produces good results in around 24 steps. See the [Samplers](Samplers) page for details.
+The sampler controls the algorithm and number of steps used during generation. More steps do not always improve quality and always increase generation time. `Euler A` typically produces good results in around 24 steps. See the [Samplers](Schedulers) page for details.
 
 ### CFG Scale
 
