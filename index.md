@@ -21,7 +21,7 @@
 > [!NOTE]
 > And for platform specific information, check out  
 > [WSL](WSL) | [Intel Arc](Intel-ARC) | [DirectML](DirectML) | [OpenVINO](OpenVINO) | [ONNX & Olive](ONNX-Runtime) | [ZLUDA](ZLUDA) | [AMD ROCm](AMD-ROCm) | [MacOS](MacOS-Python) | [nVidia](nVidia) | [Docker](Docker)
->
+
 > [!TIP]
 > If you run into issues, check out [FAQ](FAQ) as well as [Troubleshooting](Troubleshooting) and [Debugging](Debug) guides  
 
@@ -56,7 +56,7 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 - [Wildcards](Wildcards) how-to: use them to your advantage  
 - [Outpainting](Outpaint) step-by-step  
 - [Reprocess](Reprocess) workflow: why and how to use it  
-- [XYZ grid](XYZ-Grid) how-to: experiment with different parameters  
+- [XYZ grid](XYZ-Grid) how-to: expertiment with different parameters  
 - [Image processing](Process) overview: postprocess your existing images  
 - [Image captioning and interrogation](Caption) overview: caption and interrogate your existing images  
 - What is [CLiP skip](CLiP-Skip) and how to use it  
@@ -69,8 +69,9 @@ Additionally, you can either download your own models or use built-in [CivitAI](
 ### Advanced model handling
 
 Some models may require additional access checks before they can be used: [Gated access](Gated)  
-Learn how to optimize your environemnt: [Performance tuning](Performance-Tuning)  
-Learn how you can manage your resources better:
+Learn how to optimize your environment: [Performance tuning](Performance-Tuning)
+
+Manage your resources better:
 
 - [Custom Loader](Loader)  
   how to load any known model with custom components  
@@ -80,21 +81,22 @@ Learn how you can manage your resources better:
 - [Variational Autoencoder](VAE)  
 - [Nunchaku](Nunchaku) how to use for faster inference  
 
-Plus collection of [Benchmarks](Benchmark) to highlight what to expect using different compile and/or device settings: - Compile/device settings  
+Plus a collection of [Benchmarks](Benchmark) showing what to expect with different compile and device settings.
 
 ### User interface
 
 - [Enso](Enso): alternative React-based UI with infinite canvas workspace *(work-in-progress)*
 - Changing look & feel using [Themes](Themes)
-- [Localization](Locale) information
+- [Localization](Dev-Locale) information
 - List of [Keyboard shortcuts](Hotkeys)
 
 ### Behind-the-scenes
 
-If you want to use SD.Next via API or via CLI, check out
+If you want to use SD.Next via API or CLI:
+
 - [Tools examples](CLI-Tools)
 
-If you want to understand more how Stable Diffusion works
+To understand how Stable Diffusion works:
 - [Diffusion Pipeline: How it Works](SD-Pipeline-How-it-Works)  
 - [List of Training Methods](SD-Training-Methods)  
 
@@ -102,7 +104,6 @@ And dig deep with advanced [Profiling](Profiling) how-to
 
 ## Step 4: Contribute
 
-- [Improving wiki articles and docs](Docs)
-- [Adding hints](Hints)  
-- [Building custom extensions](Extensions)  
-- [Create user themes](Theme-User)  
+Whether you're fixing a bug, adding a new feature, creating an extension, doing UI design, or improving documentation, you'll find everything you need to get started here:
+
+- [Development Home](Dev-Home)

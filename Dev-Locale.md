@@ -11,7 +11,7 @@ The structure is simple: for each visible UI label, there is a corresponding hin
 ```
 
 > [!TIP]
-> See [Hints](Hints) document for more details  
+> See [Hints](Dev-Hints) document for more details  
 
 This file is auto-translated using an LLM model to create separate files in the format `ui/locale/locale_{locale}.json`. These auto-generated files should not be edited directly as they will be overwritten on the next update. For translation improvements, contact the maintainers.
 
