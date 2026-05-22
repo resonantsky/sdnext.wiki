@@ -235,6 +235,8 @@ Using Quantized MatMul will disable group sizes if the number of bits is a 6 or 
 Used to set how many tensor elements share the same Hadamard rotation matrix.  
 Or in other words, sets the size of the Hadamard rotation matrix.  
 Higher values have better quality but with less performance and more memory usage.  
+
+Hadamard group size has to be a power of 2.  
 Default is `128`.  
 
 
