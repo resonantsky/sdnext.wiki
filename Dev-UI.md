@@ -29,13 +29,17 @@ UI components are written in **TypeScript** and located in 3 separate locations 
 All UI work requires that NodeJS is installed  
 Install requirements:  
 
+> [!TIP]
+> `pnpm` is recommended for faster installs and better dependency management
+
 ```bash
-npm install
+npm install -g pnpm
+pnpm install
 ```
 
 ## Building
 
-All build commands are defined in `package.json` and can be run with `npm run <command>`.
+All build commands are defined in `package.json` and can be run with `pnpm run <command>`.
 
 To create production builds:
 - `build:core` - builds core UI components and StandardUI
@@ -66,7 +70,7 @@ To run development builds with watch mode that automatically rebuilds on file ch
 - `precommit` - runs Precommit checks for all UI components
 
 > [!TIP]
-> `npm run ui` runs all UI checks and a full build.  
+> `pnpm run ui` runs all UI checks and a full build.  
 > It is recommended before submitting a PR.  
 
 ## Paths

@@ -50,10 +50,11 @@ git checkout -b my-feature-branch
 Install the project dependencies:
 
 > [!TIP]
-> `pnpm` is recommended for faster installs, but default `npm` also works:
+> `pnpm` is recommended for faster installs and better dependency management
 
 ```bash
-npm install
+npm install -g pnpm
+pnpm install
 ```
 
 ## 3. Make your changes
@@ -80,7 +81,7 @@ Run the project lint workflow before submitting your PR:
 > Make sure to fix any linting errors before submitting your PR.
 
 ```bash
-npm run lint
+pnpm run lint
 ```
 
 This command runs:
