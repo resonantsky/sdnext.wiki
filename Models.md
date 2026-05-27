@@ -41,6 +41,7 @@ List of popular text-to-image generative models with key parameters and architec
 | FAL | AuraFlow | [0.3](https://huggingface.co/fal/AuraFlow-v0.3) | 31.90GB | MMDiT | 6.8B | UMT5 | 12.1B | SDXL | Apache 2.0 | 2024 August |
 | AlphaVLLM | Lumina | [Next SFT](https://huggingface.co/Alpha-VLLM/Lumina-Next-SFT-diffusers) | 8.67GB | NextDiT | 1.7B | Gemma | 2.5B | SDXL | Apache 2.0 | 2024 June |
 | AlphaVLLM | Lumina | [2](https://huggingface.co/Alpha-VLLM/Lumina-Image-2.0) | 20.75GB | NextDiT | 2.61B | Gemma-2 | 2.61B | Flux | Apache 2.0 | 2025 January |
+| AlphaVLLM | [Lumina-DiMOO](https://huggingface.co/Alpha-VLLM/Lumina-DiMOO) |  | 17.1GB | Diffusion MLLM | 8B | None | - | VQ | Apache 2.0 | 2025 September |
 | PixArt | Alpha | [XL 2](https://huggingface.co/PixArt-alpha/PixArt-XL-2-1024-MS) | 21.3GB | DiT | 0.61B | T5-XXL | 4.76B | VAE | OpenRAIL | 2023 November |
 | PixArt | Sigma | [XL 2](https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS) | 21.3GB | DiT | 0.61B | T5-XXL | 4.76B | VAE | OpenRAIL | 2024 April |
 | Segmind | [SSD-1B](https://huggingface.co/segmind/SSD-1B) | | 8.72GB | UNet | 1.33B | CLiP ViT-L + ViT+G | 0.12B + 0.69B | SDXL | Apache 2.0 | 2023 October |
@@ -92,7 +93,8 @@ List of popular text-to-image generative models with key parameters and architec
 | Nucleus AI | [Nucleus Image](https://huggingface.co/NucleusAI/Nucleus-Image) | | 51.7GB | Sparse MMDiT | 17B | Qwen3-VL-8B | 8B | Qwen Image | Apache 2.0 | 2026 March |
 | JoyAI | [JoyAI Image Edit](https://huggingface.co/jdopensource/JoyAI-Image-Edit-Diffusers) | | 50.4GB | MMDiT | 16B | Qwen3-VL-8B (modified) | 8B | Wan | Apache 2.0 | 2026 March |
 | StepFun | Step-1X-Edit | [v1p1](https://huggingface.co/stepfun-ai/Step1X-Edit-v1p1-diffusers) | 41.8GB | MMDiT | 11.9B | Qwen2.5-VL-7B | 8.29B | Flux | Apache 2.0 | 2025 September |
-| iitolstykh | [VIBE-Edit](https://huggingface.co/iitolstykh/VIBE-Image-Edit) |  | 9.34GB | DiT | 1.60B | Qwen3-VL-2B | 2B | DC-AE | [Proprietary](https://huggingface.co/Efficient-Large-Model/SANA1.5_4.8B_1024px_diffusers/blob/main/LICENSE.txt) | 2025 December |
+| iitolstykh | [VIBE-Edit](https://huggingface.co/iitolstykh/VIBE-Image-Edit) | | 9.34GB | DiT | 1.60B | Qwen3-VL-2B | 2B | DC-AE | [Proprietary](https://huggingface.co/Efficient-Large-Model/SANA1.5_4.8B_1024px_diffusers/blob/main/LICENSE.txt) | 2025 December |
+| Microsoft | [Lens](https://huggingface.co/microsoft/Lens) | | 30.7GB | MMDiT | 3.8B | GPT-OSS 20B | 20B | Flux 2 | MIT | 2026 May |
 
 ## Notes
 
