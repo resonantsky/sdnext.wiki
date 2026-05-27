@@ -25,7 +25,7 @@ List of popular text-to-image generative models with key parameters and architec
 | lodestones | Chroma | [1 HD](https://huggingface.co/lodestones/Chroma1-HD) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | Flux | Apache 2.0 | 2025 July |
 | lodestones | Chroma | [1 Base](https://huggingface.co/lodestones/Chroma1-Base) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | Flux | Apache 2.0 | 2025 July |
 | lodestones | Chroma | [1 Flash](https://huggingface.co/lodestones/Chroma1-Flash) | 26.84GB | MMDiT | 8.9B | T5-XXL | 4.76B | Flux | Apache 2.0 | 2025 July |
-| lodestones | [Zeta-Chroma] | | 20.5GB | S3-DiT | 6.5B | Qwen3-4B | 4B | None | Apache 2.0 | 2026 April |
+| lodestones | [Zeta-Chroma](https://huggingface.co/lodestones/Zeta-Chroma) | | 20.5GB | S3-DiT | 6.5B | Qwen3-4B | 4B | None | Apache 2.0 | 2026 April |
 | Ostris | Flex | [1 Alpha](https://huggingface.co/ostris/Flex.1-alpha) | 25.65GB | MMDiT | 8.16B | CLiP ViT-L + T5-XXL | 0.12B + 2.95B | Flux | Apache 2.0 | 2025 January |
 | Ostris | Flex | [2 Preview](https://huggingface.co/ostris/Flex.2-preview) | 25.65GB | MMDiT | 8.16B | CLiP ViT-L + T5-XXL | 0.12B + 2.95B | Flux | Apache 2.0 | 2025 April |
 | FreePik | [F-Lite](https://huggingface.co/Freepik/F-Lite) | | 19.81GB | DiT | 9.8B | T5-XXL | 2.95B | Flux | OpenRAIL | 2025 May |
@@ -71,6 +71,7 @@ List of popular text-to-image generative models with key parameters and architec
 | VectorSpaceLab | OmniGen | [v1](https://huggingface.co/Shitao/OmniGen-v1) | 15.47GB | Transformer | 3.76B | Phi-3 | 0 | VAE | MIT | 2024 October |
 | VectorSpaceLab | OmniGen | [v2](https://huggingface.co/OmniGen2/OmniGen2) | 30.50GB | Transformer | 3.97B | Qwen-VL-2.5 | 3.75B | Flux | Apache 2.0 | 2025 June |
 | HiDream-AI | HiDream | [I1 Fast](https://huggingface.co/HiDream-ai/HiDream-I1-Fast)/[Dev](https://huggingface.co/HiDream-ai/HiDream-I1-Dev)/[Full](https://huggingface.co/HiDream-ai/HiDream-I1-Full) | 42.71 GB + 15.69 | Sparse MMDiT | 17.10B | CLiP ViT-L + ViT+G + T5-XXL + LLama-3.1-8B | 0.12B + 0.69B + 2.95B + 4.54B | Flux | MIT | 2025 April |
+| HiDream-AI | HiDream | [O1-Image](https://huggingface.co/HiDream-ai/HiDream-O1-Image) | 35.2 GB | UiT | 8.8B | None | - | None | MIT | 2026 May |
 | Alibaba/Wan-AI | WAN | [2.1 1.3B](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B) | 27.72GB | DiT | 1.42xB | UMT5-XXL | 5.68B | Wan | Apache 2.0 | 2025 February |
 | Alibaba/Wan-AI | WAN | [2.1 14B](https://huggingface.co/Wan-AI/Wan2.1-T2V-14B) | 78.52GB | DiT | B | UMT5-XXL | 14.28B | Wan | Apache 2.0 | 2025 February |
 | Bria | Bria | [3.2](https://huggingface.co/briaai/BRIA-3.2) | 18.66GB | MMDiT | 3.78B | T5-XXL | 4.76B | 16ch VAE | Proprietary | 2025 June |
@@ -89,6 +90,9 @@ List of popular text-to-image generative models with key parameters and architec
 | Circlestone Labs | [Anima](https://huggingface.co/circlestone-labs/Anima) | | 14GB | DiT | 2B | Qwen3-0.6B | 0.6B | Qwen Image | [Proprietary](https://huggingface.co/circlestone-labs/Anima/blob/main/LICENSE.md) | 2026 January |
 | Baidu | [ERNIE-Image](https://huggingface.co/baidu/ERNIE-Image) | | 31.6GB | DiT | 6B | Ministral 3 3B | 3B | Flux 2 | Apache 2.0 | 2026 April |
 | Nucleus AI | [Nucleus Image](https://huggingface.co/NucleusAI/Nucleus-Image) | | 51.7GB | Sparse MMDiT | 17B | Qwen3-VL-8B | 8B | Qwen Image | Apache 2.0 | 2026 March |
+| JoyAI | [JoyAI Image Edit](https://huggingface.co/jdopensource/JoyAI-Image-Edit-Diffusers) | | 50.4GB | MMDiT | 16B | Qwen3-VL-8B (modified) | 8B | Wan | Apache 2.0 | 2026 March |
+| StepFun | Step-1X-Edit | [v1p1](https://huggingface.co/stepfun-ai/Step1X-Edit-v1p1-diffusers) | 41.8GB | MMDiT | 11.9B | Qwen2.5-VL-7B | 8.29B | Flux | Apache 2.0 | 2025 September |
+| iitolstykh | [VIBE-Edit](https://huggingface.co/iitolstykh/VIBE-Image-Edit) |  | 9.34GB | DiT | 1.60B | Qwen3-VL-2B | 2B | DC-AE | [Proprietary](https://huggingface.co/Efficient-Large-Model/SANA1.5_4.8B_1024px_diffusers/blob/main/LICENSE.txt) | 2025 December |
 
 ## Notes
 
