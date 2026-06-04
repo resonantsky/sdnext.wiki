@@ -401,7 +401,7 @@ python rmake.py -a "gfx1101;gfx1103" --lazy-library-loading--no-merge-architectu
 
 **Important:**
 
-* Replace `"gfx1101;gfx1103"` with the correct GPU or APU architecture names for your system.Make sure sepearte with ";"if you have more than one arches build .
+* Replace `"gfx1101;gfx1103"` with the correct GPU or APU architecture names for your system.Make sure separate with ";"if you have more than one arches build .
 * Make sure read the  Editing Tensile/Common.py and blow before to build .
 * For ROCm 6.1.2, change the path to `C:\rocm\Tensile-rocm-6.1.2`.
 * The specific commands and patch files may vary depending on your setup and ROCm version.
@@ -419,13 +419,13 @@ path if needed).
 2. **Replace the Default rocBLAS:**
 
    * Copy `rocblas.dll`  to `C:\Program Files\AMD\ROCm\5.7\bin`. This is where the HIP SDK looks for it by
-default.( make sure to bakc up the origianl rocblas.dll )
+default.( make sure to back up the original rocblas.dll )
 
 
 3. **Place Tensile Data Files:**
 
    * Navigate to `C:\Program Files\AMD\ROCm\5.7\bin\rocblas\`
-   * Replace the `library` with new build ( back up the origianl library by rename to different name ,eg ,bklibrary).  This is where you should place all the Tensile data files from your build directory.
+   * Replace the `library` with new build ( back up the original library by rename to different name ,eg ,bklibrary).  This is where you should place all the Tensile data files from your build directory.
 
 
 4. **Test Your HIP Program:**
@@ -441,7 +441,7 @@ Tensile data files.
 ### Note: Editing Tensile/Common.py
 
 This file contains general parameters used by the Tensile library. To ensure compatibility with your GPU, you need
-to update two specific settings.Update the value of `" globalParameters["SupportedISA"]"`and `"CACHED_ASM_CAPS"` with your`gpu ISA and info` .and choose the simliar gpu achetecture. eg `RND2 for gfx1031 ,RND2 for gfx1032`, then copy and put below with your gpu number and others availble gpu data .For hip sdk 6.1.2 , `CACHED_ASM_CAPS` info move to tensile/AsmCaps.py, also edit architectureMap from line299 to 310 , add your arch infomation .map your arch information to correct logic file .however , some optimized logic don't exsit in the offoicial release. then we need to creat it.otherwilse ,it will creat a fallback no optimized rocblas and library.
+to update two specific settings.Update the value of `" globalParameters["SupportedISA"]"`and `"CACHED_ASM_CAPS"` with your`gpu ISA and info` .and choose the similar gpu achetecture. eg `RND2 for gfx1031 ,RND2 for gfx1032`, then copy and put below with your gpu number and others available gpu data .For hip sdk 6.1.2 , `CACHED_ASM_CAPS` info move to tensile/AsmCaps.py, also edit architectureMap from line299 to 310 , add your arch information .map your arch information to correct logic file .however , some optimized logic don't exist in the offoicial release. then we need to creat it.otherwilse ,it will creat a fallback no optimized rocblas and library.
 
 **Here's a step-by-step guide:**
 
@@ -461,7 +461,7 @@ to update two specific settings.Update the value of `" globalParameters["Support
 code according to your GPU)
    * "Rename all files within the new folder to reflect your architecture name (e.g., change 'navi21' to
 'navi22'). You can use a file renaming tool like 'File Rename APP', a free application available in the Windows Store, for this task."
-   * if build failed ,that's beacuse ROCm architectures have different capabilities. You need to ensure your `rocblas` is tailored to each
+   * if build failed ,that's because ROCm architectures have different capabilities. You need to ensure your `rocblas` is tailored to each
 architecture you're targeting:
       * **gfx90c:** Doesn't support `4x8II`.  Delete any logic or files related to `4x8II` within the `asm_full`
 folder under `rocBLAS\library\src\blas3\Tensile\Logic`.

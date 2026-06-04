@@ -1,6 +1,6 @@
 # AI Coding Guide
 
-SD.Next is equipped with AI intructions and skills to assist developers in coding tasks.
+SD.Next is equipped with AI instructions and skills to assist developers in coding tasks.
 
 For typical coding tasks, AI tools will automatically select the appropriate instruction set. However, knowing where to find these instructions and skills can help you understand how to leverage AI effectively in your development workflow.
 

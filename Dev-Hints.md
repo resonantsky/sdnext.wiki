@@ -10,7 +10,7 @@ Structure of the file is simple: For each visible UI label, there is a correspon
 { "id":"", "label":"Generate", "localized":"", "hint":"Start processing" }
 ```
 
-See [Localization](Dev-Locale) document for more details since same file is used for langugage localizations as well as providing hints  
+See [Localization](Dev-Locale) document for more details since same file is used for language localizations as well as providing hints  
 
 ## Editing
 
