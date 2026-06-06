@@ -86,16 +86,16 @@ New to SD.Next and not sure where to jump in? Click the button below — it fetc
 
 | Area | Skills | Difficulty |
 |---|---|---|
-| [Documentation & Wiki](../Dev-Docs/) | Writing, Markdown | Beginner |
-| [Localization](../Dev-Locale/) | Non-English fluency | Beginner |
-| [User Themes](../Dev-Theme/) | CSS, web design | Beginner–Intermediate |
-| [Scripts & Extensions](../Dev-Extensions/) | Python, SD pipelines | Intermediate |
-| [UI Development](../Dev-UI/) | JavaScript, HTML, CSS | Intermediate |
-| [AI Coding Tools](../Dev-AICoding/) | Python, LLMs | Intermediate |
-| [Core Modules](../Dev-Structure/) | Python, deep learning | Intermediate–Advanced |
+| [Documentation & Wiki](Dev-Docs.md) | Writing, Markdown | Beginner |
+| [Localization](Dev-Locale.md) | Non-English fluency | Beginner |
+| [User Themes](Dev-Theme.md) | CSS, web design | Beginner–Intermediate |
+| [Scripts & Extensions](Dev-Extensions.md) | Python, SD pipelines | Intermediate |
+| [UI Development](Dev-UI.md) | JavaScript, HTML, CSS | Intermediate |
+| [AI Coding Tools](Dev-AICoding.md) | Python, LLMs | Intermediate |
+| [Core Modules](Dev-Structure.md) | Python, deep learning | Intermediate–Advanced |
 | Backend & Platform Support | Python, CUDA/ROCm/OpenVINO | Advanced |
 
-*Ready to dive in? Start with [Dev Getting Started](../Dev-GettingStarted/) for the fork and PR workflow.*
+*Ready to dive in? Start with [Dev Getting Started](Dev-GettingStarted.md) for the fork and PR workflow.*
 
 <script>
 (function () {
