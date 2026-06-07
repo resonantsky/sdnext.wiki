@@ -12,19 +12,19 @@ This reduces VRAM usage and helps run larger models on lower-VRAM GPUs.
 
 Balanced offload works differently than all other offloading methods as it performs offloading only when the VRAM usage exceeds the user-specified threshold.
 
-- Recommended for compatible high-VRAM GPUs.
+- The default mode for any detected GPU, suitable across the memory range.
 - Faster than other offload modes, but requires platform compatibility and enough VRAM.
-- Moves model parts based on user-defined thresholds, so you can control VRAM usage.
+- Model parts move based on configured thresholds, keeping VRAM usage within the limit.
 - The high threshold sets the maximum memory usage allowed for weights of a single model component.
 - The low threshold controls when unused model parts are offloaded back to RAM.
   If VRAM usage is above the low threshold, offloading runs. Otherwise, it does nothing.
-- Configure thresholds in *Settings -> Models & Loading -> Balanced offload GPU high / low watermark*.
+- Thresholds are configured under *Settings -> Models & Loading -> Offload low watermark / Offload GPU high watermark*.
 
-Balanced offloading default behavior is based on detected GPU memory:
-- **default**: offload=balanced gpu-min=0.2 gpu-max=0.6 gc-threshold=0.7  
-- **<= 4gb/lowvram**: offload=sequential quantization=cpu vae-tiling=on gc-threshold=0.0  
-- **<= 12gb/medvram**: offload=balanced gpu-min=0.0 vae-tiling=on  
-- **>= 24gb/highvram**: offload=balanced gpu-max=0.8 never=clip-l,clip-g,vae  
+Defaults are selected from detected GPU memory. Every detected GPU uses balanced offload; only the explicit `--lowvram` flag switches to sequential, and `--medvram` forces balanced with a low watermark of 0.
+- **12-24 GB (default)**: balanced, low/high watermark 0.2 / 0.6  
+- **4-12 GB**: balanced, low watermark 0.0, large text encoders always offloaded  
+- **4 GB or less**: balanced, low watermark 0.0, plus the `--lowvram` low-memory optimizations (VAE tiling, aggressive garbage collection)  
+- **24 GB or more**: balanced, high watermark 0.8, large text encoders always offloaded, CLIP and VAE never offloaded  
 
 > [!WARNING]
 > Not compatible with *Optimum.Quanto* `qint` quantization  
@@ -33,7 +33,7 @@ Balanced offloading default behavior is based on detected GPU memory:
 
 Works layer by layer for each model component marked as offload-compatible.
 
-- Recommended for low-VRAM GPUs.
+- Recommended for very low VRAM, around 4 GB or less.
 - Much slower, but can run large models such as FLUX on GPUs with 2-4GB VRAM.
 
 > [!WARNING]
@@ -47,7 +47,7 @@ Works layer by layer for each model component marked as offload-compatible.
 Works at the model-component level by offloading components marked as offload-compatible.
 Examples include VAE and text encoder.
 
-- Recommended for medium VRAM when balanced offload is not compatible.
+- Recommended when balanced offload is not compatible.
 - More compatible than balanced or sequential, but with lower memory savings.
 
 Limitations: N/A
@@ -55,8 +55,7 @@ Limitations: N/A
 ## Performance Notes
 
 - Tested using SDXL with 2 large LoRA models  
-- Sequential offload is default for GPUs with 4GB or less
-- Balanced offload is default for GPUs with more than 4GB.
+- Balanced offload is the default for all detected GPUs; sequential offload applies only with `--lowvram`.
   Balanced offload is slower than no offload, but it enables large models such as SD35 and FLUX.1 out of the box.
 - Balanced offload set to default values  
 - LoRA overhead is measured in sec for first and subsequent iterations  
