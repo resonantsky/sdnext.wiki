@@ -4,13 +4,14 @@ SD.Next provides a full HTTP REST API for interacting with the server and runnin
 
 ## Docs
 
-API documentation is generated when the server starts with the `--docs` flag.
+Interactive API documentation is served at two endpoints in different presentations:
 
-Use either endpoint:
-- `/docs`
-- `/redocs`
+- `/docs` (Swagger UI)
+- `/redocs` (ReDoc)
 
-Both endpoints expose the same API information in different formats.
+Both are generated from the request models, so they list every endpoint together with its accepted parameters, types, and defaults, and stay in sync with the running build. They are the authoritative reference for what each request accepts.
+
+The docs are enabled by default. Setting the `SD_NODOCS` environment variable disables them.
 
 ## Internal vs Public API
 
@@ -83,6 +84,43 @@ You will get back a JSON dictionary with these keys:
 
 A common usage pattern is to poll the progress endpoint while generation is running and stop when `progress` reaches `1`.
 You can also check that `job_count` is `0`, but note it may briefly be `0` right before a new task starts.
+
+## Per-Request Settings and Overrides
+
+Most generation parameters are per-request. The `/sdapi/v1/txt2img` and `/sdapi/v1/img2img` request models are generated from the processing class, so any processing parameter can be sent directly in the payload for a single request. The complete list of accepted fields for each endpoint is described in [Parameters](Parameters) and served as a live schema at `/docs` and `/redocs`. A separate `/sdapi/v1/options` call is not required to set the sampler, step count, CFG scale, CLiP skip, or similar values.
+
+A single request can carry the model, the sampler, and the per-request parameters together:
+
+```json
+{
+  "prompt": "a cat",
+  "negative_prompt": "blurry",
+  "steps": 30,
+  "cfg_scale": 5.0,
+  "seed": 12345,
+  "width": 1024,
+  "height": 1024,
+  "sampler_name": "DPM++ 2M SDE",
+  "clip_skip": 2,
+  "override_settings": { "sd_model_checkpoint": "modelname" }
+}
+```
+
+### Sampler names
+
+`sampler_name` selects the solver. The sigma schedule (Karras, Exponential, and similar) is a separate field, `schedulers_sigma`, which accepts `default`, `karras`, `betas`, `exponential`, `lambdas`, and `flowmatch`. The exact list of solver names is returned by `/sdapi/v1/samplers`.
+
+A name is matched case-insensitively; an unrecognized name is rejected with `404 Sampler not found`, while the value `Default` keeps the scheduler the loaded model ships with. `Default` is also the value used when `sampler_name` is omitted.
+
+Automatic1111 fuses the solver and the sigma schedule into a single name, so its names do not transfer directly. For example, `DPM++ 2M Karras` is expressed here as `sampler_name: "DPM++ 2M"` together with `schedulers_sigma: "karras"`.
+
+The full scheduler list and the effect of each sampler option are covered in [Schedulers](Schedulers) and [Parameters](Parameters).
+
+### Model overrides
+
+The loaded model can be set per-request through `override_settings`, for example `{"sd_model_checkpoint": "modelname"}`. The output-path options listed in `restricted_opts` cannot be overridden this way. The full set of overridable settings is listed under Override Parameters in [Parameters](Parameters).
+
+By default `override_settings_restore_afterwards` is `true`, so an overridden option is restored once the request completes. For a checkpoint override this means the model is loaded before the request and the previous model is reloaded afterwards, which adds two model loads per request whenever the requested model differs from the one already loaded. An override that matches the current value is dropped and triggers no reload. For a workflow that issues many requests against the same model, setting the model once through `/sdapi/v1/options` or sending `override_settings_restore_afterwards: false` avoids the repeated reloads.
 
 ## Examples
 
