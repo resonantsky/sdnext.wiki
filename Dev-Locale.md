@@ -16,7 +16,7 @@ The structure is simple: for each visible UI label, there is a corresponding hin
 This file is auto-translated using an LLM model to create separate files in the format `ui/locale/locale_{locale}.json`. These auto-generated files should not be edited directly as they will be overwritten on the next update. For translation improvements, contact the maintainers.
 
 > [!NOTE]
-> Translation is performed using the `cli/localize.js` script
+> Translation is performed using the `test/localize.mjs` script
 
 ## Editing Localization
 
