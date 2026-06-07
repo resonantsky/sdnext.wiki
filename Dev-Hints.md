@@ -30,7 +30,7 @@ You can add or modify hints displayed in the UI by editing the hints file.
 Before submitting updates, validate your edits by saving the file locally and running:
 
 ```bash
-python cli/validate-locale.py
+python test/validate-locale.py
 ```
 
 ### Contribution
