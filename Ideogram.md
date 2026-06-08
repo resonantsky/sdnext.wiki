@@ -8,12 +8,20 @@
 
 ## Variants
 
-The original Ideogram-4 model was released in FP8 and NF4 variants.
-SD.Next ships it with BF16 weights so users can experiment with any type of quantization using native quantization-during-load features.
+The original Ideogram-4 model was released in pre-quantized **FP8** and **NF4** variants only  
+SD.Next ships Ideogram-4 with 
+- **BF16** weights so users can experiment with any type of quantization using native quantization-during-load features.
+- **SDNQ UINT4** pre-quantized weights for users who want to use it immediately without experimenting with quantization.
+
+Both variants are available in SD.Next networks -> reference models for immediate use.
 
 > [!WARNING]
 > Ideogram-4 is a large model and aggressive quantization is highly recommended  
 > Due to both RAM and VRAM requirements, it is not usable without quantization on most consumer hardware  
+
+## Resolution
+
+Ideogram-4 is trained on 2MP images and can generate native 2k resolution without tiling or upscaling given the sufficient VRAM.
 
 ## Components
 
@@ -80,10 +88,10 @@ Structure:
 
 > **Settings**: *Model options -> Ideogram 4 -> Enable prompt-enhance*
 
-This enables or disables the prompt enhancer, which uses the same `Qwen-3-VL-8B` model that Ideogram-4 uses for text encoding.
-The enhancer expands and rewrites prompts into Ideogram-4 JSON format.
-It is enabled by default because Ideogram-4 is not usable without a JSON prompt.
-It is not fast—approximately 30 seconds on an RTX 4090.
+This enables or disables the prompt enhancer, which uses the same `Qwen-3-VL-8B` model that Ideogram-4 uses for text encoding with an additional 1.1GB `lm_head`  
+The enhancer expands and rewrites prompts into Ideogram-4 JSON format  
+It is enabled by default because Ideogram-4 is not usable without a JSON prompt  
+It is not fast—approximately 30 seconds on an RTX4090  
 
-If you pass a detailed JSON prompt, the enhancer detects it and skips enhancement.
-If prompt enhance is disabled and you pass a non-JSON prompt, SD.Next converts it naively into Ideogram-4 JSON format.
+If you pass a detailed JSON prompt, the enhancer detects it and skips enhancement  
+If prompt enhance is disabled and you pass a non-JSON prompt, SD.Next converts it naively into Ideogram-4 JSON format  
