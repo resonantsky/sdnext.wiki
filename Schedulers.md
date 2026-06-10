@@ -292,6 +292,12 @@ Legend:
 | CMSI                    | CMStochasticIterativeScheduler       | Diffusers | [ ]     | [ ]   | [ ]  | [ ]    | [x]       | [ ]    | [ ]  | [ ]         |
 | VDM Solver              | VDMScheduler                         | SD.Next   | [x]     | [x]   | [ ]  | [ ]    | [x]       | [ ]    | [ ]  | [ ]         |
 | BDIA DDIM               | BDIA_DDIMScheduler                   | SD.Next   | [x]     | [x]   | [ ]  | [ ]    | [x]       | [ ]    | [ ]  | [ ]         |
+| ER-SDE                  | ERSDEScheduler                       | SD.Next   | [x]     | [x]   | [x]  | [ ]    | [x]       | [x]    | [x]  | [x]         |
+| ER-SDE 2M               | ERSDEScheduler                       | SD.Next   | [x]     | [x]   | [x]  | [ ]    | [x]       | [x]    | [x]  | [x]         |
+| ER-SDE 3M               | ERSDEScheduler                       | SD.Next   | [x]     | [x]   | [x]  | [ ]    | [x]       | [x]    | [x]  | [x]         |
+| ER-SDE FlowMatch        | ERSDEScheduler                       | SD.Next   | [ ]     | [ ]   | [x]  | [ ]    | [x]       | [x]    | [x]  | [x]         |
+| ER-SDE 2M FlowMatch     | ERSDEScheduler                       | SD.Next   | [ ]     | [ ]   | [x]  | [ ]    | [x]       | [x]    | [x]  | [x]         |
+| ER-SDE 3M FlowMatch     | ERSDEScheduler                       | SD.Next   | [ ]     | [ ]   | [x]  | [ ]    | [x]       | [x]    | [x]  | [x]         |
 | LCM                     | LCMScheduler                         | Diffusers | [x]     | [x]   | [ ]  | [ ]    | [x]       | [ ]    | [ ]  | [ ]         |
 | LCM FlowMatch           | FlowMatchLCMScheduler                | Diffusers | [ ]     | [ ]   | [x]  | [ ]    | [x]       | [x]    | [x]  | [x]         |
 | TCD                     | TCDScheduler                         | Diffusers | [x]     | [x]   | [ ]  | [ ]    | [x]       | [ ]    | [ ]  | [ ]         |
