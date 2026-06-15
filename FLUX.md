@@ -14,28 +14,28 @@ The **FLUX.1** family has three variants:
 > Allow gated access  
 > This is a gated model, you need to accept the terms and conditions to use it  
 > For more information see [Gated Access Wiki](Gated)
->
+
 > [!IMPORTANT]
 > Set offloading  
 > Set appropriate offloading setting before loading the model to avoid out-of-memory errors  
 > For more information see [Offloading Wiki](Offload)  
->
+
 > [!IMPORTANT]
 > Choose quantization  
 > Check compatibility of different quantizations with your platform and GPU!  
 > For more information see [Quantization Wiki](Quantization)  
->
+
 > [!TIP]
 > Use reference models  
 > Use of reference models is recommended over manually downloaded models!  
 > Simply select it from *Networks -> Models -> Reference*  
 > and the model will be auto-downloaded on first use  
->
+
 > [!IMPORTANT]
 > Do not attempt to assemble a full model by loading all individual components  
 > That may be how some other apps are designed to work, but it is not how SD.Next works.  
 > Always load full model and then replace individual components as needed  
->
+
 > [!WARNING]
 > If you're getting error message during model load: `file=xxx is not a complete model`  
 > It means exactly that - you're trying to load a model component instead of full model  
