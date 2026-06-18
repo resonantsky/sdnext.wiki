@@ -30,7 +30,8 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 * Supports Hadamard Rotations  
 * Supports balanced offload  
 
-Benchmarks are available in the [Quantization Wiki](Quantization#benchmarks).
+SDNQ is also available as a standalone package: https://github.com/Disty0/sdnq  
+Benchmarks are available in the [Quantization Wiki](Quantization#benchmarks).  
 
 
 ## Recommended Options  
