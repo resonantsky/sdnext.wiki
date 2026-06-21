@@ -337,8 +337,9 @@ Enabled by default if Triton is available.
 ### Use Quantized MatMul
 
 Enabling this option uses quantized INT8 or FP8 MatMul instead of BF16/FP16 during model execution.  
-Has significantly higher performance on GPUs with INT8 or FP8 support.
-Requires Triton. Disabled by default.  
+Has significantly higher performance on GPUs, CPUs or NPUs with INT8 or FP8 support.  
+Having a working Triton or Inductor install is highly recommended.  
+Disabled by default.  
 
 **Supported GPUs**  
 - **Nvidia**  
@@ -354,10 +355,19 @@ Requires Triton. Disabled by default.
   Intel doesn't support FP8 matmul.  
   Intel can emulate FP8 matmul but it will be very slow.  
 
+**Supported CPUs**  
+INT8 MatMul is supported on any CPU with AVX-512 support natively or any CPU with AVX2 support via OpenVINO.  
+
+**Supported NPUs**  
+INT8 and FP16 MatMul is supported on Intel NPUs via OpenVINO.  
+
 Recommended quant type to use with this option is `int8` for quality and better hardware compatibility.  
 INT8 matmul is also significantly faster than FP8 matmul on consumer Nvidia GPUs.  
 Recommended quant type for FP8 matmul is `float8_e4m3fn`.  
 
+Notes:
+- `Dequantize using full precision` option might have too much performance hit if you don't have access to Triton.
+  But it is better to keep it enabled if you have access to Triton as Triton eliminates the overhead from this option.  
 
 ### Use Quantized MatMul with convolutional layers  
 
@@ -381,5 +391,6 @@ If `Model offload mode` is set to `model`, quantized model weights will be sent 
 ### Dequantize using full precision
 
 Enabling this option will use `FP32` on the dequantization step and will keep the scales, zero points and svd in FP32.  
-Has higher quality outputs but also has higher memory usage.  
+Has much higher quality outputs but also has higher memory usage.  
+This option has no performance impact with Triton but has noticeable performance impact if you don't have access to Triton.  
 Enabled by default.  
