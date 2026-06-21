@@ -14,13 +14,13 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 
 ## Features
 
-* SDNQ is fully cross-platform, supports all GPUs and CPUs and includes many quantization methods:  
+* SDNQ is fully cross-platform, supports all GPUs, iGPUs, CPUs and NPUs and includes many quantization methods:  
   - Supports bit rates all the way from 1-bit to 16-bit  
   - Supports *integer*, *unsigned integer*, *floating point*, *unsigned floating point* formats and their variants  
   - Supports 33 int-based and 143 float-based quantization schemes totaling to 176 supported quantization schemes  
 * Supports nearly all model types  
 * Supports compute optimizations using Triton via `torch.compile`  
-* Supports Quantized MatMul with significant speedups on INT8, FP8 or FP16 supported GPUs  
+* Supports Quantized MatMul with significant speedups on INT8, FP8 or FP16 supported GPUs, CPUs and NPUs  
 * Supports on-the-fly quantization during model load with little to no overhead (`pre` mode)  
 * Supports quantization for the convolutional layers with UNet models  
 * Supports quantization for the embedding layers with Text models  
@@ -186,7 +186,7 @@ Same as `Quantization type` but for the Text Encoders.
 `default` option will use the same type as `Quantization type`.  
 
 
-## Quantized MatMul type  
+### Quantized MatMul type  
 
 Overrides the Quantized MatMul type.  
 Default is `auto` which will use INT8 MatMul with INT and UINT types, FP8 MatMul with FP types below 16 bits and Quantized FP16 MatMul with FP types above 16 bits.  
@@ -366,9 +366,13 @@ INT8 matmul is also significantly faster than FP8 matmul on consumer Nvidia GPUs
 Recommended quant type for FP8 matmul is `float8_e4m3fn`.  
 
 Notes:
-- `Dequantize using full precision` option might have too much performance hit if you don't have access to Triton.
+- `Dequantize using full precision` option might have too much performance hit if you don't have access to Triton.  
   But it is better to keep it enabled if you have access to Triton as Triton eliminates the overhead from this option.  
-
+- NPUs and CPUs that doesn't support AVX-512 requires OpenVINO for Quantized MatMul.  
+  Activate your venv and install OpenVINO with `pip install openvino`  
+  OpenVINO with NPU is auto used if OpenVINO is installed and no GPU is available.  
+  This can be overridden with this environment variable: `SDNQ_USE_OPENVINO_MM`  
+  And the OpenVINO device can be overridden with this environment variable: `SDNQ_OPENVINO_DEVICE`  
 ### Use Quantized MatMul with convolutional layers  
 
 Same as `Use Quantized MatMul` but for the convolutional layers with UNets like SDXL.  
@@ -391,6 +395,6 @@ If `Model offload mode` is set to `model`, quantized model weights will be sent 
 ### Dequantize using full precision
 
 Enabling this option will use `FP32` on the dequantization step and will keep the scales, zero points and svd in FP32.  
-Has much higher quality outputs but also has higher memory usage.  
-This option has no performance impact with Triton but has noticeable performance impact if you don't have access to Triton.  
+Has much higher quality outputs but also has higher memory usage and might have lower performance.  
+This option has no performance impact with Triton but has high performance impact if you don't have access to Triton.  
 Enabled by default.  
