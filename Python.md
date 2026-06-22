@@ -12,11 +12,14 @@ SD.Next supports most current Python versions with some caveats:
 - `python==3.13`: Supported, but some packages lack compatible wheels
 - `python==3.14`: Supported experimentally with limited package compatibility
 
+> [!NOTE]
+> Python experimental versions can be enabled using `--experimental` flag, but expect potential issues and missing features.  
+> Python version check can be skipped using `--ignore` flag, but this may lead to installation failures or runtime errors due to incompatible packages.  
+
 ## Compilation Required
 
 > [!IMPORTANT]
 > Python 3.13 and 3.14 require many packages to be built from source, which requires additional build tools and much longer installation times.
->
 
 ## Missing Features
 
