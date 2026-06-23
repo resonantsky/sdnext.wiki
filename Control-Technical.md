@@ -154,7 +154,8 @@ Reference mode uses its own pipeline, so it cannot use multiple units or process
 - Control can be based on main input or each individual unit can have its own override input
 - By default, control runs in default control+txt2img mode
 - If init image is provided, it runs in control+img2img mode  
-  Init image can be same as control image or separate
+  Init image can be same as control image or separate  
+  Init image is considered SECOND image/stage created and uploaded in Kanvas  
 - IP adapter can be applied to any workflow
 - IP adapter can use same input as control input or separate
 

@@ -20,11 +20,19 @@ Input controls define which images or videos are used for generation. By default
 
 There are 3 input types:
 
-- `Control only`: Uses only `Control input` as the source for ControlNet and IP-Adapter workflows.
-- `Init image same as control`: Reuses `Control input` as an img2img init image.
-- `Separate init image`: Adds a separate `Init input` pane so control guidance and init image can differ.
+- `Control only`: Uses only **Control input** as the source for ControlNet and IP-Adapter workflows
+- `Init image same as control`: Reuses **Control input** as an *img2img* init image
+- `Separate init image`: Uses different **Init input** from **Control input**
 
-`Denoising strength` works the same as in img2img. Higher values apply more denoising and allow stronger changes to source images.
+By default control works with **Kanvas** images UI control:
+- First kanvas stage is **Control input**
+- Second kanvas stage is **Init input** (if used)
+
+> [!Note]
+> Each control unit can have its own override input which, if set, will take precedence over the main input.  
+> This allows for multiple control units to use different inputs in the same workflow.  
+
+`Denoising strength` works the same as in *img2img*: Higher values apply more denoising and allow stronger changes to source images.
 
 ### Size
 
