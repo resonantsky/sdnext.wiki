@@ -21,7 +21,7 @@ A single base model may have multiple available variants. In the Networks panel,
   *Example*: **Turbo** variants are distilled for speed so they can run with lower step count and/or without guidance scale  
 - **Quantized** - a model version pre-quantized using [SDNQ-Quantization](SDNQ-Quantization)  
   These versions are much smaller and may run faster on limited memory  
-  *Example*: typical SDNQ prequantized models are ~4× smaller than the original model  
+  *Example*: typical SDNQ prequantized models are ~4× smaller than the original model with near-zero quality loss  
 - **Community** - community-created variants  
   These can include fine-tuning, special-purpose training, or other custom modifications  
 - **Nunchaku** - optimized variants for NVIDIA GPUs  
