@@ -180,17 +180,56 @@ Quality difference between asymmetric and symmetric quantization is very small f
 - `float1_e1m0fnu` uses float1_e1m0fnu packed into uint1 and has 0 to 2.0 range.  
 
 
+### Quantized MatMul type  
+
+Enables / Disables Quantized MatMul or overrides the Quantized MatMul type.  
+Default is `auto` which will use INT8 MatMul with INT and UINT types, FP8 MatMul with FP types below 16 bits and Quantized FP16 MatMul with FP types above 16 bits.  
+
+
 ### Quantization type for Text Encoders
 
 Same as `Quantization type` but for the Text Encoders.  
 `default` option will use the same type as `Quantization type`.  
 
 
-### Quantized MatMul type  
+### Quantized MatMul
 
-Overrides the Quantized MatMul type.  
-Default is `auto` which will use INT8 MatMul with INT and UINT types, FP8 MatMul with FP types below 16 bits and Quantized FP16 MatMul with FP types above 16 bits.  
-This option has no effect if `Use Quantized MatMul` options is disabled.  
+Quantized MatMul uses quantized INT8 or FP8 MatMul instead of BF16/FP16 during model execution.  
+Has significantly higher performance on GPUs, CPUs or NPUs with INT8 or FP8 support.  
+Having a working Triton or Inductor install is highly recommended.  
+
+**Supported GPUs**  
+- **Nvidia**  
+  Requires Turing (RTX 2000) or newer GPUs for INT8 matmul.  
+  Requires Ada (RTX 4000) or newer GPUs for FP8 matmul.  
+- **AMD**  
+  Requires RDNA2 (RX 6000) or newer GPUs for INT8 matmul.  
+  Requires MI300X or RDNA4 (RX 9000) for FP8 matmul.  
+  - RDNA3 (RX 7000) supports INT8 matmul but runs at the same speed as FP16.  
+  - RDNA2 (RX 6000) and older GPUs are supported via Triton with INT8 DP4A.  
+- **Intel**  
+  Requires Alchemist (Arc A) or newer GPUs for INT8 matmul.  
+  Intel doesn't support FP8 matmul.  
+  Intel can emulate FP8 matmul but it will be very slow.  
+
+**Supported CPUs**  
+INT8 MatMul is supported on any CPU with AVX-512 support natively or any CPU with AVX2 support via OpenVINO.  
+
+**Supported NPUs**  
+INT8 and FP16 MatMul is supported on Intel NPUs via OpenVINO.  
+
+Recommended quant type to use with this option is `int8` for quality and better hardware compatibility.  
+INT8 matmul is also significantly faster than FP8 matmul on consumer Nvidia GPUs.  
+Recommended quant type for FP8 matmul is `float8_e4m3fn`.  
+
+Notes:
+- `Dequantize using full precision` option might have too much performance hit if you don't have access to Triton.  
+  But it is better to keep it enabled if you have access to Triton as Triton eliminates the overhead from this option.  
+- NPUs and CPUs that doesn't support AVX-512 requires OpenVINO for Quantized MatMul.  
+  Activate your venv and install OpenVINO with `pip install openvino`  
+  OpenVINO with NPU is auto used if OpenVINO is installed and no GPU is available.  
+  This can be overridden with this environment variable: `SDNQ_USE_OPENVINO_MM`  
+  And the OpenVINO device can be overridden with this environment variable: `SDNQ_OPENVINO_DEVICE`  
 
 
 ### Modules to not convert
@@ -334,48 +373,9 @@ This setting requires a full restart of the webui to apply.
 Enabled by default if Triton is available.  
 
 
-### Use Quantized MatMul
-
-Enabling this option uses quantized INT8 or FP8 MatMul instead of BF16/FP16 during model execution.  
-Has significantly higher performance on GPUs, CPUs or NPUs with INT8 or FP8 support.  
-Having a working Triton or Inductor install is highly recommended.  
-Disabled by default.  
-
-**Supported GPUs**  
-- **Nvidia**  
-  Requires Turing (RTX 2000) or newer GPUs for INT8 matmul.  
-  Requires Ada (RTX 4000) or newer GPUs for FP8 matmul.  
-- **AMD**  
-  Requires RDNA2 (RX 6000) or newer GPUs for INT8 matmul.  
-  Requires MI300X or RDNA4 (RX 9000) for FP8 matmul.  
-  - RDNA3 (RX 7000) supports INT8 matmul but runs at the same speed as FP16.  
-  - RDNA2 (RX 6000) and older GPUs are supported via Triton with INT8 DP4A.  
-- **Intel**  
-  Requires Alchemist (Arc A) or newer GPUs for INT8 matmul.  
-  Intel doesn't support FP8 matmul.  
-  Intel can emulate FP8 matmul but it will be very slow.  
-
-**Supported CPUs**  
-INT8 MatMul is supported on any CPU with AVX-512 support natively or any CPU with AVX2 support via OpenVINO.  
-
-**Supported NPUs**  
-INT8 and FP16 MatMul is supported on Intel NPUs via OpenVINO.  
-
-Recommended quant type to use with this option is `int8` for quality and better hardware compatibility.  
-INT8 matmul is also significantly faster than FP8 matmul on consumer Nvidia GPUs.  
-Recommended quant type for FP8 matmul is `float8_e4m3fn`.  
-
-Notes:
-- `Dequantize using full precision` option might have too much performance hit if you don't have access to Triton.  
-  But it is better to keep it enabled if you have access to Triton as Triton eliminates the overhead from this option.  
-- NPUs and CPUs that doesn't support AVX-512 requires OpenVINO for Quantized MatMul.  
-  Activate your venv and install OpenVINO with `pip install openvino`  
-  OpenVINO with NPU is auto used if OpenVINO is installed and no GPU is available.  
-  This can be overridden with this environment variable: `SDNQ_USE_OPENVINO_MM`  
-  And the OpenVINO device can be overridden with this environment variable: `SDNQ_OPENVINO_DEVICE`  
 ### Use Quantized MatMul with convolutional layers  
 
-Same as `Use Quantized MatMul` but for the convolutional layers with UNets like SDXL.  
+Enables `Use Quantized MatMul` for the convolutional layers with UNets like SDXL.  
 Disabled by default.  
 
 
