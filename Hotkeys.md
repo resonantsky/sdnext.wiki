@@ -13,3 +13,4 @@ Common keyboard shortcuts in SD.Next:
 - `Ctrl + E`: Enqueue job (add to scheduler queue)
 - `Left/Right`: Cycle through images
 - `+` / `-`: Zoom in/out in image viewer
+- `Alt + 0-9`: Switch to tab 0-9
