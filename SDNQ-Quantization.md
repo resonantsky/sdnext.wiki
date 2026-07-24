@@ -276,8 +276,11 @@ Used to set how many tensor elements share the same Hadamard rotation matrix.
 Or in other words, sets the size of the Hadamard rotation matrix.  
 Higher values have better quality but with less performance and more memory usage.  
 
-Hadamard group size has to be a power of 2.  
-Default is `128`.  
+Hadamard group size has to be a power of 2 or 4.  
+Hadamard 4x4 matrix (aka ConvRot) will be used when Hadamard group size is a power of 4.  
+Hadamard 2x2 matrix (aka QuaRot) will be used when Hadamard group size is a power of 2.  
+
+Default is `256`.  
 
 
 ### SVD rank size
@@ -336,6 +339,8 @@ Enabling this option will apply Hadamard rotations on top of SDNQ quantization.
 Hadamard has much higher quality but runs slightly slower.  
 This option can stack together with SVD quantization.  
 Disabled by default.  
+
+Note: QuaRot and ConvRot are Hadamard rotations.  
 
 
 ### Use Dynamic quantization
