@@ -294,6 +294,7 @@ Default is `32`.
 
 The number of steps to use in the lowrank SVD estimation.  
 Higher values have better quality but takes longer to quantize.  
+Note: `Use SVD quantization` option needs to be enabled for this option to be used.  
 Default is `8`.  
 
 
@@ -304,6 +305,8 @@ SDNQ uses STD normalized MSE loss to calculate its quantization loss and this op
 
 Setting the loss threshold to a negative value or the value `None` will make SDNQ auto-select a threshold based on the weights dtype.  
 The formula used to calculate the threshold is: `10 ** -(num_bits / 2)`  
+
+Note: `Use Dynamic quantization` option needs to be enabled for this option to be used.  
 
 Some recommended target presets are:  
 
