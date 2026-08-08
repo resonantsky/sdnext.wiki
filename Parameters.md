@@ -31,6 +31,7 @@ The [API](API) guide is the place to look for how to build a request: payload sh
   - [Script Parameters](#script-parameters)
   - [Override Parameters](#override-parameters)
   - [Video Processing Parameters](#video-processing-parameters)
+  - [Video Generation Parameters](#video-generation-parameters)
   - [Resize modes](#resize-modes)
   - [Context-aware scaling](#context-aware-scaling)
   - [Notes](#notes)
@@ -279,6 +280,49 @@ These settings control postprocessing operations that run after the main image g
 | `frames`          | `int`   | `1`     | `Values: 1 or higher` <br> `Syntax: frames: 30`             | Number of video frames to generate. More frames = longer video but longer generation time.                | frames        |
 | `scheduler_shift` | `float` | `0.0`   | `Syntax: scheduler_shift: 0.5`                              | Shift scheduler timing for animation effects. Creates motion and transformation effects between frames.   | sampler shift |
 | `vae_tile_frames` | `int`   | `0`     | `Syntax: vae_tile_frames: 8`                                | Number of frames to tile in VAE for memory efficiency. Helps process longer videos on limited GPU memory. | tile frames   |
+
+## Video Generation Parameters
+
+These parameters apply to the dedicated video endpoint `POST /sdapi/v1/video` and mirror the Video tab controls. Model selection, input modes, output handling, and error behavior are covered in the Video Generation section of the [API](API) guide; the live request schema is served at `/docs` and `/redocs`.
+
+| Parameter           | Type        | Default      | Details / Syntax                                                     | Description                                                                                                    | UI Label               |
+| :------------------ | :---------- | :----------- | :------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- | :--------------------- |
+| `engine`            | `str`       | `None`       | `Values: engine names from /sdapi/v1/video/models`                   | Video engine family. Omitted together with `model`, the currently loaded checkpoint is used.                   | Video engine           |
+| `model`             | `str`       | `None`       | `Values: model names from /sdapi/v1/video/models`                    | Video model name within the engine; loaded on demand before generation.                                        | Video model            |
+| `prompt`            | `str`       | `""`         | `Syntax: prompt: your text here`                                     | The positive text prompt.                                                                                      | Prompt                 |
+| `negative_prompt`   | `str`       | `""`         | `Syntax: negative_prompt: blurry, low quality`                       | The negative text prompt.                                                                                      | Negative prompt        |
+| `styles`            | `List[str]` | `[]`         | `Syntax: styles: [style1, style2]`                                   | List of prompt style names to apply.                                                                           | Styles                 |
+| `width`             | `int`       | `832`        | `Range: 64 to 4096`                                                  | Output width in pixels; snapped to the model canvas multiple.                                                  | Width                  |
+| `height`            | `int`       | `480`        | `Range: 64 to 4096`                                                  | Output height in pixels; snapped to the model canvas multiple.                                                 | Height                 |
+| `frames`            | `int`       | `17`         | `Range: 1 to 1024`                                                   | Number of frames to generate. A value of 1 produces a single still image on workflow models.                   | Frames                 |
+| `steps`             | `int`       | `50`         | `Range: 1 to 200`                                                    | Number of inference steps.                                                                                     | Steps                  |
+| `sampler_name`      | `str`       | `"Default"`  | `Values: see /sdapi/v1/samplers`                                     | Sampler name. `Default` keeps the scheduler the model ships with.                                              | Sampling method        |
+| `sampler_shift`     | `float`     | `-1.0`       | `Range: -1.0 to 20.0`                                                | Scheduler flow shift. `-1` keeps the model default.                                                            | Sampler shift          |
+| `dynamic_shift`     | `bool`      | `False`      | `Values: True, False`                                                | Enables resolution-dependent scheduler shifting.                                                               | Dynamic shift          |
+| `seed`              | `int`       | `-1`         | `Values: -1 (random), or any positive integer`                       | Generation seed.                                                                                               | Initial seed           |
+| `guidance_scale`    | `float`     | `-1.0`       | `Range: -1.0 to 14.0`                                                | Classifier-free guidance scale. `-1` keeps the model default.                                                  | Guidance scale         |
+| `guidance_true`     | `float`     | `-1.0`       | `Range: -1.0 to 14.0`                                                | True CFG scale. `-1` keeps the model default.                                                                  | True guidance          |
+| `init_image`        | `str`       | `None`       | `Values: base64 data, data URI, or upload reference`                 | First-frame input image; required by i2v and flf2v models.                                                     |                        |
+| `init_strength`     | `float`     | `0.8`        | `Range: 0.0 to 1.0`                                                  | Denoising strength for the init image.                                                                         | Init strength          |
+| `last_image`        | `str`       | `None`       | `Values: base64 data, data URI, or upload reference`                 | Last-frame input image; required by flf2v models.                                                              |                        |
+| `vae_type`          | `str`       | `"Default"`  | `Values: "Default", "Tiny", "Remote", "Upscale"`                     | VAE decode variant.                                                                                            | VAE decode             |
+| `vae_tile_frames`   | `int`       | `16`         | `Range: 1 to 64`                                                     | Number of frames per VAE decode tile; lower values reduce memory use.                                          | Tile frames            |
+| `audio`             | `bool`      | `True`       | `Values: True, False`                                                | Generates audio on models that support it.                                                                     | Audio                  |
+| `mp4_fps`           | `int`       | `24`         | `Range: 1 to 60`                                                     | Frames per second of the saved video.                                                                          | FPS                    |
+| `mp4_interpolate`   | `int`       | `0`          | `Range: 0 to 10`                                                     | RIFE interpolation passes between frames.                                                                      | Video interpolation    |
+| `mp4_codec`         | `str`       | `"libx264"`  | `Values: "none", "libx264"`                                          | Video codec. `none` skips video encoding.                                                                      | Video codec            |
+| `mp4_ext`           | `str`       | `"mp4"`      | `Syntax: mp4_ext: webm`                                              | Container extension; the muxer is inferred from it.                                                            | Video format           |
+| `mp4_opt`           | `str`       | `"crf:16"`   | `Syntax: "key:value, key:value"`                                     | Encoder options as comma-separated key:value pairs.                                                            | Video options          |
+| `mp4_video`         | `bool`      | `True`       | `Values: True, False`                                                | Writes the video container to disk.                                                                            | Video save video       |
+| `mp4_frames`        | `bool`      | `False`      | `Values: True, False`                                                | Writes individual frame images to disk.                                                                        | Video save frames      |
+| `mp4_sf`            | `bool`      | `False`      | `Values: True, False`                                                | Writes raw frames as a safetensors file.                                                                       | Video save safetensors |
+| `mp4_thumb`         | `bool`      | `True`       | `Values: True, False`                                                | Writes a thumbnail image next to the video.                                                                    | Video save thumbnail   |
+| `override_settings` | `Dict`      | `{}`         | `Syntax: override_settings: {key: value}`                            | Setting overrides applied for this generation only. Checkpoint switching is rejected on this endpoint.         | Override settings      |
+| `script_args`       | `list`      | `[]`         | `Syntax: script_args: [arg1, arg2]`                                  | Positional arguments for a selectable script.                                                                  |                        |
+| `alwayson_scripts`  | `Dict`      | `{}`         | `Syntax: alwayson_scripts: {script name: {args: [...]}}`             | Per-script argument overrides, keyed by script name.                                                           |                        |
+| `send_video`        | `bool`      | `True`       | `Values: True, False`                                                | Returns the video base64-encoded in the response.                                                              |                        |
+| `send_frames`       | `bool`      | `False`      | `Values: True, False`                                                | Returns every frame base64-encoded in the response. Forced on for still results.                               |                        |
+| `send_thumbnail`    | `bool`      | `True`       | `Values: True, False`                                                | Returns the thumbnail base64-encoded in the response.                                                          |                        |
 
 ## Resize modes
 

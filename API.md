@@ -27,7 +27,7 @@ SD.Next includes API examples in both Python and JavaScript.
 All examples are in the `/cli/` folder:
 
 - Generate endpoints  
-  `api-txt2img.js api-txt2img.py api-img2img.py api-control.py api-faceid.py api-pulid.js`
+  `api-txt2img.js api-txt2img.py api-img2img.py api-control.py api-video.py api-faceid.py api-pulid.js`
 - Status endpoints  
   `api-progress.py api-history.py api-json.py`
 - Utility endpoints  
@@ -121,6 +121,55 @@ The full scheduler list and the effect of each sampler option are covered in [Sc
 The loaded model can be set per-request through `override_settings`, for example `{"sd_model_checkpoint": "modelname"}`. The output-path options listed in `restricted_opts` cannot be overridden this way. The full set of overridable settings is listed under Override Parameters in [Parameters](Parameters).
 
 By default `override_settings_restore_afterwards` is `true`, so an overridden option is restored once the request completes. For a checkpoint override this means the model is loaded before the request and the previous model is reloaded afterwards, which adds two model loads per request whenever the requested model differs from the one already loaded. An override that matches the current value is dropped and triggers no reload. For a workflow that issues many requests against the same model, setting the model once through `/sdapi/v1/options` or sending `override_settings_restore_afterwards: false` avoids the repeated reloads.
+
+## Video Generation
+
+Video models are served by a dedicated endpoint group:
+
+- `POST /sdapi/v1/video`: generate a video, or a single still frame, using a video model
+- `GET /sdapi/v1/video/models`: enumerate available video engines and models
+- `GET /sdapi/v1/video/file`: download a saved video artifact
+
+Like `txt2img`, the generate endpoint is synchronous: the request blocks until generation finishes and the result is returned in the response. Progress is reported on `/sdapi/v1/progress`, and a running generation is cancelled with `/sdapi/v1/interrupt`.
+
+### Model selection
+
+The model is selected in one of two ways:
+
+- **Registry model**: pass `engine` and `model` together, using a pair returned by `GET /sdapi/v1/video/models`. The model is loaded on demand before generation.
+- **Loaded checkpoint**: omit both fields to drive the currently loaded checkpoint, provided it is a video-capable pipeline. This covers video models loaded from local folders that have no registry entry.
+
+Passing only one of the two fields is rejected with `400`. An unknown engine, model, or sampler name is rejected with `404`, and the valid names are listed in the error detail.
+
+The model list reports each model's input mode: `t2v` (text only), `i2v` (requires `init_image`), `flf2v` (requires `init_image` and `last_image`), `vace`, `animate`, or `workflow` for modular models that select the workflow from the inputs provided. On workflow models, `frames: 1` produces a single still image, returned base64-encoded in `frames`.
+
+### Video outputs
+
+Disk and response outputs are controlled independently:
+
+- `mp4_video`, `mp4_frames`, `mp4_sf`, and `mp4_thumb` select which artifacts are written to disk: the video container, individual frame images, raw frames as safetensors, and a thumbnail.
+- `send_video`, `send_frames`, and `send_thumbnail` select which artifacts are returned base64-encoded in the response.
+
+A video larger than the base64 size cap is returned with `video` empty and `video_path` set; the file is then downloaded with `GET /sdapi/v1/video/file?file={video_path}`. The file endpoint only serves paths inside the video output directory; anything else is rejected with `403 Forbidden`.
+
+Switching checkpoints through `override_settings` is not supported on this endpoint and is rejected with `400`; the model is selected per-request through `engine` and `model`, or switched beforehand with `POST /sdapi/v1/checkpoint`.
+
+A minimal request:
+
+```json
+{
+  "engine": "WAN Video",
+  "model": "WAN 2.2 5B T2V",
+  "prompt": "a cat walking through tall grass",
+  "width": 832,
+  "height": 480,
+  "frames": 33,
+  "steps": 20,
+  "mp4_fps": 16
+}
+```
+
+The full field list is documented under Video Generation Parameters in [Parameters](Parameters) and served as a live schema at `/docs`. A complete client example is available at `cli/api-video.py`.
 
 ## Examples
 
