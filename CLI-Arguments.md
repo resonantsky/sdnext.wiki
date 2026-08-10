@@ -61,7 +61,6 @@
       --skip-env                                         Skips setting of env variables during startup, default: False
 
     Compute Engine:
-      --use-directml                                     Use DirectML if no compatible GPU is detected, default: False
       --use-openvino                                     Use Intel OpenVINO backend, default: False
       --use-ipex                                         Force use Intel OneAPI XPU backend, default: False
       --use-cuda                                         Force use nVidia CUDA backend, default: False
@@ -114,7 +113,6 @@
 
 ### Hardware Backends (Use During Installation or `--reinstall` operations)
 
-- `--use-directml`: Use DirectML if no compatible GPU is detected. Enabling this flag (`True`) allows the use of DirectML if no compatible GPU is detected. The default is `False`, and you can set it to `True` using the environment variable `SD_USEDIRECTML`.
 - `--use-openvino`: Use Intel OpenVINO backend. Enabling this flag (`True`) allows the use of the Intel OpenVINO backend. The default is `False`, and you can set it to `True` using the environment variable `SD_USEOPENVINO`.
 - `--use-ipex`: Force use Intel OneAPI XPU backend. Enabling this flag (`True`) forces the use of the Intel OneAPI XPU backend. The default is `False`, and you can set it to `True` using the environment variable `SD_USEIPEX`.
 - `--use-cuda`: Force use NVIDIA CUDA backend. Enabling this flag (`True`) forces the use of the NVIDIA CUDA backend. The default is `False`, and you can set it to `True` using the environment variable `SD_USECUDA`.

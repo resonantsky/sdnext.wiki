@@ -40,7 +40,6 @@ Clone the repository by running following command in your desired location and t
     --use-ipex       Use Intel OneAPI XPU backend (autodetected by default)  
     --use-openvino   Use Intel OpenVINO backend  
     --use-zluda      Use ZLUDA  
-    --use-directml   Use DirectML  
 
 > [!NOTE]
 > nVidia CUDA, AMD ROCm, and Intel OneAPI XPU are autodetected when available  
