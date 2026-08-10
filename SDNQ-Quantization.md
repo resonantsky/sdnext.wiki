@@ -36,9 +36,7 @@ Benchmarks are available in the [Quantization Wiki](Quantization#benchmarks).
 
 ## Recommended Options  
 
-* `Dequantize using torch.compile`  
-  Highly recommended for much better performance if Triton is available  
-* `Use Quantized MatMul`  
+* `Quantized MatMul`  
   Recommended for much better performance if Triton is available on supported GPUs  
   Supported GPUs for quantized matmul are listed in the [Use Quantized MatMul section](SDNQ-Quantization#use-quantized-matmul).  
 * Recommended quantization dtype is `INT8` for its fast speed and almost no loss in quality  
@@ -50,8 +48,8 @@ Benchmarks are available in the [Quantization Wiki](Quantization#benchmarks).
 
 Triton enables the use of optimized kernels for much better performance.  
 Triton is not required for SDNQ but it is highly recommended for much better performance.  
-SDNQ uses Triton by default via `torch.compile` when Triton is available.
-You can override this with the `Dequantize using torch.compile` option.  
+SDNQ uses Triton by default via `torch.compile` when Triton is available.  
+You can override this option using this environment variable: `SDNQ_USE_TORCH_COMPILE`  
 
 ### Triton with Nvidia  
 
@@ -372,14 +370,6 @@ Has much better memory savings but lower quality.
 
 Enabling this option will quantize embedding layers in Text models too.  
 Has better memory savings but lower quality.  
-
-
-### Dequantize using torch.compile
-
-Uses Triton via `torch.compile` on the dequantization step.  
-Has significantly higher performance.  
-This setting requires a full restart of the webui to apply.  
-Enabled by default if Triton is available.  
 
 
 ### Use Quantized MatMul with convolutional layers  
