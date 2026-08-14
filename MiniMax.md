@@ -8,6 +8,9 @@ MiniMax H3 is an omni-modal generative video model with support for unified unde
 > [!IMPORTANT]
 > See [offloading](#offloading) and [quantization](#quantization) sections below before attempting to load MiniMax-H3
 
+> [!IMPORTANT]
+> Video support requires [ffmpeg](https://ffmpeg.org/) to be installed and available in the `PATH`
+
 ## Requirements
 
 Due to size, MiniMax-H3 may not run properly on systems with less than **64GB of RAM**  

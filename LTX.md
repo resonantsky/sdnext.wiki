@@ -1,5 +1,16 @@
 # LTXVideo
 
+> [!IMPORTANT]
+> TODO: This document is pending rewrite
+
+## LTX-2.5
+
+    paired with a *Gemma 4* text encoder and a duration head:  
+    tick *auto duration* and the clip length is predicted from the prompt instead of set by hand  
+    *note*: image conditioning is now re-compressed to match what the models were trained on,  
+    at CRF 18 for LTX-2.5 and 33 for earlier LTX-2.x versions  
+
+
 > [!NOTE]
 > This document covers the optimized LTXVideo integration in the Video → LTX tab. Other LTXVideo models are available in Video → Generic tab.
 
@@ -28,7 +39,7 @@ Third-party LoRAs should work but are not tested.
 ## Video Encoding
 
 > [!IMPORTANT]
-> Video support requires `ffmpeg` to be installed and available in the `PATH`
+> Video support requires [ffmpeg](https://ffmpeg.org/) to be installed and available in the `PATH`
 
 Video location is set in *Settings → Image Paths → Video*.
 

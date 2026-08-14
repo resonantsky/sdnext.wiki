@@ -1,5 +1,11 @@
 # Video
 
+> [!IMPORTANT]
+> TODO: This document is pending rewrite
+
+> [!IMPORTANT]
+> Video support requires [ffmpeg](https://ffmpeg.org/) to be installed and available in the `PATH`
+
 SD.Next supports video creation using the top-level **Video** tab.  
 Support includes **T2V: text-to-video** and **I2V: image-to-video**.  
 

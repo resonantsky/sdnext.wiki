@@ -22,7 +22,7 @@ with major differences and improvements:
 <video width=928 height=544 src="https://github.com/user-attachments/assets/59566791-a901-4703-91f3-e4053e03d7c3"></video>
 
 > [!IMPORTANT]
-> Video support requires `ffmpeg` to be installed and available in the `PATH`  
+> Video support requires [ffmpeg](https://ffmpeg.org/) to be installed and available in the `PATH`
 
 ## Modes
 
