@@ -124,7 +124,7 @@ sudo docker run -it \
 
 ## Environment Variables
 
-- `IPEX_SDPA_SLICE_TRIGGER_RATE`: Trigger threshold for dynamic attention slicing in SDPA on Intel ARC, in GB. Default: `1`.
+- `IPEX_SDPA_SLICE_TRIGGER_RATE`: Trigger threshold for dynamic attention slicing in SDPA on Intel ARC, in GB. Default: `0`.
 
 - `IPEX_ATTENTION_SLICE_RATE`: Dynamic attention slicing rate for 32-bit GPUs, in GB. Default: `0.5`.
 
