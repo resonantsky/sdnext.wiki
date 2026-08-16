@@ -33,15 +33,6 @@ Then start SD.Next with:
 
 ## Install Guide for Linux or WSL
 
-> [!NOTE]
->
-> **Do not use Linux Kernel 6.8 or 6.9 with Linux.**  
->
-> <https://github.com/intel/compute-runtime/issues/726>  
-> Update your kernel to at least 6.10 or update to the latest available kernel.  
->
-> *Updating the kernel is not necessary for WSL because it uses Windows GPU drivers instead.*  
-
 ### Install Guide for Ubuntu Linux or Ubuntu with WSL
 
 Following Ubuntu instructions are for Ubuntu 24.04.  
