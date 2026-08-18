@@ -1,43 +1,87 @@
 # Video
 
-> [!IMPORTANT]
-> TODO: This document is pending rewrite
+SD.Next supports video creation using the top-level **Video** tab.  
+
+## Requirements
 
 > [!IMPORTANT]
 > Video support requires [ffmpeg](https://ffmpeg.org/) to be installed and available in the `PATH`
 
-SD.Next supports video creation using the top-level **Video** tab.  
-Support includes **T2V: text-to-video** and **I2V: image-to-video**.  
+> [!IMPORTANT]
+> Most video model are large and require a GPU with at least **16GB VRAM** and a system with **64GB RAM**  
+> Running video models on lower-spec systems may be possible, but cannot be guaranteed to work  
 
 > [!TIP]
-> Latest video models use LLMs for prompting and therefore require very long, descriptive prompts.  
+> Use aggressive [offloading](Offload) to reduce VRAM usage  
+> Use [pre-quantized](SDNQ-Quantization) models where available, and if not use [quantization-on-the-fly](Quantization)  
 
-## Supported models
+## UI: Common Tabs
 
-SD.Next supports the following models out of the box:
+*Parameters in common tabs are used by all video model*
 
-- [Hunyuan](https://huggingface.co/Tencent/HunyuanVideo): *HunyuanVideo, FastHunyuan, SkyReels* | *T2V, I2V*  
-- [WAN21](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers): *1.3B, 14B* | *T2V, I2V, FLF2V*  
-- [LTXVideo](https://huggingface.co/Lightricks/LTX-Video): *0.9.0, 0.9.1, 0.9.5, 0.9.6*, *0.9.8*, *2.0*, *2.3* | *T2V, I2V*  
-- [CogVideoX](https://huggingface.co/THUDM/CogVideoX-5b): *2B, 5B* | *T2V, I2V*  
-- [Allegro](https://huggingface.co/rhymes-ai/Allegro): *T2V*  
-- [Mochi1](https://huggingface.co/genmo/mochi-1-preview): *T2V*  
-- [Latte1](https://huggingface.co/maxin-cn/Latte-1): *T2V*  
-- [FramePack](https://lllyasviel.github.io/frame_pack_gitpage/): *I2V, FLF2V*
+**Prompt**  
+Both positive and negative prompts  
+
+> [!TIP]
+> Video models typically require a very long, descriptive prompts  
+
+**Output**  
+Output video encoding settings and options  
+In addition to video encoding, you can also export raw frames or interpolate frames to increase frame-rate  
+
+**Extras**  
+Additional extensions that can run preprocessing or postprocessing steps
+
+Examples:
+- NudeNet: blur nudity in generated video frames before video encoding
+- Prompt Enhance: use LLM to enhance your short prompts
+
+## UI: Model Tabs
+
+- [**Base Models**](Base_Models)  
+  This is the largest area and includes all models that are supported by SD.Next  
+  and do not have their own tab with optimized workflows  
+- **MiniMax**: Used for MiniMax-H3 video generation  
+  See [MiniMax wiki](MiniMax) for more details  
+- **LTX**: Used for LTXVideo generation  
+  See [LTX wiki](LTX) for more details
+- **FramePack**: Used for FramePack generation  
+  See [FramePack wiki](FramePack) for more details
+
+## Base Models
+
+Base models supported by SD.Next include the following model families:
+- **Hunyuan**
+- **WAN**
+- **SkyReels**
+- **Mochi**
+- **Latte**
+- **Allegro**
+- **Cog**
+- **Cosmos**
+- **Sana**
+- **Kandinsky**
+- **Veo**
+
+And each family includes multiple model versions and variants  
+
+Each model is marked as either **T2V** (text-to-video), **I2V** (image-to-video), or **FLF2V** (frame-to-frame video)  
+Depending on which model you select and load, the UI will automatically switch to the appropriate workflow for that model type  
 
 > [!NOTE]
-> All models are auto-downloaded on first use.  
-> Download location is defined in: *Settings -> System paths -> Huggingface*.  
->
+> Video models are different than typical image models as they require separate model variant for each workflow type (T2V, I2V, FLF2V)
+
+> [!TIP]
+> Each model may require specific resolutions and parameters for best results.  
+> See each model's original notes for recommended settings.  
+
 > [!NOTE]
-> Optimized support for [FramePack](FramePack) based on **HunyuanVideo-I2V** is implemented in a separate tab  
-> FramePack supports high-quality generation with near-unlimited duration and limited VRAM.  
->
-> [!NOTE]
-> Support for [LTXVideo](LTX) is implemented in a separate tab  
-> LTXVideo supports flexible guidance with text, image, and video prompts, with optional upsampling and refining.  
+> It is recommended to use *Default* sampler unless you need a model-specific setting.  
+> For example, to change *Sampler Shift*, select the matching sampler for that model.  
 
 ### Reference list
+
+Below is a reference list of *some* of the video models supported by SD.Next with their recommended settings
 
 | Engine       | Model                                                                                                         | Type          | Size        | Optimal Resolution | Default Sampler | Reference Values                             | Special Notes       | License                                                                                                     |
 | ------------ | ------------------------------------------------------------------------------------------------------------- | ------------- | ----------- | ------------------ | --------------- | -------------------------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------- |
@@ -79,15 +123,6 @@ SD.Next supports the following models out of the box:
 | Kandinsky    | [Kandinsky 5 Lite CFG-Distilled](https://huggingface.co/ai-forever/Kandinsky-5.0-T2V-Lite-sft-5s-Diffusers)   | T2V           | 23.4GB      | 768x512            | Euler FlowMatch | Frames:121 Steps:50 CFG:1.0                  |                     | Apache 2.0                                                                                                  |
 | Kandinsky    | [Kandinsky 5 Lite Steps-Distilled](https://huggingface.co/ai-forever/Kandinsky-5.0-T2V-Lite-sft-5s-Diffusers) | T2V           | 23.4GB      | 768x512            | Euler FlowMatch | Frames:121 Steps:16 CFG:1.0                  |                     | Apache 2.0                                                                                                  |
 
-> [!TIP]
-> Each model may require specific resolutions and parameters for best results.  
-> This includes advanced parameters such as *Sampler shift*, which are usually not critical for text-to-image.  
-> See each model's original notes for recommended settings.  
->
-> [!NOTE]
-> It is recommended to use *Default* sampler unless you need a model-specific setting.  
-> For example, to change *Sampler Shift*, select the matching sampler for that model.  
-
 ### Legacy models
 
 Additional video models are available as individually selectable scripts in text or image interfaces.  
@@ -95,74 +130,3 @@ Additional video models are available as individually selectable scripts in text
 - [Stable Video Diffusion](https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt), Base, XY 1.0 and XT 1.1
 - [VGen](https://huggingface.co/ali-vilab/i2vgen-xl)  
 - [AnimateDiff](https://github.com/guoyww/animatediff/)  
-
-### LoRA
-
-SD.Next includes LoRA support for *Hunyuan, LTX, WAN, Mochi, Cog*.  
-
-See [LoRA](LoRA) for more details.  
-
-## Optimizations
-
-> [!WARNING]
-> Any use on GPUs below 16GB and systems below 48GB RAM is experimental  
-
-### Memory
-
-Offloading helps by moving data between system RAM and GPU VRAM as needed.  
-However, the full model still must load into RAM before use.  
-Check total model size in the table and confirm your system has enough RAM.  
-
-### Offloading  
-
-Enable offloading so model components can move in and out of VRAM as needed.  
-Most models support all offloading modes:  
-
-- **Balanced**: recommended, but may require extra tuning  
-- **Model**: simplest  
-- **Sequential**: highest memory savings, but slowest  
-
-See [Offload](Offload) for more details  
-
-### Quantization
-
-Enable on-the-fly quantization during load in *Settings -> Quantization* for additional memory savings.  
-
-- **SDNQ**  
-- **BnB**  
-- **Optimum-Quanto**  
-- **TorchAO**  
-
-You can enable quantization for **Transformers** and **Text Encoder** together or separately.  
-
-- Most T2V and I2V models support on-the-fly quantization of the transformer module.  
-- Most T2V models support text-encoder quantization, while many I2V models do not because image vectors cannot be quantized in the same way.  
-
-See [Quantization](Quantization) for more details
-
-### Decoding
-
-Instead of using only the full VAE packaged with the model to decode final frames, SD.Next also supports Tiny VAE and Remote VAE for video decoding.
-
-- **Tiny VAE**: support for *Hunyuan, WAN, Mochi*  
-- **Remote VAE**: support for *Hunyuan*  
-
-See [VAE](VAE) for more details  
-
-### Processing
-
-SD.Next supports two optional acceleration methods:  
-
-- [FasterCache](https://huggingface.co/papers/2410.19355)  
-  support for *Hunyuan, Mochi, Latte, Allegro, Cog, WanDB, LTX*  
-- [PyramidAttentionBroadcast](https://huggingface.co/papers/2408.12588)  
-  support for *Hunyuan, Mochi, Latte, Allegro, Cog, WanDB, LTX*  
-
-## Interpolation
-
-All video modules support optional frame interpolation for smoother output.  
-When enabled, interpolation uses [RIFE](https://github.com/vladmandic/rife) (Real-Time Intermediate Flow Estimation).  
-
-## Issues/Limitations
-
-See [TODO](https://github.com/vladmandic/sdnext/blob/dev/TODO.md) for known issues and limitations.  
