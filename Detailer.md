@@ -57,6 +57,24 @@ If you have 2 models and 3 detected objects, the first model uses the first 3 li
 
 The same rule applies to negative prompts.
 
+## Per-class prompts
+
+When using a multi-class model (or several models with different classes), prompt lines can be assigned to detections by class name instead of by line position  
+Prefix a line with [CLASS=name] to route that line's prompt to any detection whose class matches name:  
+
+> [CLASS=face] detailed eyes, sharp iris  
+> [CLASS=hand] five fingers, correct anatomy  
+
+Class names are matched case-insensitively against the classes listed in logs when the model loads  
+Multiple classes can share one line: [CLASS=head,face] ....  
+Lines without a [CLASS=...] tag are used as before — assigned by position to any detection with no matching class tag  
+
+If a [CLASS=name] tag never matches a detection, a warning is logged in case it's a typo  
+
+The same syntax applies to negative prompts.
+
+Note: Per-class prompts are not compatible with Merge detailers — merging combines all detections from a model into a single region, so per-class targeting no longer applies.
+
 ### Segmentation
 
 Some Detailer models can output segmentation masks, not just bounding boxes.
@@ -75,6 +93,9 @@ When using a multi-class model, available classes are listed in logs at runtime.
 
 ## Models
 
+### YOLO
+
+Typical Detailer models are from the YOLO model family, which is a popular object detection framework.
 SD.Next includes several pre-defined single-class Detailer models:
   `face-yolo8n`, `hand_yolov8n`, `person_yolov8n-seg`, `eyes-v1`, `eyes-full-v1`  
 And one multi-class model:
@@ -82,8 +103,24 @@ And one multi-class model:
 
 Additional models can be added by downloading a pretrained model and placing it in the folder specified in *Settings -> System paths -> Yolo models* (default: `models/yolo`).
 
-Compatible models are from the YOLO model family.
-Models from other families, such as MediaPipe, are not supported.
+### Transformers
+
+In addition to YOLO models, Detailer can also use as several transformers-based models, some specific to vision-language tasks, and some for open-vocabulary detection and segmentation.:  
+- [Facebook-SAM3](https://huggingface.co/facebook/sam3) hybrid promptable concept segmentation and detection network
+- [Qwen3-VL](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) vision-language autoregressive foundation models, in *2B, 4B, and 8B* variants
+- [Florence-2](https://huggingface.co/microsoft/Florence-2-large) lightweight multi-task vision sequence-to-sequence models, in *base and large* variants
+- [Grounding-DINO](https://huggingface.co/IDEA-Research/grounding-dino-base) open-vocabulary object detection models, in *tiny and base* variants
+
+Select any of the above models in the detailer model selection dropdown  
+and enter your human-readable target descriptions as *detailer instructions*  
+
+For example:
+> *glasses, optional hat, left hand, largest tree in the background*  
+
+Notes:
+- VL models are much larger, so use them with caution  
+- LLMs process data sequentially, meaning if a model cannot find one specific item, it may skip subsequent items in the prompt  
+- SAM3 is a [gated model](https://vladmandic.github.io/sdnext-docs/Gated/)  
 
 ## Expert Mode
 

@@ -1,14 +1,17 @@
 # Change Log for SD.Next
 
-## TODO
+## Update for 2026-08-17
 
-- video API: video, text2image, image2image
-- MiniMax-H3
-- LTX-2.5
-- Group offloading in 16gb
-
-## Update for 2026-08-13
-
+- **Models**
+  - [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) available in *base* and *ref* variants  
+    MiniMax-H3 is an amazing video model, but absolutely massive at 33B transformer with 32B qwen3-vl text-encoder  
+    with support for *t2v, i2v, fl2v, ref2v, t2i, i2i* workflows  
+    see [MiniMax docs page](https://vladmandic.github.io/sdnext-docs/MiniMax) for details and usage instructions  
+  - [Lightricks LTX-2.5](https://huggingface.co/Lightricks/LTX-2.5) available in *distilled* and *dev* variants  
+    LTX-2.5 is a 22B transformer with 12B gemma-4 text-encoder  
+    with support for *t2v, i2v, cond2v* workflows  
+    see [LTX docs page](https://vladmandic.github.io/sdnext-docs/LTX) for details and usage instructions  
+    *note*: LTX-2.5 is a [gated model](https://vladmandic.github.io/sdnext-docs/Gated/)  
 - **Detailer**: Pretty much *detailer.next* :)  
   Detailer detection models were traditionally *YOLO* models, but now we can also use:  
   - [Facebook-SAM3](https://huggingface.co/facebook/sam3) hybrid promptable concept segmentation and detection network
@@ -28,20 +31,54 @@
   - nunchaku-lite support for `torch==2.13`
   - update handlers for all authenticated workflows
   - update handlers for all hf-based progress bars
+  - offload options take effect immediately without restart/reload
   - log long torch autotune operations
   - utilize `torch.accelerator` where available
   - add `SD_DIFFUSERS_DEBUG` and `SD_TRANSFORMERS_DEBUG` env variables to trace diffusers and transformers internal operations  
+  - add settings -> model load -> *offload state dict* option  
+    reduces memory spikes during model load at the cost of disk i/o and slower load times  
+  - use `GRADIO_TEMP_DIR` env variable for temp folder if set
+- **Video**
+  - reorganized *video* tab
+  - better support for video codeces and formats
+  - add *generate forever* button
+- **API**
+  - full support for video generation using api  
+    new endpoints: `/sdapi/v1/video`, `/sdapi/v1/video/models`, `/sdapi/v1/video/file`  
+    *note*: video api uses async workflow where you submit request and then later download the result  
+  - authentication for websocket connection
+  - allowed path validation for endpoints that get/put files
+- **Other**
+  - Krea2: add *settings -> model options -> krea2 dense masking*
+    may provide significant speed-up on some gpus, disabled by default  
+  - AR display ratio on manual resolution change
 - **Removed**
   - remove DirectML support  
     latest release was over 2 years ago and is not compatible with modern frameworks  
 - **Fixes**
-  - init hf env variables before gradio load
-  - lora skip init and rebuild offload state
-  - lora keep network multiplier on change
-  - improve handling of hf auth
-  - improve pipeline detection for non-cached models
-  - cleanup alt offload codepaths
-  - hf progress bars
+  - hf: init hf env variables before gradio load
+  - lora: skip init and rebuild offload state
+  - lora: keep network multiplier on change
+  - auth: improve handling of hf auth
+  - load: improve pipeline detection for non-cached models
+  - offload: cleanup alt offload codepaths
+  - offload: text encoders no longer take the denoiser profile on modular pipelines
+  - offload: components entered through encode or decode are detected by structure rather than by name
+  - offload: group offload honors the never-offload and model-type exclusion settings
+  - settings: offload settings grouped into shared overrides and per-mode sections
+  - log: hf progress bars
+  - ltx: send the guidance stack and cross-timestep on every 2.x call path
+  - ltx: distilled variants no longer force dynamic shifting on, which remapped their sigma schedule
+  - ltx: sampler shift now reaches flow-match schedulers
+  - ltx: reload the latent upsampler when the model or its repo changes
+  - video: take the audio sample rate from the loaded vocoder
+  - video: keep the shared text encoder out of the registry rows
+  - video: use generic loader methods
+  - log: processing stats reporting
+  - metadata: image metadata handle correct image index
+  - gguf: transformer loader
+  - scripts: mixture-of-diffusers and mixture-tiling update to use igwn-segments
+  - api: process
 
 ## Update for 2026-08-07
 
@@ -235,7 +272,7 @@ Originating as a service-pack update with a handful of fixes and quality-of-life
   - **First-Last-Frame** (FLF2V) support for Wan-2.2-I2V and LTX
   - add option: *compute settings -> force dtype on load*  
     use to force model components to override loading with desired dtype regardless of component config  
-  - add option: *backend settings -> force sychronize*  
+  - add option: *backend settings -> force synchronize*  
     enabled by default, disable to speed up processing but may cause image corruptions, especially during preview
   - add option: *model loading -> attempt to load incomplete model*  
     disabled by default, attempts to load model by mapping it to known model even if some components are missing  
@@ -372,7 +409,7 @@ And we have a new modular LoRA loader, new native Transformers loader and improv
   - **Samplers** reorganized into clear sampler categories
   - **Gallery** add clear cache button to folder menu
   - **Finetunes** improved support for loading model finetunes  
-    this also includes detecting compatibility and falbacks  
+    this also includes detecting compatibility and fallbacks  
   - **UV** much updated `--uv` support for fast installs  
     now also supports global `uv` if present in the system  
   - **Attention Dispatcher** new attention backends dispatcher  
