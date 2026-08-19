@@ -2,14 +2,16 @@
 
 SD.Next supports video creation using the top-level **Video** tab.  
 
-## Requirements
-
 > [!IMPORTANT]
 > Video support requires [ffmpeg](https://ffmpeg.org/) to be installed and available in the `PATH`
 
 > [!IMPORTANT]
 > Most video model are large and require a GPU with at least **16GB VRAM** and a system with **64GB RAM**  
 > Running video models on lower-spec systems may be possible, but cannot be guaranteed to work  
+
+> [!IMPORTANT]
+> All videos are automatically downloaded on first use and cached for future use  
+> SD.Next does not support manually downloaded video models  
 
 > [!TIP]
 > Use aggressive [offloading](Offload) to reduce VRAM usage  
