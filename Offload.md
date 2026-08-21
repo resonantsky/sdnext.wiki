@@ -49,7 +49,7 @@ Works layer by layer for each model component marked as offload-compatible.
 ### Model
 
 Works at the model-component level by offloading components marked as offload-compatible.
-Obsolete as balaced offload can cover all use cases historically covered by model offload.
+Obsolete as balanced offload can cover all use cases historically covered by model offload.
 
 ### None
 

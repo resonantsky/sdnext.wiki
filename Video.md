@@ -21,17 +21,39 @@ SD.Next supports video creation using the top-level **Video** tab.
 
 *Parameters in common tabs are used by all video model*
 
-**Prompt**  
+### Prompt
+
 Both positive and negative prompts  
 
 > [!TIP]
 > Video models typically require a very long, descriptive prompts  
 
-**Output**  
-Output video encoding settings and options  
-In addition to video encoding, you can also export raw frames or interpolate frames to increase frame-rate  
+### Output
 
-**Extras**  
+Output video encoding settings and options  
+
+**Save**
+Enable saving of encoded video file, raw image frames, creation of video thumbnail or save raw video data as safetensors file for future processing  
+
+**Encode**
+Set target frames-per-second for encoded video, choose video codec and quality settings
+
+**Interpolate**
+
+Use RiFE to interpolate generated frames to increase frame-rate  
+For example, most video models generate at native 24 FPS, but you can add 1-frame interpolation to increase the output to 48 FPS  
+
+**Upscale**
+
+Use standard or custom upscalers to increase the resolution of generated frames before video encoding  
+Currently compatible families of upscalers include **ChaiNNer** and **Spandrel** engines  
+
+Recommended upscalers are low-latency upscalers that can upscale frames in near-real-time, otherwise upscaling may take significant time and resources:
+- Spandrel *SAFMN* family of upscalers
+- Spandrel *Compact* family of upscalers
+
+### Extras
+
 Additional extensions that can run preprocessing or postprocessing steps
 
 Examples:
