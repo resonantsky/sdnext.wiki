@@ -49,8 +49,8 @@ Use standard or custom upscalers to increase the resolution of generated frames 
 Currently compatible families of upscalers include **ChaiNNer** and **Spandrel** engines  
 
 Recommended upscalers are low-latency upscalers that can upscale frames in near-real-time, otherwise upscaling may take significant time and resources:
-- Spandrel *SAFMN* family of upscalers
-- Spandrel *Compact* family of upscalers
+- Spandrel *SAFMN* and *RealSAFMN* families of upscalers
+- ChaiNNer *RealESRGAN Compact* family of upscalers
 
 ### Extras
 
