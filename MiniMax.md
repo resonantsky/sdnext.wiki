@@ -47,28 +47,28 @@ recommended offload method for MiniMax-H3 is **group offloading** which allows M
 ## Variants
 
 MiniMax H3 has two separate variants which use different transformers weights:
-- *base*: **fl2va**: used for text-to-video, image-to-video and first-last-frame-to-video video generation
-- *ref*: **ref2va**: used for reference-based video generation
+- *base*: used for text-to-video (**t2va**), image-to-video (**i2va**) and first-last-frame-to-video (**fl2va**) video generation  
+- *ref*: used for reference-based (**ref2va**) video generation
 
-both *base* and *ref* variants use the same text-encoder weights, but have different transformer weights  
+*Notes*:
+- both *base* and *ref* variants use the same text-encoder weights, but have different transformer weights  
+- both *base* and *ref* variants are available in a *pruned* variant which is slightly smaller as parts of the transformer model are pruned/removed  
 
-**pruned**: Also, both *base* and *ref* variants are available in a *pruned* variant which is slightly smaller as parts of the transformer model are pruned/removed.
-
-depending on which variant you load, you will have access to different workflows
+depending on which variant you load, you will have access to different workflows  
 
 ### Base workflows
 
 available if *base* model is loaded
 - [prompting guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_base_en.md)
-- *text-to-video* is used when there are no input images provided
-- *image-to-video* is used when a single input image is provided
-- *first-last-frame-to-video* is used when two input images are provided
+- **t2va**: *text-to-video* is used when there are no input images provided
+- **i2va**: *image-to-video* is used when a single input image is provided
+- **fl2va**: *first-last-frame-to-video* is used when two input images are provided
 
 ### Ref workflows
 
 available if *ref* model is loaded
 - [prompting guide](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/VIDEO_PROMPT_WRITING_GUIDE_ref_en.md)
-- *reference-to-video*  
+- **ref2va**: *reference-to-video*
 
 in *ref2va* workflow, you can upload any combination of:
 - 9 reference images
