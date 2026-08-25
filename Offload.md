@@ -36,15 +36,22 @@ Group offloading partitions a sub-model’s layers into smaller clusters, dynami
 Unlike standard balanced offloading—which swaps entire sub-networks like the text encoder, UNet, or VAE sequentially—group offloading operates at a finer granularity within the transformer or attention blocks themselves.  
 This provides a middle ground between full model offloading and ultra-granular sequential layer offloading.  
 
+Group offloading comes with two modes: `leaf_level` and `block_level`:
+- **block-level** offloading swaps entire transformer layers or module groups in larger bulk transfers to balance low VRAM usage with fast asynchronous streaming
+- **leaf-level** offloading swaps parameters down to individual primitive layers (like single linear or convolution weights) for absolute minimum VRAM footprint at the cost of significantly higher overhead
+
+Group offloading performance can be improved by enabling streams usage, both prefetch and overlap, but at the cost of increased VRAM usage
+
 ### Sequential
 
 Works layer by layer for each model component marked as offload-compatible.
 
-- Recommended for very low VRAM, around 4 GB or less.
-- Much slower, but can run large models such as FLUX on GPUs with 2-4GB VRAM.
+- Recommended for very low VRAM, around 4 GB or less
+- Much slower, but can run large models such as FLUX on GPUs with 2-4GB VRAM
+- Not supported by all models
 
 > [!NOTE]
-> Using `--lowvram` automatically enables sequential offload.
+> Using `--lowvram` automatically enables sequential offload
 
 ### Model
 
