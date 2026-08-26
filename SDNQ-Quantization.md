@@ -1,7 +1,10 @@
 # SDNQ Quantization
 
-SD.Next Quantization provides full cross-platform quantization to reduce memory usage and increase performance for any device.  
+SD.Next Quantization provides full cross-platform quantization to reduce memory usage and increase performance for any device  
 
+**SDNQ** is also available as a standalone package: <https://github.com/Disty0/sdnq>  
+**SDNQ** is natively supported in [Diffusers](https://github.com/huggingface/diffusers) and [Transformers](https://github.com/huggingface/transformers), see [Diffusers documentation](https://huggingface.co/docs/diffusers/main/en/quantization/sdnq)  
+**Benchmarks** are available in the [Quantization Wiki](Quantization#benchmarks)  
 
 ## Usage
 
@@ -10,7 +13,6 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
    *Model, TE and LLM* are the main targets for most use cases  
 3. If model is already loaded, reload the model  
    Once quantization options are set, they will be applied to any model loaded after that  
-
 
 ## Features
 
@@ -29,10 +31,6 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 * Supports SVD Quantization  
 * Supports Hadamard Rotations  
 * Supports balanced offload  
-
-SDNQ is also available as a standalone package: https://github.com/Disty0/sdnq  
-Benchmarks are available in the [Quantization Wiki](Quantization#benchmarks).  
-
 
 ## Recommended Options  
 
@@ -73,9 +71,7 @@ You can override this option using this environment variable: `SDNQ_USE_TORCH_CO
   Windows might require additional installation of MSVC if it is not already installed and activated.  
   Installation steps are available in the [PyTorch Inductor Windows wiki](https://docs.pytorch.org/tutorials/prototype/inductor_windows.html)  
 
-
 ## Options
-
 
 ### Quantization enabled
 
@@ -93,7 +89,6 @@ Default is none.
 > VAE Upcast has to be set to false if you use the VAE option with FP16.  
 > If you get black images with SDXL models, use the [FP16 Fixed VAE](https://huggingface.co/madebyollin/sdxl-vae-fp16-fix/blob/main/sdxl_vae.safetensors).  
 
-
 ### Quantization mode
 
 Used to decide when the quantization step will happen on model load.  
@@ -104,7 +99,6 @@ Default is `auto`.
 - `Post` mode will quantize the model after the model is loaded into system RAM.  
 
 `Pre` mode is compatible with DiT and Video models like Flux but older UNet models like SDXL are only compatible with `post` mode.  
-
 
 ### Quantization type
 
@@ -177,18 +171,15 @@ Quality difference between asymmetric and symmetric quantization is very small f
 - `float2_e1m0fn` uses float2_e1m0fn packed into uint2 and has -2.0 to 2.0 range.  
 - `float1_e1m0fnu` uses float1_e1m0fnu packed into uint1 and has 0 to 2.0 range.  
 
-
 ### Quantized MatMul type  
 
 Enables / Disables Quantized MatMul or overrides the Quantized MatMul type.  
 Default is `auto` which will use INT8 MatMul with INT and UINT types, FP8 MatMul with FP types below 16 bits and Quantized FP16 MatMul with FP types above 16 bits.  
 
-
 ### Quantization type for Text Encoders
 
 Same as `Quantization type` but for the Text Encoders.  
 `default` option will use the same type as `Quantization type`.  
-
 
 ### Quantized MatMul
 
@@ -229,14 +220,12 @@ Notes:
   This can be overridden with this environment variable: `SDNQ_USE_OPENVINO_MM`  
   And the OpenVINO device can be overridden with this environment variable: `SDNQ_OPENVINO_DEVICE`  
 
-
 ### Modules to not convert
 
 A comma separated list of module names to skip quantization.  
 Modules listed in this option will not be quantized and will be kept in full precision.  
 An example list: `transformer_blocks.0.img_mod.1.weight, transformer_blocks.0.*, img_in`  
 Default is empty.  
-
 
 ### Modules dtype dict
 
@@ -255,7 +244,6 @@ An example dict:
 "minimum_6bit": ["img_in"]
 }
 ```
-
 
 ### Group size
 
@@ -280,7 +268,6 @@ Hadamard 2x2 matrix (aka QuaRot) will be used when Hadamard group size is a powe
 
 Default is `256`.  
 
-
 ### SVD rank size
 
 The rank size to use for SVD quantization.  
@@ -288,14 +275,12 @@ Higher values have better quality but with less performance and more memory usag
 Default is `32`.  
 Note: `Use SVD quantization` option needs to be enabled for this option.  
 
-
 ### SVD steps  
 
 The number of steps to use in the lowrank SVD estimation.  
 Higher values have better quality but takes longer to quantize.  
 Default is `8`.  
 Note: `Use SVD quantization` option needs to be enabled for this option.  
-
 
 ### Dynamic loss threshold
 
@@ -321,7 +306,6 @@ Some recommended target presets are:
 These targets are not set in stone and might require some trial and error depending on the model.  
 Default is `None`
 
-
 ### Use SVD quantization
 
 Enabling this option will apply SVD quantization on top of SDNQ quantization.  
@@ -334,7 +318,6 @@ Disabled by default.
 Note: SVD lowrank used by SDNQ is not deterministic.  
 Meaning that you will get slightly different quantization results every time.  
 
-
 ### Use Hadamard rotations
 
 Enabling this option will apply Hadamard rotations on top of SDNQ quantization.  
@@ -343,7 +326,6 @@ This option can stack together with SVD quantization.
 Disabled by default.  
 
 Note: QuaRot and ConvRot are Hadamard rotations.  
-
 
 ### Use Dynamic quantization
 
@@ -359,24 +341,20 @@ This option should be preferred over SVD first.
 If you can't get good enough results with `Dynamic quantization` alone, then you can combine it with Hadamard and / or SVD too.  
 Disabled by default.  
 
-
 ### Quantize convolutional layers
 
 Enabling this option will quantize convolutional layers in UNet models too.  
 Has much better memory savings but lower quality.  
-
 
 ### Quantize embedding layers
 
 Enabling this option will quantize embedding layers in Text models too.  
 Has better memory savings but lower quality.  
 
-
 ### Use Quantized MatMul with convolutional layers  
 
 Enables `Use Quantized MatMul` for the convolutional layers with UNets like SDXL.  
 Disabled by default.  
-
 
 ### Quantize using GPU
 
@@ -389,7 +367,6 @@ If device map is set to `gpu`, model weights will be loaded directly into GPU an
 
 If `Model offload mode` is set to `none`, quantized model weights will be sent to the GPU after quantization and will stay in the GPU.  
 If `Model offload mode` is set to `model`, quantized model weights will be sent to the GPU after quantization and will be sent back to the CPU after the quantization of the current model part is over.  
-
 
 ### Dequantize using full precision
 
