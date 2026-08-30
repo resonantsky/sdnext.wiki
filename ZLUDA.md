@@ -171,7 +171,7 @@ Using triton, you can enable Flash Attention 2.
 
 1. Go to Settings.
 2. Set attention method to `Scaled Dot-product`.
-3. Enable `Triton Flash attention`.
+3. Enable `Triton AMD Flash attention`.
 4. Restart WebUI.
 
 #### torch.compile
