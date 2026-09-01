@@ -83,12 +83,28 @@ lengths of reference videos and audio files must be up to duration of generated 
 everything as above except that MiniMax-H3 can also be used as a regular *text-to-image/image-to-image model*, not limited to Video generation  
 to use MiniMax-H3 as a *t2i/i2i* model, simply select it from the networks -> reference and use as any other model  
 
-## Turbo LoRA
+## LoRA
 
-MiniMax-H2 can be used with [Turbo LoRA](https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora) to reduce steps from base 30-50 down to 4-8 steps only!
+SD.Next includes native LoRA support for MiniMax-H3
 
 > [!WARNING]
-> Turbo LoRA is not compatible with *pruned* variant!
+> LoRA variant must match desired model variant
+> e.g. fl2va LoRA can only be used with base model, and ref2va LoRA can only be used with ref model
+> LoRA will load, but will have severe quality issues if used with the wrong model variant
+
+> [!WARNING]
+> Pruned variant may not be compatible with some LoRAs if they were trained to include pruned layers
+
+> [!TIP]
+> If you have issues with native lora support, try Diffusers built-in LoRA support  
+> in *Settings -> LoRA -> LoRA load using Diffusers method*  
+
+### Turbo LoRA
+
+> [!TIP]
+> MiniMax-H3 can be used with **Turbo LoRA** to reduce steps from base 30-50 down to 4-8 steps only!
+- [Link to recommended Turbo LoRA for base variant](https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora)
+- [Link to recommended Turbo LoRA for pruned variant](https://huggingface.co/Abiray/MiniMax-H3-Turbo-Lora-Pruned-ComfyUI)
 
 ## Legal
 
