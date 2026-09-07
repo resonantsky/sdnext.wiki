@@ -146,12 +146,22 @@ This reduces memory usage since no backup weights are stored.
 
 ### Other Settings
 
-**LoRA force reload always** (`lora_force_reload`)
-- Forces LoRA to reload from storage on every generation
-- Useful for debugging or when LoRA files are being modified externally
-- Default: *disabled*
+**LoRA force reload always**
+Forces LoRA to reload from storage on every generation  
+Useful for debugging or when LoRA files are being modified externally  
 
-**LoRA memory cache** (`lora_in_memory_limit`)
-- Number of LoRAs to keep cached in memory
-- Reduces reload time when switching between frequently used LoRAs
-- Default: 1
+**LoRA memory cache**
+Number of LoRAs to keep cached in memory  
+Reduces reload time when switching between frequently used LoRAs  
+
+**LoRA auto-apply tags**
+Automatically adds (n) LoRA trigger words to the prompt when a LoRA is selected  
+
+**LoRA quantized host calibration** and **LoRA quantized host cache**
+Applying lora to quantized models can be tricky, as the quantization process can introduce errors that affect LoRA performance  
+These settings allow SD.Next to analyze and calibrate model/lora interactions to improve quality and reduce artifacts. Calibration data is stored on disk for future usage  
+
+- Calibration data is stored once calculated so it can be reused for future runs  
+  location is `models/calibration` folder  
+- Factor cache that allows lora effects to be pre-calculated and persistently cached for future runs  
+  location is `models/lora-factor-cache` folder  
