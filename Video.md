@@ -62,7 +62,7 @@ Examples:
 
 ## UI: Model Tabs
 
-- [**Base Models**](Base_Models)  
+- [**Base Models**](#base-models)  
   This is the largest area and includes all models that are supported by SD.Next  
   and do not have their own tab with optimized workflows  
 - **MiniMax**: Used for MiniMax-H3 video generation  

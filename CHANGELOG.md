@@ -1,6 +1,121 @@
 # Change Log for SD.Next
 
-## Update for 2026-08-17
+## Update for 2026-09-05
+
+### Highlights for 2026-09-05
+
+All-about-optimizations: 
+- improved LoRA performance and quality, especially with quantized models
+- newly structured attention mechanisms
+- modular pipelines with new guidance
+- support for different caching stacks
+- compute updates across the board
+
+### Details for 2026-09-05
+
+- **Models**
+  - [Anima 2.9B Preview v1](https://huggingface.co/yeoj34760/Anima-2.9B)  
+    expanded version of Anima 2B  
+  - [inclusionAI LLaDA-Image](https://huggingface.co/inclusionAI/LLaDA-Image) in *base* and *turbo* variants  
+    LLaDA-Image is a 6.5B transformer with massive 16.3B fully-custom MoE text-encoder and optional 1.3B SigVQ conditioning model  
+    with support for text-to-image, vq-conditioned text-to-image and image-editing workflows  
+    *note* model is extremely quantization sensitive so minimum allowed quant type is `uint8`  
+- **LoRA**
+  - *TODO*: see [LoRA docs](https://vladmandic.github.io/sdnext-docs/LoRA) for all of the improvements and usage instructions  
+    *note*: lora now has its own settings section in *settings -> lora*
+  - new apply engine that allows lora to be applied much faster
+  - new calibration engine that allows lora to be applied with far smaller error when dealing with highly quantized models
+  - *note*: calibration data is stored once calculated so it can be reused for future runs  
+    location is `models/calibration` folder  
+  - new factor cache that allows lora effects to be pre-calculated and persistently cached for future runs  
+    location is `models/lora-factor-cache` folder  
+  - multi-network stack modes  
+    can significantly improve lora quality when using multiple loras at once  
+  - per-block strength
+  - native support for **MiniMax**
+- **Attention**
+  - *TODO*: see [Attention docs](https://vladmandic.github.io/sdnext-docs/Attention) for details and usage instructions  
+    *note*: attention now has its own settings section in *settings -> cross attention*  
+    *note*: this is a breaking change - if you had custom attention settings in previous releases, you will need to re-apply them in the new settings section  
+  - new `sparse-attention` method that can be combined with other attention methods  
+    to reduce memory usage and improve performance on large models  
+  - new attention mechanisms decision tree and apply method refactor
+- **Modular Pipelines**
+  - *TODO*: short note...  
+    see [Modular Pipelines docs](https://vladmandic.github.io/sdnext-docs/Modular-Pipelines) for details and usage instructions
+  - new model **Guidance** stack for modular pipelines  
+    includes: *CFG, PAG, Auto, Zero, APG, SLG, SEG, TCFG, FDG*  
+    *TODO*: see [Guidance docs](https://vladmandic.github.io/sdnext-docs/Guidance) for details and usage instructions  
+  - new model **Caching** stack for modular pipelines  
+    includes: *FasterCache, FirstBlockCache, LayerSkip, MagCache, PyramidAttentionBroadcast, TaylorSeerCache, TextKVCache*  
+    *TODO*: see [Caching docs](https://vladmandic.github.io/sdnext-docs/Caching) for details and usage instructions  
+  - implement progress and preview
+  - intercept and profiling hooks
+  - on-demand convert standard model on-demand 
+- **Google**  
+  - updated support for google models in text, image and video workflows  
+    *note*: requires google api key  
+  - [Google Veo](https://ai.google.dev/gemini-api/docs/veo) in *preview*, *fast* and *lite* variants  
+    workflows: *t2v, i2v*  
+  - [Google Omni](https://ai.google.dev/gemini-api/docs/omni) in *flash* variant  
+    workflows: *t2v, i2v*  
+  - [Google Nano Banana](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-image) in *2* and *2 lite* and *pro* variants  
+    workflows: *caption*  
+  - [Google Gemini](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash) in *flash* and *pro* variants  
+    workflows: *caption, prompt-enhance*  
+- **Compute**
+  - cuda: update `torch==2.14.0` with `cuda==13.2`
+  - openvino: update `openvino==2026.3.1` with `torch==2.13.0`
+  - option to skip triton autotune and use default config for all triton kernels  
+    in *settings -> compute settings*  
+    *note*: this may improve initial generate time, but may also reduce performance on some models  
+  - new optional transformer hooks  
+    in *settings -> compute add-ons*  
+    *PAG: Perturbed attention guidance, PAB: Pyramid attention broadcast, FBC: First Block Cache, FC: Faster Cache, LS: Layer Skip, MC: Mag Cache, TS: TaylorSeer*  
+    *note*: compatibility of different methods varies across different models  
+  - update `numpy` and `scipy` frozen requirements as required by new compute drivers  
+    *note*: this may break compatibility with some legacy packages, so report any finidings  
+- **Other**
+  - Video Preview: TAESD support for **MiniMax**
+  - remove `/redocs` as `/docs` are primary api docs  
+- **Wiki/Docs**:
+  - [MiniMax](https://vladmandic.github.io/sdnext-docs/MiniMax) updated with LoRA, Turbo and other improvements
+- **Fixes**
+  - prompt: unnecessary secondary prompt if same
+  - ui: js fetch exception handling
+  - detailer: handling of stop/skip/pause
+  - rife: cleanup dead code, thanks @Anai-Guo
+  - lumina-dimoo: attention-kwargs, thanks @Anai-Guo
+  - network: improve type/version lookup
+  - lora: cleanup tags
+  - xyz grid: apply bool values
+  - vdm scheduler: fix steps, thanks @zjn20030811
+  - openvino: optimize recompile checks and lora loading
+  - log: ansi color handling
+  - compile: keep model compiled state
+  - prompt: cache checks when cfg changes
+  - lucida: handle requirements
+
+## Update for 2026-08-26
+
+### Highlights for 2026-08-26
+
+Time for a new release, *this is a large one*!
+Main focus is improving video workflows which also brings full support for new [MiniMax H3](https://vladmandic.github.io/sdnext-docs/MiniMax) and [LTXVideo-2.5](https://vladmandic.github.io/sdnext-docs/LTX)  
+and improvements to general video processing with flexible video upscaling, updated interpolation, etc.
+
+*What else?*
+- [Detailer.next](https://vladmandic.github.io/sdnext-docs/Detailer) with new support for *vision-language models* and *per-class prompts*
+- New [group offload](https://vladmandic.github.io/sdnext-docs/Offload/#group) option which is more aggressive than the default balanced offload
+- Extended model support for [Nunchaku-Lite](https://github.com/rootonchair/nunchaku-lite) engine
+- A lot of [SDNQ](https://github.com/Disty0/sdnq) *quantization and attention* optimizations and features
+- Updated [SD.Next Launcher](https://github.com/vladmandic/sdnext-launcher)
+
+Plus quite a lot more, see full [changelog](https://github.com/vladmandic/automatic/blob/dev/CHANGELOG.md) for details!
+
+[Home](https://vladmandic.github.io/sdnext/) | [ChangeLog](https://github.com/vladmandic/automatic/blob/master/CHANGELOG.md) | [Docs](https://vladmandic.github.io/sdnext-docs/) | [Discord](https://discord.com/invite/sd-next-federal-batch-inspectors-1101998836328697867) | [Sponsor](https://github.com/sponsors/vladmandic)  
+
+## Details for 2026-08-26
 
 - **Models**
   - [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) available in *base* and *ref* variants  
@@ -12,46 +127,66 @@
     with support for *t2v, i2v, cond2v* workflows  
     see [LTX docs page](https://vladmandic.github.io/sdnext-docs/LTX) for details and usage instructions  
     *note*: LTX-2.5 is a [gated model](https://vladmandic.github.io/sdnext-docs/Gated/)  
+  - [Nunchaku Lite](https://github.com/rootonchair/nunchaku-lite) now includes [Krea 2 Turbo](https://huggingface.co/lite-infer/krea-2-turbo-nunchaku-lite-int4_r32-bnb4-text-encoder) and [Flux.2-Klein](https://huggingface.co/lite-infer/flux.2-klein-4b-nunchaku-lite-int4_r32-bnb4-text-encoder) 4B and 9B  
+    Nunchaku-lite engine offers significant speed up through heavily optimized quants and kernels for nvidia gpus  
 - **Detailer**: Pretty much *detailer.next* :)  
   Detailer detection models were traditionally *YOLO* models, but now we can also use:  
   - [Facebook-SAM3](https://huggingface.co/facebook/sam3) hybrid promptable concept segmentation and detection network
   - [Qwen3-VL](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) vision-language autoregressive foundation models, in *2B, 4B, and 8B* variants
   - [Florence-2](https://huggingface.co/microsoft/Florence-2-large) lightweight multi-task vision sequence-to-sequence models, in *base and large* variants
-  - [Grounding-DINO](https://huggingface.co/IDEA-Research/grounding-dino-base) open-vocabulary object detection models, in *tiny and base* variants
+  - [Grounding-DINO](https://huggingface.co/IDEA-Research/grounding-dino-base) open-vocabulary object detection models, in *tiny and base* variants  
 
-  select any of the above models in the detailer model selection dropdown  
-  and enter your human-readable target descriptions as *detailer instructions*  
-  for example: *glasses, optional hat, left hand, largest tree in the background*  
-  *note*: VL models are much larger, so use them with caution  
-  *note*: LLMs process data sequentially, meaning if a model cannot find one specific item, it may skip subsequent items in the prompt  
-  *note*: SAM3 is a [gated model](https://vladmandic.github.io/sdnext-docs/Gated/)  
+  additionally, detailer can now use per-class prompts, thanks @kirtasshh  
+  see [Detailer wiki page](https://vladmandic.github.io/sdnext-docs/Detailer) for details and usage instructions
 - [SDNQ](https://github.com/Disty0/sdnq) is now a separate package and no longer part of sdnext repo  
   installed and used internally by sd.next, but also supported by diffusers natively  
-- **Server**
+  and sdnq development brings a lot of new optimizations, in both quantization and attention mechanisms  
+- **Compute**
+  - torch-rocm for windows switch to [whl-multi-arch](https://repo.amd.com/rocm/whl-multi-arch/) distribution and pin to `torch==2.12` with `rocm==7.14`
   - nunchaku-lite support for `torch==2.13`
+- **Server**
   - update handlers for all authenticated workflows
   - update handlers for all hf-based progress bars
   - offload options take effect immediately without restart/reload
-  - log long torch autotune operations
+  - improve gpu memory tracking and reporting
+  - log long `torch` autotune operations
   - utilize `torch.accelerator` where available
   - add `SD_DIFFUSERS_DEBUG` and `SD_TRANSFORMERS_DEBUG` env variables to trace diffusers and transformers internal operations  
   - add settings -> model load -> *offload state dict* option  
     reduces memory spikes during model load at the cost of disk i/o and slower load times  
   - use `GRADIO_TEMP_DIR` env variable for temp folder if set
+  - update ui login form
+  - update file logging
 - **Video**
   - reorganized *video* tab
   - better support for video codeces and formats
+  - add flexible video upscaling as video generation step  
+    see [Video wiki page](https://vladmandic.github.io/sdnext-docs/Video) for details and recommended upscaling models  
+  - improved interpolation
   - add *generate forever* button
+- **Upscalers**
+  - update *spandrel* integration  
+    moving forward, spandrel engine will be main upscaling engine for sdnext  
+    when downloading any upscaling models manually, place them in `models/Spandrel` folder  
+  - update *chainner* integration
+  - add several low-latency upscalers that are better suited for video upscaling  
 - **API**
   - full support for video generation using api  
     new endpoints: `/sdapi/v1/video`, `/sdapi/v1/video/models`, `/sdapi/v1/video/file`  
     *note*: video api uses async workflow where you submit request and then later download the result  
   - authentication for websocket connection
   - allowed path validation for endpoints that get/put files
+  - log auth methods
 - **Other**
+  - support for `.heic` and `.heif` image formats  
+    standard file save and load, including exif metadata  
+    *note*: heif is not natively supported in *chrome*, so support includes on-the-fly conversion  
   - Krea2: add *settings -> model options -> krea2 dense masking*
     may provide significant speed-up on some gpus, disabled by default  
   - AR display ratio on manual resolution change
+- **Wiki**
+  - major updates: *Offload, Detailer, Video, MiniMax, LTX, Debug*
+  - minor updates: *Intel-ARC, FramePack, Parameters, API, Installation, SDNQ-Quantization, CLI-Arguments*
 - **Removed**
   - remove DirectML support  
     latest release was over 2 years ago and is not compatible with modern frameworks  
@@ -59,6 +194,7 @@
   - hf: init hf env variables before gradio load
   - lora: skip init and rebuild offload state
   - lora: keep network multiplier on change
+  - lora: handle networks when delta does not fit
   - auth: improve handling of hf auth
   - load: improve pipeline detection for non-cached models
   - offload: cleanup alt offload codepaths
@@ -79,6 +215,15 @@
   - gguf: transformer loader
   - scripts: mixture-of-diffusers and mixture-tiling update to use igwn-segments
   - api: process
+  - api: auth via remote-ip
+  - api: improve response models
+  - krea2: fallback to base pipeline/transformer for nunchaku-lite
+  - torchsde: handle obsolete dependency
+  - upscaler: avoid unnecessary multi-pass
+  - ideogram4: fix callback
+  - xyzgrid: fix seed/prompt/negative handling, thanks @QuintusAntonius
+  - vram: skip reset
+  - heic: switch to pillow-heif handler
 
 ## Update for 2026-08-07
 
@@ -1851,7 +1996,7 @@ And check out new **history** tab in the right panel, it now shows visualization
     *note*: this does not impact the actual image resolution, only the resolution at which detailer internally operates  
   - refactor reuse-seed and add functionality to all tabs  
   - refactor modernui js codebase  
-  - move zluda flash attenion to *Triton Flash attention* option  
+  - move zluda flash attenion to *Triton AMD Flash attention* option  
   - remove samplers filtering  
   - allow both flow-matching and discrete samplers for sdxl models  
   - cleanup command line parameters  

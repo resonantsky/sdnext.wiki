@@ -57,5 +57,5 @@ Reading this line is the fastest way to find out *why* a generation is slow and 
 - **High `pipeline`**: this is the actual model compute. Fewer steps, a faster sampler, quantization, or model compile. See [Performance Tuning](Performance-Tuning)
 - **High `onload`/`offload`/`move`**: model parts are being shuffled between RAM and VRAM every generation. If you have VRAM headroom, raise the offload low watermark or exempt specific model/module types from offloading in *Settings -> Models & Loading*. Note that offloading exists for a reason: workflows that spike VRAM usage, such as HiRes to a much higher resolution, need that headroom for decode. See [Offload](Offload)
 - **High `decode`/`vae`**: consider a faster VAE, or check whether VAE tiling/slicing is enabled unnecessarily on a high-VRAM system. See [VAE](VAE)
-- **High `lora`**: LoRA apply cost depends heavily on LoRA type and mode; see the measurements in [Offload](Offload#performance-notes)
+- **High `lora`**: LoRA apply cost depends heavily on LoRA type and mode
 - **High `te`/`prompt`**: large text encoders (T5, LLMs) are expensive; offloading them adds onload cost on every prompt change. Reusing the same prompt avoids re-encoding

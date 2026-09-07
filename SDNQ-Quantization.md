@@ -36,7 +36,7 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 
 * `Quantized MatMul`  
   Recommended for much better performance if Triton is available on supported GPUs  
-  Supported GPUs for quantized matmul are listed in the [Use Quantized MatMul section](SDNQ-Quantization#use-quantized-matmul).  
+  Supported GPUs for quantized matmul are listed in the [Use Quantized MatMul section](#quantized-matmul)  
 * Recommended quantization dtype is `INT8` for its fast speed and almost no loss in quality  
   You can use `INT6` with little quality loss to save more memory and `UINT4` to save even more memory  
   `float8_e4m3fn` is another option for fast speed and high quality but `FP8` has slightly lower quality and performance than `INT8`  
