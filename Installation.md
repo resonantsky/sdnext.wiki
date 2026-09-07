@@ -108,7 +108,7 @@ The server is finished launching when the console shows an entry for **"Startup 
 
 #### Python-for-Windows
 
-1. Download Python for Windows from the following link: [Python for Windows](https://www.python.org/ftp/python/3.11.9/python-3.11.9-amd64.exe)  
+1. Download Python for Windows from the following link: [Python for Windows](https://www.python.org/ftp/python/3.12.9/python-3.12.9-amd64.exe)  
 2. Run the downloaded `.exe` file and follow the installation wizard  
 3. On the "Customize Python" screen, make sure to check the box for "Add Python to PATH"  
 4. Continue the installation by following the prompts  
