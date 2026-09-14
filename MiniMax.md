@@ -103,7 +103,7 @@ SD.Next includes native LoRA support for MiniMax-H3
 
 > [!TIP]
 > MiniMax-H3 can be used with **Turbo LoRA** to reduce steps from base 30-50 down to 4-8 steps only!
-> [Link to recommended Turbo LoRA for base and turbo variants](https://huggingface.co/vladmandic/MiniMax-H3-Turbo-LoRA/tree/main)
+> [Link to recommended Turbo LoRA for base and turbo variants](https://huggingface.co/vladmandic/MiniMax-H3-Turbo-LoRA)
 
 ## Legal
 
