@@ -105,6 +105,33 @@ SD.Next includes native LoRA support for MiniMax-H3
 > MiniMax-H3 can be used with **Turbo LoRA** to reduce steps from base 30-50 down to 4-8 steps only!
 > [Link to recommended Turbo LoRA for base and turbo variants](https://huggingface.co/vladmandic/MiniMax-H3-Turbo-LoRA)
 
+### Shift
+
+MiniMax-H3 runs two schedules per request, one for video and one for audio, each with its own exponential sigma shift. The model ships with video **12** and audio **3**, which are the defaults of the *MiniMax video shift* and *MiniMax audio shift* sliders. Over the API, `sampler_shift` sets the video shift and `audio_shift` the audio shift, with `-1` keeping the shipped value. The applied values are recorded in the video metadata as *Video shift* and *Audio shift*.
+
+Distilled LoRAs run at the shift they were trained with. The settings below are taken from each author's model card or spec table where one exists; the *Source* column says which values are documented and which are assumptions.
+
+| LoRA                                      | Steps      | Video shift | Audio shift | Strength | Source                                                                                        |
+| ----------------------------------------- | ---------- | ----------- | ----------- | -------- | --------------------------------------------------------------------------------------------- |
+| none (base model)                         | 30-50      | 12          | 3           | n/a      | shipped scheduler config                                                                      |
+| larryvrh v4, v1                           | 4-8        | 12          | 3           | 1.0      | model card: 4-8 steps, 6-8 best; v1 holds up better at 4 with heavy motion                  |
+| lightx2v 4step v0.1 (544p)                | 4          | 12          | 3           | 0.0625   | spec table; the file carries no alpha, so the strength stands in for alpha 8 over rank 128    |
+| lightx2v 4step v1.1, v1.2 (768p)          | 4          | 6           | 3           | 1.0      | 768p by file size; shift assumed from the 768p rows of the spec table, not listed there       |
+| lightx2v 8step v1.0 (768p)                | 8          | 6           | 3           | 1.0      | spec table                                                                                    |
+| alibaba-pai PDD 8-step                    | 8, pinned  | 12, pinned  | 3, pinned   | 1.0      | file metadata; the loader pins all three                                                      |
+| TaoMate 3-step                            | 3          | 12          | 3           | 1.0      | published sigmas equal shift 12 at 3 steps within 0.004; the 4-step list has no matching shift |
+| VDN DMD 8step                             | 8          | 12          | 3           | 1.0      | undocumented; shipped values                                                                  |
+| Silveroxides dareties, FastH3 extract, SLA | 4          | 12          | 3           | 1.0      | undocumented; shipped values                                                                  |
+
+> [!NOTE]
+> Steps counts transformer evaluations, the same as on every other model, so a 4-step LoRA runs at *Steps 4*
+> PDD LoRAs pin the step count and both shifts to their training values; the override is logged and recorded in the metadata
+
+- larryvrh suggests strength 0.8 to 0.95 when the output looks over-sharp and 1.05 to 1.2 when it smears
+- The lightx2v 768p files were trained at 1344x768
+- One published workflow (drbaph) runs audio shift 4 to 6 with video 12; no other author documents an audio value other than 3
+- Guidance has no effect: the model is guidance-distilled, so the guidance fields are inert on every LoRA
+
 ## Legal
 
 Due to pending lawsuit, MiniMax-H3 [license](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE) comes with a [disclaimer](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/docs/QA-about-License.md)  
