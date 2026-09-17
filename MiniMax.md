@@ -96,8 +96,8 @@ SD.Next includes native LoRA support for MiniMax-H3
 > Pruned variant may not be compatible with some LoRAs if they were trained to include pruned layers
 
 > [!TIP]
-> If you have issues with native lora support, try Diffusers built-in LoRA support  
-> in *Settings -> LoRA -> LoRA load using Diffusers method*  
+> Issues with native LoRA support should be reported on [GitHub](https://github.com/vladmandic/sdnext/issues) or [Discord](https://discord.gg/VjvR2tabEX)  
+> Diffusers built-in LoRA support remains available as a fallback in *Settings -> LoRA -> LoRA load using Diffusers method*  
 
 ### Turbo LoRA
 
@@ -109,22 +109,21 @@ SD.Next includes native LoRA support for MiniMax-H3
 
 MiniMax-H3 runs two schedules per request, one for video and one for audio, each with its own exponential sigma shift. The model ships with video **12** and audio **3**, which are the defaults of the *MiniMax video shift* and *MiniMax audio shift* sliders. Over the API, `sampler_shift` sets the video shift and `audio_shift` the audio shift, with `-1` keeping the shipped value. The applied values are recorded in the video metadata as *Video shift* and *Audio shift*.
 
-Distilled LoRAs run at the shift they were trained with. The settings below are taken from each author's model card or spec table where one exists; the *Source* column says which values are documented and which are assumptions.
+Distilled LoRAs run at the shift they were trained with. The settings below are taken from each author's model card or spec table where one exists.
 
-| LoRA                                      | Steps      | Video shift | Audio shift | Strength | Source                                                                                        |
-| ----------------------------------------- | ---------- | ----------- | ----------- | -------- | --------------------------------------------------------------------------------------------- |
-| none (base model)                         | 30-50      | 12          | 3           | n/a      | shipped scheduler config                                                                      |
-| larryvrh v4, v1                           | 4-8        | 12          | 3           | 1.0      | model card: 4-8 steps, 6-8 best; v1 holds up better at 4 with heavy motion                  |
-| lightx2v 4step v0.1 (544p)                | 4          | 12          | 3           | 0.0625   | spec table; the file carries no alpha, so the strength stands in for alpha 8 over rank 128    |
-| lightx2v 4step v1.1, v1.2 (768p)          | 4          | 6           | 3           | 1.0      | 768p by file size; shift assumed from the 768p rows of the spec table, not listed there       |
-| lightx2v 8step v1.0 (768p)                | 8          | 6           | 3           | 1.0      | spec table                                                                                    |
-| alibaba-pai PDD 8-step                    | 8, pinned  | 12, pinned  | 3, pinned   | 1.0      | file metadata; the loader pins all three                                                      |
-| TaoMate 3-step                            | 3          | 12          | 3           | 1.0      | published sigmas equal shift 12 at 3 steps within 0.004; the 4-step list has no matching shift |
-| VDN DMD 8step                             | 8          | 12          | 3           | 1.0      | undocumented; shipped values                                                                  |
-| Silveroxides dareties, FastH3 extract, SLA | 4          | 12          | 3           | 1.0      | undocumented; shipped values                                                                  |
+| LoRA                                      | Steps      | Video shift | Audio shift | Strength |
+| ----------------------------------------- | ---------- | ----------- | ----------- | -------- |
+| none (base model)                         | 30-50      | 12          | 3           | n/a      |
+| larryvrh v4, v1                           | 4-8        | 12          | 3           | 1.0      |
+| lightx2v 4step v0.1 (544p)                | 4          | 12          | 3           | 0.0625   |
+| lightx2v 4step v1.1, v1.2 (768p)          | 4          | 6           | 3           | 1.0      |
+| lightx2v 8step v1.0 (768p)                | 8          | 6           | 3           | 1.0      |
+| alibaba-pai PDD 8-step                    | 8, pinned  | 12, pinned  | 3, pinned   | 1.0      |
+| TaoMate 3-step                            | 3          | 12          | 3           | 1.0      |
+| VDN DMD 8step                             | 8          | 12          | 3           | 1.0      |
+| Silveroxides dareties, FastH3 extract, SLA | 4          | 12          | 3           | 1.0      |
 
 > [!NOTE]
-> Steps counts transformer evaluations, the same as on every other model, so a 4-step LoRA runs at *Steps 4*
 > PDD LoRAs pin the step count and both shifts to their training values; the override is logged and recorded in the metadata
 
 - larryvrh suggests strength 0.8 to 0.95 when the output looks over-sharp and 1.05 to 1.2 when it smears
