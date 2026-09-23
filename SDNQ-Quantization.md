@@ -30,6 +30,7 @@ SD.Next Quantization provides full cross-platform quantization to reduce memory 
 * Supports on-the-fly usage of LoRA models  
 * Supports SVD Quantization  
 * Supports Hadamard Rotations  
+* Supports Lloyd-Max Quantization  
 * Supports balanced offload  
 
 ## Recommended Options  
@@ -326,6 +327,13 @@ This option can stack together with SVD quantization.
 Disabled by default.  
 
 Note: QuaRot and ConvRot are Hadamard rotations.  
+
+### Use Lloyd-Max Codebook quantization
+
+Enabling this option will use Lloyd-Max quantization.  
+Lloyd-Max quantization will try to create the perfect floating point format / lookup table instead of using naive quantization.  
+This option can stack together with SVD quantization and Hadamard rotations.  
+Disabled by default.  
 
 ### Use Dynamic quantization
 
