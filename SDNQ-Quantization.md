@@ -331,7 +331,7 @@ Note: QuaRot and ConvRot are Hadamard rotations.
 ### Use Lloyd-Max Codebook quantization
 
 Enabling this option will use Lloyd-Max quantization.  
-Lloyd-Max quantization will try to create the perfect floating point format / lookup table instead of using naive quantization.  
+Lloyd-Max quantization will try to create the perfect custom floating point format / lookup table for the specific model weight instead of using naive quantization.  
 This option can stack together with SVD quantization and Hadamard rotations.  
 Disabled by default.  
 
