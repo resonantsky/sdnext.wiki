@@ -89,6 +89,26 @@ Built-in aliases include:
 
 *Note*: Processor sizes range from built-in options with no extra size up to about 4.2 GB for ZoeDepth-Large.
 
+#### Pose processors (rtmlib)
+
+DWPose, RTMW and RTMO run through [rtmlib](https://github.com/Tau-J/rtmlib) on CPU via onnxruntime. Models download automatically on first use.
+
+| Processor | Model | Keypoints | Detector |
+|---|---|---|---|
+| **DWPose** | DWPose whole-body, size selectable (default DWPose-l 384x288) | 133 (body, feet, face, hands) | YOLOX-HumanArt, size selectable |
+| **RTMW** | RTMW-l (`rtmw-dw-x-l`, 256x192) | 133 (body, feet, face, hands) | YOLOX-HumanArt m |
+| **RTMO** | RTMO-l, one-stage | 17 (body only) | none (one-stage) |
+
+Output is drawn as an OpenPose-style skeleton (134 points for whole-body models, 18 for body-only).
+
+**Settings**
+
+- **Pose confidence**: minimum keypoint score; keypoints and limbs below it are not drawn. *(DWPose, RTMW)*
+- **Person detector**: `tiny` / `m` / `x`, default `m`. Size of the person detector: how reliably people are found. Larger is more accurate and slower. *(DWPose)*
+- **Pose model size**: `t` / `s` / `m` / `l`, default `l`. Size of the pose model: how precise the skeleton, hands and face are once a person is found. `l` uses 384x288 input; the others use 256x192. *(DWPose)*
+- **Body / Hands / Face**: choose which parts are drawn. Feet are drawn with Body. *(DWPose, RTMW)*
+- **Use full image if no person detected**: default on. If the detector finds nobody, the whole image is treated as one person; a warning is logged when this happens. Helps with half-body shots, close-up portraits and anime or illustrations. When off, an empty pose is returned instead. *(DWPose, RTMW)*
+
 ### Segmentation Models
 
 There are 8 auto-segmentation models available:
@@ -188,25 +208,3 @@ To enable extra logging for troubleshooting, set environment variables before ru
   > webui.bat --debug  
 
 *Note*: Starting with debug enabled also enables **Test** mode in the Control module.
-
-## Known issues
-
-### DWPose
-
-DWPose preprocessor internally uses `openmin/mmengine/mmpose/mmdet` packages.
-These packages have not been updated in several years, so compatibility with newer `torch` and system packages can be limited.
-
-You can try installing DWPose dependencies manually:
-- Install full [CUDA Toolkit](https://developer.nvidia.com/cuda-toolkit) as mmengine requires nvidia compiler (nvcc)  
-  *note*: CUDA version should match the CUDA version bundled with `torch` shown in SD.Next logs:
-  > Torch: torch==2.6.0+cu126 torchvision==0.21.0+cu126  
-  here `cu126` means CUDA version 12.6.
-- Install build tools for your platform
-  Linux: `build-essentials/gcc/make` or Windows: `Visual Studio Build Tools`  
-- Activate your `venv`
-  Linux: `source venv/bin/activate` or Windows: `venv\Scripts\activate`
-- Install requirements:
-
-> pip install --upgrade --no-deps --force-reinstall termcolor xtcocotools terminaltables pycocotools munkres shapely openmim==0.3.9 mmengine==0.10.5 mmcv==2.2.0 mmpose==1.3.2 mmdet==3.3.0
-
-Note that this can take a long time  
