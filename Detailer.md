@@ -65,15 +65,36 @@ Prefix a line with [CLASS=name] to route that line's prompt to any detection who
 > [CLASS=face] detailed eyes, sharp iris  
 > [CLASS=hand] five fingers, correct anatomy  
 
-Class names are matched case-insensitively against the classes listed in logs when the model loads  
-Multiple classes can share one line: [CLASS=head,face] ....  
-Lines without a [CLASS=...] tag are used as before — assigned by position to any detection with no matching class tag  
-
-If a [CLASS=name] tag never matches a detection, a warning is logged in case it's a typo  
+Notes:
+- Class names are matched case-insensitively against the classes listed in logs when the model loads  
+- Multiple classes can share one line: [CLASS=head,face] ....  
+- Lines without a [CLASS=...] tag are used as before — assigned by position to any detection with no matching class tag  
+- If there are no lines without a [CLASS=...] tag, detections with no matching class tag use the primary prompt, as if a [prompt] line had been added  
+- If a [CLASS=name] tag never matches a detection, a warning is logged in case it's a typo  
 
 The same syntax applies to negative prompts.
 
-Note: Per-class prompts are not compatible with Merge detailers — merging combines all detections from a model into a single region, so per-class targeting no longer applies.
+> [!NOTE]
+> Per-class prompts are not compatible with Merge detailers — merging combines all detections from a model into a single region, so per-class targeting no longer applies.
+
+### Skipping classes
+
+With a multi-class model (or several models with different classes), detections of some classes can be excluded from detailing
+Add a line with [SKIP=name] to the detailer prompt or the detailer negative prompt: those detections are still detected, but not processed
+
+[SKIP=eyes]
+[CLASS=face] detailed skin
+
+Notes:
+- Class names are matched case-insensitively against the classes listed in logs when the model loads  
+- Multiple classes can share one line: [SKIP=eyes,hand]  
+- Skip lines are not used as prompt text, and a detailer prompt that only contains skip lines still uses the primary prompt  
+- Skipped detections don't count towards Max detected and don't use up positional prompt lines  
+
+If a class has both [SKIP=name] and a [CLASS=name] line, the [CLASS] line wins: the detection is processed with its prompt and a warning is logged
+If a [SKIP=name] tag never matches a detection, a warning is logged in case it's a typo
+
+With Include detections enabled, skipped detections are shown in yellow and detections where the skip was overridden by a [CLASS] line in red
 
 ### Segmentation
 
