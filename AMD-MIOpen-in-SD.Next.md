@@ -62,20 +62,19 @@ Since VAE Decode operations are different per image settings, the cached runs ma
 On occasion, detailers and LoRa's will perform operations never seen by MIOpen in `Fast Mode` and generate errors, so when using these it is advisable to enable `Normal Mode` to allow MIOpen to generate a solution based on the shape of the operation.
 
 
-## SD.Next Integrated MIOpen logging.
+## SD.Next Integrated MIOpen logging
 
 SD.Next has an integrated MIOpen logging method to take the large amount of console spam MIOpen generates and make it usable in the SD.Next console.
 
 In order to enable the MIOpen logging set `MIOpen logging` to `enabled` hit `Apply` and restart SD.Next.
 
-When logging is enabled it is possible to see the difference between the operations done by `Fast Mode` and `Normal Mode`. 
+When logging is enabled it is possible to see the difference in performance / latency between the operations done by `Fast Mode` and `Normal Mode`.
 
+## MIOpen Hybrid Search & GEMM-backend settings.
 
-> [!IMPORTANT]
->
-> `MIOpen Find Mode` and `MIOpen Find Enforce` have other available modes but these are suited to datacenter grade AMD hardware and should not be used on consumer grade RDNA graphics cards.
->
-> There are also options to enable hipBLASlt for RDNA 3 and 4 in preference to rocBLAS though it must be noted that hipBLASlt implementation for RDNA cards is still in development and may have bugs and unforseen issues if used on RDNA 3 or 4 cards, hipBLASlt is not enabled for RDNA 2 cards and should not be used.
->
-> Users are advised to use hipBLASlt only when certain, when it works it is much faster than rocBLAS, these both are used by MIOpen in the background as solution parsers.
+`MIOpen Find Mode` and `MIOpen Find Enforce` have other available modes but these are suited to datacenter grade AMD hardware and should not be used on consumer grade RDNA graphics cards.
+
+There are also options to enable hipBLASlt for RDNA 3 and 4 in preference to rocBLAS though it must be noted that hipBLASlt implementation for RDNA cards is still in development and may have bugs and unforseen issues if used on RDNA 3 or 4 cards, hipBLASlt is not enabled for RDNA 2 cards and should not be used.
+
+Users are advised to use hipBLASlt only when certain, when it works it is much faster than rocBLAS, these both are used by MIOpen in the background as solution parsers.
 
