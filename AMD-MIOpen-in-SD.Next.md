@@ -10,14 +10,19 @@ MIOpen in SD.Next
 -
 > In SD.Next the use of MIOpen is limited. Used mostly on VAE Decode and operation pass-through,
 > 
-> For operations that carry & preserve data between image and video Inference stages, including resizers, detailers, LoRa's etc.
+> Pass-through for operations that carry & preserve data between image and video inference stages, including resizers, detailers, LoRa's etc.
 >
 > So MIOpen in this case can be seen as a carrier method for these data.
+
+> [!IMPORTANT]
+> SD.Next has it's own method for configuring MIOpen already bundled into the program, see the ROCm Advanced Configuration Script details below.
 
 > [!NOTE]
 > By default on Linux and Windows MIOpen is enabled. SD.Next does not rely on MIOpen and can be disabled. 
 >
-> Whether MIOpen accelerates these processes or not depends on how MIOpen is set and the type of processes.
+> Whether MIOpen accelerates these processes or not depends on how MIOpen is set and the type of processes in question.
+>
+> It is up to You to decide whether your operation benefits from MIOpen's solutions, research shows that most of the time, when correctly used, AMD users benefit from MIOpen's features, extracting a non-negligable performance improvement.
 
 > [!TIP]
 > In order to enable or disable MIOpen, Edit the radio buttons for `cuDNN Enabled` found under `Compute Settings` in the SD.Next UI.
@@ -25,27 +30,45 @@ MIOpen in SD.Next
 > by `default` MIOpen is enabled, setting the radio button to `true` will have no effect and is not recommend, setting to `disabled` will disable MIOpen.
 >
 > <img height="747" alt="image" src="https://private-user-images.githubusercontent.com/90446525/667416153-f798dd2f-455c-449e-bc50-9ab6e45ec19b.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTEzNTYwMzgsIm5iZiI6MTc5MTM1NTczOCwicGF0aCI6Ii85MDQ0NjUyNS82Njc0MTYxNTMtZjc5OGRkMmYtNDU1Yy00NDllLWJjNTAtOWFiNmU0NWVjMTliLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEwMDclMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMDA3VDA2NDg1OFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTJjNDJlYjRmNTYzODZiYTkwNmQzZGExYzU0YzVjNmI5ZmVlMmJhMmRlYmQ0YTU0YmM1ZWM1NDdmY2Y0Yjc0YmImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.NOL9s4DlEVhpwVb5CBYVFIpZd0xCT3ZSBVlEGal0aoo" />
-***
-How to configure MIOpen for best performance.
--
 
 
-
+## ROCm Advanced Configuration Script
+> [!IMPORTANT]
+> How to configure MIOpen for best performance.
+>
+> The ROCm Advanced Configuration Script is found under `Extras` on the left pane of the SD.Next modern ui.
+> 
+> <img height="666" alt="image" src="https://private-user-images.githubusercontent.com/90446525/667439223-b864f95f-8250-414f-a6fe-8a9861c5feee.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTEzNTgwMDEsIm5iZiI6MTc5MTM1NzcwMSwicGF0aCI6Ii85MDQ0NjUyNS82Njc0MzkyMjMtYjg2NGY5NWYtODI1MC00MTRmLWE2ZmUtOGE5ODYxYzVmZWVlLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEwMDclMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMDA3VDA3MjE0MVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTNiMDhkNGYxM2RkOWUzMTZkYmFkZmRiYzEyNDgzMWVhYmE5YzkyNjEyMDdlNGY4ZDE1ZTg1ZjcxNmU3ZWFhMzEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.-E4LIpje7hF1-aus_Fqzue-FLaQwIeoKR56yAhAfGnQ" /><BR>
+> 
+>
+> By default MIOpen is set to `Fast Mode` where no benchmarking of your GPU hardware is done.
+> This method is easiest for novice users, as such MIOpen will remain silent performing its tasks, this is recommended for most operations. 
+>
+>"Fast Mode" is represented by 2 drop-down boxes `MIOpen Find Mode` = `2 - FAST` and `MIOpen Find Enforce` set to `1 - NONE` as seen in the screenshot above.
+>
 
 > [!TIP]
-> If you run into issues, check out [FAQ](FAQ) as well as [Troubleshooting](Troubleshooting) and [Debugging](Debug) guides  
+>
+> It may be beneficial to the user to enable `Normal Mode` where MIOpen will benchmark operations and store best performance solutions to a database in the users `.miopen` folder.
+>
+> In order to set `Normal Mode` set `MIOpen Find Mode` = `1 - NORMAL` and set `MIOpen Find Enforce` to `2 - DB_UPDATE` hit the `Apply` button above and restart SD.Next for the settings to take effect.
 
-First of all what is
+> [!NOTE]
+> SD.Next has an integrated MIOpen logging method to take the insane amount of spam MIOpen generates and make it usable in the SD.Next console.
+>
+> In order to enable the MIOpen logging set `MIOpen logging` to `enabled` hit `Apply` and restart SD.Next.
+>
+> When logging is enabled it is possible to see the difference between the operations done by `Fast Mode` and `Normal Mode`. 
+>
+> However `Normal Mode` will have an initial cache warm-up phase per operation which will take longer at first than just leaving things on `Fast Mode`.
+>
+> After the initial cache warm-up and DB update MIOpen will read saved solutions from the database and utilize the performance improvement but only on subsequent runs of the exact same operation.
+>
+> Since VAE Decode operations are different per image settings, the cached runs may only after performance boosts if the exact same operation is done many times, such as when changing prompt details for an image while the rest of the image settings remain identical.
 
-If you're running SD.Next on an AMD GPU, this guide helps you improve generation speed. It also explains what MIOpen does, so tuning is easier to understand.\
-\
-Page under construction, SD.Next has been optimized for MIOpen configuration and is ready out of the box.\
-\
-Best configuration options are shown in the screenshot below\
-Find the ROCm Advanced Configuration Script tool to enable benchmarks and logging, or just leave as is for MIOpen Fast Mode, If you do wish to benchmark solvers you gain a small percentage improvement, so it is worthwhile.
+> [!IMPORTANT]
+>
+> `MIOpen Find Mode` and `MIOpen Find Enforce` have other available modes but these are suited to datacenter grade AMD hardware and should not be used on consumer grade RDNA graphics cards.
+>
+> There are also options to enable hipBLASlt for RDNA 3 and 4 in preference to rocBLAS below
 
-![](./AMD-MIOpen.assets/MIOpenSettings-2.png)
-
-\---
-
-## 
