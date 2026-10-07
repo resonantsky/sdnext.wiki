@@ -83,3 +83,7 @@ There are also options to enable hipBLASlt for RDNA 3 and 4 in preference to roc
 
 Users are advised to use hipBLASlt only when certain, when it works it is much faster than rocBLAS, these both are used by MIOpen in the background as solution parsers.
 
+### MIOpen Workspace size
+
+Workspace size configuration is set to 1Gb which is plenty for most of the regular MIOpen solutions, 
+use this to control how much VRAM to assign to MIOpen, CDNA Datacenter solutions may require more space, as is 1GB is a good maximum most of the time.
