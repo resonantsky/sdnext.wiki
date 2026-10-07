@@ -44,7 +44,7 @@ MIOpen in SD.Next
 > By default MIOpen is set to `Fast Mode` where no benchmarking of your GPU hardware is done.
 > This method is easiest for novice users, as such MIOpen will remain silent performing its tasks, this is recommended for most operations. 
 >
->"Fast Mode" is represented by 2 drop-down boxes `MIOpen Find Mode` = `2 - FAST` and `MIOpen Find Enforce` set to `1 - NONE` as seen in the screenshot above.
+>"Fast Mode" is represented by 2 drop-down boxes `MIOpen Find Mode` set to `2 - FAST` and `MIOpen Find Enforce` set to `1 - NONE` as seen in the screenshot above.
 >
 
 > [!TIP]
@@ -64,7 +64,9 @@ MIOpen in SD.Next
 >
 > After the initial cache warm-up and DB update MIOpen will read saved solutions from the database and utilize the performance improvement but only on subsequent runs of the exact same operation.
 >
-> Since VAE Decode operations are different per image settings, the cached runs may only offer performance boosts if the exact same operation is done many times, such as when changing prompt details for an image while the rest of the image settings remain identical, changing LoRa's etc will cause a new cache warm-up, on occasion, detailers and LoRas will perform operations never seen in `Fast Mode` so when using these it is advisable to enable `Normal Mode`
+> Since VAE Decode operations are different per image settings, the cached runs may only offer performance boosts if the exact same operation is done many times, such as when changing prompt details for an image while the rest of the image settings remain identical, changing LoRa's etc will cause a new cache warm-up. 
+>
+> On occasion, detailers and LoRa's will perform operations never seen by MIOpen in `Fast Mode` and generate errors, so when using these it is advisable to enable `Normal Mode` to allow MIOpen to generate a solution.
 
 > [!IMPORTANT]
 >
