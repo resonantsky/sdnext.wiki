@@ -1,14 +1,20 @@
 What is MIOpen?
 -
-MIOpen is AMD's equivalent to Nvidia cuDNN, The NVIDIA CUDA Deep Neural Network library. 
+[!INFO]
+>MIOpen is AMD's equivalent to Nvidia cuDNN, The NVIDIA CUDA Deep Neural Network library. 
+>
+>Instead of requiring developers to write low-level C++ code to execute complex neural network operations directly on the GPU hardware, 
+>cuDNN & MIOpen provide optimized implementations of common machine learning neural network routines, solutions for common calculations, such as Matrix Multiplication.
+>
+>So both cuDNN and MIOpen offer a wide variety of solutions to common procedures in the creation, training and usage of Large Language Models.
 
-Instead of requiring developers to write low-level C++ code to execute complex neural network operations directly on the GPU hardware, 
-cuDNN & MIOpen provide optimized implementations of common deep learning routines.
 
-Both cuDNN and MIOpen therefor offer a wide variety of solutions to common procedures in the creation, training and usage of Large Language Models.
+MIOpen in SD.Next
+-
+>In SD.Next the use of MIOpen is limited to VAE Decode and Pass-through operations between Image and Video Inference stages,
+>Such as "VAE Encode", "Inference" and "VAE Decode". 
 
-In SD.Next the use of MIOpen is limited to VAE Decode and Pass-through operations between Image and Video Inference stages,
-Such as "VAE Encode", "Inference" and "VAE Decode". AMD ROCm-based SD.Next does not rely on MIOpen and can be disabled. 
+>AMD ROCm-based SD.Next does not rely on MIOpen and can be disabled, though by default in Linux and Windows MIOpen is enabled and is useful.
 
 First of all what is
 
