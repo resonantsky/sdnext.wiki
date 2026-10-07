@@ -1,4 +1,4 @@
-<h1>AMD MIOpen in SD.Next</h1>
+# AMD MIOpen in SD.Next
 
 ## What is MIOpen?
 
@@ -40,6 +40,15 @@ The ROCm Advanced Configuration Script is found under `Extras` on the left pane 
 
 <img height="666" alt="image" src="https://private-user-images.githubusercontent.com/90446525/667439223-b864f95f-8250-414f-a6fe-8a9861c5feee.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTEzNTgwMDEsIm5iZiI6MTc5MTM1NzcwMSwicGF0aCI6Ii85MDQ0NjUyNS82Njc0MzkyMjMtYjg2NGY5NWYtODI1MC00MTRmLWE2ZmUtOGE5ODYxYzVmZWVlLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEwMDclMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMDA3VDA3MjE0MVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTNiMDhkNGYxM2RkOWUzMTZkYmFkZmRiYzEyNDgzMWVhYmE5YzkyNjEyMDdlNGY4ZDE1ZTg1ZjcxNmU3ZWFhMzEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.-E4LIpje7hF1-aus_Fqzue-FLaQwIeoKR56yAhAfGnQ" /><BR>
 
+### SD.Next Integrated MIOpen logging
+
+SD.Next has an integrated MIOpen logging method to take the large amount of console spam MIOpen generates and make it usable in the SD.Next console.
+
+In order to enable the MIOpen logging set `MIOpen logging` to `enabled` hit `Apply` and restart SD.Next.
+
+When logging is enabled it is possible to see the difference in performance / latency between the operations done by `Fast Mode` and `Normal Mode`.
+
+### MIOpen Fast and Normal modes
 
 By default MIOpen is set to `Fast Mode` where no benchmarking of your GPU hardware is done.
 This method is easiest for novice users, as such MIOpen will remain silent performing its tasks, this is recommended for most operations. 
@@ -61,16 +70,12 @@ Since VAE Decode operations are different per image settings, the cached runs ma
 
 On occasion, detailers and LoRa's will perform operations never seen by MIOpen in `Fast Mode` and generate errors, so when using these it is advisable to enable `Normal Mode` to allow MIOpen to generate a solution based on the shape of the operation.
 
+### MIOpen System & Tensile Library path
 
-## SD.Next Integrated MIOpen logging
+These two fields are intentionally left black in the current implementation and are meant for advanced users. 
+Normal users should not need these, they have been included for users who have datacenter hardware and can leverage the more advanced MIOpen solvers. 
 
-SD.Next has an integrated MIOpen logging method to take the large amount of console spam MIOpen generates and make it usable in the SD.Next console.
-
-In order to enable the MIOpen logging set `MIOpen logging` to `enabled` hit `Apply` and restart SD.Next.
-
-When logging is enabled it is possible to see the difference in performance / latency between the operations done by `Fast Mode` and `Normal Mode`.
-
-## MIOpen Hybrid Search & GEMM-backend settings.
+### MIOpen Hybrid Search & GEMM-backend settings
 
 `MIOpen Find Mode` and `MIOpen Find Enforce` have other available modes but these are suited to datacenter grade AMD hardware and should not be used on consumer grade RDNA graphics cards.
 
