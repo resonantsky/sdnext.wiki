@@ -64,7 +64,7 @@ MIOpen in SD.Next
 >
 > After the initial cache warm-up and DB update MIOpen will read saved solutions from the database and utilize the performance improvement but only on subsequent runs of the exact same operation.
 >
-> Since VAE Decode operations are different per image settings, the cached runs may only after performance boosts if the exact same operation is done many times, such as when changing prompt details for an image while the rest of the image settings remain identical.
+> Since VAE Decode operations are different per image settings, the cached runs may only offer performance boosts if the exact same operation is done many times, such as when changing prompt details for an image while the rest of the image settings remain identical, changing LoRa's etc will cause a new cache warm-up, on occasion, detailers and LoRas will perform operations never seen in `Fast Mode` so when using these it is advisable to enable `Normal Mode`
 
 > [!IMPORTANT]
 >
