@@ -27,7 +27,7 @@ It is up to the user to decide whether their operation benefits from MIOpen's so
 
 In order to enable or disable MIOpen, Edit the radio buttons for `cuDNN Enabled` found under `Compute Settings` in the SD.Next UI.
 
-by `default` MIOpen is enabled, setting the radio button to `true` will have no effect and is not recommended, setting it to `disabled` will disable MIOpen.
+By `default` MIOpen is enabled, setting the radio button to `true` will have no effect and is not recommended, setting it to `false` will disable MIOpen.
 
 ![How to Enable / Disable MIOpen](https://github.com/user-attachments/assets/f798dd2f-455c-449e-bc50-9ab6e45ec19b)
 
