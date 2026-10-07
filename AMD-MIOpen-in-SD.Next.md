@@ -29,8 +29,7 @@ In order to enable or disable MIOpen, Edit the radio buttons for `cuDNN Enabled`
 
 by `default` MIOpen is enabled, setting the radio button to `true` will have no effect and is not recommended, setting it to `disabled` will disable MIOpen.
 
-<img height="747" alt="image" src="https://private-user-images.githubusercontent.com/90446525/667416153-f798dd2f-455c-449e-bc50-9ab6e45ec19b.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTEzNTYwMzgsIm5iZiI6MTc5MTM1NTczOCwicGF0aCI6Ii85MDQ0NjUyNS82Njc0MTYxNTMtZjc5OGRkMmYtNDU1Yy00NDllLWJjNTAtOWFiNmU0NWVjMTliLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEwMDclMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMDA3VDA2NDg1OFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTJjNDJlYjRmNTYzODZiYTkwNmQzZGExYzU0YzVjNmI5ZmVlMmJhMmRlYmQ0YTU0YmM1ZWM1NDdmY2Y0Yjc0YmImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.NOL9s4DlEVhpwVb5CBYVFIpZd0xCT3ZSBVlEGal0aoo" />
-
+![How to Enable / Disable MIOpen](https://github.com/user-attachments/assets/f798dd2f-455c-449e-bc50-9ab6e45ec19b)
 
 ## ROCm Advanced Configuration Script
 
@@ -38,7 +37,7 @@ How to configure MIOpen for best performance.
 
 The ROCm Advanced Configuration Script is found under `Extras` on the left pane of the SD.Next modern ui.
 
-<img height="666" alt="image" src="https://private-user-images.githubusercontent.com/90446525/667439223-b864f95f-8250-414f-a6fe-8a9861c5feee.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTEzNTgwMDEsIm5iZiI6MTc5MTM1NzcwMSwicGF0aCI6Ii85MDQ0NjUyNS82Njc0MzkyMjMtYjg2NGY5NWYtODI1MC00MTRmLWE2ZmUtOGE5ODYxYzVmZWVlLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEwMDclMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMDA3VDA3MjE0MVomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTNiMDhkNGYxM2RkOWUzMTZkYmFkZmRiYzEyNDgzMWVhYmE5YzkyNjEyMDdlNGY4ZDE1ZTg1ZjcxNmU3ZWFhMzEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.-E4LIpje7hF1-aus_Fqzue-FLaQwIeoKR56yAhAfGnQ" /><BR>
+![How to Configure MIOpen](https://github.com/user-attachments/assets/b864f95f-8250-414f-a6fe-8a9861c5feee)<BR>
 
 ### SD.Next Integrated MIOpen logging
 
@@ -72,7 +71,7 @@ On occasion, detailers and LoRa's will perform operations never seen by MIOpen i
 
 ### MIOpen System & Tensile Library path
 
-These two fields are intentionally left black in the current implementation and are meant for advanced users. 
+These two fields are intentionally left blank in the current implementation and are meant for advanced users. 
 Normal users should not need these, they have been included for users who have datacenter hardware and can leverage the more advanced MIOpen solvers. 
 
 ### MIOpen Hybrid Search & GEMM-backend settings
