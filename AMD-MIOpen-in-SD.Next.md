@@ -18,7 +18,7 @@ MIOpen in SD.Next
 > SD.Next has it's own method for configuring MIOpen already bundled into the program, see the ROCm Advanced Configuration Script details below.
 
 > [!NOTE]
-> By default on Linux and Windows MIOpen is enabled. SD.Next does not rely on MIOpen and can be disabled. 
+> By default on Linux and Windows MIOpen is enabled. SD.Next does not rely on MIOpen and it can be disabled. 
 >
 > Whether MIOpen accelerates these processes or not depends on how MIOpen is set and the type of processes in question.
 >
@@ -27,7 +27,7 @@ MIOpen in SD.Next
 > [!TIP]
 > In order to enable or disable MIOpen, Edit the radio buttons for `cuDNN Enabled` found under `Compute Settings` in the SD.Next UI.
 >
-> by `default` MIOpen is enabled, setting the radio button to `true` will have no effect and is not recommend, setting to `disabled` will disable MIOpen.
+> by `default` MIOpen is enabled, setting the radio button to `true` will have no effect and is not recommended, setting it to `disabled` will disable MIOpen.
 >
 > <img height="747" alt="image" src="https://private-user-images.githubusercontent.com/90446525/667416153-f798dd2f-455c-449e-bc50-9ab6e45ec19b.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTEzNTYwMzgsIm5iZiI6MTc5MTM1NTczOCwicGF0aCI6Ii85MDQ0NjUyNS82Njc0MTYxNTMtZjc5OGRkMmYtNDU1Yy00NDllLWJjNTAtOWFiNmU0NWVjMTliLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEwMDclMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMDA3VDA2NDg1OFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTJjNDJlYjRmNTYzODZiYTkwNmQzZGExYzU0YzVjNmI5ZmVlMmJhMmRlYmQ0YTU0YmM1ZWM1NDdmY2Y0Yjc0YmImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.NOL9s4DlEVhpwVb5CBYVFIpZd0xCT3ZSBVlEGal0aoo" />
 
@@ -54,7 +54,7 @@ MIOpen in SD.Next
 > In order to set `Normal Mode` set `MIOpen Find Mode` = `1 - NORMAL` and set `MIOpen Find Enforce` to `2 - DB_UPDATE` hit the `Apply` button above and restart SD.Next for the settings to take effect.
 
 > [!NOTE]
-> SD.Next has an integrated MIOpen logging method to take the insane amount of spam MIOpen generates and make it usable in the SD.Next console.
+> SD.Next has an integrated MIOpen logging method to take the large amount of console spam MIOpen generates and make it usable in the SD.Next console.
 >
 > In order to enable the MIOpen logging set `MIOpen logging` to `enabled` hit `Apply` and restart SD.Next.
 >
@@ -64,9 +64,9 @@ MIOpen in SD.Next
 >
 > After the initial cache warm-up and DB update MIOpen will read saved solutions from the database and utilize the performance improvement but only on subsequent runs of the exact same operation.
 >
-> Since VAE Decode operations are different per image settings, the cached runs may only offer performance boosts if the exact same operation is done many times, such as when changing prompt details for an image while the rest of the image settings remain identical, changing LoRa's etc will cause a new cache warm-up. 
+> Since VAE Decode operations are different per image settings, the cached runs may only offer performance boosts if the exact same operation is done many times, such as when changing prompt details for an image while the rest of the image settings remain identical, changing LoRa's etc will cause a new cache warm-up phase because of the difference in the operation. 
 >
-> On occasion, detailers and LoRa's will perform operations never seen by MIOpen in `Fast Mode` and generate errors, so when using these it is advisable to enable `Normal Mode` to allow MIOpen to generate a solution.
+> On occasion, detailers and LoRa's will perform operations never seen by MIOpen in `Fast Mode` and generate errors, so when using these it is advisable to enable `Normal Mode` to allow MIOpen to generate a solution based on the shape of the operation.
 
 > [!IMPORTANT]
 >
@@ -74,5 +74,5 @@ MIOpen in SD.Next
 >
 > There are also options to enable hipBLASlt for RDNA 3 and 4 in preference to rocBLAS though it must be noted that hipBLASlt implementation for RDNA cards is still in development and may have bugs and unforseen issues if used on RDNA 3 or 4 cards, hipBLASlt is not enabled for RDNA 2 cards and should not be used.
 >
-> Users are advised to use hipBLASlt only when certain, when it works it is much faster than rocBLAS.
+> Users are advised to use hipBLASlt only when certain, when it works it is much faster than rocBLAS, these both are used by MIOpen in the background as solution parsers.
 
