@@ -74,5 +74,5 @@ MIOpen in SD.Next
 >
 > There are also options to enable hipBLASlt for RDNA 3 and 4 in preference to rocBLAS though it must be noted that hipBLASlt implementation for RDNA cards is still in development and may have bugs and unforseen issues if used on RDNA 3 or 4 cards, hipBLASlt is not enabled for RDNA 2 cards and should not be used.
 >
-> Users are advised to use hipBLASlt only when certain.
+> Users are advised to use hipBLASlt only when certain, when it works it is much faster than rocBLAS.
 
