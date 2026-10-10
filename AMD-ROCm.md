@@ -235,7 +235,8 @@ git pull
 
 ### Installing Triton-Windows 
 
-3. SD.Next ROCm on Windows however supports SDNQ which at the moment is the best performing path for all RDNA architectures, Users are strongly encourage to use SDNQ for all types of image and video generation.
+SD.Next ROCm on Windows supports SDNQ which is the best performing attention and quantization path for all RDNA architectures, Users are strongly encouraged to use SDNQ for all types of image and video generation.
+
 A pre-requisite for the functioning of SDNQ is Triton, Triton-Windows in this case. Once the Installation has concluded install Triton-Windows with this command:
 
 ```shell
