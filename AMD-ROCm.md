@@ -200,6 +200,14 @@ pip install --no-build-isolation git+https://github.com/Disty0/flash-attention@n
 
 ## ROCm on Windows
 
+ROCm on Windows is always in a state of flux with constant development changes.
+Users of the popular gaming architectures RDNA2, RDNA3 and RDNA4 all report variance is performance when changing versions.
+
+At SD.Next we attempt to test and verify performant version vs regressive ones but there are as yet no final versions that work for everyone.
+
+ROCm users are encouraged to open github issues and visit the SD.Next discord with their questions and reports,
+Especially if they experience performance issues from version to version.
+
 1. Install [Git](https://git-scm.com/downloads/win) and [Python 3.12](https://www.python.org/downloads/release/python-31210/).
 2. Open the terminal in a folder you want to install SD.Next and install SD.Next from GitHub with this command:
 
@@ -219,16 +227,69 @@ cd sdnext
 git pull
 ```
 
-1. Run SD.Next with this command:
+2. Run SD.Next with this command:
 
 ```shell
 ./webui.bat --use-rocm
 ```
 
-1. Once the Installation has concluded install Triton-Windows with this command:
+### Installing Triton-Windows 
+
+3. SD.Next ROCm on Windows however supports SDNQ which at the moment is the best performing path for all RDNA architectures, Users are strongly encourage to use SDNQ for all types of image and video generation.
+A pre-requisite for the functioning of SDNQ is Triton, Triton-Windows in this case. Once the Installation has concluded install Triton-Windows with this command:
 
 ```shell
 ./venv/scripts/activate 
 pip install triton-windows==3.7.1.post27
 ``
 ```
+
+Prior to running SD.Next, for Triton-Windows to work, The C++ runtime engine environment needs to be installed.
+Usually a full installation of the MSVC IDE is required, instead here is a lightweight alternative that only installs the required C++ runtime engine and it's requirements.
+
+---
+
+#### Prerequisites & Download
+
+You do not need to install the full heavy Visual Studio IDE. 
+You can install the lightweight **Build Tools for Visual Studio**.
+
+##### Step 1: Install Visual Studio Build Tools
+
+You can download the official lightweight bootstrapper directly from Microsoft's short link:
+
+* **Direct Bootstrapper Download:** [https://aka.ms/vs/17/release/vs_BuildTools.exe](https://aka.ms/vs/17/release/vs_BuildTools.exe)
+
+*(Running this executable launches the minimal installer without installing the full Visual Studio IDE).*
+
+After download completes run in an elevated command prompt or powershell:
+
+`vs_BuildTools.exe --passive --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended`
+
+After install completes verify the location of the requires `vcvars64.bat` file:
+`"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat"`
+
+If the installation location is present run the following command, if the installation folder is different in version make the necessary changes to the following command:
+
+`cmd /c '"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1 && set' | ForEach-Object { if ($_ -match '^([^=]+)=(.*)$') { [System.Environment]::SetEnvironmentVariable($matches[1], $matches[2], 'Process') } }`
+
+It is vital that the `vcvars64.bat` is found before running this command, do a search for it and copy that path into the command to be sure.
+---
+
+##### Step 2: Install Visual C++ Redistributables
+
+Because compiled binaries (such as `libtriton.pyd`) link against MSVC, ensure the system runtime is updated:
+
+1. Download the 64-bit runtime [Visual C++ Redistributable (](https://aka.ms/vs/17/release/vc_redist.x64.exe)`vc_redist.x64.exe`[)](https://aka.ms/vs/17/release/vc_redist.x64.exe).
+
+2. Run the `vc_redist.x64.exe` installer.
+3. Complete the setup and restart your system if prompted.
+
+---
+
+
+
+
+
+
+
