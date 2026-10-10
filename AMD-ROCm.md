@@ -200,10 +200,10 @@ pip install --no-build-isolation git+https://github.com/Disty0/flash-attention@n
 
 ## ROCm on Windows
 
-ROCm on Windows is always in a state of flux with constant development changes.
+ROCm on Windows is always in a state of flux with constant development changes.  
 Users of the popular gaming architectures RDNA2, RDNA3 and RDNA4 all report variance is performance when changing versions.
 
-At SD.Next we attempt to test and verify performant version vs regressive ones but there are as yet no final versions that work for everyone.
+At SD.Next we attempt to test and verify performant versions vs regressive ones but there are as yet no final versions that work for everyone properly all the time.
 
 ROCm users are encouraged to open github issues and visit the SD.Next discord with their questions and reports,
 Especially if they experience performance issues from version to version.
@@ -237,7 +237,7 @@ git pull
 
 SD.Next ROCm on Windows supports SDNQ which is the best performing attention and quantization path for all RDNA architectures, Users are strongly encouraged to use SDNQ for all types of image and video generation.
 
-A pre-requisite for the functioning of SDNQ is Triton, Triton-Windows in this case. 
+A pre-requisite for the functioning of SDNQ is Triton, Triton-Windows in this case.   
 
 Once the SD.Next installation has concluded install Triton-Windows with this command:
 
