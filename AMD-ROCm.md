@@ -251,7 +251,7 @@ pip install triton-windows==3.7.1.post27
 
 Usually a full installation of the Microsoft Visual Studio  is required, instead here is a lightweight alternative that only installs the required C++ runtime engine and it's requirements, instead of the entire Visual Studio IDE.
 
-##### Step 1: Install Lightweight Visual Studio Buildtools
+### Step 1: Install Lightweight Visual Studio Buildtools
 
 You can download the official lightweight bootstrapper directly from Microsoft's short link:
 
@@ -272,7 +272,7 @@ If the installation location is present run the following command, if the instal
 
 It is vital that the `vcvars64.bat` is found before running this command, do a search for it and copy that path into the command to be sure.
 
-##### Step 2: Install Visual C++ Redistributables
+### Step 2: Install Visual C++ Redistributables
 
 Because compiled binaries (such as `libtriton.pyd`) link against MSVC, ensure the system runtime is updated:
 
