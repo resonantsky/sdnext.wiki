@@ -272,7 +272,6 @@ If the installation location is present run the following command, if the instal
 
 It is vital that the `vcvars64.bat` is found before running this command, do a search for it and copy that path into the command to be sure.
 
-
 ##### Step 2: Install Visual C++ Redistributables
 
 Because compiled binaries (such as `libtriton.pyd`) link against MSVC, ensure the system runtime is updated:
@@ -283,12 +282,3 @@ Because compiled binaries (such as `libtriton.pyd`) link against MSVC, ensure th
 3. Complete the setup and restart your system if prompted.
 
 After both installations have concluded, restart your computer, now your SD.Next is ready with Triton-Windows support.
-
-
-
-
-
-
-
-
-
