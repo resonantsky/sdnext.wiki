@@ -237,14 +237,17 @@ git pull
 
 SD.Next ROCm on Windows supports SDNQ which is the best performing attention and quantization path for all RDNA architectures, Users are strongly encouraged to use SDNQ for all types of image and video generation.
 
-A pre-requisite for the functioning of SDNQ is Triton, Triton-Windows in this case. Once the Installation has concluded install Triton-Windows with this command:
+A pre-requisite for the functioning of SDNQ is Triton, Triton-Windows in this case. 
+
+Once the SD.Next installation has concluded install Triton-Windows with this command:
 
 ```shell
+CD SD.Next folder
 ./venv/scripts/activate 
 pip install triton-windows==3.7.1.post27
 ```
 
-Prior to running SD.Next, for Triton-Windows to work, The C++ runtime engine environment needs to be installed.
+> \[!IMPORTANT\] 📌 Prior to running SD.Next, for Triton-Windows to work, The C++ runtime engine environment needs to be installed.
 
 Usually a full installation of the Microsoft Visual Studio  is required, instead here is a lightweight alternative that only installs the required C++ runtime engine and it's requirements, instead of the entire Visual Studio IDE.
 
